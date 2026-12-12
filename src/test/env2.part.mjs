@@ -1,8 +1,8 @@
 // Headless run of Valley Lift: fake DOM, canvas, WebGL2, audio and gamepad, then drives menus and play.
 import fs from 'fs';import vm from 'vm';
-const html=fs.readFileSync('/home/user/heli/build/valley-lift.html','utf8');
+const html=fs.readFileSync(new URL('../build/valley-lift.html',import.meta.url),'utf8');
 const lines=JSON.parse(html.match(/<script type="application\/json" id="game-lines">([\s\S]*?)<\/script>/)[1]);
-const game=fs.readFileSync('/home/user/heli/build/game.js','utf8');
+const game=fs.readFileSync(new URL('../build/game.js',import.meta.url),'utf8');
 const LANGQ='';const W0=1920,H0=1440;
 const errors=[];const log=(...a)=>console.log(...a);
 // universal stub: any property, any call

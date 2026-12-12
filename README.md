@@ -9,12 +9,8 @@ Open `valley-lift.html` in a desktop or mobile browser that supports WebGL2. A g
 ## What's here
 
 - `valley-lift.html`: the whole game, built from the sources, ready to play.
-- `src/`: the source files. `assemble.sh` joins them in order into `build/valley-lift.html`. `lines_en.mjs` holds every line of English text for translation.
-- `test/`: a headless test harness (`node test/harness.mjs`) and the package checker (`node test/check_package.mjs PACKAGE`).
+- `src/`: the source files. `sh src/assemble.sh` joins them in order into `src/build/valley-lift.html`. `lines_en.mjs` holds every line of English text for translation.
+- `src/test/`: a headless test harness (`node src/test/harness.mjs`, run after building) and the package checker (`node src/test/check_package.mjs PACKAGE`).
 - `PACKAGE/`: the game and its cover pictures laid out for the 52in1 catalogue.
-
-## Building
-
-From `src/`, run `sh assemble.sh`. The script expects the folder layout used during development, so you may need to adjust its paths.
 
 All names, art and mechanics are original.

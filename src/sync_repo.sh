@@ -4,10 +4,10 @@ set -e
 R=/home/claude/valley-lift
 H=/home/user/heli
 MSG="$1"
-mkdir -p "$R/src" "$R/test" "$R/PACKAGE"
+mkdir -p "$R/src/test" "$R/PACKAGE"
 cp "$H/build/valley-lift.html" "$R/valley-lift.html"
-cp "$H"/*.js "$H"/*.mjs "$H"/*.sh "$R/src/"
-cp "$H"/test/*.mjs "$R/test/"
+cp "$H"/*.js "$H"/*.mjs "$H"/*.sh "$H/shell_head.html" "$R/src/"
+cp "$H"/test/*.mjs "$R/src/test/"
 cp -R /mnt/project-files/games/PACKAGE/. "$R/PACKAGE/"
 cd "$R"
 git add -A
