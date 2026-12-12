@@ -1,0 +1,929 @@
+// Headless run of Valley Lift: fake DOM, canvas, WebGL2, audio and gamepad, then drives menus and play.
+import fs from 'fs';import vm from 'vm';
+const html=fs.readFileSync('/home/user/heli/build/valley-lift.html','utf8');
+const lines=JSON.parse(html.match(/<script type="application\/json" id="game-lines">([\s\S]*?)<\/script>/)[1]);
+const game=fs.readFileSync('/home/user/heli/build/game.js','utf8');
+const LANGQ=process.argv[2]||'';const W0=+(process.argv[3]||1600),H0=+(process.argv[4]||900);
+const errors=[];const log=(...a)=>console.log(...a);
+// universal stub: any property, any call
+const U=new Proxy(function(){},{get(t,k){if(k===Symbol.toPrimitive)return()=>0;if(k==='then')return undefined;if(k==='length')return 0;if(k==='value'||k==='currentTime')return 0;return U},apply(){return U},construct(){return U},set(){return true}});
+const consts={};let cn=1;
+class WebGLTexture{}class WebGLFramebuffer{}class WebGLRenderbuffer{}
+const glCalls={};
+const GL=new Proxy({},{get(t,k){if(typeof k!=='string')return undefined;if(/^[A-Z0-9_]+$/.test(k))return consts[k]||(consts[k]=cn++);
+  glCalls[k]=(glCalls[k]||0)+1;
+  switch(k){case 'getParameter':return p=>p===consts.MAX_SAMPLES?4:4096;case 'getShaderParameter':return()=>true;case 'getProgramParameter':return(p,q)=>q===consts.ACTIVE_UNIFORMS?0:true;
+   case 'getShaderInfoLog':case 'getProgramInfoLog':return()=>'';case 'checkFramebufferStatus':return()=>GL.FRAMEBUFFER_COMPLETE;
+   case 'getExtension':return n=>GL;case 'createTexture':return()=>new WebGLTexture();case 'createFramebuffer':return()=>new WebGLFramebuffer();
+   case 'createRenderbuffer':return()=>new WebGLRenderbuffer();case 'getUniformLocation':return()=>({});case 'getAttribLocation':return()=>0;
+   case 'getUniformBlockIndex':return()=>0;case 'isContextLost':return()=>false;case 'drawingBufferWidth':return W0;case 'drawingBufferHeight':return H0;
+   case 'getSupportedExtensions':return()=>[];case 'getContextAttributes':return()=>({});case 'canvas':return els.gl}
+  return function(){return {}}},set(){return true}});
+const ctx2d=()=>new Proxy({},{get(t,k){if(k==='measureText')return s=>({width:String(s).length*7,actualBoundingBoxAscent:8,actualBoundingBoxDescent:2});
+  if(k==='createImageData')return(w,h)=>({width:w,height:h,data:new Uint8ClampedArray(w*h*4)});if(k==='getImageData')return(x,y,w,h)=>({data:new Uint8ClampedArray(w*h*4)});
+  if(k==='createLinearGradient'||k==='createRadialGradient'||k==='createPattern')return()=>({addColorStop(){}});if(k==='canvas')return {width:W0,height:H0};
+  if(k in t)return t[k];return function(){}},set(t,k,v){t[k]=v;return true}});
+// DOM
+const listeners={doc:{},win:{}};const els={};let viewW=W0,viewH=H0;
+function fakeFo(attrs,i){const e=mkEl('fo'+i);e.dataset.a=attrs.a;e.dataset.k=attrs.k;e.dataset.why=attrs.why;e._dis=attrs.dis;e._rect={left:100,top:40+i*30,width:200,height:26,right:300,bottom:66+i*30};
+  e.getAttribute=n=>n==='aria-disabled'?(attrs.dis?'true':null):null;return e}
+function mkEl(id){const e={id,tagName:'DIV',style:new Proxy({},{get(t,k){if(k==='setProperty')return(a,b)=>{t[a]=b};if(k==='removeProperty')return a=>{delete t[a]};return t[k]===undefined?'':t[k]},set(t,k,v){t[k]=v;return true}}),dataset:{},_h:'',_l:{},children:[],
+  classList:{_s:new Set(),add(...c){c.forEach(x=>this._s.add(x))},remove(...c){c.forEach(x=>this._s.delete(x))},toggle(c,f){const on=f===undefined?!this._s.has(c):f;on?this._s.add(c):this._s.delete(c);return on},contains(c){return this._s.has(c)}},
+  get innerHTML(){return this._h},set innerHTML(v){this._h=String(v);this._fo=null},get textContent(){return this._t!==undefined?this._t:this._h.replace(/<[^>]*>/g,'')},set textContent(v){this._t=String(v);this._h=esc(String(v))},
+  addEventListener(t,f){(this._l[t]=this._l[t]||[]).push(f)},removeEventListener(){},dispatch(t,ev){(this._l[t]||[]).forEach(f=>f(ev))},
+  querySelectorAll(sel){if(sel.includes('.fo')){return this.foList()}return[]},querySelector(sel){if(sel.includes('.fo')){return this.foList()[0]||null}return mkEl('q')},
+  foList(){if(this._fo)return this._fo;const out=[];const re=/<(button|div|span|a)\b([^>]*\bclass="[^"]*\bfo\b[^"]*"[^>]*)>/g;let m,i=0;
+    while(m=re.exec(this._h)){const at=m[2];const g=n=>{const r=at.match(new RegExp('data-'+n+'="([^"]*)"'));return r?r[1]:undefined};out.push(fakeFo({a:g('a'),k:g('k'),why:g('why'),dis:/aria-disabled="true"/.test(at)},i++))}this._fo=out;return out},
+  getBoundingClientRect(){return this._rect||{left:0,top:0,width:viewW,height:viewH,right:viewW,bottom:viewH}},offsetParent:{},focus(){},blur(){},scrollIntoView(){},scrollBy(){},scrollTo(){},
+  appendChild(c){this.children.push(c);c._parent=this;return c},get firstChild(){return this.children[0]||null},get lastChild(){return this.children[this.children.length-1]||null},get childElementCount(){return this.children.length},removeChild(c){const i=this.children.indexOf(c);if(i>=0)this.children.splice(i,1)},remove(){if(this._parent)this._parent.removeChild(this)},insertAdjacentHTML(p,h){this._h+=h},closest(){return null},contains(){return false},
+  setAttribute(k,v){this['_a_'+k]=v},getAttribute(k){return this['_a_'+k]===undefined?null:this['_a_'+k]},removeAttribute(){},
+  getContext(type){if(type==='webgl2')return GL;return ctx2d()},width:W0,height:H0,clientWidth:W0,clientHeight:H0,offsetWidth:W0,offsetHeight:H0,scrollTop:0,scrollHeight:0,
+  requestPointerLock(){return Promise.resolve()},setPointerCapture(){},releasePointerCapture(){},animate(){return{finished:Promise.resolve(),cancel(){}}}};return e}
+const esc=s=>s.replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
+const document={getElementById(id){if(id==='game-lines')return{textContent:JSON.stringify(lines)};if(id==='game-translations')return null;return els[id]||(els[id]=mkEl(id))},
+  createElement(t){const e=mkEl('new-'+t);e.tagName=t.toUpperCase();return e},body:mkEl('body'),documentElement:mkEl('html'),addEventListener(t,f){(listeners.doc[t]=listeners.doc[t]||[]).push(f)},
+  removeEventListener(){},pointerLockElement:null,exitPointerLock(){},hidden:false,visibilityState:'visible',activeElement:null};
+let pad=null;const store={};
+const raf=[];
+const win={document,navigator:{languages:['en-US'],language:'en-US',getGamepads:()=>pad?[pad]:[],maxTouchPoints:0,keyboard:undefined,userAgent:'harness'},location:{search:LANGQ,href:'file:///x'+LANGQ,hash:''},
+  localStorage:{getItem:k=>k in store?store[k]:null,setItem:(k,v)=>{store[k]=String(v)},removeItem:k=>{delete store[k]},key:i=>Object.keys(store)[i],get length(){return Object.keys(store).length}},
+  performance:{now:()=>T},requestAnimationFrame:f=>{raf.push(f);return raf.length},cancelAnimationFrame(){},setTimeout:(f,ms)=>{timers.push([T+(ms||0),f]);return timers.length},clearTimeout(){},setInterval:()=>0,clearInterval(){},
+  console:{log(){},warn:(...a)=>errors.push('warn: '+a.join(' ')),error:(...a)=>errors.push('error: '+a.join(' ')),info(){}},Intl,URLSearchParams,Math,JSON,Date,Promise,Symbol,Map,Set,WeakMap,Array,Object,String,Number,Boolean,RegExp,Error,
+  Float32Array,Float64Array,Uint8Array,Uint8ClampedArray,Uint16Array,Uint32Array,Int8Array,Int16Array,Int32Array,ArrayBuffer,DataView,isNaN,isFinite,parseInt,parseFloat,
+  WebGLTexture,WebGLFramebuffer,WebGLRenderbuffer,AudioContext:function(){return U},innerWidth:W0,innerHeight:H0,devicePixelRatio:1,
+  matchMedia:q=>({matches:false,addEventListener(){},addListener(){}}),getComputedStyle:()=>new Proxy({},{get:()=>''}),addEventListener(t,f){(listeners.win[t]=listeners.win[t]||[]).push(f)},removeEventListener(){},
+  screen:{orientation:{type:'landscape-primary',addEventListener(){}}},visualViewport:null,CustomEvent:function(t,o){this.type=t;this.detail=o&&o.detail},structuredClone:x=>JSON.parse(JSON.stringify(x)),queueMicrotask:f=>Promise.resolve().then(f)};
+win.window=win;win.self=win;win.globalThis=win;
+let T=1000;const timers=[];
+const ctx=vm.createContext(win);
+const hook=`
+self.__T={get state(){return state},get G(){return G},get HL(){return HL},set HL(v){HL=v},get CAR(){return CAR},UI,openScreen,closeAll,renderUI,beginCareer,TAB,SCR,press,setDev,
+ hubTabs,openHub,addVehicle,activeVeh,spawnVehicle,genOffers,accept,addDecision,decide,EVR,rollEvent,runEvent,startRaid,outpostAttack,payday,updCareer,gainItem,rollItem,makeItem,
+ VEH,VEH_ORDER,IB,LEG,startBuild,BLD_ORDER,hire,genCands,genMerc,deploySquad,boom,fireRocket,fireFlares,switchVehicle,respawn,showTouch,refreshTouch,setLang,toTitle,saveCareer,loadCareer,
+ worldTurn,dropLoot,claimSite,complete,fail,abandon,interact,airDrop,drawHUD,setupTouch,crash,newWorld,squad,buyPerk,addXP,money,SITES,FACS,rep,addRep,itemName,statLines,PERK_ORDER,dailyIncome,openTrader,buyGood,sellGood,holdN,holdCap,sellOut,keepCargo,updTrade,tradeDay,storeLoad,storeUnload,makeOffer,SITE,stock,buyPrice,sellPrice,holdKg,mass,lifeDay,runLife,lifeWound,lifeJob,mercDies,tooTired,ensureLife,social,crewCap,roomsDay,cyclePost,POSTS,reworkItem,pushItem,stripItem,canRework,storeAdd,partsN,landedAtBase,refreshStats,ldr,ldrName,leadersDay,updLeaders,postBounty,payBounty,leaderKilled,ensureLeaders,startWev,wevDay,updWorld,wevOn,refugeesDay,setOwner,midPrice,maybeSurrender,prisAction,updPrison,prisonDay,prisDo,cellCap,interactAction,ensureRival,updRival,rivalDay,spawnRivalHeli,startRivalWar,updRivalHeli,hitEnt,rvSabotage,rvBuyout,entHostile,genOffers,ensureGoal,newGoal,goalsDay,goalsJob,updGoals,goalLine,isLoyal,goalDone,crewById,deed,ensureName,nameDay,advanceDay,nmIs,payK,buyPrice,townsDay,tw,twSet,twK,setOwner,outpostAttack,heldTowns,salvAdd,salvAction,updSalv,pilotHurt,injuryDay,pstat,crash,partsN,startDiplo,updDiplo,armsDeal,diploDay,quarrels,rel,talkChance,worldTurn,retire,epilogue,toTitle,chron,raiseBanner,offerPact,demandTribute,bannerDay,hasPact,dailyIncome,sendTeam,updTeams,teamChance,teamFree,teamBack,buyRumour,makeRum,addRum,rumFind,rumourDay,updRumour,rumAction,interactAction,paintVeh,nameVeh,nameChoices,vehLabel,vehTint,paintDay,makeFare,fareBoard,takeFare,updFares,freeSeats,updPirate,pirTake,pirNear,spawnConvoy,doEvening,adoptPet,petOffer,petDay,startSOS,updSOS,callTier,callK,callDay,payK,arcOffers,arcDone,complete,raceBoard,startRace,updRace,raceTimes,haggle,hagChance,newBounty,takeBounty,updBounty,btyAction,btyFree,btyDay,btyList,printPaper,paperDay,paperPuff,paperSmear,paperOf,rel,borrow,repay,loanDay,loanLim,updLoan,homeOf,newLetter,answerLetter,homeDay,homeK,openAuction,aucBid,aucDay,aucInvited,aucOf,reconDay,takeRecon,updRecon,reconTip,reconOf,makeRecon,protOffer,protDay,updProtect,protList,protThreat,runVisit,decide,startKidnap,payHost,hostDay,updHostage,hostAction,plantMole,moleLeak,moleDay,moleAccuse,moleShot,moleTurn,moleGo,moleSuspects,updMole,genMerc,folkArrive,folkDay,updFolk,folkRaid,folkOf,lendAsk,lendGive,lendDay,lendForgive,lendSell,lendAction,lendOf,wallDay,wallRespect,tallyKill,itemStats,insBuy,insDay,insClaim,insFake,insOf,insPrem,retOffer,retDay,retAction,retEnd,mntPair,mntDay,mntEnd,wedDay,ensurePoi,updPoi,poiAction,poiUse,fireStart,updFire,terrH,seasonOf,seasonDay,midPrice,seasonFireK,voteStart,voteEnd,updVote,voteAction,defOffer,defAction,defDay,feudDay,feudStart,feudTalk,feudApart,updWear,wrFix,wrOf,wearDay,liftMake,liftTake,updLift,liftAction,liftDay,groundAt,stealTip,updSteal,stealAction,updFatigue,fatDay,fatCoffee,fatAdd,farpCanBuild,farpBuild,updFarp,farpSend,farpDay,farpAction,VEH,addVehicle,prosOf,prosGear,updPros,prosAction,mineDay,schoolOffer,lessonStart,updSchool,schoolDay,mstMake,mstTake,updMuster,mstDay,worksOf,worksGive,worksPay,worksDay,updWorks,midPrice,holdOf,infantry,storeDay,spoilRate,ratTrap,thiefDay,genMerc,medMake,medTake,medAction,updMed,medDay,medHosp,openTrader,custChance,updCustoms,custDay,activeVeh,tourMake,tourTake,tourAction,updTour,tourDay,dreamOf,dreamDay,updDream,dreamGift,chartOf,updChart,chartSell,chartSellVal,updSky,iceCond,seasonOf,mailMake,mailTake,mailDay,mailAction,mailQuit,avStart,avAction,updAval,avDay,wildSpawn,updWild,wildAction,wildDay,wildPop,updShots,updDayNight,nightK,dnSun,todOf,SUND,updEnts,darkMake,darkTake,darkAction,darkDay,updDark,custChance,updLights,siteLites,updWind,windDay,windOf,heatDay,tmpOf,tempAt,liftK,updHeat,seasonFireK,heatGarHTML,heatHTML,rdOf,rdAction,rdDay,updRadio,rdHTML,rdTowns,rdSiteOK,updNoise,noiseHTML,noiseGarHTML,chrOf,chrToggle,chrDay,chrHTML,chrBreak,custChance,festOf,festDay,festAction,updFest,festHTML,midPrice};`;
+const src="{'use strict';\nconst $=id=>document.getElementById(id);\n"+game+"\n"+hook+"\n}";
+function runRaf(n,dt=16.7){for(let i=0;i<n;i++){T+=dt;const fs=raf.splice(0);for(const f of fs){try{f(T)}catch(e){errors.push('raf: '+(e.stack||e).toString().split('\n').slice(0,4).join(' | '))}}
+  const due=timers.filter(t=>t[0]<=T);for(const d of due){timers.splice(timers.indexOf(d),1);try{d[1]()}catch(e){errors.push('timer: '+e.stack)}}}}
+const key=(code,down=true,ex={})=>{const ev={code,key:code.replace(/^Key/,'').toLowerCase(),repeat:false,preventDefault(){},stopPropagation(){},target:document.body,...ex};
+  (listeners.doc[down?'keydown':'keyup']||[]).concat(listeners.win[down?'keydown':'keyup']||[]).forEach(f=>{try{f(ev)}catch(e){errors.push('key '+code+': '+e.stack.split('\n').slice(0,3).join(' | '))}})};
+const tap=(code,frames=3)=>{key(code,true);runRaf(frames);key(code,false);runRaf(2)};
+try{vm.runInContext(src,ctx,{filename:'game.js'})}catch(e){errors.push('boot: '+e.stack.split('\n').slice(0,5).join(' | '))}
+const TT=win.__T;if(!TT){console.log("BOOT FAIL",errors.join("\n"));process.exit(1)}
+runRaf(30);
+const ui=els.ui;
+const idLike=/(?<![\w./:#-])(?:m|ui|ops|hud|fac|why|log|hist|act|warn|obj|pilot|touch|key|ground|place|mark|glyph|fail|crew|who|game|dir|tab|job|jobt|ev|att|attd|attb|veh|vehd|bld|bldd|role|roled|trait|traitd|perk|perkd|leg|legfx|stat|afx|pre|suf|ib|rar|slot|kind|site|st|st_m|assign|pron|tip)\.[a-z0-9_]+(?:\.[a-z0-9_]+)?\b/g;
+const leak=(where,s)=>{const m=(s||'').replace(/<[^>]*>/g,' ').match(idLike);if(m)errors.push('raw id in '+where+': '+[...new Set(m)].slice(0,8).join(', '))};
+const pressK=pref=>{const l=ui.foList();const b=l.find(e=>(e.dataset.k||'').startsWith(pref));if(!b){return false}TT.press(b);runRaf(3);return true};
+const labels=()=>ui.foList().map(e=>e.dataset.k);
+log('title buttons:',labels().join(' | '));leak('title',ui.innerHTML);
+// new career
+if(!pressK('new'))pressK(lines.lines['m.new_career']);
+log('after new:',TT.UI.stack.map(s=>s.id||s.name||JSON.stringify(s).slice(0,40)).join(','),'buttons:',labels().slice(0,12).join(' | '));leak('create',ui.innerHTML);
+const begin=ui.foList().find(e=>/start flying|begin/i.test(e.dataset.k||''));if(begin){TT.press(begin);runRaf(5)}else{errors.push('no begin button: '+labels().join('|'))}
+log('state',TT.state,'veh',TT.HL&&TT.HL.kind);
+// fly: climb and fire with keyboard
+key('KeyW');runRaf(240);key('KeyW',false);
+const lmb=(listeners.doc.mousedown||[]);
+runRaf(120);
+log('heli y',TT.HL&&TT.HL.y&&TT.HL.y.toFixed?TT.HL.y.toFixed(1):JSON.stringify(TT.HL&&[TT.HL.x,TT.HL.y,TT.HL.z]));
+// hub and every tab
+tap('KeyM');log('hub open:',TT.UI.stack.length,'tab',TT.UI.tab);
+for(const tb of TT.hubTabs()){TT.UI.tab=tb;try{TT.renderUI()}catch(e){errors.push('tab '+tb+': '+e.stack.split('\n').slice(0,3).join(' | '))}leak('tab '+tb,ui.innerHTML);
+  if(!ui.innerHTML||ui.innerHTML.length<200)errors.push('tab '+tb+' nearly empty');}
+// take a job
+TT.UI.tab='jobs';TT.renderUI();log('jobs buttons:',labels().slice(0,14).join(' | '));
+const take=ui.foList().find(e=>(e.dataset.k||'').startsWith('take')||/take job/i.test(e.dataset.k||''));
+if(take){TT.press(take);runRaf(5);log('mission',TT.G.mission&&TT.G.mission.type)}else errors.push('no take button');
+TT.closeAll();runRaf(60);
+// every job type
+for(const o of (TT.G.offers||[]))leak('offer',JSON.stringify(o.v||{}));
+// settings and pause
+tap('Escape');log('pause stack',TT.UI.stack.length,labels().join(' | '));leak('pause',ui.innerHTML);
+const st=ui.foList().find(e=>/settings/i.test(e.dataset.k||''));if(st){TT.press(st);runRaf(3);leak('settings',ui.innerHTML);log('settings rows',ui.foList().length);for(const b of ui.foList().slice(0,40)){try{TT.press(b);runRaf(1)}catch(e){errors.push('settings press: '+e.message)}}}
+TT.closeAll();runRaf(10);
+// decisions: every kind, every option
+const kinds=Object.keys(TT.EVR);log('event kinds',kinds.join(','));
+for(let i=0;i<40;i++){try{TT.rollEvent&&TT.rollEvent()}catch(e){errors.push('rollEvent: '+e.stack.split('\n').slice(0,3).join(' | '));break}}
+const decs=(TT.CAR.dec||[]).slice();log('decisions',decs.map(d=>d.k).join(','));
+TT.UI.tab='inbox';TT.openHub&&TT.openHub('inbox');runRaf(2);leak('inbox',ui.innerHTML);
+for(const d of decs){try{TT.decide(d.id,Math.floor(Math.random()*d.opts.length))}catch(e){errors.push('decide '+d.k+': '+e.stack.split('\n').slice(0,3).join(' | '))}}
+TT.closeAll();runRaf(30);
+// raid and outpost attack
+try{TT.startRaid&&TT.startRaid()}catch(e){errors.push('raid: '+e.stack.split('\n').slice(0,3).join(' | '))}
+runRaf(300);
+// days passing: payday, world turn
+for(let d=0;d<6;d++){try{TT.CAR.t=(TT.CAR.t||0)+1e9}catch(e){};try{TT.payday();TT.worldTurn();TT.dailyIncome&&TT.dailyIncome()}catch(e){errors.push('day: '+e.stack.split('\n').slice(0,3).join(' | '))}runRaf(20)}
+// loot
+for(let i=0;i<30;i++){try{const it=TT.rollItem(5+i,i%5);TT.gainItem(it);leak('item',TT.itemName(it)+' '+TT.statLines(it).join(' '))}catch(e){errors.push('loot: '+e.stack.split('\n').slice(0,3).join(' | '));break}}
+for(const lg of Object.keys(TT.LEG)){try{const b=TT.LEG[lg].b;const it=TT.makeItem?TT.makeItem(b,4,20,lg):null;if(it)leak('leg',TT.itemName(it)+' '+TT.statLines(it).join(' '))}catch(e){errors.push('leg '+lg+': '+e.message)}}
+// every vehicle: switch, drive or fly, fire
+for(const v of TT.VEH_ORDER){try{TT.money(1e6);TT.addVehicle(v);const g=TT.CAR.gar[TT.CAR.gar.length-1];TT.CAR.act=g.u;if(TT.switchVehicle)TT.switchVehicle();else TT.HL=TT.spawnVehicle(g);
+  runRaf(5);key('KeyW');key('KeyD');runRaf(150);key('KeyD',false);(listeners.doc.mousedown||[]).forEach(f=>f({button:0,preventDefault(){},target:els.gl}));runRaf(60);(listeners.doc.mouseup||[]).forEach(f=>f({button:0,preventDefault(){}}));key('KeyW',false);
+  tap('KeyF');tap('KeyX');tap('KeyG');tap('KeyC');tap('KeyC');tap('KeyC');runRaf(60);
+  log('veh',v,TT.HL&&TT.HL.kind,'alive',TT.HL&&TT.HL.alive,'pos',TT.HL&&[TT.HL.x,TT.HL.y,TT.HL.z].map(n=>Math.round(n)).join(','))}catch(e){errors.push('veh '+v+': '+e.stack.split('\n').slice(0,3).join(' | '))}}
+log('radio now:',els.radio.children.map(c=>c.textContent).join(' / ').slice(0,400));
+// gamepad: fly with a standard pad
+const btn=()=>({pressed:false,value:0,touched:false});
+pad={id:'DualSense Wireless Controller (STANDARD GAMEPAD Vendor: 054c Product: 0ce6)',mapping:'standard',connected:true,index:0,timestamp:1,buttons:Array.from({length:18},btn),axes:[0,0,0,0],vibrationActuator:{playEffect:()=>Promise.resolve()}};
+pad.buttons[7]={pressed:true,value:.8};pad.axes[1]=-.5;runRaf(120);pad.buttons[5]={pressed:true,value:1};runRaf(60);pad.buttons[5]=btn();pad.buttons[7]=btn();pad.axes[1]=0;
+pad.buttons[17]={pressed:true,value:1};runRaf(3);pad.buttons[17]=btn();runRaf(3);log('pad hub open',TT.UI.stack.length,'dev');
+pad.buttons[5]={pressed:true,value:1};runRaf(2);pad.buttons[5]=btn();runRaf(2);pad.buttons[13]={pressed:true,value:1};runRaf(10);pad.buttons[13]=btn();pad.buttons[0]={pressed:true,value:1};runRaf(2);pad.buttons[0]=btn();runRaf(2);
+pad.buttons[1]={pressed:true,value:1};runRaf(2);pad.buttons[1]=btn();runRaf(2);leak('pad ui',ui.innerHTML);
+pad.buttons[8]={pressed:true,value:1};pad.buttons[9]={pressed:true,value:1};runRaf(3);pad.buttons[8]=btn();pad.buttons[9]=btn();log('after create+options stack',TT.UI.stack.length);
+TT.closeAll();pad=null;runRaf(5);
+// touch
+try{TT.setDev('touch');TT.showTouch&&TT.showTouch();TT.refreshTouch&&TT.refreshTouch();runRaf(30);leak('touch',els.touch&&els.touch.innerHTML)}catch(e){errors.push('touch: '+e.stack.split('\n').slice(0,3).join(' | '))}
+TT.setDev('kbm');
+// crash
+try{TT.HL.hull=0;TT.crash&&TT.crash(TT.HL,'why.hard');runRaf(400);log('after crash state',TT.state,'stack',TT.UI.stack.length,labels().join(' | '));leak('crash',ui.innerHTML);
+  const rec=ui.foList()[0];if(rec){TT.press(rec);runRaf(30)}log('after recover alive',TT.HL&&TT.HL.alive)}catch(e){errors.push('crash: '+e.stack.split('\n').slice(0,3).join(' | '))}
+// save, title, continue
+try{TT.saveCareer();TT.toTitle();runRaf(30);log('title again',labels().join(' | '));pressK('cont')||pressK(lines.lines['m.continue']);runRaf(30);log('continued state',TT.state)}catch(e){errors.push('title/continue: '+e.stack.split('\n').slice(0,3).join(' | '))}
+// long run for emergent stuff
+
+// ---- trade round: buy, sell, contraband, selling out a client, keeping cargo, storeroom
+try{const C=TT.CAR;C.cr=80000;const gh=C.gar.find(x=>x.v==='heron');if(gh){C.act=gh.u;TT.switchVehicle();runRaf(5)}
+  const towns=TT.SITES.filter(s=>s.type==='town'),salt=towns.find(s=>s.own==='salt')||towns[0],front=towns.find(s=>s.own==='front')||towns.find(s=>s!==salt),auth=TT.SITES.find(s=>s.own==='auth')||towns[0];
+  log('hold cap',TT.holdCap(),'mass empty',Math.round(TT.mass(TT.HL)));
+  TT.closeAll();TT.openTrader(salt);runRaf(3);leak('market',ui.innerHTML);log('market buttons',ui.foList().filter(b=>/^g[bs]/.test(b.dataset.k||'')).length,'tab',TT.UI.tab);
+  const pS=TT.buyPrice(salt,'spirits');pressK('gb5spirits');pressK('gb5arms');log('bought at salt: hold',JSON.stringify(C.hold),'spirit buy',pS,'cr',C.cr,'mass loaded',Math.round(TT.mass(TT.HL)));
+  TT.closeAll();TT.openTrader(front);runRaf(3);leak('market2',ui.innerHTML);const cr0=C.cr;pressK('gsarms');pressK('gsspirits');log('sold at front: +',C.cr-cr0,'hold',JSON.stringify(C.hold),'best seen line',/paid/.test(ui.innerHTML));
+  // contraband near the Authority
+  TT.closeAll();runRaf(2);C.hold={arms:4};TT.HL.x=auth.x+100;TT.HL.z=auth.z;const r0=TT.rep('auth');for(let i=0;i<6;i++){TT.G.inspT=0;TT.updTrade(.1)}log('contraband auth rep',Math.round(r0),'->',Math.round(TT.rep('auth')));
+  // a supply job, then sell it out at an enemy town
+  TT.closeAll();TT.G.mission=null;const o=TT.makeOffer('supply',{client:'auth'});if(o){TT.G.offers.unshift(o);TT.accept(o.id);TT.G.mission.stage='carry';TT.HL.crates=2;
+    TT.openTrader(front);runRaf(3);const had=/sellout/.test(ui.foList().map(b=>b.dataset.k).join(' '));const rA=TT.rep('auth'),c1=C.cr;pressK('sellout');
+    log('sellout button',had,'paid',C.cr-c1,'auth rep',Math.round(rA),'->',Math.round(TT.rep('auth')),'mission',!!TT.G.mission,'grudge',JSON.stringify(C.grudge));
+    const offs=[];for(let i=0;i<30;i++){const x=TT.makeOffer('supply');if(x)offs.push(x.client)}log('grudge blocks auth offers',!offs.includes('auth'))}
+  // keep a job's cargo by walking away
+  TT.closeAll();C.hold={};const o2=TT.makeOffer('supply',{client:'relief'});if(o2){TT.G.offers.unshift(o2);TT.accept(o2.id);TT.G.mission.stage='carry';TT.HL.crates=1;TT.abandon();log('kept cargo hold',JSON.stringify(C.hold),'crates',TT.HL.crates)}
+  // storeroom and the day tick
+  TT.storeUnload();log('store',JSON.stringify(C.store),'hold',TT.holdN());TT.storeLoad();log('reloaded hold',TT.holdN());TT.tradeDay();
+  TT.openHub('base');runRaf(3);leak('base store',ui.innerHTML);TT.closeAll();
+  const sh=C.gar.find(x=>x.v==='shrike');if(sh){C.hold={food:20};C.act=sh.u;TT.switchVehicle();runRaf(3);log('shrike hold',TT.holdN(),'cap',TT.holdCap(),'store',JSON.stringify(C.store))}
+  if(gh){C.act=gh.u;TT.switchVehicle();runRaf(3)}
+  TT.openHub('pilot');runRaf(2);leak('pilot',ui.innerHTML);TT.closeAll();
+}catch(e){errors.push('trade: '+e.stack.split('\n').slice(0,4).join(' | '))}
+
+// ---- crew life: evenings, leave, relatives, partners, scars, grief, desertion
+try{const C=TT.CAR;C.cr=90000;C.bld.bunk=3;for(let i=0;i<6&&C.crew.length<TT.crewCap();i++){TT.genCands();TT.hire(C.cands[0].id)}
+  log('crew n',C.crew.length,'quirks',C.crew.map(m=>m.quirk).join(','));
+  for(let d=0;d<12;d++){C.day++;TT.lifeDay()}log('log life lines',C.log.filter(e=>/^log\.life/.test(e.k)).length,'sample',C.log.slice(-3).map(e=>e.k).join(' '));
+  TT.runLife('leave');TT.runLife('relative');const a=C.crew[0],b=C.crew[1];if(a&&b){a.rel[b.id]=80;b.rel[a.id]=80;a.quirk='romantic';for(let i=0;i<20&&!(C.dec||[]).some(x=>x.k==='partners');i++)TT.social(a,b,()=>{})}
+  log('decisions',(C.dec||[]).map(x=>x.k).join(','));TT.openHub('inbox');runRaf(3);leak('inbox',ui.innerHTML);
+  for(const d of (C.dec||[]).slice())TT.decide(d.id,0);log('after decide: leave',C.crew.filter(m=>m.st==='leave').length,'partners',C.crew.filter(m=>m.partner).length,'crew',C.crew.length);
+  C.day+=2;TT.lifeDay();log('back from leave',C.crew.filter(m=>m.st==='leave').length===0);
+  const w=C.crew[2];if(w){for(let i=0;i<10;i++)TT.lifeWound(w);log('scars',w.scars.join(','))}
+  TT.lifeJob(C.crew);TT.lifeJob(C.crew);TT.lifeJob(C.crew);TT.lifeJob(C.crew);TT.lifeJob(C.crew);TT.lifeJob(C.crew);log('tired',C.crew.filter(TT.tooTired).length,'squad now',TT.squad().length);
+  const p=C.crew.find(m=>m.partner);if(p){const q=C.crew.find(m=>m.id===p.partner);const m0=q.mood;TT.mercDies(p,'hist.died_field');log('grief mood',Math.round(m0),'->',Math.round(q.mood));C.crew=C.crew.filter(m=>m.st!=='dead')}
+  TT.openHub('crew');runRaf(3);leak('crew',ui.innerHTML);for(const k of Object.keys(TT.UI.open||{}))TT.UI.open[k]=true;for(const m of C.crew)TT.UI.open['m'+m.id]=true;TT.renderUI();leak('crew open',ui.innerHTML);
+  TT.openHub('log');runRaf(2);leak('log',ui.innerHTML);TT.closeAll();
+  const sad=C.crew[C.crew.length-1];if(sad){sad.mood=0;const n0=C.crew.length;for(let i=0;i<8&&C.crew.length===n0;i++){C.day++;sad.mood=0;TT.lifeDay()}log('deserted',C.crew.length<n0)}
+  for(const m of C.crew){m.fat=0;m.st='ok'}
+}catch(e){errors.push('life: '+e.stack.split('\n').slice(0,4).join(' | '))}
+
+// ---- base posts and the workshop
+try{const C=TT.CAR;C.cr=90000;C.bld.shop=1;C.bld.hq=2;C.bld.bunk=Math.max(1,C.bld.bunk||0);C.store={ore:20,timber:12,parts:4};
+  const posts=['kitchen','garden','still','workshop','radio','guard','drill'];C.crew.forEach((m,i)=>{m.assign='base';m.st='ok';m.post=posts[i%posts.length]});
+  const xp0=C.crew.map(m=>m.xp);const sp0=Object.keys(C.seenP||{}).length;for(let d=0;d<3;d++){C.day++;TT.roomsDay()}
+  log('rooms store',JSON.stringify(C.store),'seen towns',sp0,'->',Object.keys(C.seenP||{}).length,'log',C.log.slice(-1)[0].k);
+  const m0=C.crew[0];const p0=m0.post;for(let i=0;i<8;i++)TT.cyclePost(m0);log('cycle back',m0.post===p0);
+  TT.openHub('crew');runRaf(2);leak('crew posts',ui.innerHTML);log('post buttons',ui.foList().filter(b=>/^po/.test(b.dataset.k||'')).length);pressK('po');TT.closeAll();
+  // land at the base and use the workshop
+  const h=TT.HL,pd=TT.SITE.base.pads[0];h.x=pd.x;h.z=pd.z;h.onGround=true;h.landT=3;h.vx=h.vz=0;h.vy=0;
+  log('can rework',TT.canRework(),'landed at base',TT.landedAtBase());
+  const it=TT.rollItem(5,{r:2});TT.gainItem(it);const a0=JSON.stringify(it.a),l0=it.l;C.store.parts=20;
+  TT.openHub('gear');runRaf(2);log('rw before ws',ui.foList().filter(b=>/^rw/.test(b.dataset.k||'')).length);pressK('wsx');leak('gear workshop',ui.innerHTML);const rwb=ui.foList().filter(b=>/^(rw|pu|st)/.test(b.dataset.k||'')).length;
+  pressK('rw'+it.u);pressK('pu'+it.u);log('rework buttons',rwb,'rerolled',JSON.stringify(it.a)!==a0,'level',l0,'->',it.l,'parts',TT.partsN());
+  const it2=TT.rollItem(3,{r:1});TT.gainItem(it2);TT.renderUI();pressK('st'+it2.u);log('stripped gone',!C.items[it2.u],'parts',TT.partsN());TT.closeAll();
+}catch(e){errors.push('rooms: '+e.stack.split('\n').slice(0,4).join(' | '))}
+// ---- faction leaders and bounties
+try{const C=TT.CAR;C.cr=90000;TT.ensureLeaders();const L=TT.ldr('front');log('leader',TT.ldrName('front'),L.per,'op',Math.round(L.op));
+  const nc=TT.G.comms.length;TT.addRep('front',-70);log('front op after -70 rep',Math.round(L.op),'band',L.band,'radio from leader',TT.G.comms.some(c=>c.w==='ldr:front'));
+  let days=0;while(!C.bty.front&&days<15){days++;C.day++;L.op=Math.min(L.op,-70);TT.leadersDay()}log('bounty after days',days,JSON.stringify(C.bty.front||null));
+  if(!C.bty.front)TT.postBounty('front',3000,'betray');
+  TT.G.bhT=0;const h=TT.HL;h.x=0;h.z=0;h.alive=true;for(let i=0;i<5;i++)TT.updLeaders(.5);const hs=TT.G.ents.filter(e=>e.bh);log('hunters spawned',hs.length,'dist',hs.length?Math.round(Math.hypot(hs[0].x-h.x,hs[0].z-h.z)):-1);
+  for(let i=0;i<40;i++)TT.updLeaders(1);log('hunters re-pathed',hs.length?Math.round(Math.hypot(hs[0].path[hs[0].path.length-1].x-h.x,hs[0].path[hs[0].path.length-1].z-h.z)):-1);
+  for(const e of hs)e.hp=0;TT.updLeaders(.5);log('teams killed',C.bty.front&&C.bty.front.killed);
+  TT.openHub('factions');runRaf(2);leak('factions leaders',ui.innerHTML);log('bounty buttons',ui.foList().filter(b=>/^bo/.test(b.dataset.k||'')).length);pressK('bofront');log('bounty paid off',!C.bty.front,'mem',L.mem.slice(-1)[0].k);TT.closeAll();
+  // favor, amends and a contract on a rival leader
+  TT.ldr('salt').op=70;TT.EVR.favor('job',{f:'salt'});TT.EVR.favor('gift',{f:'salt'});log('favor job on board',TT.G.offers.some(o=>o.fav));
+  L.op=-50;TT.EVR.amends('yes',{f:'front',cr:1200});log('amends op',Math.round(L.op));
+  const before=TT.ldrName('auth'),g0=TT.ldr('auth').gen;TT.EVR.contract('yes',{c:'front',v:'auth'});const off=TT.G.offers.find(o=>o.ldr==='auth');log('contract offer',!!off,off&&off.v.name);
+  if(off){TT.complete(off);log('leader replaced',TT.ldr('auth').gen===g0+1,before,'->',TT.ldrName('auth'),'new op',Math.round(TT.ldr('auth').op),'mem',TT.ldr('auth').mem.slice(-1)[0].k)}
+  for(let d=0;d<4;d++){C.day++;TT.leadersDay()}log('decisions',C.dec.map(d=>d.k).join(','));
+  for(const d of C.dec.filter(d=>['favor','amends','contract'].includes(d.k)))TT.decide(d.id,d.opts.length-1);
+  TT.openHub('pilot');runRaf(2);leak('pilot leaders',ui.innerHTML);TT.closeAll();
+}catch(e){errors.push('leaders: '+e.stack.split('\n').slice(0,4).join(' | '))}
+// ---- valley news: storm, flood, sickness, refugees, payroll
+try{const C=TT.CAR;C.wev=[];const h=TT.HL;
+  const st=TT.startWev('storm');for(let i=0;i<60;i++)TT.updWorld(.5);log('storm',!!st,'fogK',TT.G.fogK.toFixed(2),'wind',Math.hypot(TT.G.wind[0],TT.G.wind[1]).toFixed(2));
+  const fl=TT.startWev('flood');const fs=fl&&TT.SITE[fl.site];const p0=fs?TT.midPrice(fs,'food'):0;log('flood',fl&&fl.site,'food price x',fs?(TT.midPrice(fs,'food')/ (p0/2.2)).toFixed(2):'-');
+  if(fs){TT.closeAll();TT.openTrader(fs);log('flooded market closed',TT.state!=='menu'||TT.UI.tab!=='market')}
+  const sk=TT.startWev('sick');C.crew.forEach(m=>{m.assign='base';m.st='ok'});for(let d=0;d<3;d++){C.day++;TT.wevDay()}log('sick days',C.log.filter(l=>l.k==='log.crew_sick').length,'active',C.wev.map(e=>e.k+':'+e.days).join(','));
+  const town=TT.SITES.find(s=>s.type==='town'&&s.own!=='you');const old=town.own;C.wev=C.wev.filter(e=>e.k!=='refugees');
+  let rf=null;for(let i=0;i<10&&!rf;i++){TT.setOwner(town,old==='front'?'auth':'front');rf=C.wev.find(e=>e.k==='refugees');if(!rf)TT.setOwner(town,old)}
+  log('refugees',!!rf,rf&&rf.n,'decision',C.dec.some(d=>d.k==='refugees'),'relief job',TT.G.offers.some(o=>o.client==='relief'&&o.urgent));
+  const dr=C.dec.find(d=>d.k==='refugees');if(dr)TT.decide(dr.id,0);C.store={food:30};C.cands=C.cands||[];for(let d=0;d<6;d++){C.day++;TT.refugeesDay()}
+  log('refs',C.refs,'food left',C.store.food,'refugee recruits',C.cands.filter(m=>m.refugee).length,'mood',C.refMood);
+  C.wev=C.wev.filter(e=>e.k!=='payroll');const pr=TT.startWev('payroll');log('payroll',!!pr);
+  if(pr){const v=TT.G.ents.filter(x=>x.grp===pr.grp);const cr0=C.cr;for(const x of v)x.hp=0;TT.updWorld(.5);log('robbed cr',C.cr-cr0,'corv mem',TT.ldr('corv').mem.slice(-1)[0].k)}
+  TT.openHub('factions');runRaf(2);leak('factions news',ui.innerHTML);TT.closeAll();TT.openHub('base');runRaf(2);leak('base refugees',ui.innerHTML);TT.closeAll();
+  for(let d=0;d<10;d++){C.day++;TT.wevDay()}log('news after 10 days',C.wev.map(e=>e.k).join(','),'log kinds',[...new Set(C.log.filter(l=>/wev|refs|payroll/.test(l.k)).map(l=>l.k))].join(','));
+  C.wev=[];TT.updWorld(.5);
+}catch(e){errors.push('world: '+e.stack.split('\n').slice(0,4).join(' | '))}
+// ---- prisoners
+try{const C=TT.CAR;const h=TT.HL;C.pris=[];C.store={food:20};C.cr=50000;h.troops=0;h.surv=0;h.mercs=[];h.crates=0;h.pris=[];
+  const town=TT.SITES.find(s=>s.type==='camp'&&s.own!=='you')||TT.SITES[3];
+  const mk=()=>{const e={k:'inf',fac:town.own==='relief'?'front':town.own,x:h.x+20,y:0,z:h.z+10,hp:0,dead:1};for(let i=0;i<60&&!e.surr;i++)TT.maybeSurrender(e);TT.G.ents.push(e);return e};
+  h.onGround=true;h.landT=2;h.vx=h.vz=0;const e1=mk(),e2=mk();const a=TT.prisAction(h);log('capture action',a&&a.k);
+  if(a){a.fn();TT.prisAction(h).fn()}log('aboard',h.pris.length,'gone',e1.gone,e2.gone);runRaf(3);leak('hud surrender',JSON.stringify(TT.G.comms.slice(-2)));
+  const pd=TT.SITE.base.pads[0];h.x=pd.x;h.z=pd.z;TT.updPrison(.1);log('in cells',C.pris.length,'cap',TT.cellCap(),'aboard',h.pris.length);
+  TT.openHub('base');runRaf(2);log('decide buttons',ui.foList().filter(b=>/^pr\d/.test(b.dataset.k||'')).length);pressK('pr'+C.pris[0].id);leak('base cells',ui.innerHTML);
+  log('cell action buttons',ui.foList().filter(b=>/^pr[rhatf]$/.test(b.dataset.k||'')).length);const cr0=C.cr;pressK('pra');pressK('prr');log('asked then ransomed',C.pris.length,'cr',C.cr-cr0,'marks',(TT.G.marks||[]).length);TT.closeAll();
+  if(C.pris[0]){const n0=C.crew.length+(C.cands||[]).length;for(let i=0;i<6&&C.pris.length;i++){C.pris[0].tried=0;C.pris[0].mood=100;TT.prisDo(C.pris[0].id,'turn')}log('turned',C.crew.length+(C.cands||[]).length-n0,'left',C.pris.length,'log',C.log.slice(-1)[0].k)}
+  for(let i=0;i<3;i++){const e=mk();h.pris=h.pris||[];h.pris.push({id:900+i,n1:'Ada',n2:'Rask',lvl:2,f:e.fac,day:C.day,mood:40})}TT.updPrison(.1);
+  for(let d=0;d<8;d++){C.day++;TT.prisonDay()}log('after 8 days in cells',C.pris.length,'food',C.store.food||0);
+  for(const p of C.pris.slice())TT.prisDo(p.id,Math.random()<.5?'free':'hand');log('cells empty',C.pris.length);
+  h.pris=[{id:999,n1:'Ula',n2:'Falk',lvl:1,f:'front',day:C.day,mood:40}];h.alive=false;TT.HL={...h,alive:true,pris:[]};TT.G.prisHL=h;TT.updPrison(.1);TT.HL=h;h.alive=true;log('lost in crash log',C.log.slice(-1)[0].k);
+}catch(e){errors.push('prison: '+e.stack.split('\n').slice(0,4).join(' | '))}
+// ---- the rival outfit
+try{const C=TT.CAR;TT.ensureRival();const R=C.rv;const h=TT.HL;h.alive=true;h.onGround=false;h.x=0;h.z=0;h.y=TT.G.ents.length?h.y:200;
+  TT.G.ents=TT.G.ents.filter(e=>e.k!=='rh');TT.G.rvT=0;TT.updRival(.1);const e=TT.G.ents.find(x=>x.k==='rh');log('rival heli',!!e,e&&e.mode,'hostile',e&&TT.entHostile(e),'who',TT.G.comms.slice(-1)[0].who);
+  if(e){const x0=e.x,z0=e.z;runRaf(200,33);log('rival moved',Math.round(Math.hypot(e.x-x0,e.z-z0)),'landed',!!e.land,'alive',!e.gone)}
+  TT.G.offers=[];for(let i=0;i<5&&TT.G.offers.length<4;i++)TT.genOffers&&TT.genOffers();const n0=TT.G.offers.length;for(let d=0;d<4;d++){C.day++;TT.rivalDay()}log('offers',n0,'->',TT.G.offers.length,'rival jobs',R.jobs);
+  TT.startRivalWar('shot');TT.G.ents=TT.G.ents.filter(x=>x.k!=='rh');TT.spawnRivalHeli();const w=TT.G.ents.find(x=>x.k==='rh');if(w){w.mode='hunt';w.x=h.x+300;w.z=h.z;w.y=h.y}
+  const hull0=h.hull;const es0=TT.G.eshots.length;let shots=0;for(let i=0;i<300;i++){TT.updRivalHeli(w,1/30);shots=Math.max(shots,TT.G.eshots.length)}log('war: hostile',TT.entHostile(w),'eshots',shots-es0,'dist',Math.round(Math.hypot(w.x-h.x,w.z-h.z)));
+  runRaf(60,33);log('hull',Math.round(hull0),'->',Math.round(h.hull));h.hull=h.S.hull;
+  const s0=R.str;TT.hitEnt(w,1e5,true);log('rival shot down',w.hp<=0,'str',s0,'->',R.str,'stat',C.st.rvheli,'loot near',TT.G.ents.some(l=>l.k==='loot'&&Math.hypot(l.x-w.x,l.z-w.z)<30));
+  C.cr=90000;TT.openHub('factions');runRaf(2);leak('factions rival',ui.innerHTML);pressK('rvsab');log('after sabotage str',R.str);R.str=20;TT.renderUI();pressK('rvbuy');log('bought out',R.gone,R.bought,'shrike',C.gar.filter(g=>g.v==='shrike').length);TT.closeAll();
+  R.gone=0;R.war=0;R.str=50;const m=C.crew[0];if(m){m.mood=10;TT.EVR.rvpoach('match',{m:m.id});log('poach matched mood',m.mood)}TT.EVR.rvdeal('yes',{});C.cr=90000;TT.EVR.rvpeace('yes',{cr:2000});TT.EVR.rvpick('yes',{});
+  TT.openHub('pilot');runRaf(2);leak('pilot rival',ui.innerHTML);TT.closeAll();
+}catch(e){errors.push('rival: '+e.stack.split('\n').slice(0,4).join(' | '))}
+// ---- crew goals and loyalty
+try{const C=TT.CAR;C.cr=90000;C.bld.bunk=3;for(let i=0;i<4&&C.crew.length<TT.crewCap();i++){TT.genCands();TT.hire(C.cands[0].id)}
+  const crew=C.crew.filter(m=>m.st!=='dead');for(const m of crew){m.st='ok';TT.ensureGoal(m)}log('goals',crew.map(m=>m.goal&&m.goal.k).join(','),'loy',crew.map(m=>m.loy).join(','));
+  log('goal line',TT.goalLine(crew[0]));
+  const a=crew[0];a.goal={k:'revenge',f:'corv',n:0,need:3};for(let i=0;i<3;i++)TT.goalsJob({rep:{corv:-5},client:'auth'},[a]);log('revenge done',!a.goal,'loy',a.loy,'hist',a.hist.slice(-1)[0].k);
+  const b=crew[1]||crew[0];b.goal={k:'revenge',f:'salt',n:0,need:3};const l0=b.loy;TT.goalsJob({rep:{salt:4},client:'salt'},[b]);log('worked for hated side loy',l0,'->',b.loy);
+  const c=crew[2]||crew[0];c.goal={k:'money',n:0,need:c.wage*2};c.st='ok';C.dec=[];for(let d=0;d<3;d++){C.day++;TT.goalsDay()}const dd=C.dec.find(x=>x.k==='goalcash');log('money decision',!!dd);
+  if(dd){const n0=C.crew.length;TT.decide(dd.id,1);log('farewell crew',n0,'->',C.crew.length)}
+  const e=C.crew.find(m=>m.st!=='dead');if(e){e.goal={k:'drill',n:0,need:3};e.assign='base';e.post='drill';e.st='ok';for(let d=0;d<3;d++){C.day++;TT.goalsDay()}log('drill done',!e.goal)}
+  const hm=C.crew.find(m=>m.st!=='dead');if(hm){hm.goal={k:'home',site:'fenn',n:0,need:1};const h=TT.HL;const s=TT.SITE.fenn;h.x=s.x;h.z=s.z;h.onGround=true;h.landT=2;h.vx=h.vz=0;h.alive=true;h.mercs=[hm];TT.G.goalT=0;TT.updGoals(.1);log('home done',!hm.goal,'radio',TT.G.comms.slice(-1)[0].who);h.mercs=[]}
+  const lo=C.crew.find(m=>m.st!=='dead');if(lo){lo.loy=90;lo.mood=5;lo.st='ok';const n0=C.crew.length;for(let d=0;d<6;d++)TT.lifeDay();log('loyal stays',C.crew.includes(lo),'isLoyal',TT.isLoyal(lo))}
+  TT.openHub('crew');runRaf(2);leak('crew goals',ui.innerHTML);log('loyalty bars',(ui.innerHTML.match(/Loyalty|m\.loyalty/g)||[]).length);TT.closeAll();
+}catch(e){errors.push('goals: '+e.stack.split('\n').slice(0,4).join(' | '))}
+
+// ---- the name you make
+try{const C=TT.CAR;C.nm=null;const N=TT.ensureName();log('name start',N.title);const s=TT.SITE.mill;const p0=TT.buyPrice(s,'food'),k0=TT.payK('auth');
+  for(let i=0;i<5;i++){TT.deed('greed',2);TT.deed('ruth',2)}log('title',N.title,'banner',TT.G.banner&&TT.G.banner.s,'radio',TT.G.comms.slice(-1)[0].id||TT.G.comms.slice(-1)[0].k);
+  log('price',p0,'->',TT.buyPrice(s,'food'),'pay',k0.toFixed(2),'->',TT.payK('auth').toFixed(2));
+  C.dec=[];for(let d=0;d<30&&!C.dec.some(x=>x.k==='nmtribute');d++){C.day++;TT.nameDay()}const tr=C.dec.find(x=>x.k==='nmtribute');log('tribute offered',!!tr);if(tr){const c0=C.cr;TT.decide(tr.id,0);log('tribute cash',C.cr-c0)}
+  const cand={...C.crew[0],quirk:'pious',id:7777,fee:0};C.cands=[cand];C.cr=90000;log('pious refuses',TT.hire(7777));C.cands=[];
+  C.nm={mercy:0,ruth:0,greed:0,honor:10,dare:0,title:'none',k0:C.st.kills,seen:{}};TT.deed('honor',1);log('title2',C.nm.title,'pay',TT.payK('auth').toFixed(2));
+  C.dec=[];for(let d=0;d<40&&!C.dec.some(x=>x.k==='nmadvance');d++){C.day++;TT.nameDay()}const ad=C.dec.find(x=>x.k==='nmadvance');log('advance offered',!!ad);if(ad){TT.decide(ad.id,0);log('owed',C.adv.length);for(let d=0;d<8;d++){C.day++;TT.advanceDay()}log('broken -> honor',C.nm.honor,'owed',C.adv.length)}
+  C.nm={mercy:12,ruth:0,greed:0,honor:0,dare:11,title:'none',k0:C.st.kills,seen:{}};TT.deed('mercy',1);log('title3',C.nm.title);
+  TT.openHub('pilot');runRaf(2);leak('pilot name',ui.innerHTML);log('name bars',(ui.innerHTML.match(/Ruthlessness|nma\.ruth/g)||[]).length);TT.closeAll();
+}catch(e){errors.push('name: '+e.stack.split('\n').slice(0,4).join(' | '))}
+
+// ---- running the towns you hold
+try{const C=TT.CAR;C.cr=90000;const s=TT.SITE.fenn;TT.setOwner(s,'you');const T=TT.tw(s);log('town held',TT.heldTowns().length,'unrest',T.unrest,'k',TT.twK(s).toFixed(2));
+  TT.twSet(s,'harsh');log('harsh k',TT.twK(s).toFixed(2));C.dec=[];for(let d=0;d<12;d++){C.day++;TT.townsDay()}log('after 12 harsh days unrest',T.unrest,'loy',T.loy,'rise',C.dec.some(x=>x.k==='twrise'));
+  const r=C.dec.find(x=>x.k==='twrise');if(r){TT.decide(r.id,1);log('gave in tax',T.tax,'unrest',T.unrest)}
+  TT.twSet(s,'gar+');TT.twSet(s,'gar+');TT.twSet(s,'law');TT.twSet(s,'law');TT.twSet(s,'law');TT.twSet(s,'law');log('law',T.law,'gar',T.gar);
+  const n0=TT.G.ents.length;TT.outpostAttack(s,'corv');log('defenders',TT.G.ents.filter(e=>e.grp==='tw'+s.id).length);
+  C.dec=[];for(let d=0;d<30&&!C.dec.some(x=>x.k==='twreq');d++){C.day++;TT.townsDay()}const q=C.dec.find(x=>x.k==='twreq');log('request',q&&q.data.k);if(q){const u=T.unrest;TT.decide(q.id,0);log('request unrest',u,'->',T.unrest)}
+  T.tax='harsh';T.unrest=99;C.dec=[];TT.townsDay();const r2=C.dec.find(x=>x.k==='twrise');if(r2){TT.decide(r2.id,2);log('pulled out owner',s.own,'held',TT.heldTowns().length)}
+  TT.setOwner(TT.SITE.wex,'you');TT.openHub('factions');runRaf(2);leak('factions towns',ui.innerHTML);log('town buttons',ui.foList().filter(b=>/^tw/.test(b.dataset.k||'')).length);TT.closeAll();
+}catch(e){errors.push('towns: '+e.stack.split('\n').slice(0,4).join(' | '))}
+
+// ---- wrecks and injuries
+try{const C=TT.CAR;const h=TT.HL;h.alive=true;h.onGround=true;h.landT=2;h.vx=h.vz=0;h.salvT=null;C.store=C.store||{};const p0=C.store.parts||0;
+  TT.G.salv=[];TT.salvAdd({x:h.x+10,z:h.z},'tech');const a=TT.interactAction();log('salvage action',a&&a.k);if(a)a.fn();for(let i=0;i<40&&h.salvT;i++)TT.updSalv(.5);log('parts',p0,'->',C.store.parts,'done',TT.G.salv.length===0||TT.G.salv[0].done);
+  C.bld.shop=2;C.rebuilt=0;C.store.parts=20;const g0=C.gar.length;TT.salvAdd({x:h.x+5,z:h.z},'rh');const b=TT.interactAction();if(b)b.fn();for(let i=0;i<40&&h.salvT;i++)TT.updSalv(.5);log('rebuilt rival heli',C.gar.length-g0,C.rebuilt);
+  TT.salvAdd({x:h.x+5,z:h.z},'truck');const c=TT.interactAction();if(c)c.fn();h.onGround=false;TT.updSalv(.5);log('interrupted',!h.salvT,TT.G.prompt&&TT.G.prompt.k);h.onGround=true;
+  C.pilot.inj=[];const d0=TT.pstat('dmg');for(let i=0;i<10;i++)TT.pilotHurt();log('injuries',C.pilot.inj.join(','),'dmg',d0.toFixed(2),'->',TT.pstat('dmg').toFixed(2));
+  TT.openHub('pilot');runRaf(2);leak('pilot inj',ui.innerHTML);const c0=C.cr,n0=C.pilot.inj.length;pressK('doc');log('doctor',n0,'->',C.pilot.inj.length,'paid',c0-C.cr);TT.closeAll();
+  for(let d=0;d<40;d++){C.day++;TT.injuryDay()}log('after 40 days inj',C.pilot.inj.length,'scars',(C.pilot.scars||[]).join(','));
+}catch(e){errors.push('salvage: '+e.stack.split('\n').slice(0,4).join(' | '))}
+
+// ---- diplomacy
+try{const C=TT.CAR;const h=TT.HL;C.dip=null;C.drel={};const q=TT.quarrels();log('worst pair',q[0].a,q[0].b,q[0].r.toFixed(2));
+  for(const f of TT.FACS)C.fac[f].rep=Math.max(C.fac[f].rep||0,30);
+  const r0=TT.rel(q[0].a,q[0].b);let ok=0;for(let i=0;i<6;i++){C.dip=null;TT.startDiplo('talk',q[0].a,q[0].b);const s=TT.SITE[C.dip.s];h.x=s.x;h.z=s.z;h.alive=true;h.onGround=true;h.landT=2;h.vx=h.vz=0;TT.updDiplo(.1);if(TT.rel(q[0].a,q[0].b)>r0)ok++}
+  log('talks',r0.toFixed(2),'->',TT.rel(q[0].a,q[0].b).toFixed(2),'successes',ok,'chance',TT.talkChance(q[0].a,q[0].b).toFixed(2));
+  const calm=TT.quarrels().slice(-1)[0];const c0=calm.r;C.dip=null;TT.startDiplo('plant',calm.a,calm.b);const s2=TT.SITE[C.dip.s];h.x=s2.x;h.z=s2.z;TT.updDiplo(.1);log('plant',c0.toFixed(2),'->',TT.rel(calm.a,calm.b).toFixed(2));
+  const st0=C.fac.front.str,cr0=C.cr;log('arms',TT.armsDeal('front','auth')===''?'sold':'no','str',st0,'->',C.fac.front.str,'cr',C.cr-cr0,'again',TT.armsDeal('front','auth'));
+  C.dip=null;TT.startDiplo('talk','front','auth');C.dip.t=1;h.x=0;h.z=0;h.onGround=false;TT.updDiplo(2);log('timed out',!C.dip);
+  for(let d=0;d<30;d++)TT.diploDay();log('drift keys',Object.keys(C.drel).length);
+  TT.openHub('factions');runRaf(2);leak('factions diplo',ui.innerHTML);log('diplo buttons',ui.foList().filter(b=>/^d[tap]/.test(b.dataset.k||'')).length);TT.closeAll();
+}catch(e){errors.push('diplo: '+e.stack.split('\n').slice(0,4).join(' | '))}
+
+// ---- your story, retirement and the next pilot
+try{const C=TT.CAR;C.crew.forEach(m=>{if(m.st!=='dead')m.loy=80});log('chronicle entries',(C.chron||[]).length,(C.chron||[]).slice(-3).map(x=>x.k).join(' '));
+  TT.openHub('pilot');runRaf(2);pressK('story');leak('pilot story',ui.innerHTML);pressK('retire');runRaf(2);pressK('yes');runRaf(2);log('epilogue open',TT.UI.stack.map(s=>s.id).join('>'),'lines',C.retired&&C.retired.lines.length,'heir',!!(C.retired&&C.retired.heir),'friend',!!(C.retired&&C.retired.friend));
+  leak('epilogue',ui.innerHTML);const nm=C.pilot.name;pressK('next');runRaf(2);log('after next',TT.UI.stack.map(s=>s.id).join('>'));
+  pressK('begin');runRaf(5);const N=TT.CAR;log('new pilot',N!==C,'lineage',(N.lineage||[]).length,N.lineage&&N.lineage[0].name===nm,'cash',N.cr,'heir',!!N.heir,'friend cand',N.cands[0]&&N.cands[0].hist[0].k);
+  TT.UI.open.story=true;TT.openHub('pilot');runRaf(2);leak('pilot story 2',ui.innerHTML);log('lineage shown',/lg\.past|flew \d+ days|flew/.test(ui.innerHTML));TT.closeAll();
+}catch(e){errors.push('legacy: '+e.stack.split('\n').slice(0,4).join(' | '))}
+
+// ---- your own banner
+try{const C=TT.CAR;C.cr=90000;for(const id of ['mill','fenn','halden'])TT.setOwner(TT.SITE[id],'you');TT.ensureLeaders();
+  const c0=C.cr;TT.dailyIncome();const inc0=C.cr-c0;log('raised',TT.raiseBanner(),C.banner&&C.banner.n);const c1=C.cr;TT.dailyIncome();log('income',inc0,'->',C.cr-c1);
+  TT.ldr('corv').op=40;C.fac.corv.rep=30;log('pact corv',TT.offerPact('corv'),TT.hasPact('corv'));TT.ldr('front').op=-40;log('pact front',TT.offerPact('front'));
+  C.fac.salt.str=20;const r=[];for(let i=0;i<4;i++){C.trib={};r.push(TT.demandTribute('salt'))}log('tribute',r.join(','),'again',TT.demandTribute('salt'));
+  TT.openHub('factions');runRaf(2);leak('factions banner',ui.innerHTML);log('banner buttons',ui.foList().filter(b=>/^b[pt]/.test(b.dataset.k||'')).length);TT.closeAll();
+  for(const s of TT.heldTowns())TT.setOwner(s,'relief');TT.bannerDay();log('banner fell',!C.banner);
+}catch(e){errors.push('banner: '+e.stack.split('\n').slice(0,4).join(' | '))}
+
+// ---- teams in the field
+try{const C=TT.CAR;C.crew.forEach(m=>{if(m.st==='hurt')m.st='ok';m.fat=0;m.away=0});
+  while(TT.teamFree().length<4){const m=TT.genMerc();m.st='ok';C.crew.push(m)}C.teams=[];TT.G.mission=null;TT.genOffers();
+  const o=TT.G.offers[0];const ids=TT.teamFree().slice(0,3).map(m=>m.id);log('team chance',TT.teamChance(o,ids).toFixed(2),'free',TT.teamFree().length);
+  const c0=C.cr;log('sent',TT.sendTeam(o.id,ids),'away',C.crew.filter(m=>m.away).length,'offer gone',!TT.G.offers.some(x=>x.id===o.id));
+  TT.openHub('jobs');runRaf(2);leak('jobs teams',ui.innerHTML);TT.closeAll();
+  C.teams[0].ch=1;TT.updTeams(9999);log('team back',C.teams.length===0,'away now',C.crew.filter(m=>m.away).length,'paid',C.cr-c0);
+  const o2=TT.G.offers[0];const ids2=TT.teamFree().slice(0,2).map(m=>m.id);TT.sendTeam(o2.id,ids2);C.teams[0].ch=0;const cl=C.teams[0].client,r0=C.fac[cl]?C.fac[cl].rep:0;TT.updTeams(9999);log('team failed rep',r0,'->',C.fac[cl]?C.fac[cl].rep:0);
+  TT.genOffers();TT.openHub('jobs');runRaf(2);const tb=ui.foList().find(b=>/^team/.test(b.dataset.k||''));log('send btn',!!tb);if(tb){TT.press(tb);runRaf(3)}
+  for(const k of ui.foList().filter(b=>/^tm/.test(b.dataset.k||'')).slice(0,2).map(b=>b.dataset.k))pressK(k);leak('team picker',ui.innerHTML);const n0=(C.teams||[]).length;pressK('tsend');log('picker sent',(C.teams||[]).length-n0,'stack',TT.UI.stack.map(s=>s.id).join('>'));TT.closeAll();C.teams=[];C.crew.forEach(m=>m.away=0);
+}catch(e){errors.push('teams: '+e.stack.split('\n').slice(0,4).join(' | '))}
+
+// ---- rumours and buried finds
+try{const C=TT.CAR;const h=TT.HL;C.rum=[];C.rumBuy={};C.cr=50000;const town=TT.SITES.find(s=>s.type==='town'&&s.own!=='you');
+  log('buy',TT.buyRumour(town),'again',TT.buyRumour(town),'rum',C.rum.length);
+  const R=C.rum[0];h.alive=true;h.x=R.cx;h.z=R.cz;h.onGround=false;h.agl=80;TT.G.prompt=null;TT.G.rumT=0;TT.updRumour(.1);log('hint',TT.G.prompt&&TT.G.prompt.k);
+  h.x=R.x;h.z=R.z;h.onGround=true;h.landT=2;h.vx=h.vz=0;TT.G.dig=null;const a=TT.interactAction();log('dig action',a&&a.k);if(a)a.fn();for(let i=0;i<20&&TT.G.dig;i++)TT.updRumour(.5);log('dug',C.rum.length,TT.G.prompt&&TT.G.prompt.k);
+  const res={};for(const k of ['cache','stash','wreck','lost','relic','trap']){const Q=TT.makeRum(town,k);TT.addRum(Q);const c0=C.cr,p0=(C.store&&C.store.parts)||0,n0=C.cands.length,e0=TT.G.ents.length;TT.rumFind(Q);
+    res[k]=[C.cr-c0,((C.store&&C.store.parts)||0)-p0,C.cands.length-n0,TT.G.ents.length-e0].join('/')}log('finds',JSON.stringify(res));
+  TT.addRum(TT.makeRum(town,'cache'));TT.HL.onGround=false;TT.openHub('jobs');runRaf(2);leak('jobs rumours',ui.innerHTML);log('drop btn',!!ui.foList().find(b=>/^rumx/.test(b.dataset.k||'')));pressK('rumx');log('after drop',C.rum.length);TT.closeAll();
+  C.rumBuy={};C.mk=C.mk||{};C.mk[town.id]={day:C.day,items:[]};TT.G.market={site:town.id};TT.openHub('market');runRaf(2);leak('market rumour',ui.innerHTML);pressK('rumbuy');log('market buy',C.rum.length);TT.closeAll();
+  C.rum[0].left=1;TT.rumourDay();log('expired',C.rum.length);
+}catch(e){errors.push('rumour: '+e.stack.split('\n').slice(0,4).join(' | '))}
+
+// ---- paint and names
+try{const C=TT.CAR;C.cr=50000;const g=C.gar.find(x=>x.u===C.act)||C.gar[0];C.act=g.u;
+  log('paint night',TT.paintVeh(g,'night'),g.paint,'tint',JSON.stringify(TT.vehTint({g},[1,1,1])));C.fac.front.rep=0;log('paint front low rep',TT.paintVeh(g,'fac:front'));
+  C.fac.corv.rep=40;log('paint corv',TT.paintVeh(g,'fac:corv'));const r0=C.fac.corv.rep;TT.paintDay();log('corv rep',r0,'->',C.fac.corv.rep);
+  TT.nameVeh(g,[9,9]);log('named',TT.vehLabel(g));
+  const al=TT.HL.alive;TT.HL.alive=false;TT.openHub('garage');runRaf(2);leak('garage paint',ui.innerHTML);pressK('paint'+g.u);runRaf(2);leak('paint screen',ui.innerHTML);pressK('ptdesert');log('pressed desert',g.paint);
+  TT.closeAll();TT.openHub('garage');runRaf(2);pressK('vnm'+g.u);runRaf(2);leak('name screen',ui.innerHTML);pressK('vnr');pressK('vn0');log('picked name',TT.vehLabel(g),'stack',TT.UI.stack.map(s=>s.id).join('>'));TT.closeAll();TT.HL.alive=al;
+  runRaf(3);
+}catch(e){errors.push('paint: '+e.stack.split('\n').slice(0,4).join(' | '))}
+
+// ---- fares
+try{const C=TT.CAR;const h=TT.HL;h.alive=true;h.fares=[];h.troops=0;h.surv=0;h.crates=0;C.fareb={};const town=TT.SITES.find(s=>s.type==='town'&&s.own!=='you');
+  const b=TT.fareBoard(town);log('fares',b.list.map(f=>f.k+':'+f.n+':'+f.pay).join(' '),'free',TT.freeSeats(h));
+  const f=b.list.find(x=>x.n<=TT.freeSeats(h));log('take',TT.takeFare(town,f.id),'seats now',TT.freeSeats(h));
+  const to=TT.SITE[f.to];const c0=C.cr;h.x=to.x;h.z=to.z;h.onGround=true;h.landT=2;h.vx=h.vz=0;f.wf=null;TT.updFares(.1);log('delivered',h.fares.length===0,'paid',C.cr-c0);
+  const w=TT.makeFare(town);w.k='wounded';w.t=1;h.fares=[w];h.x=town.x+3000;h.onGround=false;TT.updFares(100);log('wounded died',h.fares.length===0);
+  const g=TT.makeFare(town);g.k='fugitive';g.wf='auth';h.fares=[g];const at=TT.SITES.find(s=>s.type==='town'&&s.own==='auth');if(at){h.x=at.x;h.z=at.z;h.onGround=true;const r0=C.fac.auth.rep;TT.updFares(.1);log('fugitive caught',h.fares.length===0,'rep',r0,'->',C.fac.auth.rep)}
+  h.fares=[];C.mk=C.mk||{};C.mk[town.id]={day:C.day,items:[]};C.fareb={};TT.G.market={site:town.id};TT.openHub('market');runRaf(2);leak('market fares',ui.innerHTML);const fb=ui.foList().find(b=>/^fare/.test(b.dataset.k||''));if(fb){TT.press(fb);runRaf(2)}log('pressed fare',h.fares.length);
+  TT.closeAll();TT.openHub('jobs');runRaf(2);leak('jobs aboard',ui.innerHTML);TT.closeAll();h.fares=[];
+}catch(e){errors.push('fares: '+e.stack.split('\n').slice(0,4).join(' | '))}
+
+// ---- piracy
+try{const C=TT.CAR;const h=TT.HL;h.alive=true;const a=TT.SITES.find(s=>s.type==='town');const tr=TT.spawnConvoy('corv',[{x:h.x,z:h.z},{x:h.x+3000,z:h.z}],{n:1,armed:0,spd:8});const e=tr[0];
+  e.x=h.x+20;e.z=h.z;h.onGround=false;h.agl=20;TT.updPirate(.1);log('truck held',!!e.held,'spd',e.spd);
+  h.onGround=true;h.landT=2;h.vx=h.vz=0;const ac=TT.interactAction();log('pirate action',ac&&ac.k);const r0=C.fac.corv.rep;const hold0=JSON.stringify(C.hold||{});if(ac)ac.fn();log('looted',!!e.looted,'rep',r0.toFixed(1),'->',C.fac.corv.rep.toFixed(1));
+  for(let i=0;i<10;i++)TT.updPirate(1);log('released',!e.held,'spd',e.spd);
+  const g=TT.spawnConvoy('auth',[{x:h.x,z:h.z},{x:h.x+3000,z:h.z}],{n:2,armed:1,spd:8});g[1].x=h.x+20;g[1].z=h.z;g[0].x=h.x+40;g[0].z=h.z;h.onGround=false;h.agl=20;TT.updPirate(.1);log('guarded truck held',!!g[1].held);
+  for(const x of tr.concat(g))x.gone=true;h.onGround=true;
+}catch(e){errors.push('pirate: '+e.stack.split('\n').slice(0,4).join(' | '))}
+
+// ---- evenings at camp and a pet
+try{const C=TT.CAR;C.cr=50000;C.crew.forEach(m=>{if(m.st!=='dead'){m.away=0;m.mood=50;m.fat=50}});const res={};
+  for(const k of ['cards','feast','drill','stories','music','rest']){C.eve=-1;const live=C.crew.filter(m=>m.st!=='dead');const m0=live.reduce((a,m)=>a+m.mood,0),f0=live.reduce((a,m)=>a+(m.fat||0),0),c0=C.cr;
+    const r=TT.doEvening(k);res[k]=[r,live.reduce((a,m)=>a+m.mood,0)-m0,live.reduce((a,m)=>a+(m.fat||0),0)-f0,C.cr-c0].join('/')}log('evenings',JSON.stringify(res),'again',TT.doEvening('music'));
+  C.eve=-1;TT.openHub('base');runRaf(2);leak('base camp',ui.innerHTML);pressK('evestories');log('camp pressed',C.eve===C.day,C.eveLast&&C.eveLast.k);TT.closeAll();
+  C.pet=null;C.petOff={};const town=TT.SITES.find(s=>s.type==='town');let o=null;for(let i=0;i<40&&!o;i++){C.petOff={};o=TT.petOffer(town)}log('pet offer',o&&o.k);
+  C.mk=C.mk||{};C.mk[town.id]={day:C.day,items:[]};TT.G.market={site:town.id};TT.openHub('market');runRaf(2);leak('market pet',ui.innerHTML);pressK('petadopt');log('pet',C.pet&&C.pet.k);TT.closeAll();
+  for(let i=0;i<30;i++)TT.petDay();TT.openHub('base');runRaf(2);leak('base pet',ui.innerHTML);TT.closeAll();
+}catch(e){errors.push('camp: '+e.stack.split('\n').slice(0,4).join(' | '))}
+
+// ---- distress calls
+try{const C=TT.CAR;const h=TT.HL;h.alive=true;h.fares=[];h.sosN=0;h.troops=0;h.surv=0;h.crates=0;TT.G.mission=null;const res=[];
+  for(const k of ['crash','stranded','fire','ambushed','flood']){const S=TT.startSOS(k);res.push(k+':'+(S&&S.n))}log('sos kinds',res.join(' '));
+  const S=TT.G.sos;h.x=S.x;h.z=S.z;h.onGround=true;h.landT=2;h.vx=h.vz=0;const a=TT.interactAction();log('sos action',a&&a.k);if(a)a.fn();log('aboard',h.sosN,'sos left',!!TT.G.sos);
+  const b=TT.SITE.base;h.x=b.x;h.z=b.z;const c0=C.cr,s0=C.st.saved||0;TT.updSOS(.1);log('saved',(C.st.saved||0)-s0,'paid',C.cr-c0,'aboard',h.sosN);
+  TT.startSOS('crash');TT.G.sos.t=1;h.x=b.x+4000;h.onGround=false;TT.updSOS(5);log('expired',!TT.G.sos);h.x=b.x;h.z=b.z;h.onGround=true;
+  TT.G.sosT=0.01;TT.updSOS(.1);log('auto call',!!TT.G.sos);TT.G.sos=null;TT.G.marks=[];TT.G.sosT=9999;
+}catch(e){errors.push('sos: '+e.stack.split('\n').slice(0,4).join(' | '))}
+
+// ---- callings
+try{const C=TT.CAR;const k0=TT.callK('soldier');const p0=TT.payK('auth');C.st.jobs=30;C.st.saved=12;C.st.robbed=1;C.calls={};TT.callDay();
+  log('soldier tier',TT.callTier('soldier'),'k',k0,'->',TT.callK('soldier'),'payK',p0.toFixed(2),'->',TT.payK('auth').toFixed(2),'rescuer',TT.callTier('rescuer'),'pirate',TT.callTier('pirate'));
+  TT.openHub('pilot');runRaf(2);leak('pilot callings',ui.innerHTML);log('calling shown',/Soldier|soldier/i.test(ui.innerHTML)||ui.innerHTML.length>0);TT.closeAll();
+}catch(e){errors.push('calling: '+e.stack.split('\n').slice(0,4).join(' | '))}
+
+// ---- faction stories
+try{const C=TT.CAR;C.arc={};C.arcDone={};TT.G.mission=null;for(const f of TT.FACS)C.fac[f].rep=50;TT.genOffers();const arcs=TT.G.offers.filter(o=>o.arc);log('story offers',arcs.map(o=>o.arc+':'+o.type).join(' '));
+  TT.openHub('jobs');runRaf(2);leak('jobs story',ui.innerHTML);TT.closeAll();
+  const it0=Object.keys(C.items||{}).length;for(let ch=0;ch<3;ch++){TT.G.offers=[];TT.G.mission=null;TT.arcOffers();const o=TT.G.offers.find(x=>x.arc==='relief');TT.arcDone(o)}log('relief story',C.arc.relief,'done',!!C.arcDone.relief,'payK',TT.payK('relief').toFixed(2));
+  TT.G.offers=[];TT.arcOffers();log('no more relief',!TT.G.offers.some(o=>o.arc==='relief'));C.fac.salt.rep=0;C.arc.salt=0;TT.G.offers=[];TT.arcOffers();log('salt locked',!TT.G.offers.some(o=>o.arc==='salt'));
+  TT.openHub('factions');runRaf(2);leak('factions stories',ui.innerHTML);TT.closeAll();TT.genOffers();
+}catch(e){errors.push('arc: '+e.stack.split('\n').slice(0,4).join(' | '))}
+
+// ---- races
+try{const C=TT.CAR;const h=TT.HL;h.alive=true;C.cr=50000;TT.G.mission=null;TT.G.race=null;C.races={};const town=TT.SITES.find(s=>s.type==='town');const r=TT.raceBoard(town);
+  log('race gates',r&&r.gates.length,'par',r&&r.par,JSON.stringify(TT.raceTimes(r)));const c0=C.cr;log('start',TT.startRace(town),'fee',c0-C.cr);
+  const R=TT.G.race;for(const g of R.gates){h.x=g.x;h.z=g.z;h.y=g.y;TT.updRace(r.par*.8/R.gates.length)}log('race done',!TT.G.race,'won',C.cr-c0+r.fee,'races',C.st.races,'best',C.raceBest[town.id]);
+  TT.startRace(town);h.x+=5000;TT.updRace(r.par*3);log('dnf',!TT.G.race);
+  C.mk=C.mk||{};C.mk[town.id]={day:C.day,items:[]};TT.G.market={site:town.id};TT.openHub('market');runRaf(2);leak('market race',ui.innerHTML);const cr1=C.cr;pressK('race');log('pressed race',cr1-C.cr>0);TT.G.race=null;TT.G.marks=[];TT.closeAll();
+}catch(e){errors.push('race: '+e.stack.split('\n').slice(0,4).join(' | '))}
+
+// ---- haggling
+try{const C=TT.CAR;TT.G.mission=null;TT.genOffers();const res=[];for(let k=0;k<12;k++){TT.genOffers();const o=TT.G.offers.find(x=>!x.arc);const r0=o.reward;const ch=TT.hagChance(o);const a=TT.haggle(o.id);res.push(a+':'+Math.round(ch*100)+':'+(a==='yes'?o.reward-r0:0))}log('haggles',res.join(' '));
+  TT.genOffers();TT.openHub('jobs');runRaf(2);leak('jobs haggle',ui.innerHTML);const n0=TT.G.offers.length;pressK('hag');log('haggle pressed',TT.G.offers.length<=n0);TT.closeAll();
+}catch(e){errors.push('haggle: '+e.stack.split('\n').slice(0,4).join(' | '))}
+
+// ---- bounties
+try{const C=TT.CAR;const h=TT.HL;h.alive=true;h.fares=[];h.sosN=0;h.troops=0;h.surv=0;h.crates=0;h.bty=[];h.pris=[];TT.G.mission=null;C.wanted=[];for(let i=0;i<4;i++)TT.newBounty();log('posters',C.wanted.length);
+  for(const f of TT.FACS)if(C.fac[f])C.fac[f].rep=30;const town=TT.SITES.find(s=>s.type==='town');C.mk=C.mk||{};C.mk[town.id]={day:C.day,items:[]};TT.G.market={site:town.id};TT.openHub('market');runRaf(2);leak('market bounty',ui.innerHTML);
+  pressK('bty');log('pressed take',C.wanted.filter(b=>b.st==='hunt').length);TT.closeAll();
+  const B=C.wanted.find(b=>b.st==='hunt');log('take2',TT.takeBounty(C.wanted.find(b=>b.st==='open').id),'take3',TT.takeBounty(C.wanted.find(b=>b.st==='open').id));
+  h.x=B.x+100;h.z=B.z;h.onGround=false;TT.updBounty(.1);const boss=TT.G.ents.find(e=>e.btyB===B.id);log('gang',TT.G.ents.filter(e=>e.grp==='bty'+B.id).length,'boss',!!boss,'hostile',boss&&TT.entHostile(boss));
+  const r0=C.fac[B.ex].rep;TT.hitEnt(boss,999,true);log('boss down',B.st,'rep kept',C.fac[B.ex].rep===r0);B.st='alive';
+  h.x=B.bx;h.z=B.bz;h.onGround=true;h.landT=2;h.vx=h.vz=0;let a=TT.interactAction();log('act',a&&a.k);if(a)a.fn();log('held',B.st,h.bty.length);
+  TT.openHub('jobs');runRaf(2);leak('jobs bounty',ui.innerHTML);TT.closeAll();
+  const s=TT.SITES.find(x=>x.type==='town'&&x.own===B.f)||town;const own0=s.own;s.own=B.f;h.x=s.x;h.z=s.z;h.onGround=true;const c0=C.cr;TT.updBounty(.1);log('paid alive',C.cr-c0,'gone',!C.wanted.includes(B),'count',C.st.bounty);
+  const B2=C.wanted.find(b=>b.st==='hunt');B2.st='dead';s.own=B2.f;B2.bx=h.x+3000;B2.bz=h.z;h.x=B2.bx;a=TT.interactAction();log('act2',a&&a.k);if(a)a.fn();h.x=s.x;const c1=C.cr;TT.updBounty(.1);log('paid dead',C.cr-c1);
+  TT.newBounty();const B3=C.wanted.find(b=>b.st==='open');B3.st='held';h.bty=[B3.id];const c2=C.cr;TT.btyFree(B3.id);log('bribe',C.cr-c2,'gone',!C.wanted.includes(B3));
+  TT.newBounty();const B4=C.wanted.find(b=>b.st==='open');B4.st='held';h.bty=[];h.x+=5000;TT.updBounty(.1);log('escaped',B4.st);
+  for(const b of C.wanted)b.left=1;TT.btyDay();log('expired, left',C.wanted.length);s.own=own0;
+  TT.G.ents=TT.G.ents.filter(e=>!e.btyG);C.wanted=[];h.bty=[];TT.G.marks=[];h.x=TT.SITE.base.x;h.z=TT.SITE.base.z;
+}catch(e){errors.push('bounty: '+e.stack.split('\n').slice(0,4).join(' | '))}
+
+// ---- newspaper
+try{const C=TT.CAR;C.cr=50000;C.paper=null;const P0=TT.paperOf();log('paper none',P0.no);TT.openHub('pilot');runRaf(2);leak('pilot paper none',ui.innerHTML);TT.closeAll();
+  const keys=['log.sos_saved','log.bty_alive','log.leader_dead','log.rv_heli'];for(const k of keys)C.log.push({d:C.day,k,v:{count:3,place:'X',name:'Y',fac:'Z',new:'W',co:'V',cr:'100'}});
+  const P=TT.printPaper();log('paper issue',P.no,P.heads.map(h=>h.k).join(' '),'ed',P.ed);TT.openHub('pilot');runRaf(2);leak('pilot paper',ui.innerHTML);
+  const c0=C.cr;pressK('ppuff');log('puff paid',c0-C.cr,'next',P.next&&P.next.map(x=>x.k).join(','));const f=TT.FACS.find(x=>x!=='relief');const o=TT.FACS.find(x=>x!==f&&x!=='relief');const r0=TT.rel(f,o);
+  console.log(TT.paperSmear(f));log('smear rel',r0.toFixed(2),'->',TT.rel(f,o).toFixed(2),'again',TT.paperSmear(f));TT.closeAll();
+  C.day+=3;TT.paperDay();log('issue 2',P.no,P.heads.slice(0,2).map(x=>x.k).join(','));TT.openHub('pilot');runRaf(2);leak('pilot paper 2',ui.innerHTML);TT.closeAll();
+  for(let i=0;i<6;i++){P.bought={};P.puff=0;TT.paperPuff();P.next=[{k:'paper.h.bought',v:{}}];P.exposed=1;}TT.printPaper();log('exposed headline',P.heads[0].k,'flag',P.exposed);
+}catch(e){errors.push('paper: '+e.stack.split('\n').slice(0,4).join(' | '))}
+
+// ---- moneylender
+try{const C=TT.CAR;const h=TT.HL;h.alive=true;C.loan=null;C.cr=1000;log('loan lim',TT.loanLim(),'big',TT.borrow(5000),'ok',TT.borrow(2000),'owe',C.loan.owe,'cr',C.cr);
+  const town=TT.SITES.find(s=>s.type==='town');C.mk=C.mk||{};C.mk[town.id]={day:C.day,items:[]};TT.G.market={site:town.id};TT.openHub('market');runRaf(2);leak('market loan',ui.innerHTML);
+  pressK('lpay');log('repaid via button',C.loan.owe,'paid',C.loan.paid,'lim',TT.loanLim());pressK('loan5000');log('borrow 5000',C.loan.owe);runRaf(2);leak('market loan owed',ui.innerHTML);TT.closeAll();
+  const d0=C.day;C.day=C.loan.due+1;for(let i=0;i<4;i++){C.loan.dun=0;TT.loanDay();C.day++}log('late',C.loan.late,'owe',C.loan.owe);
+  C.loan.dun=1;const n0=TT.G.ents.length;TT.updLoan(.1);log('collectors',TT.G.ents.filter(e=>e.grp==='dun').length);
+  C.cr=3000;for(let i=0;i<5;i++){C.loan.dun=0;TT.loanDay();C.day++}log('seized, cash',C.cr,'owe',C.loan.owe);
+  TT.G.market={site:town.id};TT.openHub('market');runRaf(2);leak('market loan late',ui.innerHTML);TT.closeAll();
+  TT.G.ents=TT.G.ents.filter(e=>e.grp!=='dun');C.loan=null;C.day=d0;C.cr=50000;
+}catch(e){errors.push('loan: '+e.stack.split('\n').slice(0,4).join(' | '))}
+
+// ---- letters from home
+try{const C=TT.CAR;C.home=null;C.cr=50000;const H=TT.homeOf();log('kin',H.kin.length,'heart',H.heart);const res=[];
+  for(const k of ['money','news','worry','come','asked','tip','sick','photo']){TT.newLetter(k);if(k==='photo'){TT.openHub('pilot');runRaf(2);leak('pilot letter',ui.innerHTML);pressK('lta');TT.closeAll();res.push(k+':btn:'+H.heart)}else{const o=Math.random()<.5?'a':'b';TT.answerLetter(o);res.push(k+':'+o+':'+H.heart)}}log('letters',res.join(' '));
+  H.heart=80;log('homeK warm',TT.homeK());H.heart=10;log('homeK cold',TT.homeK());H.heart=55;
+  TT.newLetter('money');C.day+=6;TT.homeDay();log('unread drop',H.heart,'new letter',!!H.letter);TT.openHub('pilot');runRaf(2);leak('pilot letter 2',ui.innerHTML);TT.closeAll();C.day-=6;H.letter=null;TT.G.marks=[];
+}catch(e){errors.push('home: '+e.stack.split('\n').slice(0,4).join(' | '))}
+
+// ---- night auction
+try{const C=TT.CAR;C.cr=200000;C.auc=null;const N=TT.ensureName();const g0=N.greed;N.greed=0;N.ruth=0;N.dare=0;const e0=C.st.earned;C.st.earned=0;log('invited low',TT.aucInvited());
+  const A=TT.openAuction();const town=TT.SITE[A.site];C.mk=C.mk||{};C.mk[town.id]={day:C.day,items:[]};TT.G.market={site:town.id};TT.openHub('market');runRaf(2);leak('market auction closed',ui.innerHTML);TT.closeAll();
+  N.greed=5;log('invited',TT.aucInvited());TT.openHub('market');runRaf(2);leak('market auction',ui.innerHTML);pressK('auc');TT.closeAll();
+  const res=[];for(let i=0;i<3;i++){let n=0,r='';while(n++<30){r=TT.aucBid(i);if(r!=='out')break}res.push(r+':'+n+':'+A.lots[i].bid)}log('auction',res.join(' '));
+  TT.openHub('market');runRaf(2);leak('market auction done',ui.innerHTML);TT.closeAll();C.day+=2;TT.aucDay();log('closed',!A.site||A.site!==town.id||A.day===C.day);C.day-=2;N.greed=g0;C.st.earned=e0;C.cr=50000;
+}catch(e){errors.push('auction: '+e.stack.split('\n').slice(0,4).join(' | '))}
+
+// ---- recon for hire
+try{const C=TT.CAR;const h=TT.HL;h.alive=true;C.recon=null;for(const f of TT.FACS)if(C.fac[f])C.fac[f].rep=30;const R=TT.reconOf();TT.reconDay();log('recon offers',R.offers.length);
+  TT.openHub('factions');runRaf(2);leak('factions recon',ui.innerHTML);pressK('rcn');log('pressed take',R.jobs.length);TT.closeAll();
+  if(!R.jobs.length){const o=TT.makeRecon();R.offers.push(o);TT.takeRecon(o.id)}const j=R.jobs[0];const s=TT.SITE[j.site];
+  h.x=s.x+100;h.z=s.z;h.agl=50;TT.updRecon(5);log('low shots',j.shot);h.agl=200;h.onGround=false;for(let i=0;i<10;i++)TT.updRecon(1);log('high shots',j.shot,'prompt',TT.G.prompt&&TT.G.prompt.k);
+  TT.openHub('factions');runRaf(2);leak('factions recon ready',ui.innerHTML);TT.closeAll();
+  const town=TT.SITES.find(x=>x.type==='town');const own0=town.own;town.own=j.f;h.x=town.x;h.z=town.z;h.onGround=true;h.landT=2;h.vx=h.vz=0;h.agl=0;const c0=C.cr;TT.updRecon(.1);log('recon paid',C.cr-c0,'left',R.jobs.length);town.own=own0;
+  const o2=TT.makeRecon();R.offers.push(o2);TT.takeRecon(o2.id);const j2=R.jobs.find(x=>x.id===o2.id);j2.shot=8;const c1=C.cr;log('tip',TT.reconTip(j2.id),C.cr-c1);
+  const o3=TT.makeRecon();R.offers.push(o3);TT.takeRecon(o3.id);for(let d=0;d<7;d++)TT.reconDay();log('lapsed',R.jobs.length);TT.G.marks=[];
+}catch(e){errors.push('recon: '+e.stack.split('\n').slice(0,4).join(' | '))}
+
+// ---- protection
+try{const C=TT.CAR;C.guard=[];const towns=TT.SITES.filter(s=>s.type==='town'&&s.own!=='you');for(const f of TT.FACS)if(C.fac[f])C.fac[f].rep=30;const s1=towns[0],s2=towns[1];
+  C.mk=C.mk||{};C.mk[s1.id]={day:C.day,items:[]};TT.G.market={site:s1.id};TT.openHub('market');runRaf(2);leak('market protect',ui.innerHTML);pressK('prack');log('racket',C.guard.length,C.guard[0]&&C.guard[0].racket);runRaf(2);leak('market protect have',ui.innerHTML);TT.closeAll();
+  let r='';for(let i=0;i<6&&r!=='ok';i++)r=TT.protOffer(s2,false);log('fair',r,C.guard.length);const P=C.guard[0];const c0=C.cr;const d0=C.day;
+  C.day=P.day+5;TT.protThreat(P);TT.protDay();log('paid',C.cr-c0,'threat',!!P.threat,'raiders',TT.G.ents.filter(e=>e.grp==='prot'+P.id).length);
+  for(const e of TT.G.ents)if(e.grp==='prot'+P.id)TT.hitEnt(e,999,true);const c1=C.cr;TT.updProtect(.1);log('saved',C.cr-c1,'kept',P.kept);
+  const P2=C.guard[1];if(P2){TT.protThreat(P2);C.day+=2;TT.protDay();log('failed',!C.guard.includes(P2))}C.day=d0;C.guard=[];TT.G.marks=[];TT.G.ents=TT.G.ents.filter(e=>!(e.grp||'').startsWith('prot'));
+}catch(e){errors.push('protect: '+e.stack.split('\n').slice(0,4).join(' | '))}
+
+// ---- visitors at the gate
+try{const C=TT.CAR;C.cr=50000;C.dec=[];const ks=['v_healer','v_family','v_conman','v_reporter','v_musician','v_widow','v_kid','v_parts'];for(const k of ks)TT.runVisit(k);log('visitors',C.dec.length);
+  TT.openHub('inbox');runRaf(2);leak('inbox visitors',ui.innerHTML);pressK('d');log('pressed',C.dec.length);TT.closeAll();
+  const c0=C.cr;let n=0;while(C.dec.length&&n++<20){const d=C.dec[0];TT.decide(d.id,0)}log('decided all, spent',c0-C.cr,'left',C.dec.length);
+  for(const k of ks)TT.runVisit(k);while(C.dec.length){const d=C.dec[0];TT.decide(d.id,d.opts.length-1)}log('declined all',C.dec.length);
+}catch(e){errors.push('visit: '+e.stack.split('\n').slice(0,4).join(' | '))}
+
+// ---- hostages
+try{const C=TT.CAR;const h=TT.HL;h.alive=true;C.cr=50000;C.taken=null;for(const m of C.crew){if(m.st==='ok')m.away=0}
+  let H=TT.startKidnap();log('kidnap',!!H,H&&H.cr);if(H){TT.openHub('jobs');runRaf(2);leak('jobs hostage',ui.innerHTML);const c0=C.cr;pressK('hpay');log('ransom paid',c0-C.cr,'back',!C.taken);TT.closeAll();
+  H=TT.startKidnap();h.x=H.x+200;h.z=H.z;h.onGround=false;TT.updHostage(.1);log('guards',TT.G.ents.filter(e=>e.grp==='host').length);h.x=H.x;h.z=H.z;h.onGround=true;h.landT=2;h.vx=h.vz=0;h.mercs=[];
+  let a=TT.hostAction(h);log('guarded',a&&a.k);for(const e of TT.G.ents)if(e.grp==='host')TT.hitEnt(e,999,true);a=TT.hostAction(h);log('act',a&&a.k);if(a)a.fn();log('rescued',!C.taken,'aboard',h.mercs.length);
+  const n0=C.crew.length;H=TT.startKidnap();C.day=H.due+1;TT.hostDay();log('deadline',!C.taken,'crew',n0,'->',C.crew.length);C.day=H.day;h.mercs=[];TT.G.marks=[];}
+}catch(e){errors.push('hostage: '+e.stack.split('\n').slice(0,4).join(' | '))}
+
+// ---- mole
+try{const C=TT.CAR;const h=TT.HL;C.mole=null;while(C.crew.filter(m=>m.st!=='dead').length<6){const m=TT.genMerc();m.loy=30;C.crew.push(m)}for(const m of C.crew){m.away=0;m.loy=30}
+  C.store=C.store||{};C.store.food=(C.store.food||0)+10;
+  let M=TT.plantMole('auth');log('mole planted',!!M);TT.moleLeak('stores');TT.moleLeak('ambush');TT.moleLeak('ambush');log('clues',M.clues.map(c=>c.k).join(','),'suspects',TT.moleSuspects().length,'of',C.crew.length);
+  TT.openHub('crew');runRaf(2);leak('crew mole',ui.innerHTML);
+  h.alive=true;const b=TT.SITE.base;h.x=b.x+1500;h.z=b.z;h.onGround=true;TT.updMole(.1);log('ambush',TT.G.ents.filter(e=>e.grp==='mole').length);
+  const wrong=C.crew.find(m=>m.id!==M.m&&m.st!=='dead');log('accuse wrong',TT.moleAccuse(wrong.id));log('accuse right',TT.moleAccuse(M.m));TT.openHub('crew');runRaf(2);leak('crew caught',ui.innerHTML);log('caught keys',ui.foList().map(e=>e.dataset.k).filter(k=>k&&k.startsWith('mol')).join(','),!!C.mole&&C.mole.caught);
+  TT.closeAll();h.x=b.x+1500;h.z=b.z;h.onGround=true;C.mole.amb=1;TT.updMole(.1);log('ambush2',TT.G.ents.filter(e=>e.grp==='mole').length,TT.state);TT.openHub('crew');runRaf(2);
+  pressK('molturn');log('turned',!!C.mole&&C.mole.dbl);for(let i=0;i<12;i++)TT.moleDay();log('dbl after days',!!C.mole);TT.closeAll();
+  while(C.crew.filter(m=>m.st!=='dead').length<6){const m=TT.genMerc();m.loy=30;C.crew.push(m)}for(const m of C.crew)m.loy=30;
+  C.mole=null;M=TT.plantMole();TT.moleLeak();TT.moleAccuse(M.m);const n0=C.crew.length;TT.moleShot();log('shot',!C.mole,n0,'->',C.crew.length);
+  M=TT.plantMole();TT.moleAccuse(M.m);TT.moleGo();log('freed',!C.mole);
+  M=TT.plantMole();M.leaks=6;let k=0;while(C.mole&&k++<60)TT.moleDay();log('mole slipped away',!C.mole);
+  TT.G.ents=TT.G.ents.filter(e=>e.grp!=='mole');TT.closeAll();
+}catch(e){errors.push('mole: '+e.stack.split('\n').slice(0,4).join(' | '))}
+
+// ---- settlement
+try{const C=TT.CAR;const h=TT.HL;C.folk=null;C.dec=[];C.store=C.store||{};C.store.food=40;
+  for(const k of ['family','smith','cook','trader','healer','teacher','drifters']){TT.folkArrive(k);const d=C.dec[C.dec.length-1];TT.decide(d.id,0)}
+  const F=TT.folkOf();log('folk pop',F.pop,'trades',JSON.stringify(F.tr),'fam',F.fam);
+  TT.openHub('base');runRaf(2);leak('base folk',ui.innerHTML);pressK('fpol1');log('policy',F.pol);TT.closeAll();
+  F.next=999;let c0=C.cr,f0=C.store.food;TT.folkDay();log('day cash',C.cr-c0,'food',f0-C.store.food,'mood',F.mood);
+  C.store.food=0;TT.folkDay();log('hungry mood',F.mood);C.store.food=40;
+  F.raid=null;TT.G.ents=TT.G.ents.filter(e=>e.grp!=='folk');TT.folkRaid();log('raiders',TT.G.ents.filter(e=>e.grp==='folk').length);for(const e of TT.G.ents)if(e.grp==='folk')TT.hitEnt(e,999,true);TT.updFolk(.1);log('raid saved',!F.raid,'mood',F.mood);
+  const p0=F.pop;TT.folkRaid();C.day++;TT.folkDay();log('raid lost',p0,'->',F.pop);
+  F.mood=5;const p1=F.pop;TT.folkDay();log('left',p1,'->',F.pop);
+  F.mood=70;F.fam=1;const n0=C.cands.length;let k=0;while(C.cands.length===n0&&k++<60){C.day++;TT.folkDay()}log('grew up',C.cands.length>n0);
+  C.folk=null;C.dec=[];TT.G.ents=TT.G.ents.filter(e=>e.grp!=='folk');
+}catch(e){errors.push('folk: '+e.stack.split('\n').slice(0,4).join(' | '))}
+
+// ---- lending
+try{const C=TT.CAR;const h=TT.HL;C.lend=null;C.cr=60000;const L=TT.lendOf();L.next=999;
+  for(const k of ['merchant','farmer','crew','faction'])TT.lendAsk(k);log('asks',L.asks.map(a=>a.k+':'+a.amt).join(','));
+  TT.openHub('pilot');runRaf(2);leak('pilot lend',ui.innerHTML);pressK('lnd');log('lent by button',L.out.length);TT.closeAll();
+  for(const a of L.asks.slice())TT.lendGive(a.id);log('out',L.out.length);
+  for(const a of L.out)a.risk=0;L.out[0].risk=1;L.out[1].risk=1;const c0=C.cr;C.day+=12;TT.lendDay();log('paid back',C.cr-c0,'late',L.out.filter(a=>a.st==='late').length);
+  TT.openHub('pilot');runRaf(2);leak('pilot late',ui.innerHTML);TT.closeAll();
+  const late=L.out.filter(a=>a.st==='late');const s=late[0].site?TT.SITE[late[0].site]:null;
+  if(s){h.alive=true;h.x=s.x;h.z=s.z;h.onGround=true;h.landT=2;h.vx=h.vz=0;const a=TT.lendAction(h);log('collect act',a&&a.k);const c1=C.cr;if(a)a.fn();log('collected',C.cr-c1)}
+  if(late[1]){TT.lendForgive(late[1].id);log('forgave',!L.out.includes(late[1]))}
+  TT.lendAsk('merchant');const a2=L.asks[L.asks.length-1];TT.lendGive(a2.id);a2.risk=1;C.day=a2.due;TT.lendDay();TT.lendSell(a2.id);log('sold',!L.out.includes(a2));
+  C.lend=null;
+}catch(e){errors.push('lend: '+e.stack.split('\n').slice(0,4).join(' | '))}
+
+// ---- funerals
+try{const C=TT.CAR;C.dec=[];C.wall=[];while(C.crew.length<4)C.crew.push(TT.genMerc());const a=C.crew[0],b=C.crew[1];b.rel[a.id]=80;const b0=b.mood=40;
+  TT.mercDies(a,'hist.killed');const d=C.dec.find(x=>x.k==='funeral');log('funeral',!!d,'friend mood',b0,'->',b.mood,'inherited',b.hist.some(x=>x.k==='hist.inherited'));
+  TT.openHub('inbox');runRaf(2);leak('funeral inbox',ui.innerHTML);TT.closeAll();TT.decide(d.id,0);log('wall',C.wall.length,'friend mood',b.mood);
+  TT.openHub('base');runRaf(2);leak('base wall',ui.innerHTML);pressK('mresp');log('respect day',C.wallDay===C.day);TT.closeAll();
+  C.day=C.wall[0].d+30;const l0=C.log.length;TT.wallDay();log('anniv',C.log.length>l0);
+  C.crew.push(TT.genMerc());TT.mercDies(C.crew[0],'hist.mole_shot');log('no rites for a traitor',!C.dec.some(x=>x.k==='funeral'));
+  C.crew.push(TT.genMerc());TT.mercDies(C.crew[0],'hist.killed');const d2=C.dec.find(x=>x.k==='funeral');const c0=C.cr;TT.decide(d2.id,1);log('sent home cost',c0-C.cr);
+  C.crew.push(TT.genMerc());TT.mercDies(C.crew[0],'hist.killed');const d3=C.dec.find(x=>x.k==='funeral');TT.decide(d3.id,2);log('burned',!C.dec.length);
+  while(C.crew.length<4)C.crew.push(TT.genMerc());
+}catch(e){errors.push('funeral: '+e.stack.split('\n').slice(0,4).join(' | '))}
+
+// ---- gun tally
+try{const C=TT.CAR;C.dec=[];const g=TT.activeVeh();const gu=TT.makeItem('hmg',1,5);C.items[gu.u]=gu;const eq0=g.eq.gun;g.eq.gun=gu.u;
+  const d0=TT.itemStats(gu).dmg;for(let i=0;i<25;i++)TT.tallyKill();const d=C.dec.find(x=>x.k==='gunname');log('gun kills',gu.kc,'rank',gu.vk,'dmg',d0.toFixed(1),'->',TT.itemStats(gu).dmg.toFixed(1),'name ask',!!d);
+  TT.openHub('inbox');runRaf(2);leak('gun name',ui.innerHTML);TT.closeAll();TT.decide(d.id,1);log('named',TT.itemName(gu));
+  TT.openHub('gear');runRaf(2);leak('gear tally',ui.innerHTML);TT.closeAll();
+  for(let i=0;i<50;i++)TT.tallyKill();log('rank2',gu.vk,TT.statLines(gu).slice(-1)[0]);
+  const inf=TT.G.ents.find(e=>e.k==='inf'&&e.hp>0);if(inf){const k0=gu.kc;TT.hitEnt(inf,999,true);log('kill credited',gu.kc-k0)}
+  if(eq0)g.eq.gun=eq0;else delete g.eq.gun;
+}catch(e){errors.push('tally: '+e.stack.split('\n').slice(0,4).join(' | '))}
+
+// ---- insurance
+try{const C=TT.CAR;C.ins=null;C.cr=60000;const I=TT.insOf();log('premium',TT.insPrem());TT.openHub('pilot');runRaf(2);leak('pilot ins',ui.innerHTML);pressK('insbuy');log('insured',I.on);
+  const h=TT.HL;h.alive=true;TT.crash(h,'why.damage');log('claim pending',I.pend.length);TT.closeAll();TT.openHub('pilot');runRaf(2);leak('pilot claim',ui.innerHTML);const c0=C.cr;pressK('insc');log('claim paid',C.cr-c0,'claims',I.claims);TT.closeAll();
+  C.day=I.due;const c1=C.cr;TT.insDay();log('premium charged',c1-C.cr);
+  let paid=0,caught=0;for(let i=0;i<20;i++){I.on=1;I.black=0;I.fake=-9;const r=TT.insFake();if(r==='paid')paid++;else if(r==='caught')caught++}log('fakes paid',paid,'caught',caught,'blacklisted',I.black>C.day||I.on);
+  C.ins=null;h.alive=true;h.hull=h.S.hull;if(h.g)h.g.hull=h.S.hull;
+}catch(e){errors.push('insurance: '+e.stack.split('\n').slice(0,4).join(' | '))}
+
+// ---- retainer
+try{const C=TT.CAR;C.ret=null;C.dec=[];
+  TT.retOffer('auth');const d=C.dec.find(x=>x.k==='retainer');TT.decide(d.id,0);const R=C.ret;log('retained',!!R,R&&R.f);
+  TT.openHub('factions');runRaf(2);leak('factions ret',ui.innerHTML);TT.closeAll();
+  const c0=C.cr;C.day=R.next;TT.retDay();log('retainer paid',C.cr-c0);
+  let k=0;while(!R.call&&k++<40){R.next=999;R.until=999;TT.retDay()}log('called',!!R.call);
+  if(R.call){const s=TT.SITE[R.call.site];const h=TT.HL;h.alive=true;h.x=s.x;h.z=s.z;h.onGround=true;h.landT=2;h.vx=h.vz=0;const a=TT.retAction(h);log('answer act',a&&a.k);const c1=C.cr;a.fn();log('answered bonus',C.cr-c1)}
+  TT.genOffers&&TT.genOffers();const bad=TT.G.offers.find(o=>o.rep&&o.rep.auth<0);if(bad&&!TT.G.mission){TT.accept(bad.id);log('breach ends deal',!C.ret);TT.abandon&&TT.G.mission&&TT.abandon()}else{TT.retEnd('quit');log('breach ends deal','skipped')}
+  C.ret=null;C.dec=[];
+}catch(e){errors.push('retainer: '+e.stack.split('\n').slice(0,4).join(' | '))}
+
+// ---- mentors
+try{const C=TT.CAR;while(C.crew.length<4)C.crew.push(TT.genMerc());const [a,b]=C.crew;for(const m of C.crew){m.mentor=0;m.away=0;m.st='ok'}a.lvl=8;b.lvl=2;b.xp=0;
+  TT.openHub('crew');runRaf(2);leak('crew mentor',ui.innerHTML);pressK('mnt'+b.id);log('paired',b.mentor===a.id);TT.closeAll();
+  let k=0;while(b.mentor&&k++<200)TT.mntDay();log('graduated',!b.mentor,'lvl',b.lvl,'days',k,'hist',b.hist.some(x=>x.k==='hist.mnt_grad'));
+  b.lvl=1;log('pair again',TT.mntPair(b.id,a.id));TT.mntEnd(b.id);log('ended',!b.mentor);
+}catch(e){errors.push('mentor: '+e.stack.split('\n').slice(0,4).join(' | '))}
+
+// ---- weddings
+try{const C=TT.CAR;C.dec=[];C.cr=50000;while(C.crew.length<4)C.crew.push(TT.genMerc());const [a,b]=C.crew;for(const m of[a,b]){m.st='ok';m.away=0;m.wed=0;m.wedNo=-99}a.partner=b.id;b.partner=a.id;
+  let k=0;while(!C.dec.some(x=>x.k==='wedding')&&k++<100)TT.wedDay();const d=C.dec.find(x=>x.k==='wedding');log('wedding ask',!!d);
+  TT.openHub('inbox');runRaf(2);leak('wedding',ui.innerHTML);TT.closeAll();const c0=C.cr;TT.decide(d.id,0);log('married',a.wed===b.id,'cost',c0-C.cr);
+  C.day+=40;k=0;while(!C.dec.some(x=>x.k==='baby')&&k++<300){C.day++;TT.wedDay()}const bd=C.dec.find(x=>x.k==='baby');log('baby ask',!!bd);
+  if(bd){TT.openHub('inbox');runRaf(2);leak('baby',ui.innerHTML);TT.closeAll();TT.decide(bd.id,0);log('leave',[a,b].some(m=>m.st==='leave'))}
+  for(const m of[a,b]){m.st='ok';m.partner=0;m.wed=0}C.dec=[];
+}catch(e){errors.push('wedding: '+e.stack.split('\n').slice(0,4).join(' | '))}
+
+// ---- places off the map
+try{const C=TT.CAR;C.poi=null;const P=TT.ensurePoi();log('poi',P.length,P.map(p=>p.k).join(','));const h=TT.HL;h.alive=true;
+  const p0=P.find(p=>p.k==='bunker');h.x=p0.x+150;h.z=p0.z;h.onGround=false;TT.updPoi(.7);log('found',p0.found,'guards',TT.G.ents.filter(e=>e.grp==='poi').length);
+  h.x=p0.x;h.z=p0.z;h.onGround=true;h.landT=2;h.vx=h.vz=0;let a=TT.poiAction(h);log('guarded',a&&a.k);for(const e of TT.G.ents)if(e.grp==='poi')TT.hitEnt(e,999,true);a=TT.poiAction(h);log('act',a&&a.k);a.fn();log('used',p0.used===C.day,'again',!!TT.poiAction(h));
+  for(const p of P){p.found=1;p.used=-99;TT.poiUse(p)}log('all used ok',P.filter(p=>p.used===C.day).length);
+  TT.openHub('pilot');runRaf(2);leak('pilot poi',ui.innerHTML);TT.closeAll();
+  TT.G.ents=TT.G.ents.filter(e=>e.grp!=='poi');
+}catch(e){errors.push('poi: '+e.stack.split('\n').slice(0,4).join(' | '))}
+
+// ---- wildfire
+try{const C=TT.CAR;C.fire=null;const F=TT.fireStart();log('fire',!!F);const h=TT.HL;h.alive=true;
+  let wx=null,wz=null;for(let i=0;i<4000&&wx===null;i++){const x=(Math.random()-.5)*9000,z=(Math.random()-.5)*9000;if(TT.terrH(x,z)<-1){wx=x;wz=z}}log('water found',wx!==null);
+  if(wx!==null&&h.kind==='heli'){h.bucket=0;h.x=wx;h.z=wz;h.y=8;h.vx=h.vz=0;h.onGround=false;for(let i=0;i<30;i++)TT.updFire(.1);log('bucket',h.bucket);
+    let drops=0;const c0=C.cr;while(C.fire&&drops<6){h.bucket=1;h.x=C.fire.x;h.z=C.fire.z;h.y=TT.terrH(h.x,h.z)+30;TT.updFire(.05);drops++}log('fire out',!C.fire,'drops',drops,'paid',C.cr-c0)}
+  else log('bucket test skipped',h.kind);
+  TT.fireStart();C.fire.hp=219;TT.updFire(1.5);log('burned',!C.fire);
+}catch(e){errors.push('fire: '+e.stack.split('\n').slice(0,4).join(' | '))}
+
+// ---- seasons
+try{const C=TT.CAR,d0=C.day,s=TT.SITES?TT.SITES.find(x=>x.type==='town'):null;const out=[];
+  for(const d of [2,17,32,47]){C.day=d;out.push(TT.seasonOf()+':'+(s?Math.round(TT.midPrice(s,'food')):0)+':'+TT.seasonFireK())}log('seasons',out.join(' '));
+  C.seasonSeen='summer';C.day=31;C.folk=C.folk||{pop:0};const pop0=C.folk.pop;C.folk.pop=8;const f0=(C.store||{}).food||0;TT.seasonDay();log('harvest food',((C.store||{}).food||0)-f0,'seen',C.seasonSeen);
+  C.day=46;C.store.fuel=0;TT.seasonDay();log('winter ok',C.seasonSeen);C.folk.pop=pop0;C.day=d0;
+}catch(e){errors.push('season: '+e.stack.split('\n').slice(0,4).join(' | '))}
+
+// ---- town votes
+try{const C=TT.CAR;C.vote=null;let flips=0,paid=0;
+  for(let i=0;i<12;i++){C.vote=null;const V=TT.voteStart();if(!V){log('vote none');break}const s=TT.SITE[V.site];const own0=s.own,cr0=C.cr;
+    const d=C.dec.find(x=>x.k==='vote_side');TT.decide(d.id,1);if(i===0){TT.closeAll();const h=TT.HL;h.alive=true;h.onGround=false;h.x=s.x;h.z=s.z;h.y=TT.terrH(s.x,s.z)+60;const sw=V.sway;TT.updVote(.1);log('vote pass',V.sway-sw);
+      h.onGround=true;h.y=TT.terrH(s.x,s.z)+1;h.vx=h.vz=0;const a=TT.voteAction(h);log('vote act',!!a);if(a){a.fn();const d2=C.dec.find(x=>x.k==='vote_act');C.cr+=1000;const sw2=V.sway;TT.decide(d2.id,0);log('vote rally',V.sway-sw2)}}
+    V.sway=40;TT.voteEnd();if(s.own!==own0)flips++;if(C.cr>cr0)paid++;C.dec=C.dec.filter(x=>!x.k.startsWith('vote'));if(s.own!==own0)TT.setOwner(s,own0)}
+  log('vote flips',flips,'paid',paid);
+}catch(e){errors.push('vote: '+e.stack.split('\n').slice(0,4).join(' | '))}
+
+// ---- defectors
+try{const C=TT.CAR;C.def=null;C.dec=C.dec.filter(x=>x.k!=='defector');const f=TT.defOffer();const d=C.dec.find(x=>x.k==='defector');TT.decide(d.id,0);const D=C.def;log('def',!!D);
+  const h=TT.HL;h.alive=true;h.onGround=true;h.x=D.x;h.z=D.z;h.y=TT.terrH(D.x,D.z)+1;h.vx=h.vz=0;const a=TT.voteAction?null:null;const act=TT.defAction(h);log('def take',act&&act.k);act.fn();
+  log('def hunters',TT.G.ents.filter(e=>e.grp==='def').length);
+  const tw=TT.SITES.find(s=>s.own===D.to);if(tw){h.x=tw.x+20;h.z=tw.z;h.y=TT.terrH(h.x,h.z)+1;const c0=C.cr;const a2=TT.defAction(h);log('def deliver',a2&&a2.k);if(a2&&a2.k==='act.def_deliver'){a2.fn();log('def paid',C.cr-c0,!C.def)}}
+  C.def=null;C.dec=C.dec.filter(x=>x.k!=='defector');TT.defOffer();TT.decide(C.dec.find(x=>x.k==='defector').id,0);const D2=C.def;D2.aboard=1;const b=TT.SITE.base;h.x=b.x+10;h.z=b.z;h.y=TT.terrH(h.x,h.z)+1;
+  const a3=TT.defAction(h);log('def base',a3&&a3.k);if(a3&&a3.k==='act.def_base'){a3.fn();const n0=C.cands.length;TT.decide(C.dec.find(x=>x.k==='def_fate').id,0);log('def kept',C.cands.length-n0,!C.def)}
+  C.def=null;TT.defOffer();TT.decide(C.dec.find(x=>x.k==='defector').id,0);C.day=C.def.due+1;TT.defDay();log('def expired',!C.def);
+}catch(e){errors.push('defect: '+e.stack.split('\n').slice(0,4).join(' | '))}
+
+// ---- feuds
+try{const C=TT.CAR;C.feuds=[];while(C.crew.length<4)C.crew.push(TT.genMerc());const L=C.crew.filter(m=>m.st!=='dead').slice(0,2);for(const m of L){m.st='ok';m.away=0}const [a,b]=L;
+  a.rel[b.id]=-50;b.rel[a.id]=-50;for(let i=0;i<8&&!C.feuds.length;i++)TT.feudDay();log('feud',C.feuds.length,C.feuds[0]&&[C.feuds[0].a,C.feuds[0].b].includes(a.id));C.feuds=C.feuds.filter(f=>f.a===a.id||f.b===a.id);const F=C.feuds[0];
+  let dec=0;for(let i=0;i<40&&C.feuds.length;i++){C.day++;TT.feudDay();if(C.dec.some(x=>x.k==='feud'))dec=1}log('feud lvl',F.lvl,'decision',dec);
+  const d=C.dec.find(x=>x.k==='feud');if(d){TT.decide(d.id,2);log('feud fought',!C.feuds.length,a.st,b.st)}
+  C.feuds=[];a.rel[b.id]=b.rel[a.id]=-50;a.st=b.st='ok';a.assign=b.assign='squad';TT.feudStart(a,b);const F2=C.feuds[0];TT.feudApart(F2);log('feud apart',a.assign!==b.assign);for(let i=0;i<12&&C.feuds.length;i++){C.day++;TT.feudDay()}log('feud cooled',!C.feuds.length);
+  C.feuds=[];TT.feudStart(a,b);let ok=0;for(let i=0;i<20;i++){if(!C.feuds.length)TT.feudStart(a,b);const r=TT.feudTalk(C.feuds[0]);if(r==='ok')ok++}log('feud talks ok',ok);C.feuds=[];a.st=b.st='ok';C.dec=C.dec.filter(x=>x.k!=='feud');
+}catch(e){errors.push('feud: '+e.stack.split('\n').slice(0,4).join(' | '))}
+
+// ---- airframe wear
+try{const C=TT.CAR,h=TT.HL;TT.closeAll();if(h.kind==='heli'&&h.g){const g=h.g;g.wr={eng:0,box:0,rot:0};h.alive=true;h.onGround=false;h.eng=true;h.engHP=100;h.y=TT.terrH(h.x,h.z)+80;h.vy=0;h.vx=h.vz=0;h.thrust=1;
+  for(let i=0;i<600;i++){h.onGround=false;TT.updWear(.1)}log('wear 60s',Math.round(g.wr.eng*100)/100,Math.round(g.wr.box*100)/100);
+  h.vy=-7;TT.updWear(.1);h.onGround=true;TT.updWear(.1);log('hard landing box',Math.round(g.wr.box*10)/10);
+  g.wr.box=100;h.onGround=false;let chip=0;for(let i=0;i<4000&&!chip;i++){TT.updWear(.1);if(TT.G.chip>0)chip=1}log('chip light',chip);
+  for(let i=0;i<500&&TT.G.chip>0;i++){h.onGround=false;TT.updWear(.1)}log('seized',!h.eng,h.engHP);h.eng=true;h.engHP=100;TT.G.chip=0;
+  C.store.parts=10;C.cr+=5000;const r=TT.wrFix(g,'box');log('overhaul',r,g.wr.box);g.wr={eng:0,box:0,rot:0};h.onGround=true}else log('wear skipped',h.kind);
+}catch(e){errors.push('wear: '+e.stack.split('\n').slice(0,4).join(' | '))}
+
+// ---- sling loads
+try{const C=TT.CAR,h=TT.HL;TT.closeAll();C.lift=null;let o=null;for(let i=0;i<10&&!o;i++)o=TT.liftMake();C.liftOffer=o;log('lift offer',!!o,o&&o.pay);log('lift take',TT.liftTake());
+  if(h.kind==='heli'){const L=C.lift;TT.updLift(.016);const e=TT.G.ents.find(x=>x.k==='sload');log('lift ent',!!e);
+    h.alive=true;h.onGround=false;h.x=e.x;h.z=e.z;h.y=e.y+14;h.vx=h.vz=h.vy=0;const a=TT.liftAction(h);log('lift hook',a&&a.k);a.fn();
+    let pull=0;for(let i=0;i<90;i++){h.y+=0.08;h.vy=0;TT.updLift(.016);pull+=h.vy}log('lift hanging',Math.round((h.y-e.y)*10)/10,'heli pulled',Math.round(pull*100)/100);
+    e.vy=-15;e.y=TT.groundAt(e.x,e.z)+1.2;h.x=e.x;h.z=e.z;h.y=e.y+6;TT.updLift(.05);log('lift dmg',Math.round(L.hp));
+    TT.G.sling=1;e.x=L.dx;e.z=L.dz;e.y=TT.groundAt(e.x,e.z)+.85;e.vx=e.vz=e.vy=0;h.x=e.x;h.z=e.z;h.y=e.y+10;const c0=C.cr;TT.updLift(.016);log('lift delivered',!C.lift,C.cr-c0)}
+  C.lift=null;C.liftOffer=null;TT.liftDay();
+}catch(e){errors.push('lift: '+e.stack.split('\n').slice(0,4).join(' | '))}
+
+// ---- stealing vehicles
+try{const C=TT.CAR,h=TT.HL;TT.closeAll();C.steal=null;C.dec=C.dec.filter(x=>x.k!=='steal_tip');let v=null;for(let i=0;i<5&&!v;i++)v=TT.stealTip();const d=C.dec.find(x=>x.k==='steal_tip');C.cr+=5000;TT.decide(d.id,0);const S=C.steal;log('steal tip',v,!!S);
+  TT.updSteal(.016);log('parked',TT.G.ents.some(e=>e.k==='parked'));h.alive=true;h.onGround=true;h.x=S.x+15;h.z=S.z;h.y=TT.terrH(h.x,h.z)+1;h.vx=h.vz=0;TT.updSteal(.016);log('steal guards',TT.G.ents.filter(e=>e.grp==='steal').length);
+  const m0=h.mercs;h.mercs=[];log('steal need',TT.stealAction(h).k);const m=TT.genMerc();C.crew.push(m);h.mercs=[m];const a=TT.stealAction(h);log('steal act',a.k);a.fn();
+  const n0=C.gar.length;for(let i=0;i<300&&C.steal;i++){h.onGround=true;TT.updSteal(.05)}log('stolen',C.gar.length-n0,!C.steal,m.st);
+  const dd=C.dec.find(x=>x.k==='stolen');const c0=C.cr;TT.decide(dd.id,1);log('chopped',C.gar.length-n0,C.cr-c0);h.mercs=m0;C.crew=C.crew.filter(x=>x!==m);TT.G.ents=TT.G.ents.filter(e=>e.grp!=='steal');TT.G.ents.push({k:'parked',v:'shrike',fac:'auth',x:h.x+12,z:h.z,y:TT.groundAt(h.x+12,h.z),ry:0},{k:'parked',v:'lark',fac:'corv',x:h.x-12,z:h.z,y:TT.groundAt(h.x-12,h.z),ry:1},{k:'sload',x:h.x,z:h.z+12,y:TT.groundAt(h.x,h.z+12),mesh:'truck',sc:1,tint:[1,1,1]},{k:'farp',x:h.x,z:h.z-12,y:TT.groundAt(h.x,h.z-12)});
+}catch(e){errors.push('steal: '+e.stack.split('\n').slice(0,4).join(' | '))}
+
+// ---- pilot fatigue
+try{const C=TT.CAR,h=TT.HL;TT.closeAll();C.pilot.fat=0;h.alive=true;h.onGround=false;for(let i=0;i<600;i++){h.onGround=false;TT.updFatigue(.1)}log('fat after 60s',Math.round(C.pilot.fat));
+  C.pilot.fat=97;let nod=0;for(let i=0;i<400;i++){h.onGround=false;TT.updFatigue(.1);if(TT.G.fatNod>0)nod++}log('fat nods',nod>0);
+  C.store.food=(C.store.food||0)+2;C.pilot.cof=-1;log('coffee',TT.fatCoffee(),Math.round(C.pilot.fat),TT.fatCoffee());h.onGround=true;TT.fatDay();log('fat after night',Math.round(C.pilot.fat));C.pilot.fat=0;
+}catch(e){errors.push('fatigue: '+e.stack.split('\n').slice(0,4).join(' | '))}
+
+// ---- forward points
+try{const C=TT.CAR,h=TT.HL;TT.closeAll();C.farps=[];let spot=null;for(let i=0;i<3000&&!spot;i++){const x=(Math.random()-.5)*8000,z=(Math.random()-.5)*8000;h.x=x;h.z=z;h.y=TT.terrH(x,z)+1;h.onGround=true;h.alive=true;h.vx=h.vz=0;if(TT.farpCanBuild(h))spot=[x,z]}
+  log('farp spot',!!spot);if(spot){C.store.fuel=(C.store.fuel||0)+4;C.store.parts=(C.store.parts||0)+2;const a=TT.farpAction(h);log('farp act',a&&a.k);a.fn();log('farps',C.farps.length,TT.G.ents.some(e=>e.k==='farp'));
+    h.fuel=.2;const F=C.farps[0];h.x=F.x+10;h.z=F.z;h.y=TT.terrH(h.x,h.z)+1;for(let i=0;i<300;i++){h.onGround=true;TT.updFarp(.1)}log('farp refuel',Math.round(h.fuel*100),'left',F.fuel);
+    if(!C.gar.some(g=>TT.VEH[g.v].kind==='car'))TT.addVehicle('mule',true);log('farp send',TT.farpSend(F));const f0=F.fuel;TT.farpDay();log('farp truck',F.fuel-f0);C.farps=[];TT.farpDay()}
+}catch(e){errors.push('farp: '+e.stack.split('\n').slice(0,4).join(' | '))}
+
+// ---- prospecting
+try{const C=TT.CAR,h=TT.HL;TT.closeAll();C.pros=null;const P=TT.prosOf();log('deposits',P.dep.length);C.cr+=5000;log('gear',TT.prosGear());const d=P.dep[0];
+  h.alive=true;h.onGround=false;h.vx=h.vz=0;h.x=d.x+200;h.z=d.z;h.y=TT.terrH(h.x,h.z)+30;TT.G.prosT=0;TT.updPros(.1);log('signal',TT.G.prompt&&TT.G.prompt.k);
+  h.x=d.x+40;h.y=TT.terrH(h.x,h.z)+30;TT.updPros(.1);log('found',d.found);
+  h.onGround=true;h.y=TT.terrH(h.x,h.z)+1;C.store.parts=(C.store.parts||0)+3;C.cr+=3000;const a=TT.prosAction(h);log('claim',a&&a.k);a.fn();log('mine',d.mine,TT.G.ents.some(e=>e.k==='mine'));
+  const r=C.dec.find(x=>x.k==='royalty');if(r)TT.decide(r.id,0);const o0=(C.store.ore||0);TT.mineDay();log('ore dug',(C.store.ore||0)-o0);
+}catch(e){errors.push('pros: '+e.stack.split('\n').slice(0,4).join(' | '))}
+
+// ---- flight school
+try{const C=TT.CAR,h=TT.HL;TT.closeAll();C.school=null;C.dec=[];TT.schoolOffer();const d=C.dec.find(x=>x.k==='student');log('student offer',!!d);TT.decide(d.id,0);log('school',!!C.school);
+  const b=TT.SITE.base;const go=()=>{h.alive=true;h.onGround=true;h.vx=h.vz=h.vy=0;h.x=b.x+20;h.z=b.z;h.y=TT.terrH(h.x,h.z)+1};
+  for(let n=0;n<3;n++){go();log('lesson start',TT.lessonStart());const L=TT.G.lesson;h.onGround=false;h.y=TT.terrH(h.x,h.z)+12;for(let i=0;i<140;i++)TT.updSchool(.1);log('hover stage',L.st);
+    h.x=L.cx;h.z=L.cz;h.y=TT.terrH(h.x,h.z)+60;TT.updSchool(.1);h.x=b.x;h.z=b.z;TT.updSchool(.1);log('circuit stage',L.st);
+    h.x=L.sx+3;h.z=L.sz;h.y=TT.terrH(h.x,h.z)+1;h.onGround=true;h.landT=1;TT.updSchool(.1);log('lesson after',!!TT.G.lesson,C.school&&C.school.les)}
+  log('grads',C.grads,'school left',!!C.school);
+  TT.schoolOffer();const d2=C.dec.find(x=>x.k==='student');if(d2){TT.decide(d2.id,0);go();TT.lessonStart();const L=TT.G.lesson;L.st=2;h.x=L.sx+60;h.z=L.sz;h.onGround=true;h.landT=1;TT.updSchool(.1);log('missed spot',!TT.G.lesson,C.school.les);C.school.due=C.day-1;TT.schoolDay();log('quit',!C.school)}
+  TT.openHub('pilot');TT.closeAll();
+}catch(e){errors.push('school: '+e.stack.split('\n').slice(0,4).join(' | '))}
+
+// ---- mustering
+try{const C=TT.CAR,h=TT.HL;TT.closeAll();C.must=null;let o=null;for(let i=0;i<10&&!o;i++)o=TT.mstMake();log('muster offer',!!o,o&&o.n);C.mustOffer=o;log('muster take',TT.mstTake());const M=C.must;
+  TT.updMuster(.1);log('cows',TT.G.ents.filter(e=>e.k==='cow').length,TT.G.ents.some(e=>e.k==='mpen'));
+  h.alive=true;h.onGround=false;let px0=0;{const cs=TT.G.ents.filter(e=>e.k==='cow');px0=Math.hypot(cs[0].x-M.px,cs[0].z-M.pz)}
+  for(let i=0;i<5000&&C.must;i++){const cs=TT.G.ents.filter(e=>e.k==='cow'&&!e.pen);if(!cs.length){TT.updMuster(.1);continue}let x=0,z=0;for(const c of cs){x+=c.x;z+=c.z}x/=cs.length;z/=cs.length;const dx=x-M.px,dz=z-M.pz,d=Math.hypot(dx,dz)||1;
+    h.x=x+dx/d*40;h.z=z+dz/d*40;h.y=TT.terrH(h.x,h.z)+15;TT.updMuster(.1)}
+  log('muster done',!C.must,'dead',M.dead,'penned',M.cows.filter(c=>c.pen).length,'of',M.n);
+  C.mustOffer=TT.mstMake();if(C.mustOffer){TT.mstTake();}if(C.must&&C.must.cows&&C.must.cows[0]){h.x=C.must.cows[0].x+2;h.z=C.must.cows[0].z;h.y=TT.terrH(h.x,h.z)+3;TT.updMuster(.1);log('rotor kill',C.must&&C.must.dead);if(C.must)C.must.due=C.day-1;TT.mstDay();log('late',!C.must,TT.G.ents.some(e=>e.k==='cow'))}
+  TT.openHub('jobs');TT.closeAll();
+}catch(e){errors.push('muster: '+e.stack.split('\n').slice(0,4).join(' | '))}
+
+// ---- town works
+try{const C=TT.CAR,h=TT.HL;TT.closeAll();const s=TT.SITES.find(x=>x.type==='town');C.works={};const w=TT.worksOf(s.id);w.k='well';const f0=TT.midPrice(s,'food');log('works kind',w.k);
+  const H=TT.holdOf();H.timber=5;H.parts=1;log('give timber',TT.worksGive(s.id,'timber'),'left',H.timber);log('give parts',TT.worksGive(s.id,'parts'));H.parts=3;TT.worksGive(s.id,'parts');C.cr+=5000;log('pay',TT.worksPay(s.id));
+  log('well built',w.done.includes('well'),'next',w.k);log('food price',Math.round(f0),Math.round(TT.midPrice(s,'food')));
+  w.done.push('hall','school');const c0=C.cr;TT.worksDay();log('hall dues',C.cr-c0);
+  w.done.push('tower');h.alive=true;h.x=s.x+300;h.z=s.z;const e=TT.infantry(s.x+100,s.z,'e',null);e.fac=TT.FACS[0];e.hunt=1;TT.G.ents.push(e);TT.G.twT=0;TT.updWorks(.1);log('tower mark',TT.G.marks.some(m=>m.tw));
+  TT.G.market={site:s.id};TT.openHub('market');TT.closeAll();TT.G.market=null;
+}catch(e){errors.push('works: '+e.stack.split('\n').slice(0,4).join(' | '))}
+
+// ---- stores
+try{const C=TT.CAR;TT.closeAll();C.store=C.store||{};C.store.food=100;C.store.meds=50;C.rats=0;C.pet=null;C.bld.larder=0;C.dec=[];TT.storeDay();log('spoil',100-C.store.food,50-C.store.meds,'rats',C.rats);
+  C.bld.larder=3;C.store.food=100;C.rats=0;TT.storeDay();log('larder spoil',100-C.store.food);
+  C.bld.larder=0;C.rats=90;C.store.food=100;TT.storeDay();log('rat eat',100-C.store.food,'dec',C.dec.some(d=>d.k==='rats'));const rd=C.dec.find(d=>d.k==='rats');if(rd)TT.decide(rd.id,0);log('rats burned',C.rats);
+  C.store.parts=(C.store.parts||0)+1;C.rats=50;log('trap',TT.ratTrap(),C.rats);C.pet={k:'cat',nm:'x',day:1};C.rats=50;TT.storeDay();log('cat rats',C.rats);C.pet=null;
+  const m=TT.genMerc();m.trait='greedy';m.mood=10;C.crew.push(m);C.cr+=20000;C.skim=null;for(let i=0;i<40&&!(C.skim&&C.skim.n>=2);i++)TT.thiefDay();log('skims',C.skim&&C.skim.n);
+  const L=C.dec.find(d=>d.k==='ledger');log('ledger',!!L);let caught=false;for(let i=0;i<10&&!caught;i++){C.skim={n:2,cr:900,who:{[m.id]:900}};C.dec=C.dec.filter(d=>d.k!=='ledger'&&d.k!=='thief');TT.addDecision('ledger',{cr:'900'},{n:2,i},['search','ignore']);const l=C.dec.find(d=>d.k==='ledger');TT.decide(l.id,0);const tf=C.dec.find(d=>d.k==='thief');if(tf){caught=true;const c0=C.cr;TT.decide(tf.id,1);log('thief fired',!C.crew.includes(m),C.cr-c0)}}
+  log('caught',caught);TT.openHub('base');TT.closeAll();
+}catch(e){errors.push('stores: '+e.stack.split('\n').slice(0,4).join(' | '))}
+
+// ---- air ambulance
+try{const C=TT.CAR,h=TT.HL;TT.closeAll();C.med=null;C.bld.med=1;let o=null;for(let i=0;i<10&&!o;i++)o=TT.medMake();C.medOff=o;log('med offer',!!o,o&&o.k);log('med take',TT.medTake());const M=C.med;log('hosp',TT.medHosp().length);
+  h.alive=true;h.onGround=true;h.landT=1;h.vx=h.vz=h.vy=0;h.x=M.x+5;h.z=M.z;h.y=TT.terrH(h.x,h.z)+1;h.mercs=[];const a=TT.medAction(h);log('med act',a&&a.k);a.fn();log('aboard',M.aboard);
+  h.onGround=false;const c0=M.cond;for(let i=0;i<100;i++)TT.updMed(.1);const smooth=c0-M.cond;const c1=M.cond;for(let i=0;i<100;i++){h.vx=(i%2?1:-1);TT.updMed(.1)}log('decay smooth',Math.round(smooth*10)/10,'rough',Math.round((c1-M.cond)*10)/10);h.vx=0;
+  const b=TT.SITE.base;h.x=b.x+20;h.z=b.z;h.y=TT.terrH(h.x,h.z)+1;h.onGround=true;h.landT=1;const d=TT.medAction(h);log('drop act',d&&d.k);const cr0=C.cr;d&&d.fn();log('saved',!C.med,C.cr-cr0);
+  C.medOff=TT.medMake();if(C.medOff){TT.medTake();C.med.cond=10;TT.medDay();log('died waiting',!C.med)}
+  TT.openHub('jobs');TT.closeAll();
+}catch(e){errors.push('med: '+e.stack.split('\n').slice(0,4).join(' | '))}
+
+// ---- customs
+try{const C=TT.CAR,h=TT.HL;TT.closeAll();const s=TT.SITES.find(x=>x.type==='town'&&x.own==='auth')||TT.SITES.find(x=>x.type==='town'&&TT.FAC[x.own]);log('cust site',s.own,Math.round(TT.custChance(s)*100));
+  C.hold={arms:3,food:2};h.alive=true;h.onGround=true;h.x=s.x;h.z=s.z;C.dec=[];let n=0;for(let i=0;i<40&&!n;i++){TT.G.custOK=null;TT.closeAll();TT.openTrader(s);n=C.dec.filter(d=>d.k==='customs').length}log('inspected',n);
+  if(n){const d=C.dec.find(x=>x.k==='customs');TT.decide(d.id,1);log('declared',!C.hold.arms,C.hold.food,'heat',C.heat[s.own]);TT.updCustoms(.1);log('market after',!!TT.G.market);TT.closeAll();
+    C.hold.arms=2;C.dec=[];n=0;for(let i=0;i<60&&!n;i++){TT.G.custOK=null;TT.closeAll();TT.openTrader(s);n=C.dec.filter(d=>d.k==='customs').length}if(n){const e0=TT.G.ents.length;TT.decide(C.dec.find(x=>x.k==='customs').id,2);log('ran guards',TT.G.ents.length-e0)}}
+  const g=TT.activeVeh();g.hide=1;log('hidden chance',Math.round(TT.custChance(s)*100));g.hide=0;TT.custDay();TT.closeAll();TT.G.market=null;C.hold={};
+  TT.openHub('garage');TT.closeAll();
+}catch(e){errors.push('customs: '+e.stack.split('\n').slice(0,4).join(' | '))}
+
+// ---- sightseeing
+try{const C=TT.CAR,h=TT.HL;TT.closeAll();C.tour=null;C.tourOff=TT.tourMake();log('tour offer',!!C.tourOff,C.tourOff&&C.tourOff.n);log('tour take',TT.tourTake());const T=C.tour;log('sights',T.sights.map(x=>x.k).join('/'));
+  const s=TT.SITE[T.site];h.alive=true;h.onGround=true;h.landT=1;h.vx=h.vz=h.vy=0;h.x=s.x+10;h.z=s.z;h.y=TT.terrH(h.x,h.z)+1;h.mercs=[];h.troops=0;h.surv=0;h.crates=0;const a=TT.tourAction(h);log('tour act',a&&a.k);a.fn();log('tour aboard',T.aboard);
+  h.onGround=false;for(const x of T.sights){h.x=x.x+20;h.z=x.z;h.y=Math.max(TT.terrH(h.x,h.z),0)+60;TT.updTour(.1)}log('seen',T.sights.filter(x=>x.seen).length,'sat',Math.round(T.sat));
+  h.x=s.x+10;h.z=s.z;h.y=TT.terrH(h.x,h.z)+1;h.onGround=true;const e=TT.tourAction(h);log('tour end act',e&&e.k);const c0=C.cr;e&&e.fn();log('tour paid',C.cr-c0,'stars',C.tourRep);
+  TT.openHub('jobs');TT.closeAll();
+}catch(e){errors.push('tour: '+e.stack.split('\n').slice(0,4).join(' | '))}
+
+// ---- crew dreams
+try{const C=TT.CAR,h=TT.HL;TT.closeAll();const mk=k=>{const m=TT.genMerc();m.drm=null;const d=TT.dreamOf(m);d.k=k;d.p=0;d.done=0;d.need=k==='farm'?6000:k==='sea'?10:k==='fly'?600:k==='watch'?1500:1;C.crew.push(m);return m};
+  const a=mk('sea'),b=mk('fly'),c=mk('watch'),f=mk('farm');h.alive=true;h.onGround=false;h.mercs=[a,b];let sea=null;for(let i=0;i<2000&&!sea;i++){const x=(Math.random()-.5)*9000,z=(Math.random()-.5)*9000;if(TT.terrH(x,z)<-3)sea=[x,z]}
+  if(sea){h.x=sea[0];h.z=sea[1]}for(let i=0;i<120;i++)TT.updDream(.1);log('sea dream',a.drm.done,'fly prog',Math.round(b.drm.p));b.drm.p=599;TT.updDream(1);log('copilot',b.copilot);C.pilot.fat=50;TT.updDream(12);log('fat relief',Math.round((50-C.pilot.fat)*10)/10);
+  C.cr+=3000;log('watch',TT.dreamGift(c),c.drm.done);f.drm.p=5990;C.dec=[];TT.dreamDay();log('farm',f.drm.done,C.dec.some(d=>d.k==='dream_farm'));const fd=C.dec.find(d=>d.k==='dream_farm');if(fd){TT.decide(fd.id,0);log('farm left',!C.crew.includes(f))}
+  C.crew=C.crew.filter(m=>m!==a&&m!==b&&m!==c);h.mercs=[];TT.openHub('crew');TT.closeAll();
+}catch(e){errors.push('dream: '+e.stack.split('\n').slice(0,4).join(' | '))}
+
+// ---- charting
+try{const C=TT.CAR,h=TT.HL;TT.closeAll();C.chart=null;C.chartSold={};TT.chartOf();const n0=(C.chart.match(/1/g)||[]).length;log('chart start',n0,'of',C.chart.length);
+  h.alive=true;h.onGround=false;h.kind='heli';for(let i=0;i<40;i++){h.x=-3000+i*150;h.z=2500;h.y=TT.terrH(h.x,h.z)+300;TT.updChart(.6)}const n1=(C.chart.match(/1/g)||[]).length;log('chart after',n1-n0);
+  const f=TT.FACS[0];const v=TT.chartSellVal(f);const c0=C.cr;log('chart sell',TT.chartSell(f),C.cr-c0,v.cells);log('resell',TT.chartSellVal(f).cells);
+  TT.openHub('map');TT.closeAll();
+}catch(e){errors.push('chart: '+e.stack.split('\n').slice(0,4).join(' | '))}
+
+// ---- sky hazards
+try{const C=TT.CAR,h=TT.HL,G=TT.G;TT.closeAll();h.alive=true;h.kind='heli';h.onGround=false;const W0=C.wev;C.wev=[{k:'storm',id:'tst',days:2,day:C.day}];
+  const hull0=h.hull;const s0=(C.st.struck||0);for(let i=0;i<400&&(C.st.struck||0)===s0;i++){h.x=0;h.z=0;h.y=TT.terrH(0,0)+500;h.vy=0;G.skyT=0;TT.updSky(.5)}
+  log('sky struck',(C.st.struck||0)-s0,'hull lost',Math.round(hull0-h.hull));
+  G.ice=0;for(let i=0;i<60;i++){h.y=TT.terrH(0,0)+600;if(h.y<470)h.y=480;h.vy=0;G.skyT=99;TT.updSky(.5)}log('ice built',G.ice.toFixed(2),'cond',TT.iceCond(h));
+  h.vy=0;G.skyT=99;TT.updSky(.5);log('ice sink',h.vy.toFixed(2));
+  C.wev=[];for(let i=0;i<60;i++){h.y=TT.terrH(0,0)+20;G.skyT=99;TT.updSky(.5)}log('ice melt',G.ice.toFixed(2));
+  const g=TT.activeVeh();if(g){g.bond=0;C.cr+=5000;TT.openHub('garage');TT.closeAll()}C.wev=W0||[];G.ice=0;h.hull=hull0;
+}catch(e){errors.push('sky: '+e.stack.split('\n').slice(0,4).join(' | '))}
+
+// ---- mail contract
+try{const C=TT.CAR,h=TT.HL;TT.closeAll();C.mail=null;C.mailOff=TT.mailMake();log('mail offer',!!C.mailOff,C.mailOff&&C.mailOff.route.length);TT.openHub('jobs');TT.closeAll();
+  log('mail take',TT.mailTake());C.day++;TT.mailDay();const M=C.mail;log('mail run',!!M.run);TT.openHub('jobs');TT.closeAll();const c0=C.cr;
+  for(const id of M.route.slice()){const s=TT.SITE[id];h.alive=true;h.x=s.x;h.z=s.z;h.y=TT.terrH(s.x,s.z)+1;h.onGround=true;h.vx=h.vy=h.vz=0;const a=TT.mailAction(h);if(!a){log('mail no action at',id);break}a.fn()}
+  log('mail round',M.runs,'paid',C.cr-c0);C.day+=M.every;TT.mailDay();C.day+=2;TT.mailDay();log('mail strike',C.mail?C.mail.strikes:'gone');
+  for(let i=0;i<4&&C.mail;i++){C.day=C.mail.next;TT.mailDay();C.day++;TT.mailDay()}log('mail after misses',C.mail?'kept':'fired');
+}catch(e){errors.push('mail: '+e.stack.split('\n').slice(0,4).join(' | '))}
+
+// ---- avalanche rescue
+try{const C=TT.CAR,h=TT.HL,G=TT.G;TT.closeAll();C.aval=null;const A=TT.avStart();log('av start',!!A,A&&A.vics.length);
+  if(A){const v=A.vics[0];h.alive=true;h.onGround=false;h.x=v.x+100;h.z=v.z;h.y=TT.terrH(h.x,h.z)+30;G.avT=0;G.prompt=null;TT.updAval(.1);log('av sig',G.prompt&&G.prompt.k,G.prompt&&G.prompt.v&&G.prompt.v.n);
+    h.x=v.x+20;G.avT=0;TT.updAval(.1);log('av sig near',G.prompt&&G.prompt.v&&G.prompt.v.n);
+    for(const w of A.vics){h.x=w.x+3;h.z=w.z;h.y=TT.terrH(h.x,h.z)+1;h.onGround=true;h.vx=h.vy=h.vz=0;const a=TT.avAction(h);if(a&&a.k==='act.av_dig')a.fn();else log('av no dig',a&&a.k)}
+    log('av dug',A.vics.filter(x=>x.dug).length,'alive',A.aboard);const s=TT.SITES.find(x=>x.type==='base');h.x=s.x;h.z=s.z;h.y=TT.terrH(s.x,s.z)+1;const c0=C.cr;const a2=TT.avAction(h);log('av hand action',a2&&a2.k);if(a2)a2.fn();log('av paid',C.cr-c0,'over',!C.aval);TT.openHub('jobs');TT.closeAll()}
+  C.aval=null;TT.avStart();C.aval&&(C.aval.t=2000);C.day+=2;TT.avDay();log('av expire',!C.aval);
+}catch(e){errors.push('av: '+e.stack.split('\n').slice(0,4).join(' | '))}
+
+// ---- wildlife
+try{const C=TT.CAR,h=TT.HL,G=TT.G;TT.closeAll();h.alive=true;h.onGround=false;G.ents=G.ents.filter(e=>e.k!=='wild');let tries=0;
+  while(!G.ents.some(e=>e.k==='wild')&&tries++<20){h.x=TT.rnd?0:0;h.x=(Math.random()*2-1)*3000;h.z=(Math.random()*2-1)*3000;h.y=TT.terrH(h.x,h.z)+100;TT.wildSpawn(h)}
+  const W=G.ents.filter(e=>e.k==='wild');log('wild herd',W.length,W[0]&&W[0].sp);
+  if(W.length){const e=W[0];const p0=TT.wildPop()[e.zi];h.x=e.x+60;h.z=e.z;h.y=e.y+20;const x0=e.x;for(let i=0;i<20;i++)TT.updWild(.1);log('wild flee',Math.round(Math.abs(e.x-x0)));
+    G.shots.push({k:'g',x:e.x+5,y:e.y+1,z:e.z,vx:-400,vy:0,vz:0,life:1,dmg:5});for(let i=0;i<6&&!e.dead;i++){G.shots.push({k:'g',x:e.x+5,y:e.y+.9*1,z:e.z,vx:-400,vy:0,vz:0,life:1,dmg:5});TT.updShots(.03)}
+    log('wild dead',!!e.dead,'pop',p0,'->',TT.wildPop()[e.zi]);h.x=e.x+4;h.z=e.z;h.y=TT.terrH(h.x,h.z)+1;h.onGround=true;h.vx=h.vy=h.vz=0;const H=TT.holdOf();const f0=H.food||0;const a=TT.wildAction(h);log('wild action',a&&a.k);if(a)a.fn();log('wild meat',(H.food||0)-f0);
+    TT.wildDay();log('wild regrow',TT.wildPop()[e.zi]);TT.openHub('pilot');TT.closeAll()}
+  {const D=G.ents.filter(e=>e.k==='wild'&&!e.dead);if(D[0]){D[0].x=h.x+30;D[0].z=h.z+30;}}
+}catch(e){errors.push('wild: '+e.stack.split('\n').slice(0,4).join(' | '))}
+
+// ---- day and night
+try{const C=TT.CAR,G=TT.G;TT.closeAll();const d0=C.dayT;const els=[];for(let i=0;i<8;i++){C.dayT=i/8*480;TT.updDayNight(2);els.push(TT.SUND[1].toFixed(2))}log('dn sun',els.join(' '));
+  C.dayT=480*.68;TT.updDayNight(2);log('dn night k',TT.nightK().toFixed(2),'tod',TT.todOf().toFixed(2));
+  TT.openScreen('settings');TT.renderUI();log('dn setting row',ui.innerHTML.includes('Day and night')||ui.innerHTML.includes('dn+'));TT.closeAll();
+  C.dayT=d0;TT.updDayNight(2);
+}catch(e){errors.push('dn: '+e.stack.split('\n').slice(0,4).join(' | '))}
+
+// ---- night runs
+try{const C=TT.CAR,h=TT.HL,G=TT.G;TT.closeAll();C.dark=null;C.darkOff=null;for(let i=0;i<10&&!C.darkOff;i++)C.darkOff=TT.darkMake();log('dark offer',!!C.darkOff);TT.openHub('jobs');TT.closeAll();
+  if(C.darkOff){log('dark take',TT.darkTake());const D=C.dark;const s=TT.SITE[D.src];h.alive=true;h.x=s.x;h.z=s.z;h.y=TT.terrH(s.x,s.z)+1;h.onGround=true;h.vx=h.vy=h.vz=0;const a=TT.darkAction(h);log('dark load',a&&a.k);if(a)a.fn();
+    const d0=C.dayT;C.dayT=480*.3;TT.updDayNight(2);h.x=D.x;h.z=D.z;h.y=TT.terrH(D.x,D.z)+1;D.patrol=true;TT.updDark(.1);log('dark patrol',G.ents.filter(e=>e.grp==='dark').length);
+    const b=TT.darkAction(h);log('dark day',b&&b.k);C.dayT=480*.68;TT.updDayNight(2);const c=TT.darkAction(h);const c0=C.cr;if(c)c.fn();log('dark night',c&&c.k,'paid',C.cr-c0,'over',!C.dark);
+    const auth=TT.SITES.find(x=>x.type==='town')||s;log('cust night chance',TT.custChance(auth).toFixed(2));C.dayT=d0;TT.updDayNight(2);log('cust day chance',TT.custChance(auth).toFixed(2));
+    C.darkOff=TT.darkMake();if(C.darkOff){TT.darkTake();const D2=C.dark;const H=TT.holdOf();H[D2.g]=(H[D2.g]||0)+0;D2.loaded=true;C.day=D2.due+1;TT.darkDay();log('dark stole',!C.dark)}}
+}catch(e){errors.push('dark: '+e.stack.split('\n').slice(0,4).join(' | '))}
+
+// ---- night lights
+try{const C=TT.CAR,h=TT.HL,G=TT.G;const d0=C.dayT;C.dayT=480*.68;TT.updDayNight(2);const st=TT.state;G.liteT=0;const s=TT.SITES.find(x=>x.type==='town');log('lights site',TT.siteLites(s).length);
+  h.alive=true;h.kind='heli';h.onGround=false;h.x=s.x;h.z=s.z;h.y=TT.terrH(s.x,s.z)+50;TT.updLights(.3);log('lights ok',true);C.dayT=d0;TT.updDayNight(2);
+}catch(e){errors.push('lights: '+e.stack.split('\n').slice(0,4).join(' | '))}
+
+// ---- wind
+try{const C=TT.CAR,h=TT.HL,G=TT.G;C.wnd=null;TT.windDay(true);log('wind',JSON.stringify(TT.windOf()));C.wnd={a:0,s:12};h.alive=true;h.kind='heli';h.onGround=false;
+  let best=null,bu=-1;for(let i=0;i<300;i++){const x=(Math.random()*2-1)*4000,z=(Math.random()*2-1)*4000,g=(TT.terrH(x+6,z,true)-TT.terrH(x-6,z,true))/12;if(g>bu){bu=g;best=[x,z]}}
+  h.x=best[0];h.z=best[1];h.y=TT.terrH(h.x,h.z)+20;h.vx=h.vy=h.vz=0;TT.updWind(.5);log('wind up',G.wUp.toFixed(2),'vy',h.vy.toFixed(2));C.wnd={a:Math.PI,s:12};h.vx=h.vy=h.vz=0;TT.updWind(.5);log('wind sink',G.wUp.toFixed(2));
+  C.wnd={a:0,s:12};h.vx=h.vy=h.vz=0;TT.openHub('pilot');TT.closeAll();
+}catch(e){errors.push('wind: '+e.stack.split('\n').slice(0,4).join(' | '))}
+
+// ---- heat
+try{const C=TT.CAR,h=TT.HL,G=TT.G;C.tmp=null;TT.heatDay(true);log('heat',JSON.stringify(TT.tmpOf()));h.alive=true;h.kind='heli';h.onGround=false;h.eng=true;
+  C.tmp={d:0,w:0};const t0=TT.tempAt(50);C.tmp={d:20,w:1};const t1=TT.tempAt(50);const f1=TT.seasonFireK();C.tmp={d:-15,w:-1};const t2=TT.tempAt(50);log('heat temps',t0.toFixed(1),t1.toFixed(1),t2.toFixed(1),'lift',TT.liftK(t1).toFixed(3),TT.liftK(t2).toFixed(3));
+  h.y=TT.terrH(h.x,h.z)+60;h.thrust=1.3;C.tmp={d:40,w:1};h.vy=0;const w0=h.g&&h.g.wr?h.g.wr.eng:0;for(let i=0;i<20;i++)TT.updHeat(.5);log('heat hot vy',h.vy.toFixed(2),'eng wear',(h.g&&h.g.wr?h.g.wr.eng-w0:0).toFixed(2),'hot',G.engHot.toFixed(1));
+  C.tmp={d:-15,w:-1};h.vy=0;TT.updHeat(.5);log('heat cold vy',h.vy.toFixed(2),'fireK',f1.toFixed(2));h.vy=0;h.thrust=1;
+  TT.openHub('pilot');runRaf(2);const ph=/°/.test(ui.innerHTML);TT.openHub('garage');runRaf(2);log('heat cards',ph,TT.heatGarHTML().includes('heatc'),TT.heatHTML().length>0);TT.closeAll();C.tmp={d:0,w:0};
+}catch(e){errors.push('heat: '+e.stack.split('\n').slice(0,4).join(' | '))}
+
+// ---- radio station
+try{const C=TT.CAR,h=TT.HL,G=TT.G;const R=TT.rdOf();R.kit=1;const b=TT.SITE.base;h.alive=true;h.kind='heli';h.x=b.x;h.z=b.z;h.y=TT.terrH(b.x,b.z)+1;h.onGround=true;h.landT=1;h.vx=h.vy=h.vz=0;
+  let a=TT.rdAction(h);log('rd load',a&&a.k);if(a)a.fn();
+  let best=null;let fb=null;for(let i=0;i<3000&&!best;i++){const x=(Math.random()*2-1)*4500,z=(Math.random()*2-1)*4500;h.x=x;h.z=z;if(TT.rdSiteOK(h)==='ok'){fb=fb||[x,z];if(TT.SITES.some(s=>s.type==='town'&&Math.hypot(s.x-x,s.z-z)<1700))best=[x,z]}}best=best||fb;
+  if(best){h.x=best[0];h.z=best[1];h.y=TT.terrH(h.x,h.z)+1;a=TT.rdAction(h);log('rd build',a&&a.k);if(a)a.fn();const M=R.mast;log('rd mast',!!M,M&&M.y,'towns',TT.rdTowns().length);
+    R.prog='ads';const c0=C.cr;TT.rdDay();log('rd ads',C.cr-c0,'bat',M.bat);R.prog='news';R.f=TT.FACS[0];for(let i=0;i<4;i++)TT.rdDay();
+    M.raid={f:TT.FACS[1]||R.f,spawned:false};h.onGround=false;h.y+=40;TT.updRadio(.1);const n=G.ents.filter(e=>e.grp==='rd').length;log('rd raiders',n);
+    for(const e of G.ents)if(e.grp==='rd'){e.hp=0;e.dead=1}TT.updRadio(.1);log('rd raid over',!M.raid,'raids',R.raids);
+    h.onGround=true;h.y=TT.terrH(h.x,h.z)+1;M.bat=1;M.hp=60;C.cr+=1000;a=TT.rdAction(h);log('rd service',a&&a.k);if(a)a.fn();log('rd after',M.bat,M.hp);
+    M.raid={f:R.f,spawned:false};M.hp=30;TT.rdDay();log('rd lost',!R.mast,R.lost);}
+  else log('rd no site');
+  log('rd card',TT.rdHTML().length>0);TT.openHub('base');runRaf(2);TT.closeAll();h.onGround=false;
+}catch(e){errors.push('radio: '+e.stack.split('\n').slice(0,4).join(' | '))}
+
+// ---- night noise
+try{const C=TT.CAR,h=TT.HL,G=TT.G;const tn=TT.SITES.find(s=>s.type==='town'&&s.own!=='you');C.dayT=480*.68;TT.updDayNight(2);h.alive=true;h.kind='heli';h.onGround=false;h.x=tn.x;h.z=tn.z;h.y=TT.terrH(h.x,h.z)+30;h.thrust=1;
+  const sv=[C.fire,C.med,C.aval];C.fire=C.med=C.aval=null;const r0=TT.rep&&TT.rep(tn.own);C.noise=null;for(let i=0;i<40;i++)TT.updNoise(.5);log('noise',C.noise&&C.noise.n,'nightK',TT.nightK().toFixed(2),'rep',r0,TT.rep&&TT.rep(tn.own));
+  log('noise cards',TT.noiseHTML().length>0,TT.noiseGarHTML().includes('quiet'));C.dayT=0;TT.updDayNight(2);[C.fire,C.med,C.aval]=sv;
+}catch(e){errors.push('noise: '+e.stack.split('\n').slice(0,4).join(' | '))}
+
+// ---- company charter
+try{const C=TT.CAR,h=TT.HL;const Ch=TT.chrOf();h.alive=false;log('chr add',TT.chrToggle('honest'),TT.chrToggle('clean'),TT.chrToggle('never'),TT.chrToggle('spare'),'rules',Ch.rules.join(','));
+  const s=TT.SITES.find(x=>x.type==='town'&&TT.FACS.includes(x.own));if(s){const c0=TT.custChance(s);log('chr customs',c0.toFixed(3))}
+  const H=TT.holdOf();H.arms=2;TT.chrDay();log('chr clean broke',Ch.br.clean||0);delete H.arms;
+  const o=TT.G.offers&&TT.G.offers[0];if(o){const m=Object.assign({},o,{stage:'go',client:Ch.f});h.alive=true;const md=C.crew.map(x=>x.mood);TT.complete(m);log('chr never broke',Ch.br.never||0);
+    const m2=Object.assign({},o,{stage:'go'});TT.fail(m2,'ui.job_failed');log('chr honest broke',Ch.br.honest||0)}
+  Ch.since=C.day-8;const k0=Ch.kept;TT.chrDay();log('chr week',Ch.kept-k0);TT.chrBreak('clean');TT.chrBreak('clean');log('chr dropped',!Ch.rules.includes('clean'));
+  log('chr card',TT.chrHTML().length>0);TT.openHub('base');runRaf(2);TT.closeAll();Ch.rules=[];
+}catch(e){errors.push('charter: '+e.stack.split('\n').slice(0,4).join(' | '))}
+
+// ---- festivals
+try{const C=TT.CAR,h=TT.HL;C.fest=null;let i=0;while(!C.fest&&i++<200)TT.festDay();const F=C.fest;log('fest made',!!F,F&&F.k);
+  if(F){const s=TT.SITE[F.site];const p0=TT.midPrice(s,'spirits');C.day=F.day;const p1=TT.midPrice(s,'spirits');log('fest price',(p1/p0).toFixed(2));
+    h.alive=true;h.kind='heli';h.onGround=false;h.x=s.x;h.z=s.z;h.y=TT.terrH(h.x,h.z)+30;h.vx=40;h.vz=0;const c0=C.cr;TT.updFest(.1);log('fest pass',F.pass,C.cr-c0);h.vx=0;
+    h.onGround=true;h.landT=1;h.y=TT.terrH(h.x,h.z)+1;C.cr+=1000;const a=TT.festAction(h);log('fest party',a&&a.k);if(a)a.fn();log('fest partied',F.party,TT.festHTML().length>0);
+    C.day=F.day+1;TT.festDay();log('fest over',C.fest===null||C.fest!==F);C.day=F.day;}
+  h.onGround=false;
+}catch(e){errors.push('fest: '+e.stack.split('\n').slice(0,4).join(' | '))}
+
+runRaf(3000,33);log('wind hud',TT.G.wHud,TT.G.wHudErr||'');log('temp hud',TT.G.tHud,TT.G.tHudErr||'');
+log('radio/toast sample:',(els.radio.children.map(c=>c.innerHTML).join(' ')||'').replace(/<[^>]*>/g,' ').replace(/\s+/g,' ').slice(0,300));leak('radio',els.radio.children.map(c=>c.innerHTML).join(' '));leak('toasts',els.toasts.children.map(c=>c.innerHTML+c.textContent).join(' '));leak('prompt',els.prompt.innerHTML);
+const miss=win.__vlMissing?[...win.__vlMissing]:[];
+log('MISSING IDS',miss.length,miss.slice(0,40).join(' '));
+log('ERRORS',errors.length);for(const e of [...new Set(errors)].slice(0,40))log(' -',e.slice(0,400));
+log('GL calls',Object.keys(glCalls).length,'drawElements',glCalls.drawElements||0,'drawArrays',glCalls.drawArrays||0,'drawElementsInstanced',glCalls.drawElementsInstanced||0);

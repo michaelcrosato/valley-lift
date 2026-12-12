@@ -1,0 +1,11 @@
+import {chromium} from '/opt/node-tools/node_modules/playwright/index.mjs';
+const url='file:///home/user/heli/build/valley-lift.html';
+const b=await chromium.launch({args:['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist']});
+const ctx=await b.newContext({viewport:{width:1600,height:900}});
+const pg=await ctx.newPage();const errs=[];
+pg.on('console',m=>{if(m.type()==='error'||m.type()==='warning')errs.push(m.type()+': '+m.text())});pg.on('pageerror',e=>errs.push('PAGEERR '+e.message+'\n'+(e.stack||'').slice(0,600)));
+await pg.goto(url+(process.argv[2]||''));await pg.waitForTimeout(2500);
+await pg.screenshot({path:'/home/user/heli/test/a_title.png'});
+const btns=await pg.$$eval('#ui .fo',e=>e.map(x=>x.textContent.trim()));console.log('title buttons',btns);
+console.log('errs',errs);
+await b.close();
