@@ -13,4 +13,4 @@ cd "$R"
 git add -A
 if git diff --cached --quiet; then echo "nothing to commit"; exit 0; fi
 git commit -q -m "$MSG" -m "Co-Authored-By: Claude <noreply@anthropic.com>"
-git -c push.negotiate=true push -u origin rounds 2>&1 | tail -3
+git -c push.negotiate=true push -u origin main 2>&1 | tail -3
