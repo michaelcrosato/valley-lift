@@ -30,7 +30,8 @@ function wevDay(){if(!CAR)return;CAR.wev=CAR.wev||[];for(const e of CAR.wev.slic
     if(e.k==='sick')for(const m of CAR.crew)if(m.assign==='base'&&m.st==='ok'&&Math.random()<Math.max(.03,.18-bldLv('med')*.05)){m.fat=Math.min(100,(m.fat||0)+40);m.mood=clamp(m.mood-8,0,100);m.hist.push({d:CAR.day,k:'hist.sick'});logE('log.crew_sick',{name:mercName(m)})}
     if(e.days<=0){CAR.wev=CAR.wev.filter(x=>x!==e);wevEnd(e)}}
   refugeesDay();
-  if(Math.random()<.42){const k=pick(['storm','storm','flood','sick','payroll','payroll']);startWev(k)}}
+  {const k=wevRoll();if(k)startWev(k)}}
+function wevRoll(){return Math.random()<.42?pick(['storm','storm','flood','sick','payroll','payroll']):null}
 // refugees who settle at your base: mouths to feed, hands to work, and now and then a recruit
 function refugeesDay(){const n=CAR.refs||0;if(!n)return;const eat=Math.ceil(n/4),food=(CAR.store&&CAR.store.food)||0;
   if(food>=eat){storeTake('food',eat);CAR.refMood=clamp((CAR.refMood||60)+3,0,100)}else{if(food)storeTake('food',food);CAR.refMood=clamp((CAR.refMood||60)-12,0,100)}
