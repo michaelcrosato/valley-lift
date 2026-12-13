@@ -2020,5 +2020,22 @@ export const L={
 "pilot.sk_lost":"We lost someone up there. {cr} paid, but that town won't forget it.",
 "pilot.sk_none":"The ski run fell through. No pay.",
 "log.sk_done":P("Flew a heli-ski run from {place}. 1 guest home, {cr} paid.","Flew a heli-ski run from {place}. {count} guests home, {cr} paid."),
-"log.sk_lost":P("A skier was lost in a slide.","{count} skiers were lost in a slide.")
+"log.sk_lost":P("A skier was lost in a slide.","{count} skiers were lost in a slide."),
+"sf.title":"Falling star",
+"sf.n":P("1 fragment recovered","{count} fragments recovered"),
+"sf.site":P("1 fragment still lies at the crater. The {fac} saw it fall too.","{count} fragments still lie at the crater. The {fac} saw it fall too."),
+"sf.hold":P("You carry 1 star fragment.","You carry {count} star fragments."),
+"sf.museum":"Give to the town museum ({cr})",
+"sf.collector":"Sell to a collector ({cr})",
+"sf.land":"Land in a town to sell the fragments.",
+"mark.sf_site":"Crater",
+"act.sf_pick":"Pick up the fragments",
+"pilot.sf_seen":"Look up! Something just lit up the whole sky.",
+"ops.sf_down":"It came down in the valley. The crater is on your map. Others will have seen it.",
+"pilot.sf_got":P("Got some. Still warm. 1 more out there.","Got some. Still warm. {count} more out there."),
+"pilot.sf_all":"That's every piece we could find.",
+"pilot.sf_rivals":"Trucks on the ridge. The {fac} want the crater too.",
+"ops.sf_taken":P("The {fac} cleared the crater. They took 1 fragment.","The {fac} cleared the crater. They took {count} fragments."),
+"log.sf_gone":P("1 star fragment was taken before you got there.","{count} star fragments were taken before you got there."),
+"log.sf_sold":P("Sold 1 star fragment in {place} for {cr}.","Sold {count} star fragments in {place} for {cr}.")
 };
