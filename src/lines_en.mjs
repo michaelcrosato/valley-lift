@@ -2245,5 +2245,22 @@ export const L={
 "pilot.hgt_seal":"Barograph sealed. Climbing for {n} metres.",
 "pilot.hgt_o2":"Barograph sealed, mask on. Climbing for {n} metres.",
 "pilot.hgt_faint":"Blacked out for a moment there. The trace will show it.",
-"log.hgt_rec":"Set a new valley altitude record of {n} metres. {cr} from the paper."
+"log.hgt_rec":"Set a new valley altitude record of {n} metres. {cr} from the paper.",
+"lk.title":"Fire lookouts",
+"lk.paid":"{cr} earned",
+"lk.offer":"The valley council will pay {cr} a day for each fire lookout tower you keep staffed.",
+"lk.sign":"Take on the lookouts",
+"lk.kept":"Towers kept: {n} of {of}. Keepers aboard: {kit}.",
+"lk.how":"Load a keeper and supplies at the base, then land beside a tower. Each load keeps a tower for 5 days. A kept tower spots wildfires early, so they start small.",
+"mark.lk_kept":"Lookout (kept)",
+"mark.lk_empty":"Lookout (empty)",
+"act.lk_load":"Load a keeper and supplies",
+"act.lk_drop":"Drop the keeper at the tower",
+"act.lk_supply":"Hand over the supplies",
+"ops.lk_on":P("The council has 1 lookout tower for us to keep.","The council has {count} lookout towers for us to keep."),
+"ops.lk_left":"A lookout keeper ran out of supplies and walked down. That tower is empty now.",
+"ops.lk_smoke":"The lookout spotted smoke near {place} early. The fire is still small.",
+"pilot.lk_load":P("Keeper and supplies aboard. 1 load ready.","Keepers and supplies aboard. {count} loads ready."),
+"pilot.lk_drop":P("Keeper's in the tower with 1 day of supplies.","Keeper's in the tower with {count} days of supplies."),
+"pilot.lk_supply":P("Supplies handed over. The keeper is set for 1 day.","Supplies handed over. The keeper is set for {count} days.")
 };
