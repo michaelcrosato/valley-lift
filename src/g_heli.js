@@ -63,9 +63,9 @@ function heliStep(h,dt,inp){
 function contacts(h,dt){
   const t0=terrH(h.x,h.z),g=groundAt(h.x,h.z),roof=g>Math.max(t0,WATER)+.3;
   const bottom=h.y-SKID*h.sc*h.ay[1];h.agl=bottom-g;
-  if(t0<WATER&&!roof&&bottom<WATER+.15)return crash(h,'why.water');
+  const flt=t0<WATER&&!roof&&typeof floatOK==='function'&&floatOK(h);if(t0<WATER&&!roof&&!flt&&bottom<WATER+.15)return crash(h,'why.water');
   if(h.agl<=0){
-    let n=[0,1,0];if(!roof){const e=2.5,a=terrH(h.x+e,h.z)-terrH(h.x-e,h.z),b=terrH(h.x,h.z+e)-terrH(h.x,h.z-e);n=nrm([-a/(2*e),1,-b/(2*e)])}
+    let n=[0,1,0];if(!roof&&!flt){const e=2.5,a=terrH(h.x+e,h.z)-terrH(h.x-e,h.z),b=terrH(h.x,h.z+e)-terrH(h.x,h.z-e);n=nrm([-a/(2*e),1,-b/(2*e)])}
     const impact=-h.vy,hs=Math.hypot(h.vx,h.vz),tilt=Math.acos(clamp(dot(h.ay,n),-1,1)),slope=Math.acos(clamp(n[1],-1,1));
     if(!h.onGround){
       if(impact>9.5)return crash(h,'why.hard');
