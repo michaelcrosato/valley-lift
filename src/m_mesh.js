@@ -88,6 +88,7 @@ function buildMeshes(){let g;MESH.heli=heliGeo(false);MESH.heliArmed=heliGeo(tru
   g=new Geo();gTube(g,0,0,-.7,.7,.05,.05,6,MAT(.4,.4,.38,.5,.5),DARK);gSpike(g,[0,0,-1],.95,.05,MAT(.4,.4,.38,.5,.5),.7);MESH.rocket=g.build(30);
   // boulder and conifers
   g=new Geo();gIco(g,2,1,v=>.75+.4*fb3(v[0]*2+3,v[1]*2,v[2]*2,3),()=>MAT(.3,.29,.27,0,.88,0,2),0,0,0,1,.55,1);MESH.boulder=g.build(70);
+  g=new Geo();gIco(g,2,1,null,()=>MAT(1,1,1,0,.7,0,1),0,0,0,1,1.15,1);MESH.ball=g.build(80);
   g=new Geo();const BARK=MAT(.2,.14,.09,0,.92),NEE=MAT(.05,.085,.035,0,.85,0,4);
   gCyl(g,.22,-.5,3,6,BARK,null,.14);
   [[1.4,2.6,1.6],[3.2,4.6,1.35],[5.0,6.5,1.05],[6.8,8.3,.75],[8.4,10.4,.42]].forEach(([y0,y1,r],ti)=>{const n=7;
