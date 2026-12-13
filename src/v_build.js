@@ -1,2 +1,2 @@
 // ---------------------------------------------------------------- build label: which round of the game this file is, shown on the title and pause screens
-const VL_BUILD={round:111,date:'2026-12-13'};
+const VL_BUILD={round:112,date:'2026-12-13'};
