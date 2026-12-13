@@ -38,7 +38,7 @@ function flmDay(){const F=flmOf();if(F){if(CAR.day>F.due)flmEnd(F.res.length?'do
 {const um=updFilm;updFilm=function(dt){um(dt);if(!G)return;const F=flmOf();if(!F||!F.aboard||F.cur>=F.shots.length){if(G.ents.some(e=>e.k==='flmgate'))G.ents=G.ents.filter(e=>e.k!=='flmgate');return}const g=F.shots[F.cur];if(!G.ents.some(e=>e.k==='flmgate'))G.ents.push({k:'flmgate'});const e=G.ents.find(e=>e.k==='flmgate');e.x=g.x;e.z=g.z;e.g=g}}
 // the shot frame: two posts and two beams across the line the director wants, with an orange marker on the far side
 {const d2=drawEnt2;drawEnt2=function(e,s){if(e.k!=='flmgate')return d2(e,s);const F=flmOf();if(!F||!F.aboard||F.cur>=F.shots.length||!e.g)return;const g=e.g,S=FLM_SHOTS[g.t],gy=terrH(g.x,g.z),lo=gy+S.lo,hi=gy+S.hi,mid=(lo+hi)/2,hh=(hi-lo)/2,w=24,c=Math.cos(g.ry),sn=Math.sin(g.ry),col=flmGold()?[1,.75,.3]:[.95,.95,.4];
-  for(const sx of[-1,1])drawMesh(MESH.pole,model(g.x+c*w*sx,mid,g.z-sn*w*sx,g.ry,0,0,.6,hh,.6),col);for(const yy of[lo,hi])drawMesh(MESH.pole,model(g.x,yy,g.z,g.ry,0,Math.PI/2,.5,w,.5),col);
+  for(const sx of[-1,1])drawMesh(MESH.crate,model(g.x+c*w*sx,lo,g.z-sn*w*sx,g.ry,0,0,1,(hi-lo)/1.1,1),col);for(const yy of[lo,hi])drawMesh(MESH.crate,model(g.x,yy-.33,g.z,g.ry,0,0,2*w/1.2,.6,1),col);
   drawMesh(MESH.crate,model(g.x+Math.sin(g.ry)*8,mid,g.z+Math.cos(g.ry)*8,g.ry,0,0,1,1,5),[.95,.4,.2])}}
 function flmHTML(){const F=flmOf(),o=CAR.flmOff;if(!F&&!o)return'';let s=`<div class="item"><b>${th('flm.title')}</b>`+(CAR.flmN?` ${chip(th('flm.shot_n',{count:CAR.flmN}),'#ffd9a8')}`:'');
   if(F){const done=F.cur>=F.shots.length;s+=`<p>${th(!F.aboard?'flm.on':done?'flm.wrap':'flm.flying',{place:siteName(F.site),count:F.shots.length,n:F.cur+1,cr:nf(F.per)})}</p><p class="small">${th('flm.how')}</p>`}
