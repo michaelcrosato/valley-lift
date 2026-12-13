@@ -158,8 +158,8 @@ TAB.garage=()=>{const atBase=!HL||!HL.alive||where()==='base';let h=`<h3>${th('m
     h+=`<div class="item${act?' cur':''}"><div class="tags"><b class="big">${esc(vehLabel(g))}</b>${chip(th('kind.'+VEH[g.v].kind))}${paintChip(g)}${act?chip(th('m.active'),'#ffd35a'):''}${wreck?chip(th('m.wrecked'),'#ff6a5a'):''}</div>
     <p class="small">${th('vehd.'+g.v)}</p><div class="stat"><span>${th('m.hull')}</span>${barH(g.hull/S.hull,wreck?'#ff6a5a':'#9effb0')}</div>
     <div class="tags">${chip(th('m.seats',{n:S.seats}))}${S.crates?chip(th('m.crates',{n:S.crates})):''}${S.gun?chip(esc(t('ib.'+S.gun.b))):''}${S.pod?chip(esc(t('ib.'+S.pod.b))):''}</div>
-    <div class="row">${act&&!wreck?'':B(th('m.fly_this'),()=>{if(wreck){toast(t('m.fix_first'),'bad');return}CAR.act=g.u;saveCareer();closeAll();switchVehicle()},{cls:'primary',off:!atBase||wreck,k:'fly'+g.u})}
-    ${g.hull<S.hull?B(th('m.repair_for',{cr:nf(rc)}),()=>{money(-rc);g.hull=S.hull;if(HL&&HL.g===g)HL.hull=S.hull;saveCareer();renderUI()},{off:!atBase||!canPay(rc),k:'rep'+g.u}):''}${paintBtns(g,atBase)}</div></div>`}
+    <div class="row">${act&&!wreck?'':B(th('m.fly_this'),()=>{if(wreck){toast(t('m.fix_first'),'bad');return}CAR.act=g.u;saveCareer();closeAll();switchVehicle()},{cls:'primary',off:!atBase||wreck||!!g.lease||!!g.held,k:'fly'+g.u})}
+    ${g.hull<S.hull?B(th('m.repair_for',{cr:nf(rc)}),()=>{money(-rc);g.hull=S.hull;if(HL&&HL.g===g)HL.hull=S.hull;saveCareer();renderUI()},{off:!atBase||!canPay(rc)||!!g.lease||!!g.held,k:'rep'+g.u}):''}${paintBtns(g,atBase)}</div></div>`}
   h+=`</div><h3>${th('m.dealer')}</h3><p class="small dim">${th('m.dealer_note')}</p><div class="grid2">`;
   for(const v of VEH_ORDER){const d=VEH[v];if(!d.price)continue;const req=d.req,ok=!req||bldLv(req[0])>=req[1];
     h+=`<div class="item"><div class="tags"><b class="big">${esc(vehName(v))}</b>${chip(th('kind.'+d.kind))}</div><p class="small">${th('vehd.'+v)}</p>
