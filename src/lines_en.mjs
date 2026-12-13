@@ -2448,5 +2448,15 @@ export const L={
 "ops.rb_clear":"The road between {a} and {b} is open again. The guild paid {cr} cr.",
 "ops.rb_moved":"The roadblock packed up and moved on before anyone cleared it.",
 "ops.rb_retainer":"The traders' guild paid your weekly {cr} cr for keeping the roads clear.",
-"log.rb_clear":"Cleared a roadblock between {a} and {b}: {cr} cr."
+"log.rb_clear":"Cleared a roadblock between {a} and {b}: {cr} cr.",
+"rs.title":"Rustlers",
+"rs.n":P("1 rustler gang beaten","{count} rustler gangs beaten"),
+"rs.on":P("A gang ran off 1 head of cattle from {place} and is driving it into the hills. The rancher pays {cr} cr to stop them.","A gang ran off {count} head of cattle from {place} and is driving them into the hills. The rancher pays {cr} cr to stop them."),
+"rs.how":"Find the gang at the mark and take them out. Then push the cattle back to the pen near the ranch.",
+"mark.rs_gang":"Rustlers",
+"ops.rs_up":P("Rustlers took 1 head of cattle from {place}. The rancher offers {cr} cr to stop them.","Rustlers took {count} head of cattle from {place}. The rancher offers {cr} cr to stop them."),
+"ops.rs_beat_herd":P("The gang is done. The rancher paid {cr} cr. Now push the 1 cow home to {place}.","The gang is done. The rancher paid {cr} cr. Now push the {count} cattle home to {place}."),
+"ops.rs_beat":"The gang is done. The rancher paid {cr} cr and will round up the cattle themselves.",
+"ops.rs_gone":"The rustlers got clean away from {place}.",
+"log.rs_beat":"Stopped rustlers who hit {place}: {cr} cr."
 };
