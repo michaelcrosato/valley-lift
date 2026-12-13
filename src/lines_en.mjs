@@ -2208,5 +2208,20 @@ export const L={
 "pilot.shw_start":"Smoke on. Here we go.",
 "pilot.shw_fig":"{fig} done. The judges gave it {n}.",
 "pilot.shw_miss":"Ran out of time on the {fig}. That one scores nothing.",
-"log.shw_done":"Flew the air show display at {place}: {n} of 400, {cr} in prize money."
+"log.shw_done":"Flew the air show display at {place}: {n} of 400, {cr} in prize money.",
+"lcs.title":"Locust swarm",
+"lcs.n":P("1 swarm broken up","{count} swarms broken up"),
+"lcs.on":"A swarm is drifting toward {place}, {n} km out. Swarm strength: {pct}%.",
+"lcs.how":"Fly through it under 40 metres with the spray rig on and keep moving. At night it settles on the ground and the spray works twice as well. Flying through it wears the airframe.",
+"lcs.short":"Locusts stripped the fields around {place}. Food costs more there for a few days.",
+"mark.lcs":"Locust swarm",
+"ui.lcs_nogear":"You're in the swarm with no spray rig. Fit one in the garage.",
+"ui.lcs_spray":"Spraying the swarm. Strength left: {n}%",
+"ui.lcs_low":"Get under 40 metres and keep moving to spray the swarm.",
+"ops.lcs_go":"A locust swarm has risen in the far fields and is heading for {place}.",
+"ops.lcs_kill":"The swarm is broken. {place} sent {cr} with their thanks.",
+"ops.lcs_hit":"The swarm reached {place} and stripped the fields.",
+"ops.lcs_gone":"The locust swarm has thinned out and scattered on its own.",
+"log.lcs_kill":"Broke up a locust swarm before it reached {place}. {cr} from the town.",
+"log.lcs_hit":"A locust swarm stripped the fields around {place}."
 };
