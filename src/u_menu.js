@@ -52,7 +52,7 @@ SCR.title=()=>{const has=!!localStorage.getItem(SAVEKEY);return `<div class="tit
   <div class="kick">${th('game.kicker')}</div><h1>${th('game.name')}</h1><p class="lede">${th('game.lede')}</p>
   <div class="col">${has?B(th('m.continue'),()=>{if(loadCareer()){if(CAR.retired)openScreen('epilogue');else beginCareer(false)}},{cls:'primary',k:'cont'}):''}${B(th('m.new_career'),()=>{if(has)openScreen('confirm',{q:t('m.overwrite'),yes:()=>{closeScreen();openScreen('create')}});else openScreen('create')},{cls:has?'':'primary',k:'new'})}
   ${B(th('m.settings'),()=>openScreen('settings'),{k:'set'})}</div>
-  <p class="small dim">${th('m.title_hint')}</p></div></div>`};
+  <p class="small dim">${th('m.title_hint')}</p><p class="small dim" id="vl-ver">${th('m.version',{n:VL_BUILD.round,d:VL_BUILD.date})}</p></div></div>`};
 const CR={att:'steady',name:0,pron:'they'};
 SCR.create=()=>{const atts=['bitter','steady','sunny'];const nm=PILOT_NAMES[CR.name%PILOT_NAMES.length];
   return `<div class="sheet" data-swipe="y"><div class="bar-top"><h2>${th('m.create_title')}</h2>${LASTDEV==='touch'?B('✕',back,{cls:'x',k:'x'}):''}</div><div class="scroll">
@@ -66,7 +66,7 @@ SCR.confirm=s=>`<div class="card-c" data-swipe="x" data-drag="1"><p class="q">${
 SCR.pause=()=>`<div class="card-c" data-swipe="x" data-drag="1"><h2>${th('m.paused')}</h2><div class="col">${B(th('m.resume'),back,{cls:'primary',k:'res'})}
   ${B(th('m.hub'),()=>{UI.stack=[];openHub()},{k:'hub'})}${B(th('m.settings'),()=>openScreen('settings'),{k:'set'})}
   ${HL&&HL.alive&&!HL.onGround?'':B(th('m.recover'),()=>{closeAll();respawn(recoverCost())},{k:'rec'})}
-  ${B(th('m.quit'),()=>{saveCareer();closeAll();toTitle()},{k:'quit'})}</div><p class="small dim">${th('m.saved_note')}</p>${footer()}</div>`;
+  ${B(th('m.quit'),()=>{saveCareer();closeAll();toTitle()},{k:'quit'})}</div><p class="small dim">${th('m.saved_note')}</p><p class="small dim">${th('m.version',{n:VL_BUILD.round,d:VL_BUILD.date})}</p>${footer()}</div>`;
 SCR.crash=()=>{const g=activeVeh(),c=recoverCost();return `<div class="card-c low"><h2>${th('m.crash_title',{veh:vehName(HL.v)})}</h2><p>${esc(t(HL.why||'why.damage'))}</p>
   <p class="small">${th('m.crash_cost',{cr:nf(c)})}</p><div class="row c">${B(th('m.fly_again'),()=>{closeAll();respawn(c)},{cls:'primary',k:'again'})}${B(th('m.hub'),()=>{closeAll();respawn(c);openHub('garage')},{k:'hub'})}</div>${footer()}</div>`};
 // ---------------------------------------------------------------- settings: big rows, each value changes with a press, or with left and right
