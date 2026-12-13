@@ -28,7 +28,7 @@ function updMuster(dt){const M=mstOf();if(!G)return;if(!M){if(G.ents.some(e=>e.k
     const c=M.cows[e.i];c.x=e.x;c.z=e.z}
   G.ents=G.ents.filter(e=>!(e.k==='cow'&&e.dead));
   const live=M.n-M.dead,pen=M.cows.filter(c=>c.pen&&!c.dead).length;
-  if(h&&dist2(h,{x:M.px,z:M.pz})<1600*1600){G.mstP=(G.mstP||0)-dt;if(G.mstP<=0){G.mstP=4;G.prompt={k:'ui.mst_count',v:{n:pen,of:live},age:0}}}
+  if(h&&dist2(h,{x:M.px,z:M.pz})<1600){G.mstP=(G.mstP||0)-dt;if(G.mstP<=0){G.mstP=4;G.prompt={k:'ui.mst_count',v:{n:pen,of:live},age:0}}}
   if(live<=0)return mstEnd(false);if(pen>=live)mstEnd(true)}
 function mstEnd(all){const M=mstOf();if(!M)return;CAR.must=null;const pen=M.cows.filter(c=>c.pen&&!c.dead).length;let pay=pen*M.per;if(all&&!M.dead)pay=Math.round(pay*1.2);
   if(pay>0)money(pay);if(M.f)addRep(M.f,all?(M.dead?1:3):-2,true);addXP(all?60:20);logE(all?'log.mst_done':'log.mst_part',{n:pen,cr:nf(pay)});radio('pilot',all?'pilot.mst_done':'pilot.mst_part',{n:pen,cr:nf(pay)});mstSync();saveCareer()}

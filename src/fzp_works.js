@@ -18,8 +18,8 @@ function worksDay(){if(!CAR.works)return;let dues=0;for(const id in CAR.works){c
   if(dues){money(dues);logE('log.works_dues',{cr:nf(dues)})}}
 EVR.school_recruit=(o,d)=>{if(o!=='yes'||!d.m)return;if(CAR.crew.length>=crewCap()){toast(t('works.full'));return}const m=d.m;m.hist=m.hist||[];m.hist.push({d:CAR.day,k:'hist.hired'});CAR.crew.push(m);logE('log.works_recruit',{name:mercName(m)})};
 function updTower(dt){if(!G||!CAR||!CAR.works)return;G.twT=(G.twT||0)-dt;if(G.twT>0)return;G.twT=3;G.marks=(G.marks||[]).filter(k=>!k.tw);const h=HL;if(!h||!h.alive)return;
-  for(const id in CAR.works){if(!CAR.works[id].done.includes('tower'))continue;const s=SITE[id];if(!s||dist2(s,h)>2200*2200)continue;let x=0,z=0,n=0;
-    for(const e of G.ents){if(!(e.hp>0)||!e.fac||!entHostile(e)||dist2(e,s)>700*700)continue;x+=e.x;z+=e.z;n++}
+  for(const id in CAR.works){if(!CAR.works[id].done.includes('tower'))continue;const s=SITE[id];if(!s||dist2(s,h)>2200)continue;let x=0,z=0,n=0;
+    for(const e of G.ents){if(!(e.hp>0)||!e.fac||!entHostile(e)||dist2(e,s)>700)continue;x+=e.x;z+=e.z;n++}
     if(n){G.marks.push({x:x/n,z:z/n,k:'mark.works_threat',tw:1});G.twSaid=G.twSaid||{};if(!G.twSaid[id]||G.twSaid[id]<G.t-90){G.twSaid[id]=G.t||0;radio('pilot','pilot.works_tower',{place:siteName(id),count:n})}}}}
 function updWorks(dt){updTower(dt);const p=G&&G.party;if(!p)return;p.t-=dt;if(p.t<=0){G.party=null;return}if(Math.random()<dt*2.5){const a=rnd(0,TAU),r=rnd(10,60);emit(p.x+Math.cos(a)*r,terrH(p.x,p.z)+rnd(25,45),p.z+Math.sin(a)*r,rnd(-6,6),rnd(-2,4),rnd(-6,6),1.4,1.5,4,...pick([[1,.85,.3],[.4,.9,1],[1,.4,.5],[.6,1,.5]]),.9,1,.4)}}
 function worksHTML(s){if(!s||s.type!=='town')return'';const w=worksOf(s.id);let h=`<div class="item"><b>${th('works.title',{place:siteName(s.id)})}</b>`;

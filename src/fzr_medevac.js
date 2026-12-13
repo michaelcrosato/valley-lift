@@ -13,7 +13,7 @@ function medEnd(why){const M=medOf();if(!M)return;CAR.med=null;if(G)G.ents=G.ent
   if(why==='died'){if(M.f)addRep(M.f,-3,true);moodAll(-2);logE('log.med_died',{place:siteName(M.site)});radio('pilot','pilot.med_died')}
   else if(why==='saved'){const pay=Math.round(M.pay*(.5+M.cond/200)/10)*10;money(pay);if(M.f)addRep(M.f,M.hot?6:4,true);deed('mercy',1);addXP(50);CAR.medSaved=(CAR.medSaved||0)+1;logE('log.med_saved',{cr:nf(pay)});radio('pilot','pilot.med_saved',{cr:nf(pay)})}
   medMarks();saveCareer()}
-function medHospHere(h){if(!landedOK(h))return null;for(const s of medHosp()){if(s.type==='base'?where()==='base':dist2(s,h)<320*320)return s}return null}
+function medHospHere(h){if(!landedOK(h))return null;for(const s of medHosp()){if(s.type==='base'?where()==='base':dist2(s,h)<320)return s}return null}
 function medAction(h){const M=medOf();if(!M||!G)return null;if(!M.aboard){if(!landedOK(h)||Math.hypot(M.x-h.x,M.z-h.z)>45)return null;return{k:'act.med_board',fn:()=>{if(medBoard(h)==='seats')G.prompt={k:'ui.med_seats',age:0}}}}
   if(!medHospHere(h))return null;return{k:'act.med_drop',fn:()=>medEnd('saved')}}
 function updMed(dt){const M=medOf();if(!M||!G)return;if(!G.marks||!G.marks.some(k=>k.med))medMarks();const h=HL;if(!M.aboard||!h||!h.alive)return;

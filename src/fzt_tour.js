@@ -10,7 +10,7 @@ function tourMake(){const s=pick(SITES.filter(x=>x.type==='town'&&!(FAC[x.own]&&
 function tourTake(){const o=CAR.tourOff;if(!o||tourOf())return'no';CAR.tour=Object.assign(o,{aboard:false,sights:tourSights(SITE[o.site]),sat:75,t:0});CAR.tourOff=null;tourMarks();radio('ops','ops.tour_go',{place:siteName(o.site),count:o.n});saveCareer();return'ok'}
 function tourMarks(){if(!G)return;G.marks=(G.marks||[]).filter(k=>!k.tour);const T=tourOf();if(!T)return;const s=SITE[T.site];
   if(!T.aboard){G.marks.push({x:s.x,z:s.z,k:'mark.tour_pick',tour:1});return}const left=T.sights.filter(x=>!x.seen);for(const x of left)G.marks.push({x:x.x,z:x.z,k:'mark.tour_'+x.k,tour:1});if(!left.length)G.marks.push({x:s.x,z:s.z,k:'mark.tour_home',tour:1})}
-const atTown=(h,id)=>landedOK(h)&&dist2(SITE[id],h)<320*320;
+const atTown=(h,id)=>landedOK(h)&&dist2(SITE[id],h)<320;
 function tourAction(h){const T=tourOf();if(!T||!G)return null;if(!T.aboard){if(!atTown(h,T.site))return null;return{k:'act.tour_board',v:{count:T.n},fn:()=>{if(freeSeats(h)<T.n){G.prompt={k:'ui.tour_seats',v:{count:T.n},age:0};return}T.aboard=true;G.tourV=null;radio('pilot','pilot.tour_aboard');tourMarks()}}}
   if(T.sights.some(x=>!x.seen)||!atTown(h,T.site))return null;return{k:'act.tour_end',fn:()=>tourEnd(false)}}
 function tourEnd(dead){const T=tourOf();if(!T)return;CAR.tour=null;CAR.tourRep=CAR.tourRep||[];const s=SITE[T.site];

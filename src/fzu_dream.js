@@ -14,7 +14,7 @@ function updDream(dt){const h=HL;if(!h||!h.alive||!CAR||!h.mercs||!h.mercs.lengt
   for(const m of h.mercs){const d=dreamOf(m);if(d.done){if(m.copilot&&fly&&CAR.pilot&&CAR.pilot.fat>0)CAR.pilot.fat=Math.max(0,CAR.pilot.fat-dt/24);continue}
     if(d.k==='sea'&&fly&&over){d.p+=dt;if(d.p>=d.need)dreamDone(m)}
     else if(d.k==='fly'&&fly){d.p+=dt;if(d.p>=d.need)dreamDone(m)}
-    else if(d.k==='home'&&d.site&&landedOK(h)&&dist2(SITE[d.site],h)<320*320){d.p=1;dreamDone(m)}}}
+    else if(d.k==='home'&&d.site&&landedOK(h)&&dist2(SITE[d.site],h)<320){d.p=1;dreamDone(m)}}}
 {const he=hitEnt;hitEnt=function(e,n,me){const was=e.hp>0;he(e,n,me);if(me&&was&&e.hp<=0&&e.fac&&HL&&HL.mercs)for(const m of HL.mercs){const d=dreamOf(m);if(!d.done&&d.k==='revenge'&&d.f===e.fac){d.p++;if(d.p>=d.need)dreamDone(m)}}}}
 function dreamHTML(){if(!CAR.crew.length)return'';let h=`<div class="item"><b>${th('dream.title')}</b>`;CAR.crew.forEach((m,i)=>{const d=dreamOf(m),v=dreamV(m);
   h+=`<p class="small">${d.done?chip(th('dream.done'),'#9effb0')+' ':''}${th('dream.d.'+d.k,v)}</p>`;if(!d.done&&d.k!=='home'&&d.k!=='watch')h+=barH(Math.min(1,d.p/d.need),'#ffd27a');
