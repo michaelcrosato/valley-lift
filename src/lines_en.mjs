@@ -2437,5 +2437,16 @@ export const L={
 "ops.eq_over":P("The rescue at {place} is over. 1 person came out alive with your help.","The rescue at {place} is over. {count} people came out alive with your help."),
 "pilot.eq_up":P("Got them. 1 aboard.","Got them. {count} aboard."),
 "log.eq_hit":"An earthquake brought down {place}.",
-"log.eq_over":P("Pulled 1 person from the rubble at {place}.","Pulled {count} people from the rubble at {place}.")
+"log.eq_over":P("Pulled 1 person from the rubble at {place}.","Pulled {count} people from the rubble at {place}."),
+"rb.title":"Roadblocks",
+"rb.n":P("1 roadblock cleared","{count} roadblocks cleared"),
+"rb.on":"Gunmen from {fac} are holding the road between {a} and {b} and taxing every cart. Prices are up in both towns. The traders' guild pays {cr} cr to clear them.",
+"rb.how":"Fly to the mark and take them out. If you leave them, they move on in about a week.",
+"rb.ret":"The traders' guild pays you {cr} cr each week to keep the roads clear.",
+"mark.rb_block":"Roadblock",
+"ops.rb_up":"A roadblock is up between {a} and {b}, manned by {fac}. The traders' guild offers {cr} cr to clear it.",
+"ops.rb_clear":"The road between {a} and {b} is open again. The guild paid {cr} cr.",
+"ops.rb_moved":"The roadblock packed up and moved on before anyone cleared it.",
+"ops.rb_retainer":"The traders' guild paid your weekly {cr} cr for keeping the roads clear.",
+"log.rb_clear":"Cleared a roadblock between {a} and {b}: {cr} cr."
 };
