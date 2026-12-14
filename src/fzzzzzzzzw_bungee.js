@@ -11,7 +11,7 @@ function nwTake(){const J=nwOf();if(!J||J.st!=='offer')return'no';J.st='on';J.t=
 function nwMarks(){if(!G)return;G.marks=(G.marks||[]).filter(k=>!k.nw2);const J=nwOf();if(!J)return;G.marks.push({x:J.x,z:J.z,k:J.st==='offer'?'mark.nw_offer':'mark.nw_lake',nw2:1})}
 function nwEnts(){if(!G)return;G.ents=G.ents.filter(e=>e.k!=='nwraft');const J=nwOf();if(!J||J.st!=='on')return;G.ents.push({k:'nwraft',x:J.x,y:WATER,z:J.z})}
 function nwJump(J){J.n++;J.hold=0;J.gap=NW_GAP;const h=HL,rec=h&&h.y-WATER>=NW_REC;addXP(3);
-  if(rec){J.rec++;deed('dare',1);if(Math.random()<.5){J.dunk++;emit(J.x,WATER+.5,J.z,0,4,0,1.2,1,3,.85,.9,1,.9,'mist',-9);radio('pilot','pilot.nw_dunk',{n:J.n});return}radio('pilot','pilot.nw_rec',{n:J.n});return}
+  if(rec){J.rec++;deed('dare',1);if(Math.random()<.5){J.dunk++;emit(J.x,WATER+.5,J.z,0,4,0,1.2,1,3,.85,.9,1,.9,2,-9);radio('pilot','pilot.nw_dunk',{n:J.n});return}radio('pilot','pilot.nw_rec',{n:J.n});return}
   radio('pilot','pilot.nw_jump',{n:J.n,left:NW_N-J.n})}
 function nwFinish(how){const J=nwOf();if(!J)return;let cr=0;
   if(how==='done'){cr=J.per*4+J.rec*J.per;if(!J.rec&&J.t<NW_QUICK)cr+=J.per;if(J.rec){if(J.dunk&&J.own)addRep(J.own,-2,true)}else{deed('honor',1);if(J.own)addRep(J.own,1,true)}addXP(10)}
