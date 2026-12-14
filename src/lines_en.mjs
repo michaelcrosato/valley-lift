@@ -4097,5 +4097,10 @@ export const L={
 "mq.offer":"Lay smoke over a ford near {town} while a column wades across. Pays {cr} cr.",
 "mq.take":"Fit the smoke pots",
 "mq.on":"The crossing starts in {s} s. Smoke over the ford: {n}/{m}.",
-"mq.sell":"Sell the hour to the authority ({cr} cr)"
+"mq.sell":"Sell the hour to the authority ({cr} cr)",
+"ops.zr_mile":"Word gets around: {n} jobs flown, across {k} kinds of work. People across the valley know your outfit now.",
+"log.zr_mile":"{n} jobs flown across {k} kinds of work.",
+"zr.title":"Service record",
+"zr.sum":"{n} jobs, {k} kinds",
+"zr.more":"And {k} more kinds of work."
 };
