@@ -1,7 +1,7 @@
 // ---------------------------------------------------------------- the river pilot: a steamer is coming up the river toward the shoals, and its pilot fell ill. Pick up a new pilot in town and lower them onto the moving deck before the steamer reaches the shoals. A rival line will pay you to be late, so the steamer runs aground
 const qpOf=()=>CAR&&CAR.qp||null;
 const QP_V=5,QP_RUN=1800,QP_NEAR=6,QP_LO=4,QP_HI=14,QP_REL=2.5,QP_HOLD=4,QP_DECK=3,QP_LIMIT=1200;
-function qpMake(){for(let k=0;k<30;k++){const z0=rnd(-MAPR*.2,MAPR*.6),zs=z0-QP_RUN;if(Math.abs(zs)>MAPR*.85)continue;const x0=riverX(z0),xs=riverX(zs);if(terrH(x0,z0)>WATER||terrH(xs,zs)>WATER)continue;
+function qpMake(){for(let k=0;k<80;k++){const z0=rnd(-MAPR*.2,MAPR*.6),zs=z0-QP_RUN;if(Math.abs(zs)>MAPR*.85)continue;const x0=riverX(z0),xs=riverX(zs);if(terrH(x0,z0)>WATER||terrH(xs,zs)>WATER)continue;
     let T=null,bd=1e9;for(const t of towns()){const d=Math.hypot(t.x-x0,t.z-z0);if(d<bd){bd=d;T=t}}if(!T)continue;
     return{town:T.id,z:z0,zs,st:'offer',t:0,aboard:0,hold:0,deal:false,ok:false,per:Math.round((60+CAR.pilot.lvl*5)/10)*10}}return null}
 const qpBoat=J=>({x:riverX(J.z),z:J.z,y:WATER+QP_DECK});

@@ -1,8 +1,8 @@
 // ---------------------------------------------------------------- the dry tank: a light plane has come down in a field with empty tanks. Fly out, land beside it and pump a quarter of your own fuel across, then get yourself home on what is left. You can charge a fair price, or three times that, since nobody else is coming
 const xdOf=()=>CAR&&CAR.xd||null;
 const XD_NEED=.25,XD_NEAR=40,XD_QUICK=360,XD_GO=25,XD_LIMIT=1500;
-function xdMake(){const tw=towns();for(let k=0;k<30;k++){const T=pick(tw);if(!T)continue;const a=rnd(0,TAU),r=rnd(2500,5000),x=T.x+Math.cos(a)*r,z=T.z+Math.sin(a)*r;if(Math.abs(x)>MAPR*.85||Math.abs(z)>MAPR*.85)continue;
-    const g=terrH(x,z);if(g<=WATER+2)continue;if(Math.abs(terrH(x+12,z)-g)>2.5||Math.abs(terrH(x,z+12)-g)>2.5)continue;const own=SITE[T.id]&&SITE[T.id].own;
+function xdMake(){const tw=towns();for(let k=0;k<90;k++){const T=pick(tw),fl=k<50?2.5:7;if(!T)continue;const a=rnd(0,TAU),r=rnd(2500,5000),x=T.x+Math.cos(a)*r,z=T.z+Math.sin(a)*r;if(Math.abs(x)>MAPR*.85||Math.abs(z)>MAPR*.85)continue;
+    const g=terrH(x,z);if(g<=WATER+2)continue;if(Math.abs(terrH(x+12,z)-g)>fl||Math.abs(terrH(x,z+12)-g)>fl)continue;const own=SITE[T.id]&&SITE[T.id].own;
     return{town:T.id,x,z,g,a:rnd(0,TAU),own:FACS.includes(own)?own:null,st:'offer',t:0,gouge:false,go:0,per:Math.round((60+CAR.pilot.lvl*5)/10)*10}}return null}
 function xdStart(){if(xdOf())return null;const J=xdMake();if(!J)return null;CAR.xd=J;radio('ops','ops.xd_call',{town:siteName(J.town)});xdMarks();saveCareer();return J}
 function xdTake(){const J=xdOf();if(!J||J.st!=='offer')return'no';J.st='on';J.t=0;radio('ops','ops.xd_take',{p:Math.round(XD_NEED*100)});xdEnts();xdMarks();saveCareer();return'ok'}

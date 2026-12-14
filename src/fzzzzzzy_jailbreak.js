@@ -1,9 +1,9 @@
 // ---------------------------------------------------------------- the jailbreak: a gang wants two of its people lifted out of the prison yard during the exercise hour. Land in the yard while the window is open, then stay low until you are clear of the towers and set them down at the hideout. Or tell the warden and take the reward
 const jqOf=()=>CAR&&CAR.jq||null;
 const JQ_WIN0=300,JQ_WIN=40,JQ_YARD=20,JQ_N=2,JQ_WATCH=1500,JQ_LOW=40,JQ_HIDE=30,JQ_RUN=400;
-function jqMake(){const tw=towns(),pref=tw.filter(T=>SITE[T.id]&&SITE[T.id].own==='auth');for(let k=0;k<30;k++){const T=pick(pref.length?pref:tw);if(!T)continue;const a=rnd(0,TAU),r=rnd(2000,4000),x=T.x+Math.cos(a)*r,z=T.z+Math.sin(a)*r;
-    if(Math.abs(x)>MAPR*.85||Math.abs(z)>MAPR*.85)continue;const g=terrH(x,z);if(g<=WATER+3||Math.abs(terrH(x+20,z)-g)>3||Math.abs(terrH(x,z+20)-g)>3)continue;
-    const b=a+rnd(-1.2,1.2),hx=x+Math.cos(b)*3000,hz=z+Math.sin(b)*3000;if(Math.abs(hx)>MAPR*.85||Math.abs(hz)>MAPR*.85||terrH(hx,hz)<=WATER+1)continue;
+function jqMake(){const tw=towns(),pref=tw.filter(T=>SITE[T.id]&&SITE[T.id].own==='auth');for(let k=0;k<120;k++){const T=pick(k<60&&pref.length?pref:tw);if(!T)continue;const a=rnd(0,TAU),r=rnd(2000,4000),x=T.x+Math.cos(a)*r,z=T.z+Math.sin(a)*r,fl=k<80?3:8;
+    if(Math.abs(x)>MAPR*.85||Math.abs(z)>MAPR*.85)continue;const g=terrH(x,z);if(g<=WATER+3||Math.abs(terrH(x+20,z)-g)>fl||Math.abs(terrH(x,z+20)-g)>fl)continue;
+    const b=a+rnd(-1.2,1.2)+(k>90?Math.PI:0),hx=x+Math.cos(b)*3000,hz=z+Math.sin(b)*3000;if(Math.abs(hx)>MAPR*.85||Math.abs(hz)>MAPR*.85||terrH(hx,hz)<=WATER+1)continue;
     return{town:T.id,x,z,g,hx,hz,hg:terrH(hx,hz),st:'offer',t:0,aboard:0,grab:-1,spot:false,per:Math.round((60+CAR.pilot.lvl*5)/10)*10}}return null}
 function jqStart(){if(jqOf())return null;const J=jqMake();if(!J)return null;CAR.jq=J;radio('ops','ops.jq_call',{town:siteName(J.town)});jqMarks();saveCareer();return J}
 function jqTake(){const J=jqOf();if(!J||J.st!=='offer')return'no';J.st='on';J.t=0;radio('ops','ops.jq_take',{s:JQ_WIN0,w:JQ_WIN,a:JQ_LOW});jqEnts();jqMarks();saveCareer();return'ok'}
