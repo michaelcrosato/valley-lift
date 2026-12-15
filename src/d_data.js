@@ -9,6 +9,7 @@ const rel=(a,b)=>a===b?1:Math.max(-1,Math.min(1,((REL[a]&&REL[a][b])||0)+((DREL&
 // vehicles the player can own. kind: heli, car, plane
 const VEH={
   heron:{kind:'heli',seats:8,crates:2,hull:100,mass:4200,tmax:2.05,agil:1,price:0,slots:['gun','pod','armor','engine','avion','counter'],fuel:840},
+  wren:{kind:'heli',seats:3,crates:0,hull:70,mass:1500,tmax:2.45,agil:1.55,price:15000,req:['hangar',1],slots:['gun','engine','avion','counter'],fuel:520},
   shrike:{kind:'heli',seats:2,crates:0,hull:150,mass:3400,tmax:2.3,agil:1.3,price:42000,req:['hangar',1],dmg:1.25,slots:['gun','pod','armor','engine','avion','counter'],fuel:780,kit:['hmg','rp7','flr']},
   ox:{kind:'heli',seats:16,crates:4,hull:190,mass:7600,tmax:2.0,agil:.72,price:56000,req:['hangar',2],slots:['gun','armor','engine','avion','counter'],fuel:1000,kit:['flr']},
   mule:{kind:'car',seats:3,crates:0,hull:70,vmax:30,accel:7,turn:1.15,price:6000,req:['motor',1],slots:['turret','armor','engine','smoke'],kit:['tmg']},
@@ -17,7 +18,7 @@ const VEH={
   ironside:{kind:'car',seats:0,crates:0,hull:460,vmax:13,accel:2.6,turn:.6,dr:.5,price:64000,req:['motor',3],slots:['turret','launcher','armor','engine','smoke'],kit:['tcan']},
   lark:{kind:'plane',seats:4,crates:1,hull:70,vmin:27,vmax:78,price:18000,req:['strip',1],slots:['gun','armor','engine','counter'],fuel:1400},
   talon:{kind:'plane',seats:0,crates:0,hull:140,vmin:40,vmax:150,price:72000,req:['strip',2],slots:['gun','pod','armor','engine','counter'],fuel:1000,dmg:1.2,kit:['can','rp19']}};
-const VEH_ORDER=['heron','shrike','ox','mule','dray','bulwark','ironside','lark','talon'];
+const VEH_ORDER=['heron','wren','shrike','ox','mule','dray','bulwark','ironside','lark','talon'];
 // item bases: slot, which vehicle kinds take it, and base stats
 const IB={
   dg:{slot:'gun',k:'heli plane',dmg:9,rof:10,spd:900,spread:.004,ammo:500,cost:900},
