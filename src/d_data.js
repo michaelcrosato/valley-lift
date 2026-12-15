@@ -36,6 +36,7 @@ const IB={
   tcan:{slot:'turret',k:'car',v:'ironside',dmg:260,rof:.4,spd:700,spread:.0015,ammo:40,splash:8,cost:6000},
   rp7:{slot:'pod',k:'heli plane',dmg:120,splash:10,ammo:14,rof:4,cost:1400},
   rp19:{slot:'pod',k:'heli plane',dmg:110,splash:10,ammo:38,rof:6,cost:3200},
+  smkr:{slot:'pod',k:'heli plane',dmg:6,splash:3,ammo:12,rof:3,smoke:1,cost:900},
   atgm:{slot:'pod',k:'heli plane',dmg:320,splash:6,ammo:8,rof:1,guided:1,cost:4600},
   bomb:{slot:'pod',k:'plane',dmg:420,splash:18,ammo:6,rof:2,bomb:1,cost:3800},
   lat:{slot:'launcher',k:'car',dmg:300,splash:6,ammo:4,rof:.5,guided:1,cost:3600},
