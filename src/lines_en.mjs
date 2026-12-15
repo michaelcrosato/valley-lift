@@ -5233,5 +5233,20 @@ export const L={
   "kb.none": "No dig needs a helicopter right now.",
   "kb.offer": "The museum in {town} needs four plaster jackets of bones flown off a ridge. {cr} for each one that arrives whole.",
   "kb.take": "Fly the dig",
-  "kb.on": "Museum in {town}: {m} delivered, {c} sold, {n} still on the ridge. Rain in about {t} min."
+  "kb.on": "Museum in {town}: {m} delivered, {c} sold, {n} still on the ridge. Rain in about {t} min.",
+  "ops.fj_call": "The storm is piling snow on the roofs round {town} faster than anyone can shovel. {n} buildings are sagging, the school among them. Blow them clear with the rotor.",
+  "ops.fj_down": "A barn roof just gave way under the snow.",
+  "ops.fj_down_school": "The school roof caved in!",
+  "ops.fj_all": "The storm's passed and every roof round town is still standing. Paid {cr}.",
+  "ops.fj_some": "The storm's passed. {n} roofs held, {d} fell in, but the school is safe. Paid {cr}.",
+  "ops.fj_school": "The storm's passed. {n} roofs held, but the school fell in. Paid {cr}.",
+  "log.fj": "Snow load: {n} roofs saved, {cr}",
+  "mark.fj_roof": "Sagging roof",
+  "mark.fj_school": "School roof",
+  "ui.fj_clear": "Blowing the roof clear: {p}% load",
+  "ui.fj_worst": "Worst roof at {p}% load. Hover 6 to 16 m over it. Storm ends in {s}s",
+  "fj.title": "Snow load",
+  "fj.n": "{a} storms with no losses, {b} with roofs down",
+  "fj.none": "No storm is weighing on the roofs right now.",
+  "fj.on": "Roofs round {town}: {n} standing, worst at {p}%. Storm ends in about {m} min."
 };
