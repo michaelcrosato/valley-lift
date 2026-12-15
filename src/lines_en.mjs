@@ -5536,5 +5536,17 @@ export const L={
   "ib.ferry": "Ferry tank",
   "veh.kestrel": "Kestrel",
   "vehd.kestrel": "A utility helicopter that can fight. Six seats, one crate, and room for a gun, rocket pods and armour.",
-  "ib.gl": "Grenade launcher"
+  "ib.gl": "Grenade launcher",
+  "ops.jt_up": "{name} is taking the {veh} up as your wingman.",
+  "ops.jt_home": "{name} is bringing the wingman home.",
+  "ops.jt_hurt": "{name} here. I'm badly shot up out here.",
+  "ops.jt_lost": "{name} is down! The {veh} is wrecked, but they got out hurt.",
+  "log.jt_lost": "{name} was shot down flying as your wingman.",
+  "jt.title": "Wingman",
+  "jt.on": "{name} is flying the {veh} beside you. Hull {hp} of {max}.",
+  "jt.off": "Put a spare helicopter up beside you with one of your people at the controls. It fires on anything hostile near it. Costs {cr} a day while it flies.",
+  "jt.up": "Send up a wingman",
+  "jt.home": "Send the wingman home",
+  "jt.noveh": "You need a second, undamaged helicopter in the hangar to fly a wingman.",
+  "jt.nocrew": "You need someone fit on the crew to fly the wingman."
 };
