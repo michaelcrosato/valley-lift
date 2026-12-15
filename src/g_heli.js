@@ -4,7 +4,7 @@ let G=null,HL=null,state='title',SET={assist:true,invert:false,cam:0,muted:false
 try{Object.assign(SET,JSON.parse(localStorage.getItem('valley-lift:settings')||'{}'))}catch(e){}
 const saveSet=()=>{try{localStorage.setItem('valley-lift:settings',JSON.stringify(SET))}catch(e){}};
 // common vehicle state taken from a garage entry
-function vehBase(h,g){const S=vstats(g),d=VEH[g.v];Object.assign(h,{g,S,kind:d.kind,v:g.v,sc:g.v==='ox'?1.32:g.v==='shrike'?.92:g.v==='wren'?.74:1,fuel:g.fuel,hull:Math.min(g.hull,S.hull),gun:g.ammo.gun,rkt:g.ammo.pod,flr:g.ammo.fl,
+function vehBase(h,g){const S=vstats(g),d=VEH[g.v];Object.assign(h,{g,S,kind:d.kind,v:g.v,sc:g.v==='ox'?1.32:g.v==='shrike'?.92:g.v==='wren'?.74:g.v==='stork'?1.12:1,fuel:g.fuel,hull:Math.min(g.hull,S.hull),gun:g.ammo.gun,rkt:g.ammo.pod,flr:g.ammo.fl,
   troops:0,crates:0,surv:0,mercs:[],pax:[],alive:true,why:'',gunT:0,rktT:0,pod:0,flrT:0,landT:9,onGround:true,fire:0,col:0,rpm:1,eng:true,engHP:100,tailHP:100,agl:0,thrust:0,w:[0,0,0],
   vx:0,vy:0,vz:0,rot:0,trot:0,vrs:0,ge:1});return h}
 const SEATS=()=>HL?HL.S.seats:8,MAXCR=()=>HL?HL.S.crates:2;

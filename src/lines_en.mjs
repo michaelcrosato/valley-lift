@@ -5530,5 +5530,7 @@ export const L={
   "jr.on": "Pick up the crate at any Saltmarsh town, then fly it into {town} after dark.",
   "jr.carry": "The crate is aboard. Land it in the yard at {town} at night. Seen {n} times so far.",
   "veh.wren": "Wren",
-  "vehd.wren": "A small utility helicopter. Three seats, no armour, a small tank. Quick on the controls, and town fuel costs half."
+  "vehd.wren": "A small utility helicopter. Three seats, no armour, a small tank. Quick on the controls, and town fuel costs half.",
+  "veh.stork": "Stork",
+  "vehd.stork": "A freight helicopter. Two seats and a long cargo bay that takes six crates, with power to spare for heavy loads on the line."
 };

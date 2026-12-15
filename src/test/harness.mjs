@@ -2907,6 +2907,10 @@ try{const C=TT.CAR;TT.money(1e6);TT.addVehicle('wren');const g=C.gar[C.gar.lengt
   const G0=TT.G;G0.fuelBill=0;const FT=TT.towns().find(t=>TT.SITE[t.id]&&!TT.hostileTo(TT.SITE[t.id].own))||TT.towns()[0];h.x=FT.x;h.z=FT.z;h.fuel=.5;h.onGround=true;h.landT=1;h.vx=h.vy=h.vz=0;h.y=TT.terrH(h.x,h.z)+1;for(let i=0;i<10;i++)TT.updService(1);const b=G0.fuelBill;console.log('wren pump',h.fuel>.5,b>0&&b<=31);
   C.act=C.gar[0].u;TT.switchVehicle();
 }catch(e){errors.push('wren: '+e.stack.split('\n').slice(0,4).join(' | '))}
+try{const C=TT.CAR;TT.money(1e6);TT.addVehicle('stork');const g=C.gar[C.gar.length-1];C.act=g.u;TT.switchVehicle();const h=TT.HL;const heron=TT.VEH.heron;
+  console.log('stork hold',h.v==='stork',TT.holdCap(h)>(heron.crates*8+(heron.seats>>1)*2),TT.vstats(g).seats===2);
+  C.act=C.gar[0].u;TT.switchVehicle();
+}catch(e){errors.push('stork: '+e.stack.split('\n').slice(0,4).join(' | '))}
 runRaf(3000,33);log('wind hud',TT.G.wHud,TT.G.wHudErr||'');log('temp hud',TT.G.tHud,TT.G.tHudErr||'');
 log('radio/toast sample:',(els.radio.children.map(c=>c.innerHTML).join(' ')||'').replace(/<[^>]*>/g,' ').replace(/\s+/g,' ').slice(0,300));leak('radio',els.radio.children.map(c=>c.innerHTML).join(' '));leak('toasts',els.toasts.children.map(c=>c.innerHTML+c.textContent).join(' '));leak('prompt',els.prompt.innerHTML);
 const miss=win.__vlMissing?[...win.__vlMissing]:[];
