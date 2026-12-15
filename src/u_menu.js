@@ -171,7 +171,7 @@ const slotOK=(it,g)=>{const b=IB[it.b];return VEH[g.v].slots.includes(b.slot)&&b
 function statLines(it){const S=itemStats(it),out=[];const p=(k,v)=>out.push(t('stat.'+k,{v}));
   if(S.dmg)p('dmg',nf(S.dmg));if(S.rof)p('rof',nf1(S.rof));if(S.ammo)p('ammo',nf(S.ammo));if(S.splash)p('splash',nf(S.splash));if(S.hull)p('hull',nf(S.hull));if(S.dr)p('dr',nf(S.dr*100));
   if(S.power)p('power',nf(S.power*100));if(S.fuel)p('fuel',nf(S.fuel*100));if(S.thirst)p('thirst',nf(S.thirst*100));if(S.speed)p('speed',nf(S.speed*100));if(S.flares)p('flares',nf(S.flares));if(S.radar)p('radar',nf(S.radar));if(S.lock)p('lock',nf(S.lock*100));
-  if(S.aim)p('aim','');if(S.stab)p('stab','');if(S.guided)p('guided','');if(S.bomb)p('bomb','');if(S.pay)p('pay',nf(S.pay*100));
+  if(S.aim)p('aim','');if(S.stab)p('stab','');if(S.guided)p('guided','');if(S.bomb)p('bomb','');if(S.pay)p('pay',nf(S.pay*100));if(S.loot)p('loot',nf(S.loot*100));if(S.rep)p('rep',nf(S.rep*100));
   for(const[a,v]of it.a){const abs=Math.abs(AFX[a].r[1])>=2||a==='regen';out.push(t('afx.'+a,{v:abs?nf1(v):nf(v*100)}))}
   if(it.lg)out.push(t('legfx.'+LEG[it.lg].fx));return out}
 function itemCard(it,btns){return `<div class="item gear" style="--c:${RARITY[it.r].col}"><div class="tags"><b class="big rc">${esc(itemName(it))}</b></div>

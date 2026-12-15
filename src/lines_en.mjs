@@ -5550,5 +5550,9 @@ export const L={
   "jt.noveh": "You need a second, undamaged helicopter in the hangar to fly a wingman.",
   "jt.nocrew": "You need someone fit on the crew to fly the wingman.",
   "ib.hot": "Hot-rated engine",
-  "stat.thirst": "{v}% more fuel used"
+  "stat.thirst": "{v}% more fuel used",
+  "ib.scan": "Salvage scanner",
+  "ib.liai": "Liaison radio",
+  "stat.loot": "Wrecks drop gear {v}% more often",
+  "stat.rep": "+{v}% standing gains"
 };

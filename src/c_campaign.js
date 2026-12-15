@@ -50,7 +50,7 @@ function vstats(g){const d=VEH[g.v],S={kind:d.kind,v:g.v,hull:d.hull,dr:d.dr||0,
   for(const slot of d.slots){const it=CAR&&g.eq[slot]?CAR.items[g.eq[slot]]:null;if(!it)continue;const st=itemStats(it);if(it.lg)S.fx[LEG[it.lg].fx]=1;
     if(slot==='gun'||slot==='turret')S.gun=Object.assign({b:it.b},st);else if(slot==='pod'||slot==='launcher'){S.pod=Object.assign({b:it.b},st);S.pods=true}
     if(st.hull&&slot!=='gun'&&slot!=='turret')S.hull+=st.hull;if(st.dr)S.dr+=st.dr;if(st.power)S.power+=st.power;if(st.fuel)S.fuel-=st.fuel;if(st.thirst)S.fuel+=st.thirst;if(st.speed)S.speed+=st.speed;
-    if(st.flares){S.flares+=st.flares;S.fe=Math.max(S.fe,st.fe||.7)}if(st.lock)S.lock*=1-st.lock;if(st.radar)S.radar=Math.max(S.radar,st.radar);if(st.aim)S.aim=1;if(st.stab)S.stab=1;if(st.pay)S.pay+=st.pay;
+    if(st.flares){S.flares+=st.flares;S.fe=Math.max(S.fe,st.fe||.7)}if(st.lock)S.lock*=1-st.lock;if(st.radar)S.radar=Math.max(S.radar,st.radar);if(st.aim)S.aim=1;if(st.stab)S.stab=1;if(st.pay)S.pay+=st.pay;if(st.loot)S.loot+=st.loot;if(st.rep)S.rep+=st.rep;
     for(const k of['hull','dr','regen','power','fuel','speed','flares','lock','radar','loot','pay','rep','crit','leech']){const v=st['+'+k];if(!v)continue;
       if(k==='fuel')S.fuel-=v;else if(k==='lock')S.lock*=1-v;else if(k==='radar')S.radar+=v;else S[k]+=v}}
   S.hull=Math.round(S.hull*(1+pstat('hull'))*(1+g.over*.06));S.dmg*=1+pstat('dmg');S.dr=Math.min(.75,S.dr);S.fuel=Math.max(.3,S.fuel*(1-pstat('fuel'))*(S.fx.faith?.7:1));
