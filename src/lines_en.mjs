@@ -5663,5 +5663,7 @@ export const L={
   "fp.title": "Field patch kit",
   "fp.left": "{n} hull left in the kits",
   "fp.how": "Set down away from base and your mechanic patches the hull, up to {n}% of full. Kits refill at base or at one of your forward points, and a seasoned mechanic packs a bigger kit.",
-  "ui.fp_work": "Your mechanic is patching the hull while you're on the ground"
+  "ui.fp_work": "Your mechanic is patching the hull while you're on the ground",
+  "leg.quilt": "Patchwork",
+  "legfx.patch": "Field patches work twice as fast and can bring the hull back to full"
 };

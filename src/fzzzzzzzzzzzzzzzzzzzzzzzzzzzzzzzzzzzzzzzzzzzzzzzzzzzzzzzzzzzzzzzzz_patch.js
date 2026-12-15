@@ -9,8 +9,10 @@ function fpFarp(h){return !!(CAR&&typeof farps==='function'&&farps().some(f=>Mat
 function fpKit(h){const n=fpMechs(h),mx=fpMax(h);if(h.fpN!==n){h.fpLeft=Math.min(h.fpLeft==null?mx:h.fpLeft,mx);h.fpN=n}return h.fpLeft||0}
 function fpStep(h,dt,landed,atBase){if(!h||!h.alive||!h.S)return 0;const n=fpMechs(h);if(!n){h.fpN=0;h.fpLeft=0;return 0}
   if(atBase){h.fpN=n;h.fpLeft=fpMax(h);return 0}fpKit(h);if(!landed||h.fpLeft<=0)return 0;
-  const cap=h.S.hull*FP_CAP;if(h.hull>=cap)return 0;const a=Math.min(dt*FP_RATE*(1+pstat('hands')),h.fpLeft,cap-h.hull);h.hull+=a;h.fpLeft-=a;CAR&&(CAR.fpT=(CAR.fpT||0)+a);return a}
+  const pw=!!(h.S.fx&&h.S.fx.patch),cap=h.S.hull*(pw?1:FP_CAP);if(h.hull>=cap)return 0;const a=Math.min(dt*FP_RATE*(pw?2:1)*(1+pstat('hands')),h.fpLeft,cap-h.hull);h.hull+=a;h.fpLeft-=a;CAR&&(CAR.fpT=(CAR.fpT||0)+a);return a}
 function updPatch(dt){const h=HL;if(!G||state!=='play'||!h)return;const landed=landedOK(h),atBase=landed&&(dist2(SITE.base,h)<(h.kind==='plane'?340:200)||fpFarp(h));
   if(fpStep(h,dt,landed,atBase)>0&&G.fpSaid!==h){G.fpSaid=h;G.prompt={k:'ui.fp_work',age:0}}}
 function fpHTML(){const h=HL;if(!h||!fpMechs(h))return'';return `<div class="item"><b>${th('fp.title')}</b> ${chip(th('fp.left',{n:Math.round(fpKit(h))}),'#ffd27f')}<p class="small">${th('fp.how',{n:Math.round(FP_CAP*100)})}</p></div>`}
 {const pp=TAB.pilot;TAB.pilot=()=>pp()+fpHTML()}
+// Patchwork, a legendary ceramic plate built to take field repairs: kits patch twice as fast and right up to full hull
+LEG.quilt={b:'cer',fx:'patch'};

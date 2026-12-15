@@ -3031,6 +3031,8 @@ try{const h={alive:true,S:{hull:100},hull:20,mercs:[{role:'mechanic',st:'ok'}]};
   console.log('patch',a>0,b===0,out,h.fpLeft===30,TT.fpStep(h2,1,true,false)===0,typeof TT.fpHTML()==='string');
   const v={alive:true,S:{hull:100},hull:20,mercs:[{role:'mechanic',st:'ok',lvl:3}]};TT.fpStep(v,1,true,true);const C=TT.CAR,f0=C.farps;C.farps=[{x:0,z:0}];const far=TT.fpFarp({x:10,z:10})&&!TT.fpFarp({x:500,z:0});C.farps=f0;
   console.log('fpkit',v.fpLeft===40,far);
+  const q={alive:true,S:{hull:100,fx:{patch:1}},hull:55,mercs:[{role:'mechanic',st:'ok'}]};const d=TT.fpStep(q,1,true,false),q0={alive:true,S:{hull:100,fx:{}},hull:30,mercs:[{role:'mechanic',st:'ok'}]},d0=TT.fpStep(q0,1,true,false);TT.fpStep(q,20,true,false);
+  console.log('quilt',d0>0&&Math.abs(d-2*d0)<1e-9,q.hull>60,TT.LEG.quilt.b==='cer');
 }catch(e){errors.push('patch: '+e.stack.split('\n').slice(0,4).join(' | '))}
 runRaf(3000,33);log('wind hud',TT.G.wHud,TT.G.wHudErr||'');log('temp hud',TT.G.tHud,TT.G.tHudErr||'');
 log('radio/toast sample:',(els.radio.children.map(c=>c.innerHTML).join(' ')||'').replace(/<[^>]*>/g,' ').replace(/\s+/g,' ').slice(0,300));leak('radio',els.radio.children.map(c=>c.innerHTML).join(' '));leak('toasts',els.toasts.children.map(c=>c.innerHTML+c.textContent).join(' '));leak('prompt',els.prompt.innerHTML);
