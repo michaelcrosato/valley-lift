@@ -2916,6 +2916,9 @@ try{const C=TT.CAR,g=C.gar[0],old=g.eq.armor;const f0=TT.vstats(g).fuel;const it
 }catch(e){errors.push('ferry: '+e.stack.split('\n').slice(0,4).join(' | '))}
 try{const C=TT.CAR;TT.addVehicle('kestrel');const g=C.gar[C.gar.length-1];const S=TT.vstats(g);console.log('kestrel stats',S.seats===6,S.crates===1,TT.VEH.kestrel.slots.length===6,TT.VEH_ORDER.indexOf('kestrel')>0);
 }catch(e){errors.push('kestrel: '+e.stack.split('\n').slice(0,4).join(' | '))}
+try{const C=TT.CAR,g=C.gar[0],old=g.eq.gun;const it=TT.makeItem('gl',1,5);C.items[it.u]=it;g.eq.gun=it.u;const S=TT.vstats(g);
+  console.log('gl gun',S.gun&&S.gun.b==='gl',S.gun&&S.gun.splash>0,TT.itemName(it).length>0);if(old)g.eq.gun=old;else delete g.eq.gun;delete C.items[it.u];
+}catch(e){errors.push('gl: '+e.stack.split('\n').slice(0,4).join(' | '))}
 runRaf(3000,33);log('wind hud',TT.G.wHud,TT.G.wHudErr||'');log('temp hud',TT.G.tHud,TT.G.tHudErr||'');
 log('radio/toast sample:',(els.radio.children.map(c=>c.innerHTML).join(' ')||'').replace(/<[^>]*>/g,' ').replace(/\s+/g,' ').slice(0,300));leak('radio',els.radio.children.map(c=>c.innerHTML).join(' '));leak('toasts',els.toasts.children.map(c=>c.innerHTML+c.textContent).join(' '));leak('prompt',els.prompt.innerHTML);
 const miss=win.__vlMissing?[...win.__vlMissing]:[];

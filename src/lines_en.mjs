@@ -5535,5 +5535,6 @@ export const L={
   "vehd.stork": "A freight helicopter. Two seats and a long cargo bay that takes six crates, with power to spare for heavy loads on the line.",
   "ib.ferry": "Ferry tank",
   "veh.kestrel": "Kestrel",
-  "vehd.kestrel": "A utility helicopter that can fight. Six seats, one crate, and room for a gun, rocket pods and armour."
+  "vehd.kestrel": "A utility helicopter that can fight. Six seats, one crate, and room for a gun, rocket pods and armour.",
+  "ib.gl": "Grenade launcher"
 };

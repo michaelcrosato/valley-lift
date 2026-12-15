@@ -27,6 +27,7 @@ const IB={
   hmg:{slot:'gun',k:'heli plane',dmg:16,rof:7,spd:880,spread:.005,ammo:400,cost:1600},
   rot:{slot:'gun',k:'heli plane',dmg:8,rof:28,spd:900,spread:.009,ammo:1600,cost:3400},
   can:{slot:'gun',k:'heli plane',dmg:30,rof:5,spd:820,spread:.004,ammo:260,splash:3,cost:3000},
+  gl:{slot:'gun',k:'heli',dmg:40,rof:2,spd:240,spread:.012,ammo:90,splash:6,cost:2400},
   tmg:{slot:'turret',k:'car',dmg:12,rof:9,spd:850,spread:.006,ammo:600,cost:900},
   tac:{slot:'turret',k:'car',dmg:34,rof:3,spd:800,spread:.003,ammo:200,splash:3.5,cost:2600},
   tcan:{slot:'turret',k:'car',v:'ironside',dmg:260,rof:.4,spd:700,spread:.0015,ammo:40,splash:8,cost:6000},
