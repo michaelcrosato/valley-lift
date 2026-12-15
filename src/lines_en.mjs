@@ -5625,5 +5625,9 @@ export const L={
   "perk.chart": "Map reading",
   "perkd.chart": "A navigator aboard saves {v}% more fuel per rank",
   "ib.dart": "Dart pod",
-  "stat.fan": "Fires {v} small rockets with every pull"
+  "stat.fan": "Fires {v} small rockets with every pull",
+  "leg.nest": "Hornet's Nest",
+  "leg.collar": "Iron Collar",
+  "legfx.swarm": "Three more rockets in every fan",
+  "legfx.iron": "Hits almost never reach the engine or tail rotor"
 };

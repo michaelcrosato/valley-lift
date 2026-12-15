@@ -2997,6 +2997,9 @@ try{const G=TT.G,h=TT.HL,S0=h.S,r0=h.rkt;h.S=Object.assign({},S0,{pod:Object.ass
   const fan=G.shots.slice(n0);const uniq=new Set(fan.map(s=>s.d.map(v=>v.toFixed(4)).join())).size;G.shots.length=n0;h.S=S0;h.rkt=r0;G.rktCD=0;
   console.log('dart',n1===5,r1===4,uniq===5,fan.every(s=>Math.abs(Math.hypot(...s.d)-1)<1e-6));
 }catch(e){errors.push('dart: '+e.stack.split('\n').slice(0,4).join(' | '))}
+try{const G=TT.G,h=TT.HL,S0=h.S,r0=h.rkt;h.S=Object.assign({},S0,{fx:Object.assign({},S0.fx,{swarm:1}),pod:Object.assign({},TT.IB.dart,{b:'dart'})});h.rkt=5;G.rktCD=0;const n0=G.shots.length;TT.fireRocket(h);const n1=G.shots.length-n0;G.shots.length=n0;h.S=S0;h.rkt=r0;G.rktCD=0;
+  console.log('nest',n1===8,TT.LEG.nest.b==='dart',TT.LEG.collar.b==='guard');
+}catch(e){errors.push('nest: '+e.stack.split('\n').slice(0,4).join(' | '))}
 runRaf(3000,33);log('wind hud',TT.G.wHud,TT.G.wHudErr||'');log('temp hud',TT.G.tHud,TT.G.tHudErr||'');
 log('radio/toast sample:',(els.radio.children.map(c=>c.innerHTML).join(' ')||'').replace(/<[^>]*>/g,' ').replace(/\s+/g,' ').slice(0,300));leak('radio',els.radio.children.map(c=>c.innerHTML).join(' '));leak('toasts',els.toasts.children.map(c=>c.innerHTML+c.textContent).join(' '));leak('prompt',els.prompt.innerHTML);
 const miss=win.__vlMissing?[...win.__vlMissing]:[];

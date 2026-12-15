@@ -72,7 +72,7 @@ const AFX={
   radar:{r:[200,1200],for:'avion'},loot:{r:[.05,.25],for:'avion engine counter armor'},pay:{r:[.03,.12],for:'avion'},rep:{r:[.05,.15],for:'avion counter'}};
 const RARITY=[{col:'#d9ddd2',n:0,w:55},{col:'#6fe36b',n:1,w:28},{col:'#58a8ff',n:2,w:12},{col:'#c77dff',n:3,w:4},{col:'#ffb347',n:3,w:1}];
 // legendary items: a fixed base and one special effect each
-const LEG={widow:{b:'hmg',fx:'blast'},choir:{b:'rp19',fx:'split'},halo:{b:'flr2',fx:'autoflare'},faith:{b:'econ',fx:'faith'},skin:{b:'plate',fx:'skin'},ear:{b:'rad',fx:'ear'},maul:{b:'tac',fx:'blast'},hands:{b:'door',fx:'twin'},kiln:{b:'hot',fx:'cool'},slide:{b:'gl',fx:'quake'},veil:{b:'smkr',fx:'veil'},owl:{b:'nvg',fx:'owl'}};
+const LEG={widow:{b:'hmg',fx:'blast'},choir:{b:'rp19',fx:'split'},halo:{b:'flr2',fx:'autoflare'},faith:{b:'econ',fx:'faith'},skin:{b:'plate',fx:'skin'},ear:{b:'rad',fx:'ear'},maul:{b:'tac',fx:'blast'},hands:{b:'door',fx:'twin'},kiln:{b:'hot',fx:'cool'},slide:{b:'gl',fx:'quake'},veil:{b:'smkr',fx:'veil'},owl:{b:'nvg',fx:'owl'},nest:{b:'dart',fx:'swarm'},collar:{b:'guard',fx:'iron'}};
 // base buildings: costs and build times per level
 const BLD={
   hq:{max:3,cost:[0,4000,9000,18000],time:[0,60,120,180]},
