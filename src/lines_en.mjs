@@ -5477,5 +5477,21 @@ export const L={
   "xm.none": "No mayday calls right now.",
   "xm.on": "A helicopter from {f} is down and burning in the hills. Its crew needs a ride.",
   "xm.carry": "The crew from {f} is aboard. Land in any town.",
-  "xm.burnt": "The wreck has burned out."
+  "xm.burnt": "The wreck has burned out.",
+  "ops.jn_call": "A farmer near {town} can't plough a field because of old mines buried under it. The relief office wants it swept.",
+  "ops.jn_take": "There are about {n} mines. Fly low over the field with the finder and follow the tone. Hover over each mine until a flag drops. Don't land in the field.",
+  "pilot.jn_mark": "Flag down. {n} of {m} marked.",
+  "pilot.jn_blast": "A mine went off under the skids!",
+  "ops.jn_done": "The field is swept. {n} of {m} mines marked for the clearing crew. Paid {cr}.",
+  "ops.jn_time": "Time's up. {n} of {m} mines marked for the clearing crew. Paid {cr}.",
+  "log.jn": "Minefield sweep, {cr}",
+  "mark.jn_field": "Old minefield",
+  "ui.jn_high": "Too high for the finder: {a} m. Get below {m} m",
+  "ui.jn_sweep": "Finder tone {p} percent. {n} of {m} marked",
+  "jn.title": "The old minefield",
+  "jn.n": "{a} fields swept, {b} mines marked",
+  "jn.none": "No fields need sweeping right now.",
+  "jn.offer": "A farmer near {town} has old mines under a field. The relief office pays up to {cr} to find them all.",
+  "jn.take": "Sweep the field",
+  "jn.on": "Sweep the field near {town}. {n} of {m} mines marked."
 };
