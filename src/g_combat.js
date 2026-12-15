@@ -134,7 +134,7 @@ function updEnts(dt){const h=HL;for(const k in G.prov)if(G.prov[k]>0)G.prov[k]-=
     const hostile=entHostile(e);if(!hostile){if(e.k==='inf'&&e.raid===undefined)e.seen=false;continue}
     const air=h.alive&&state==='play'&&(h.kind!=='car')&&(!h.onGround||h.agl>2),gnd=h.alive&&state==='play'&&h.kind==='car';
     const dx=h.x-e.x,dy=h.y-e.y-2,dz=h.z-e.z,d=Math.hypot(dx,dy,dz);
-    e.seenT-=dt;if(e.seenT<=0){const was=e.seen;e.seenT=rnd(.4,.7);const rng=e.k==='sam'?1700:e.k==='aa'?(gnd?600:950):e.k==='tech'?650:430;
+    e.seenT-=dt;if(e.seenT<=0){const was=e.seen;e.seenT=rnd(.4,.7);const rng=e.k==='sam'?1700:e.k==='aa'?(gnd?600:950):e.k==='tech'?650:e.sn?SN_RNG:430;
       e.seen=(air||gnd||h.onGround&&h.alive)&&d<rng&&!(G.smokeT>0&&gnd&&d>80)&&los(e.x,e.y+3,e.z,h.x,h.y+1,h.z);if(e.seen&&!was)e.cd=Math.max(e.cd,1.6)}
     if(e.k==='aa'||e.k==='tech'){const sp0=e.k==='tech'?600:700,t=d/sp0,ax=dx+h.vx*t,ay=dy+h.vy*t+GRAV*t*t*.5,az=dz+h.vz*t,wy=Math.atan2(ax,-az),wp=Math.atan2(ay,Math.hypot(ax,az));
       if(e.seen){e.yaw+=clamp(angd(wy,e.yaw),-1.3*dt,1.3*dt);e.pitch+=clamp(wp-e.pitch,-1*dt,1*dt)}
@@ -147,11 +147,11 @@ function updEnts(dt){const h=HL;for(const k in G.prov)if(G.prov[k]>0)G.prov[k]-=
           const sx=e.x,sy=e.y+3.2,sz=e.z,u=nrm([dx,dy+80,dz]);G.missiles.push({x:sx,y:sy,z:sz,vx:u[0]*60,vy:u[1]*60,vz:u[2]*60,t:0,tgt:'heli'});SFX.launch&&SFX.launch();rumble(.6,.4);
           for(let i=0;i<16;i++)emit(sx,sy,sz,rnd(-6,6),rnd(0,6),rnd(-6,6),rnd(1.5,3),1.5,6,.6,.58,.56,1,2,-.5);radio('pilot','pilot.missile')}}
       else e.lock=Math.max(0,e.lock-dt*1.5)}
-    else if(e.k==='inf'){if(e.raid&&!e.seen&&!(e.sup>=SUP_PIN))raidMove(e,dt);e.cd-=dt*supK(e);const v=pickVictim(e,430);
-      if(v&&(v!=='p'||e.seen)){const tx=v==='p'?h.x:v.x,ty=v==='p'?h.y:v.y+1,tz=v==='p'?h.z:v.z,ddx=tx-e.x,ddz=tz-e.z;e.ry=Math.atan2(-ddx,-ddz);if(e.cd<=0){e.cd=rnd(2,4);e.burstN=4;e.vic=v;if(v!=='p')supUs(v)}}
-      if(e.burstN>0&&(e.rofT=(e.rofT||0)-dt)<=0){e.rofT=.12;e.burstN--;const v=e.vic,sp=.06*(1+supSpread(e));let u;
+    else if(e.k==='inf'){if(e.raid&&!e.seen&&!(e.sup>=SUP_PIN))raidMove(e,dt);e.cd-=dt*supK(e);const v=pickVictim(e,e.sn?SN_RNG:430);
+      if(v&&(v!=='p'||e.seen)){const tx=v==='p'?h.x:v.x,ty=v==='p'?h.y:v.y+1,tz=v==='p'?h.z:v.z,ddx=tx-e.x,ddz=tz-e.z;e.ry=Math.atan2(-ddx,-ddz);if(e.cd<=0){e.cd=e.sn?rnd(5,8):rnd(2,4);e.burstN=e.sn?1:4;e.vic=v;if(e.sn)snShot(e,v);if(v!=='p')supUs(v)}}
+      if(e.burstN>0&&(e.rofT=(e.rofT||0)-dt)<=0){e.rofT=.12;e.burstN--;const v=e.vic,sp=(e.sn?.008:.06)*(1+supSpread(e));let u;
         if(v==='p'){const dd=Math.max(1,d);u=nrm([dx+h.vx*dd/500,dy+h.vy*dd/500,dz+h.vz*dd/500])}else if(v&&v.hp>0)u=nrm([v.x-e.x,v.y+1-e.y-1.4,v.z-e.z]);else{e.burstN=0;continue}
-        G.eshots.push({x:e.x,y:e.y+1.4,z:e.z,vx:(u[0]+rnd(-sp,sp))*500,vy:(u[1]+rnd(-sp,sp))*500,vz:(u[2]+rnd(-sp,sp))*500,life:1,dmg:.9,c:[1,.9,.5],at:v==='p'?'p':'m',tgt:v==='p'?null:v})}}}
+        G.eshots.push({x:e.x,y:e.y+1.4,z:e.z,vx:(u[0]+rnd(-sp,sp))*500,vy:(u[1]+rnd(-sp,sp))*500,vz:(u[2]+rnd(-sp,sp))*500,life:e.sn?1.8:1,dmg:e.sn?SN_DMG:.9,c:e.sn?[1,1,.8]:[1,.9,.5],at:v==='p'?'p':'m',tgt:v==='p'?null:v})}}}
   // friendly soldiers wear down enemies near them
   for(const e of G.ents)if(e.k==='sol'&&e.st==='hold'&&e.hp>0){e.cd-=dt;if(e.cd<=0){e.cd=rnd(1.5,3);let best=null,bd=220;for(const f of G.ents)if((f.k==='inf'||f.k==='tech')&&f.hp>0&&f.fac!==e.fac&&(entHostile(f)||f.fac&&e.fac&&rel(f.fac,e.fac)<-.5)){const dd=Math.hypot(f.x-e.x,f.z-e.z);if(dd<bd){bd=dd;best=f}}
       if(best){e.ry=Math.atan2(-(best.x-e.x),-(best.z-e.z));const u=nrm([best.x-e.x,.2,best.z-e.z]);for(let i=0;i<3;i++)G.fshots.push({x:e.x,y:e.y+1.4,z:e.z,vx:(u[0]+rnd(-.02,.02))*500,vy:u[1]*500,vz:(u[2]+rnd(-.02,.02))*500,life:bd/500});

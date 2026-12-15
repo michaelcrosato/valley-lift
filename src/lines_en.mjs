@@ -5682,5 +5682,6 @@ export const L={
   "log.vest_gone": "{name}'s flak vest is shot through",
   "ops.sup_us": "{name} is pinned down. Put some fire on those riflemen so the squad can get back in the fight.",
   "ib.howl": "Howler siren",
-  "stat.howl": "Low fast passes pin riflemen three times as hard"
+  "stat.howl": "Low fast passes pin riflemen three times as hard",
+  "pilot.sniper": "Scoped rifle out there, a long way off. Keep moving, or put rounds near them and make them duck."
 };
