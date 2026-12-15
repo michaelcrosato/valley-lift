@@ -80,7 +80,7 @@ function drawEnt2(e,shadow){const fl=e.fl>0?.6:0;if(e.k==='rh'){drawRival(e);ret
     if(!shadow&&e.it.r>0)drawMesh(MESH.beam,model(e.x,e.y,e.z,0,0,0,1,e.it.r>2?1:.6,1),Z3,c.map(v=>v*(.25+e.it.r*.12)));return}}
 function drawVeh(h){const k=h.kind;
   if(k==='heli'){let M=heliMatrix(h);if(h.sc!==1)M=M4.mul(M,model(0,0,0,0,0,0,h.sc));const armed=!!(h.S.gun||h.S.pod);
-    drawMesh(armed?MESH.heliArmed:MESH.heli,M,vehTint(h,h.v==='ox'?[.85,.9,.8]:h.v==='shrike'?[.8,.82,.86]:h.v==='wren'?[.92,.8,.42]:h.v==='stork'?[.62,.56,.48]:W1));
+    drawMesh(armed?MESH.heliArmed:MESH.heli,M,vehTint(h,h.v==='ox'?[.85,.9,.8]:h.v==='shrike'?[.8,.82,.86]:h.v==='wren'?[.92,.8,.42]:h.v==='stork'?[.62,.56,.48]:h.v==='kestrel'?[.55,.62,.5]:W1));
     drawMesh(MESH.rotor,M4.mul(M,model(0,HUB,0,h.rot,0,0,1)),W1);drawMesh(MESH.trotor,M4.mul(M,model(.34,2.05,9.75,0,h.trot,0,1)),W1);return}
   const M=heliMatrix(h);
   if(k==='car'){const m=h.v==='mule'||h.v==='dray'?MESH.mule:h.v==='bulwark'?MESH.bulwark:MESH.ironside;drawMesh(m,M,vehTint(h,h.v==='dray'?[.9,.85,.7]:W1));

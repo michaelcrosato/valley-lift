@@ -5533,5 +5533,7 @@ export const L={
   "vehd.wren": "A small utility helicopter. Three seats, no armour, a small tank. Quick on the controls, and town fuel costs half.",
   "veh.stork": "Stork",
   "vehd.stork": "A freight helicopter. Two seats and a long cargo bay that takes six crates, with power to spare for heavy loads on the line.",
-  "ib.ferry": "Ferry tank"
+  "ib.ferry": "Ferry tank",
+  "veh.kestrel": "Kestrel",
+  "vehd.kestrel": "A utility helicopter that can fight. Six seats, one crate, and room for a gun, rocket pods and armour."
 };
