@@ -5602,5 +5602,11 @@ export const L={
   "ib.smkr": "Smoke rockets",
   "stat.smoke": "Bursts into a smoke screen nobody can see through",
   "ib.nvg": "Night goggles",
-  "stat.nv": "Your guns shoot as straight at night as by day"
+  "stat.nv": "Your guns shoot as straight at night as by day",
+  "role.loader": "Loader",
+  "roled.loader": "Keeps a rack of spare rockets in the cabin and feeds them into the pod in flight.",
+  "ld.title": "Loader's rack",
+  "ld.rack": "{n} of {max} spare rockets",
+  "ld.how": "The rack fills on the base pads. In the air your loader moves one rocket into the pod every few seconds.",
+  "ui.ld_feed": "Your loader is feeding spare rockets into the pod"
 };
