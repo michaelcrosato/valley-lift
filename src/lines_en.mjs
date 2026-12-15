@@ -5080,5 +5080,22 @@ export const L={
   "bq.offer": "A midwife must drive from {town} to a farm after dark, {cr}.",
   "bq.take": "Light the road",
   "bq.wait": "Wait near {town} for dark. {m} min left.",
-  "bq.drive": "Fly ahead of the car and keep the road lit. {m} min left."
+  "bq.drive": "Fly ahead of the car and keep the road lit. {m} min left.",
+  "ops.jz_call": "A gambler at {town} bets nobody can fly through the stone arch on the ridge three times.",
+  "ops.jz_take": "Three passes through the arch, each one faster than the last. You have {s} seconds.",
+  "ops.jz_won": "Three clean passes. The gambler pays {cr} and the town is still talking about it.",
+  "ops.jz_clip": "You clipped the stone. The gambler takes the {cr} stake.",
+  "ops.jz_quit": "Time is up after {n} passes. The gambler pays {cr} for those.",
+  "pilot.jz_pass": "Pass {n} through the arch at {v} m/s.",
+  "pilot.jz_slow": "Through, but {v} m/s is not faster than {l}. That one does not count.",
+  "mark.jz_arch": "Stone arch",
+  "ui.jz_arch": "Arch passes {n} of {of}. Beat {v} m/s. {s} s left.",
+  "log.jz": "Flew {n} passes through the stone arch for {cr}.",
+  "log.jz_clip": "Clipped the stone arch and lost a {cr} stake.",
+  "jz.title": "The arch dare",
+  "jz.n": "{a} won, {b} clipped, {c} ran out",
+  "jz.none": "Nobody is betting on the arch right now.",
+  "jz.offer": "A gambler at {town} bets {cr} you cannot fly the stone arch three times. Clip it and you pay {st}.",
+  "jz.take": "Take the bet",
+  "jz.on": "{n} of {of} passes. {m} min left."
 };
