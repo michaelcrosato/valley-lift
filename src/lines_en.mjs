@@ -5643,5 +5643,10 @@ export const L={
   "mg.title": "Patching up on the way",
   "mg.rate": "{n} health a minute",
   "mg.how": "Wounded crew riding with you heal while you fly. A medic aboard helps, and the Magpie's stretcher bay helps most.",
-  "ib.auto": "Autopilot"
+  "ib.auto": "Autopilot",
+  "hh.title": "Ask around",
+  "hh.note": "Once a day you can pay a finder's fee of {cr} cr to someone at the bar, and a recruit with the job you name turns up.",
+  "hh.done": "You've already asked around today. Try again tomorrow.",
+  "hh.found": "{name}, a {role}, wants to meet you",
+  "hist.headhunt": "Found through a contact at the bar"
 };
