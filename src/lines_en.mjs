@@ -5642,5 +5642,6 @@ export const L={
   "log.retrained": "{name} retrained as a {role}",
   "mg.title": "Patching up on the way",
   "mg.rate": "{n} health a minute",
-  "mg.how": "Wounded crew riding with you heal while you fly. A medic aboard helps, and the Magpie's stretcher bay helps most."
+  "mg.how": "Wounded crew riding with you heal while you fly. A medic aboard helps, and the Magpie's stretcher bay helps most.",
+  "ib.auto": "Autopilot"
 };

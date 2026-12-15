@@ -3009,6 +3009,9 @@ try{const C=TT.CAR,m=C.crew.find(x=>x.st==='ok'&&!x.away);if(m){const r0=m.role,
 try{const a={st:'ok',hp:40},b={st:'ok',hp:40};TT.mgStep({alive:true,v:'heron',mercs:[a,{role:'medic',st:'ok',hp:100}]},20);TT.mgStep({alive:true,v:'magpie',mercs:[b,{role:'medic',st:'ok',hp:100}]},20);
   console.log('triage',Math.abs(a.hp-45)<1e-6,Math.abs(b.hp-60)<1e-6);
 }catch(e){errors.push('triage: '+e.stack.split('\n').slice(0,4).join(' | '))}
+try{const V=TT.VEH,I=TT.IB;const g=TT.addVehicle('lark',true);const it=TT.makeItem('auto',0);it.a=[];const S0=TT.vstats(g);g.eq.avion=it.u||it.id;TT.CAR.items[g.eq.avion]=it;const S1=TT.vstats(g);delete g.eq.avion;TT.CAR.gar=TT.CAR.gar.filter(x=>x!==g);
+  console.log('planeav',['lark','swift','talon'].every(v=>V[v].slots.includes('avion')),I.rad.k.includes('plane'),I.auto.k==='plane',S1.fuel<S0.fuel);
+}catch(e){errors.push('planeav: '+e.stack.split('\n').slice(0,4).join(' | '))}
 runRaf(3000,33);log('wind hud',TT.G.wHud,TT.G.wHudErr||'');log('temp hud',TT.G.tHud,TT.G.tHudErr||'');
 log('radio/toast sample:',(els.radio.children.map(c=>c.innerHTML).join(' ')||'').replace(/<[^>]*>/g,' ').replace(/\s+/g,' ').slice(0,300));leak('radio',els.radio.children.map(c=>c.innerHTML).join(' '));leak('toasts',els.toasts.children.map(c=>c.innerHTML+c.textContent).join(' '));leak('prompt',els.prompt.innerHTML);
 const miss=win.__vlMissing?[...win.__vlMissing]:[];

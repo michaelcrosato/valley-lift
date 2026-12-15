@@ -21,9 +21,9 @@ const VEH={
   dray:{kind:'car',seats:10,crates:3,hull:110,vmax:22,accel:4.5,turn:.8,price:9000,req:['motor',1],slots:['armor','engine','smoke']},
   bulwark:{kind:'car',seats:8,crates:0,hull:240,vmax:19,accel:3.6,turn:.75,dr:.25,price:28000,req:['motor',2],slots:['turret','launcher','armor','engine','smoke'],kit:['tac']},
   ironside:{kind:'car',seats:0,crates:0,hull:460,vmax:13,accel:2.6,turn:.6,dr:.5,price:64000,req:['motor',3],slots:['turret','launcher','armor','engine','smoke'],kit:['tcan']},
-  lark:{kind:'plane',seats:4,crates:1,hull:70,vmin:27,vmax:78,price:18000,req:['strip',1],slots:['gun','armor','engine','counter'],fuel:1400},
-  swift:{kind:'plane',seats:2,crates:3,hull:55,vmin:24,vmax:70,price:12000,req:['strip',1],slots:['armor','engine','counter'],fuel:1900},
-  talon:{kind:'plane',seats:0,crates:0,hull:140,vmin:40,vmax:150,price:72000,req:['strip',2],slots:['gun','pod','armor','engine','counter'],fuel:1000,dmg:1.2,kit:['can','rp19']}};
+  lark:{kind:'plane',seats:4,crates:1,hull:70,vmin:27,vmax:78,price:18000,req:['strip',1],slots:['gun','armor','engine','avion','counter'],fuel:1400},
+  swift:{kind:'plane',seats:2,crates:3,hull:55,vmin:24,vmax:70,price:12000,req:['strip',1],slots:['armor','engine','avion','counter'],fuel:1900},
+  talon:{kind:'plane',seats:0,crates:0,hull:140,vmin:40,vmax:150,price:72000,req:['strip',2],slots:['gun','pod','armor','engine','avion','counter'],fuel:1000,dmg:1.2,kit:['can','rp19']}};
 const VEH_ORDER=['heron','wren','magpie','kestrel','shrike','stork','ox','mule','hare','jackal','dray','bulwark','ironside','lark','swift','talon'];
 // item bases: slot, which vehicle kinds take it, and base stats
 const IB={
@@ -52,12 +52,13 @@ const IB={
   tune:{slot:'engine',k:'heli car plane',power:.06,fuel:.05,cost:1000},
   turb:{slot:'engine',k:'heli car plane',power:.12,cost:2400},
   econ:{slot:'engine',k:'heli car plane',fuel:.22,cost:1300},
-  rad:{slot:'avion',k:'heli',radar:2200,cost:1600},
+  rad:{slot:'avion',k:'heli plane',radar:2200,cost:1600},
   tgt:{slot:'avion',k:'heli',aim:1,lock:.15,cost:2200},
   scan:{slot:'avion',k:'heli',loot:.3,cost:1800},
   liai:{slot:'avion',k:'heli plane',rep:.15,cost:2000},
   nvg:{slot:'avion',k:'heli plane',nv:1,cost:2200},
-  nav:{slot:'avion',k:'heli',stab:1,pay:.04,cost:1500},
+  auto:{slot:'avion',k:'plane',fuel:.12,stab:1,cost:1900},
+  nav:{slot:'avion',k:'heli plane',stab:1,pay:.04,cost:1500},
   flr:{slot:'counter',k:'heli plane',flares:12,fe:.75,cost:700},
   flr2:{slot:'counter',k:'heli plane',flares:24,fe:.8,cost:1700},
   ecm:{slot:'counter',k:'heli plane',flares:8,fe:.78,lock:.4,cost:2600},
