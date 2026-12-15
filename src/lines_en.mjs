@@ -5623,5 +5623,7 @@ export const L={
   "perk.rack": "Loading drill",
   "perkd.rack": "Your loader feeds rockets {v}% faster per rank",
   "perk.chart": "Map reading",
-  "perkd.chart": "A navigator aboard saves {v}% more fuel per rank"
+  "perkd.chart": "A navigator aboard saves {v}% more fuel per rank",
+  "ib.dart": "Dart pod",
+  "stat.fan": "Fires {v} small rockets with every pull"
 };
