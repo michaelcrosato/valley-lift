@@ -5613,5 +5613,9 @@ export const L={
   "roled.navigator": "Plots the economical line while aboard, so the tanks last longer.",
   "nav.title": "Navigator aboard",
   "nav.save": "{n}% less fuel burned",
-  "nav.how": "Your navigator picks the economical line and power setting. Lose them and the saving goes with them."
+  "nav.how": "Your navigator picks the economical line and power setting. Lose them and the saving goes with them.",
+  "leg.veil": "Long Veil",
+  "leg.owl": "Night Owl",
+  "legfx.veil": "Smoke lasts twice as long and spreads half again as wide",
+  "legfx.owl": "After dark the map reaches far further and shows enemy foot soldiers"
 };

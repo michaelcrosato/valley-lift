@@ -2982,6 +2982,10 @@ try{const f={alive:true,S:{pod:{ammo:12}},rkt:0,mercs:[{role:'loader',st:'ok'}]}
 try{const f={alive:true,S:{fuel:1},mercs:[{role:'navigator',st:'ok'}]};TT.navStep(f);const a=Math.abs(f.S.fuel-.88)<1e-9;TT.navStep(f);const b=Math.abs(f.S.fuel-.88)<1e-9;f.mercs=[];TT.navStep(f);const c=Math.abs(f.S.fuel-1)<1e-9;
   console.log('nav',a,b,c,TT.ROLES.includes('navigator'));
 }catch(e){errors.push('nav: '+e.stack.split('\n').slice(0,4).join(' | '))}
+try{const G=TT.G;G.clouds=[];TT.smokeCloud(0,100,0,2);const c=G.clouds[0];const a=c.t===44&&c.R>40;G.clouds=[];
+  const h=TT.HL,el0=TT.DN.el,S0=h.S;TT.DN.el=-.5;h.S=Object.assign({},S0,{fx:Object.assign({},S0.fx,{owl:1})});const r1=TT.miniRange(h),i1=TT.miniInf(h);h.S=Object.assign({},S0,{fx:Object.assign({},S0.fx,{owl:0})});const r0=TT.miniRange(h);h.S=S0;TT.DN.el=el0;
+  console.log('veil',a,r1===r0+1500,i1,TT.LEG.veil.b==='smkr',TT.LEG.owl.b==='nvg');
+}catch(e){errors.push('veil: '+e.stack.split('\n').slice(0,4).join(' | '))}
 runRaf(3000,33);log('wind hud',TT.G.wHud,TT.G.wHudErr||'');log('temp hud',TT.G.tHud,TT.G.tHudErr||'');
 log('radio/toast sample:',(els.radio.children.map(c=>c.innerHTML).join(' ')||'').replace(/<[^>]*>/g,' ').replace(/\s+/g,' ').slice(0,300));leak('radio',els.radio.children.map(c=>c.innerHTML).join(' '));leak('toasts',els.toasts.children.map(c=>c.innerHTML+c.textContent).join(' '));leak('prompt',els.prompt.innerHTML);
 const miss=win.__vlMissing?[...win.__vlMissing]:[];

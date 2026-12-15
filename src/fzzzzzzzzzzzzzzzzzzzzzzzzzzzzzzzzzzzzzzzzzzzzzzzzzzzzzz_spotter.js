@@ -2,4 +2,4 @@
 ROLES.push('spotter');
 const spotAboard=h=>!!(h&&h.mercs&&h.mercs.some(m=>m&&m.role==='spotter'&&m.st==='ok'));
 function miniRange(h){let r=1800;if(h&&h.S&&h.S.radar)r=Math.max(r,h.S.radar);if(spotAboard(h))r+=1200;return r}
-const miniInf=h=>!!(h&&((h.S&&h.S.radar>0)||spotAboard(h)));
+function miniInf(h){return !!(h&&((h.S&&h.S.radar>0)||spotAboard(h)))}

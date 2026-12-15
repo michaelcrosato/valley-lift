@@ -34,7 +34,7 @@ function fireRocket(h){const W=h.S.pod;if(!W){G.prompt={k:'ui.no_pod',age:0};ret
   const dmg=W.dmg*h.S.dmg*(Math.random()<h.S.crit?2:1);
   if(W.bomb){G.shots.push({k:'b',x,y:y-1,z,vx:h.vx,vy:h.vy-2,vz:h.vz,life:30,dmg,spl:W.splash});SFX.click&&SFX.click();return}
   const tgt=W.guided?assistTgt(h,.35,2600):null;if(W.guided&&!tgt)G.prompt={k:'ui.no_lock',age:0};
-  G.shots.push({k:'r',x,y,z,d,spd:70+dot([h.vx,h.vy,h.vz],d),bx:h.vx,by:h.vy,bz:h.vz,life:7,t:0,dmg,spl:W.splash*(h.S.fx.split?1.6:1),tgt,guided:!!W.guided,smk:W.smoke?1:0});SFX.rocket&&SFX.rocket();rumble(.5,.12);
+  G.shots.push({k:'r',x,y,z,d,spd:70+dot([h.vx,h.vy,h.vz],d),bx:h.vx,by:h.vy,bz:h.vz,life:7,t:0,dmg,spl:W.splash*(h.S.fx.split?1.6:1),tgt,guided:!!W.guided,smk:W.smoke?(h.S.fx.veil?2:1):0});SFX.rocket&&SFX.rocket();rumble(.5,.12);
   for(let i=0;i<6;i++)emit(x,y,z,rnd(-3,3)+h.vx,rnd(-1,3)+h.vy,rnd(-3,3)+h.vz,rnd(.8,1.6),.8,4,.5,.48,.45,1.5,2,-1)}
 function fireFlares(h){if(h.flr<=0){SFX.click&&SFX.click();return}if(G.flrCD>0)return;G.flrCD=.5;h.flr--;SFX.flare&&SFX.flare();rumble(.2,.1);
   const fe=h.S.fe||.75;
@@ -67,7 +67,7 @@ function updShots(dt){G.rktCD=Math.max(0,(G.rktCD||0)-dt);G.flrCD=Math.max(0,(G.
     const gy=groundAt(s.x,s.z),wt=terrH(s.x,s.z)<WATER&&s.y<WATER;
     if(hit||s.y<gy||wt||s.life<=0){s.dead=true;if(s.life<=0&&!hit&&s.y>gy+2)continue;
       const y=hit?s.y:Math.max(gy,WATER);
-      if(s.k!=='g'){if(s.smk)smokeCloud(s.x,y,s.z);boom(s.x,y+.5,s.z,s.k==='b'?2.4:1.5);SFX.boom&&SFX.boom(s.k==='b'?1.2:.8);splash(s.x,y,s.z,s.spl||10,s.dmg*.7,true);if(hit)hitEnt(hit,s.dmg,true);if(!hit&&!wt)scorch(s.x,s.z);G.shake=Math.min(1.2,G.shake+.15)}
+      if(s.k!=='g'){if(s.smk)smokeCloud(s.x,y,s.z,s.smk);boom(s.x,y+.5,s.z,s.k==='b'?2.4:1.5);SFX.boom&&SFX.boom(s.k==='b'?1.2:.8);splash(s.x,y,s.z,s.spl||10,s.dmg*.7,true);if(hit)hitEnt(hit,s.dmg,true);if(!hit&&!wt)scorch(s.x,s.z);G.shake=Math.min(1.2,G.shake+.15)}
       else{if(hit){hitEnt(hit,s.dmg,true);spark(s.x,s.y,s.z,[1,.7,.35],4)}
         else if(wt){for(let i=0;i<3;i++)emit(s.x,WATER,s.z,rnd(-1,1),rnd(4,9),rnd(-1,1),rnd(.6,1),.4,1.4,.75,.8,.85,.8,2,9)}
         else{const c=.26;emit(s.x,y+.3,s.z,rnd(-2,2),rnd(2,5),rnd(-2,2),rnd(.7,1.3),.4,2.2,c,c*.9,c*.75,1.6,2,2);if(Math.random()<.3)spark(s.x,y+.2,s.z,[1,.6,.3],2)}
