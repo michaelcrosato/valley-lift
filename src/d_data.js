@@ -28,9 +28,10 @@ const VEH_ORDER=['heron','wren','magpie','kestrel','shrike','stork','ox','mule',
 // item bases: slot, which vehicle kinds take it, and base stats
 const IB={
   dg:{slot:'gun',k:'heli plane',dmg:9,rof:10,spd:900,spread:.004,ammo:500,cost:900},
-  hmg:{slot:'gun',k:'heli plane',dmg:16,rof:7,spd:880,spread:.005,ammo:400,cost:1600},
-  rot:{slot:'gun',k:'heli plane',dmg:8,rof:28,spd:900,spread:.009,ammo:1600,cost:3400},
-  can:{slot:'gun',k:'heli plane',dmg:30,rof:5,spd:820,spread:.004,ammo:260,splash:3,cost:3000},
+  hmg:{slot:'gun',k:'heli plane',dmg:16,rof:7,spd:880,spread:.005,ammo:400,heat:.02,cost:1600},
+  rot:{slot:'gun',k:'heli plane',dmg:8,rof:28,spd:900,spread:.009,ammo:1600,heat:.006,cost:3400},
+  wmg:{slot:'gun',k:'heli plane',dmg:14,rof:8,spd:880,spread:.005,ammo:520,cost:2300},
+  can:{slot:'gun',k:'heli plane',dmg:30,rof:5,spd:820,spread:.004,ammo:260,heat:.03,splash:3,cost:3000},
   gl:{slot:'gun',k:'heli',dmg:40,rof:2,spd:240,spread:.012,ammo:90,splash:6,cost:2400},
   door:{slot:'door',k:'heli car',dmg:12,rof:5,spread:.02,ammo:400,cost:1400},
   tmg:{slot:'turret',k:'car',dmg:12,rof:9,spd:850,spread:.006,ammo:600,cost:900},

@@ -5648,5 +5648,12 @@ export const L={
   "hh.note": "Once a day you can pay a finder's fee of {cr} cr to someone at the bar, and a recruit with the job you name turns up.",
   "hh.done": "You've already asked around today. Try again tomorrow.",
   "hh.found": "{name}, a {role}, wants to meet you",
-  "hist.headhunt": "Found through a contact at the bar"
+  "hist.headhunt": "Found through a contact at the bar",
+  "ib.wmg": "Water-cooled machine gun",
+  "stat.heat": "Heats up in long bursts",
+  "gh.title": "Gun barrel",
+  "gh.level": "{n}% hot",
+  "gh.locked": "Too hot to fire",
+  "gh.how": "Long bursts heat the barrel. Let it get too hot and the gun stops for a few seconds while it cools. Short bursts keep it firing.",
+  "ui.gh_hot": "The gun is too hot to fire. Let it cool"
 };
