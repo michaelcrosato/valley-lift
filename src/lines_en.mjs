@@ -5669,5 +5669,5 @@ export const L={
   "pilot.sup_pin": "They've got their heads down. Keep the fire on them and they'll barely shoot back.",
   "sup.title": "Pinning them down",
   "sup.n": "{n} riflemen pinned",
-  "sup.how": "Rounds and rockets landing close make riflemen take cover. While they're pinned they shoot less often and wider. A gunner aboard makes it work better."
+  "sup.how": "Rounds and rockets landing close make riflemen crouch and take cover. While they're pinned they shoot less often and wider, and they're likelier to give up when they go down. A gunner aboard makes it work better."
 };

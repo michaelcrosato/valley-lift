@@ -58,7 +58,7 @@ function drawWorld(eye,shadow,cx,cz){const R=shadow?170:2300;
       if(!dead)drawMesh(e.k==='aa'?MESH.aaHead:MESH.samHead,model(e.x,e.y+(e.k==='aa'?2.1:2.2),e.z,-e.yaw,e.k==='aa'?e.pitch:.45,0,1),t,Z3,fl);
       else drawMesh(MESH.wreck,model(e.x,e.y+.8,e.z,e.yaw,0,0,.8),DARKT)}
     else if(e.k==='inf'||e.k==='sol'){const bob=e.run?Math.abs(Math.sin(e.ph))*.12:0;const t=e.k==='inf'?ENT:e.surv?SURT:SOLT;
-      if(e.hp<=0)drawMesh(MESH.soldier,model(e.x,e.y+.25,e.z,e.ry,-Math.PI/2,0,1),t);else drawMesh(MESH.soldier,model(e.x,e.y+bob,e.z,e.ry,e.run?-.12:0,0,1),t,Z3,fl)}
+      if(e.hp<=0)drawMesh(MESH.soldier,model(e.x,e.y+.25,e.z,e.ry,-Math.PI/2,0,1),t);else{const pin=e.k==='inf'&&e.sup>=1;drawMesh(MESH.soldier,model(e.x,e.y+bob-(pin?.35:0),e.z,e.ry,e.run?-.12:pin?-.4:0,0,1),t,Z3,fl)}}
     else if(e.k==='crate')drawMesh(MESH.crate,model(e.x,e.y,e.z,.2,0,0,1.2),W1);
     else drawEnt2(e,shadow)}
   for(const w of G.wrecks){const dx=w.x-cx,dz=w.z-cz;if(dx*dx+dz*dz>R*R||w.water)continue;drawMesh(MESH.wreck,model(w.x,w.y+.6,w.z,w.ry,0,.2,1.6),DARKT)}

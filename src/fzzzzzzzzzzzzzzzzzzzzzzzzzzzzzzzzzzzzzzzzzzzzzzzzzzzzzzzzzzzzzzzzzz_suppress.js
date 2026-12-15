@@ -10,3 +10,5 @@ function supSpread(e){return Math.min(SUP_MAX,e.sup||0)*.6}
 function updSuppress(dt){if(!G||state!=='play')return;for(const e of G.ents)if(e.sup>0)e.sup=Math.max(0,e.sup-dt*SUP_FADE)}
 function supHTML(){if(!CAR||!CAR.supN)return'';return `<div class="item"><b>${th('sup.title')}</b> ${chip(th('sup.n',{n:nf(CAR.supN)}),'#c8d0ff')}<p class="small">${th('sup.how')}</p></div>`}
 {const pp=TAB.pilot;TAB.pilot=()=>pp()+supHTML()}
+// a pinned rifleman who goes down is likelier to give up: the surrender roll gets a second try
+{const ms=maybeSurrender;maybeSurrender=function(e){ms(e);if(!e.surr&&(e.sup||0)>=SUP_PIN){CAR.supS=(CAR.supS||0)+1;ms(e)}}}

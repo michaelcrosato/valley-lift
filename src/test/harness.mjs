@@ -3039,6 +3039,10 @@ try{const G=TT.G,C=TT.CAR,e={k:'inf',hp:10,x:5000,y:0,z:5000,raid:1,fac:'x'},far
   TT.supAt(5000,0,5003,'r');const cap=e.sup<=3;for(let i=0;i<20;i++)TT.updSuppress(.5);
   console.log('suppress',pinned,clear,cap,!e.sup&&TT.supK(e)===1,C.supN>n0,TT.supHTML().length>0);G.ents=G.ents.filter(x=>x!==e&&x!==far);
 }catch(e){errors.push('suppress: '+e.stack.split('\n').slice(0,4).join(' | '))}
+{const r0=Math.random;try{const e={k:'inf',hp:0,fac:Object.keys(TT.CAR.fac).find(f=>f!=='you'&&f!=='relief'),sup:2,x:0,y:0,z:0};let calls=0;Math.random=()=>{calls++;return .99};TT.maybeSurrender(e);const c1=calls;
+  const f={k:'inf',hp:0,fac:e.fac,sup:0,x:0,y:0,z:0};calls=0;TT.maybeSurrender(f);Math.random=r0;
+  console.log('pinsurr',c1===2,calls===1,!e.surr);
+}catch(e){errors.push('pinsurr: '+e.stack.split('\n').slice(0,4).join(' | '))}Math.random=r0}
 runRaf(3000,33);log('wind hud',TT.G.wHud,TT.G.wHudErr||'');log('temp hud',TT.G.tHud,TT.G.tHudErr||'');
 log('radio/toast sample:',(els.radio.children.map(c=>c.innerHTML).join(' ')||'').replace(/<[^>]*>/g,' ').replace(/\s+/g,' ').slice(0,300));leak('radio',els.radio.children.map(c=>c.innerHTML).join(' '));leak('toasts',els.toasts.children.map(c=>c.innerHTML+c.textContent).join(' '));leak('prompt',els.prompt.innerHTML);
 const miss=win.__vlMissing?[...win.__vlMissing]:[];
