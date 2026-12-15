@@ -5671,5 +5671,13 @@ export const L={
   "sup.n": "{n} riflemen pinned",
   "sup.how": "Rounds and rockets landing close make riflemen crouch and take cover. While they're pinned they shoot less often and wider, and they're likelier to give up when they go down. A gunner aboard makes it work better.",
   "perk.pin": "Covering fire",
-  "perkd.pin": "Your fire and your squad's pin riflemen down {v}% faster per rank"
+  "perkd.pin": "Your fire and your squad's pin riflemen down {v}% faster per rank",
+  "vs.title": "Flak vests",
+  "vs.note": "A vest costs {cr} and soaks up {n}% of every hit the wearer takes on the ground, until it's shot through and needs replacing.",
+  "vs.on": "{n} of {of} wearing one",
+  "vs.buy": "Buy a vest for {name}",
+  "vs.swap": "Replace {name}'s vest ({n}% left)",
+  "vs.done": "{name} has a new vest",
+  "hist.vest_gone": "A vest took enough hits to save a life, then fell apart",
+  "log.vest_gone": "{name}'s flak vest is shot through"
 };
