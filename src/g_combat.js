@@ -66,7 +66,7 @@ function updShots(dt){G.rktCD=Math.max(0,(G.rktCD||0)-dt);G.flrCD=Math.max(0,(G.
     let hit=null;for(const e of G.ents){if(hit||!isTgt(e))continue;if(segSphere(ox,oy,oz,s.x,s.y,s.z,e.x,e.y+(e.k==='inf'?.9:1.2),e.z,(e.r||1)+(s.k!=='g'?.6:.2)))hit=e}
     const gy=groundAt(s.x,s.z),wt=terrH(s.x,s.z)<WATER&&s.y<WATER;
     if(hit||s.y<gy||wt||s.life<=0){s.dead=true;if(s.life<=0&&!hit&&s.y>gy+2)continue;
-      const y=hit?s.y:Math.max(gy,WATER);
+      const y=hit?s.y:Math.max(gy,WATER);supAt(s.x,y,s.z,s.k);
       if(s.k!=='g'){if(s.smk)smokeCloud(s.x,y,s.z,s.smk);boom(s.x,y+.5,s.z,s.k==='b'?2.4:1.5);SFX.boom&&SFX.boom(s.k==='b'?1.2:.8);splash(s.x,y,s.z,s.spl||10,s.dmg*.7,true);if(hit)hitEnt(hit,s.dmg,true);if(!hit&&!wt)scorch(s.x,s.z);G.shake=Math.min(1.2,G.shake+.15)}
       else{if(hit){hitEnt(hit,s.dmg,true);spark(s.x,s.y,s.z,[1,.7,.35],4)}
         else if(wt){for(let i=0;i<3;i++)emit(s.x,WATER,s.z,rnd(-1,1),rnd(4,9),rnd(-1,1),rnd(.6,1),.4,1.4,.75,.8,.85,.8,2,9)}
@@ -147,9 +147,9 @@ function updEnts(dt){const h=HL;for(const k in G.prov)if(G.prov[k]>0)G.prov[k]-=
           const sx=e.x,sy=e.y+3.2,sz=e.z,u=nrm([dx,dy+80,dz]);G.missiles.push({x:sx,y:sy,z:sz,vx:u[0]*60,vy:u[1]*60,vz:u[2]*60,t:0,tgt:'heli'});SFX.launch&&SFX.launch();rumble(.6,.4);
           for(let i=0;i<16;i++)emit(sx,sy,sz,rnd(-6,6),rnd(0,6),rnd(-6,6),rnd(1.5,3),1.5,6,.6,.58,.56,1,2,-.5);radio('pilot','pilot.missile')}}
       else e.lock=Math.max(0,e.lock-dt*1.5)}
-    else if(e.k==='inf'){if(e.raid&&!e.seen)raidMove(e,dt);e.cd-=dt;const v=pickVictim(e,430);
+    else if(e.k==='inf'){if(e.raid&&!e.seen)raidMove(e,dt);e.cd-=dt*supK(e);const v=pickVictim(e,430);
       if(v&&(v!=='p'||e.seen)){const tx=v==='p'?h.x:v.x,ty=v==='p'?h.y:v.y+1,tz=v==='p'?h.z:v.z,ddx=tx-e.x,ddz=tz-e.z;e.ry=Math.atan2(-ddx,-ddz);if(e.cd<=0){e.cd=rnd(2,4);e.burstN=4;e.vic=v}}
-      if(e.burstN>0&&(e.rofT=(e.rofT||0)-dt)<=0){e.rofT=.12;e.burstN--;const v=e.vic,sp=.06;let u;
+      if(e.burstN>0&&(e.rofT=(e.rofT||0)-dt)<=0){e.rofT=.12;e.burstN--;const v=e.vic,sp=.06*(1+supSpread(e));let u;
         if(v==='p'){const dd=Math.max(1,d);u=nrm([dx+h.vx*dd/500,dy+h.vy*dd/500,dz+h.vz*dd/500])}else if(v&&v.hp>0)u=nrm([v.x-e.x,v.y+1-e.y-1.4,v.z-e.z]);else{e.burstN=0;continue}
         G.eshots.push({x:e.x,y:e.y+1.4,z:e.z,vx:(u[0]+rnd(-sp,sp))*500,vy:(u[1]+rnd(-sp,sp))*500,vz:(u[2]+rnd(-sp,sp))*500,life:1,dmg:.9,c:[1,.9,.5],at:v==='p'?'p':'m',tgt:v==='p'?null:v})}}}
   // friendly soldiers wear down enemies near them

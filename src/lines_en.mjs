@@ -5665,5 +5665,9 @@ export const L={
   "fp.how": "Set down away from base and your mechanic patches the hull, up to {n}% of full. Kits refill at base or at one of your forward points, and a seasoned mechanic packs a bigger kit.",
   "ui.fp_work": "Your mechanic is patching the hull while you're on the ground",
   "leg.quilt": "Patchwork",
-  "legfx.patch": "Field patches work twice as fast and can bring the hull back to full"
+  "legfx.patch": "Field patches work twice as fast and can bring the hull back to full",
+  "pilot.sup_pin": "They've got their heads down. Keep the fire on them and they'll barely shoot back.",
+  "sup.title": "Pinning them down",
+  "sup.n": "{n} riflemen pinned",
+  "sup.how": "Rounds and rockets landing close make riflemen take cover. While they're pinned they shoot less often and wider. A gunner aboard makes it work better."
 };
