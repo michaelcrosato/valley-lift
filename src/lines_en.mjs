@@ -5548,5 +5548,7 @@ export const L={
   "jt.up": "Send up a wingman",
   "jt.home": "Send the wingman home",
   "jt.noveh": "You need a second, undamaged helicopter in the hangar to fly a wingman.",
-  "jt.nocrew": "You need someone fit on the crew to fly the wingman."
+  "jt.nocrew": "You need someone fit on the crew to fly the wingman.",
+  "ib.hot": "Hot-rated engine",
+  "stat.thirst": "{v}% more fuel used"
 };

@@ -40,6 +40,7 @@ const IB={
   cer:{slot:'armor',k:'heli car plane',hull:12,dr:.1,cost:2000},
   reac:{slot:'armor',k:'heli car plane',hull:45,dr:.06,speed:-.05,cost:2600},
   ferry:{slot:'armor',k:'heli',fuel:.3,cost:1300},
+  hot:{slot:'engine',k:'heli plane',power:.2,thirst:.2,cost:2800},
   tune:{slot:'engine',k:'heli car plane',power:.06,fuel:.05,cost:1000},
   turb:{slot:'engine',k:'heli car plane',power:.12,cost:2400},
   econ:{slot:'engine',k:'heli car plane',fuel:.22,cost:1300},

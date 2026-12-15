@@ -2928,6 +2928,9 @@ try{const C=TT.CAR,G=TT.G,h=TT.HL;C.jt=null;C.jtL=0;const T0=TT.towns()[0];TT.ad
   TT.jtDown('home');console.log('jt home',C.jt===null,sp2.hull>0);jg.hull=jh0;C.gar=C.gar.filter(g=>g!==sp);
   h.x=T0.x;h.z=T0.z;h.y=TT.terrH(T0.x,T0.z)+2;h.onGround=false;h.landT=0;
 }catch(e){errors.push('jt: '+e.stack.split('\n').slice(0,4).join(' | '))}
+try{const C=TT.CAR,g=C.gar[0],old=g.eq.engine;const S0=TT.vstats(g);if(old)delete g.eq.engine;const B=TT.vstats(g);const it=TT.makeItem('hot',1,5);C.items[it.u]=it;g.eq.engine=it.u;const S=TT.vstats(g);
+  console.log('hot engine',S.power>B.power,S.fuel>B.fuel,TT.itemName(it).length>0);if(old)g.eq.engine=old;else delete g.eq.engine;delete C.items[it.u];console.log('hot restore',TT.vstats(g).fuel===S0.fuel);
+}catch(e){errors.push('hot: '+e.stack.split('\n').slice(0,4).join(' | '))}
 runRaf(3000,33);log('wind hud',TT.G.wHud,TT.G.wHudErr||'');log('temp hud',TT.G.tHud,TT.G.tHudErr||'');
 log('radio/toast sample:',(els.radio.children.map(c=>c.innerHTML).join(' ')||'').replace(/<[^>]*>/g,' ').replace(/\s+/g,' ').slice(0,300));leak('radio',els.radio.children.map(c=>c.innerHTML).join(' '));leak('toasts',els.toasts.children.map(c=>c.innerHTML+c.textContent).join(' '));leak('prompt',els.prompt.innerHTML);
 const miss=win.__vlMissing?[...win.__vlMissing]:[];
