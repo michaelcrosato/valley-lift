@@ -148,7 +148,7 @@ function updEnts(dt){const h=HL;for(const k in G.prov)if(G.prov[k]>0)G.prov[k]-=
           for(let i=0;i<16;i++)emit(sx,sy,sz,rnd(-6,6),rnd(0,6),rnd(-6,6),rnd(1.5,3),1.5,6,.6,.58,.56,1,2,-.5);radio('pilot','pilot.missile')}}
       else e.lock=Math.max(0,e.lock-dt*1.5)}
     else if(e.k==='inf'){if(e.raid&&!e.seen)raidMove(e,dt);e.cd-=dt*supK(e);const v=pickVictim(e,430);
-      if(v&&(v!=='p'||e.seen)){const tx=v==='p'?h.x:v.x,ty=v==='p'?h.y:v.y+1,tz=v==='p'?h.z:v.z,ddx=tx-e.x,ddz=tz-e.z;e.ry=Math.atan2(-ddx,-ddz);if(e.cd<=0){e.cd=rnd(2,4);e.burstN=4;e.vic=v}}
+      if(v&&(v!=='p'||e.seen)){const tx=v==='p'?h.x:v.x,ty=v==='p'?h.y:v.y+1,tz=v==='p'?h.z:v.z,ddx=tx-e.x,ddz=tz-e.z;e.ry=Math.atan2(-ddx,-ddz);if(e.cd<=0){e.cd=rnd(2,4);e.burstN=4;e.vic=v;if(v!=='p')supUs(v)}}
       if(e.burstN>0&&(e.rofT=(e.rofT||0)-dt)<=0){e.rofT=.12;e.burstN--;const v=e.vic,sp=.06*(1+supSpread(e));let u;
         if(v==='p'){const dd=Math.max(1,d);u=nrm([dx+h.vx*dd/500,dy+h.vy*dd/500,dz+h.vz*dd/500])}else if(v&&v.hp>0)u=nrm([v.x-e.x,v.y+1-e.y-1.4,v.z-e.z]);else{e.burstN=0;continue}
         G.eshots.push({x:e.x,y:e.y+1.4,z:e.z,vx:(u[0]+rnd(-sp,sp))*500,vy:(u[1]+rnd(-sp,sp))*500,vz:(u[2]+rnd(-sp,sp))*500,life:1,dmg:.9,c:[1,.9,.5],at:v==='p'?'p':'m',tgt:v==='p'?null:v})}}}
@@ -200,7 +200,7 @@ function updMerc(e,dt){const h=HL,m=e.m;e.ph+=dt*8;
   // left behind: after a while they make their own way home, unhappy about it
   if(Math.hypot(h.x-e.x,h.z-e.z)>3000){e.away+=dt;if(e.away>90){e.gone=true;m.mood=clamp(m.mood-15,0,100);m.hist.push({d:CAR.day,k:'hist.walked'});radio('ops','ops.walked_home',{name:mercName(m)})}}else e.away=0;
   // fight: role decides how
-  e.cd-=dt;if(e.cd>0)return;const lv=m.lvl,acc=((m.trait==='sharp'?.5:.35)*(.6+m.mood/250)+lv*.02)*lifeAcc(m);
+  e.cd-=dt*supK(e);if(e.cd>0)return;const lv=m.lvl,acc=((m.trait==='sharp'?.5:.35)*(.6+m.mood/250)+lv*.02)*lifeAcc(m);
   if(m.role==='medic'){const hurtOne=G.ents.find(o=>o.k==='merc'&&o!==e&&!o.down&&o.hp<o.m.hp+1&&o.hp<70&&Math.hypot(o.x-e.x,o.z-e.z)<30);if(hurtOne){hurtOne.hp=Math.min(100,hurtOne.hp+8);e.cd=2;return}}
   let best=null,bd=m.role==='gunner'?320:260;for(const f of G.ents)if(isTgt(f)&&entHostile(f)&&f.k!=='sam'&&f.k!=='aa'||isTgt(f)&&entHostile(f)&&m.role==='engineer'){const dd=Math.hypot(f.x-e.x,f.z-e.z);if(dd<bd){bd=dd;best=f}}
   if(!best){e.cd=1;return}e.ry=Math.atan2(-(best.x-e.x),-(best.z-e.z));const u=nrm([best.x-e.x,best.y+1-e.y-1.4,best.z-e.z]),n=m.role==='gunner'?6:3;
