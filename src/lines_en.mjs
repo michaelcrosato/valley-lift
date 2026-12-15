@@ -5578,5 +5578,7 @@ export const L={
   "perk.wing": "Close formation",
   "perkd.wing": "Your wingman takes {v}% less damage per rank",
   "role.spotter": "Spotter",
-  "roled.spotter": "Widens your map and marks enemy foot soldiers on it while aboard."
+  "roled.spotter": "Widens your map and marks enemy foot soldiers on it while aboard.",
+  "ib.guard": "Armoured cowling",
+  "stat.sys": "{v}% fewer hits to the engine and tail rotor"
 };

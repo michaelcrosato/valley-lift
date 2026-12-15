@@ -96,8 +96,8 @@ function contacts(h,dt){
   for(const b of SOLIDS)if(h.x>b[0]-1.4&&h.x<b[3]+1.4&&h.z>b[2]-1.4&&h.z<b[5]+1.4&&h.y>b[1]-1&&h.y<b[4]+SKID-.3){
     if(sp>5)return crash(h,'why.building');const cx=(b[0]+b[3])/2,cz=(b[2]+b[5])/2,dx=h.x-cx,dz=h.z-cz,l=Math.hypot(dx,dz)||1;h.x+=dx/l*.3;h.z+=dz/l*.3;h.vx=h.vy=h.vz=0}}
 function hurt(h,n,src){if(!h.alive||n<=0)return;if(src!=='hard'&&src!=='tail')n*=1-h.S.dr;if(h.S.fx.skin&&h.hull>h.S.hull*.5)n*=.6;h.hull-=n;rumble(.25+Math.min(.75,n*.03),.15+Math.min(.3,n*.01));G.hurt=Math.min(1,G.hurt+n*.05);G.shake=Math.min(1.2,G.shake+n*.03);
-  if(src!=='hard'&&src!=='tail'){if(Math.random()<n*.011){h.engHP=Math.max(0,h.engHP-n*1.8);if(h.engHP<=0&&h.eng){h.eng=false;radio('pilot',h.kind==='heli'?'pilot.engine_out':'pilot.engine_out_other');SFX.alarm&&SFX.alarm()}}
-    if(h.kind==='heli'&&Math.random()<n*.01&&h.tailHP>0){h.tailHP=Math.max(0,h.tailHP-n*3);if(h.tailHP<=0)radio('pilot','pilot.tail_gone')}}
+  if(src!=='hard'&&src!=='tail'){if(Math.random()<n*.011*(1-(h.S.sys||0))){h.engHP=Math.max(0,h.engHP-n*1.8);if(h.engHP<=0&&h.eng){h.eng=false;radio('pilot',h.kind==='heli'?'pilot.engine_out':'pilot.engine_out_other');SFX.alarm&&SFX.alarm()}}
+    if(h.kind==='heli'&&Math.random()<n*.01*(1-(h.S.sys||0))&&h.tailHP>0){h.tailHP=Math.max(0,h.tailHP-n*3);if(h.tailHP<=0)radio('pilot','pilot.tail_gone')}}
   if(h.hull<=0)crash(h,src==='missile'?'why.missile':src==='gun'?'why.gun':'why.damage')}
 function crash(h,why){if(!h.alive)return;h.alive=false;h.why=why;h.hull=0;boom(h.x,h.y,h.z,3.2,[1,.5,.2]);SFX.boom&&SFX.boom(1.4);rumble(1,1);
   const gy=groundAt(h.x,h.z);G.wrecks.push({x:h.x,y:Math.max(gy,WATER),z:h.z,ry:-heading(h),t:0,water:terrH(h.x,h.z)<WATER&&gy<=WATER+.01});

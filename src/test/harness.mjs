@@ -2962,6 +2962,9 @@ try{const h=TT.HL,C=TT.CAR;const m0=h.mercs;const sr=h.S.radar;h.S.radar=0;h.mer
   const sp=TT.genMerc();sp.role='spotter';sp.st='ok';h.mercs=[sp];const r2=TT.miniRange(h);console.log('spotter',r0===1800,!i0,r1===2200,r2>r0,TT.miniInf(h),TT.ROLES.includes("spotter"));
   h.mercs=m0;h.S.radar=sr;
 }catch(e){errors.push('spotter: '+e.stack.split('\n').slice(0,4).join(' | '))}
+try{const C=TT.CAR,g=C.gar[0],old=g.eq.armor;if(old)delete g.eq.armor;const B=TT.vstats(g);const it=TT.makeItem('guard',1,5);it.a=[];C.items[it.u]=it;g.eq.armor=it.u;const S=TT.vstats(g);
+  console.log('cowling',!B.sys,S.sys===.5,S.hull>B.hull,TT.itemName(it).length>0);if(old)g.eq.armor=old;else delete g.eq.armor;delete C.items[it.u];
+}catch(e){errors.push('cowling: '+e.stack.split('\n').slice(0,4).join(' | '))}
 runRaf(3000,33);log('wind hud',TT.G.wHud,TT.G.wHudErr||'');log('temp hud',TT.G.tHud,TT.G.tHudErr||'');
 log('radio/toast sample:',(els.radio.children.map(c=>c.innerHTML).join(' ')||'').replace(/<[^>]*>/g,' ').replace(/\s+/g,' ').slice(0,300));leak('radio',els.radio.children.map(c=>c.innerHTML).join(' '));leak('toasts',els.toasts.children.map(c=>c.innerHTML+c.textContent).join(' '));leak('prompt',els.prompt.innerHTML);
 const miss=win.__vlMissing?[...win.__vlMissing]:[];
