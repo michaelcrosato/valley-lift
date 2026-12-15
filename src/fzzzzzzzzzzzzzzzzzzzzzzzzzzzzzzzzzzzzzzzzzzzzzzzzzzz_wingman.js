@@ -23,7 +23,7 @@ function updWingman(dt){const J=jtOf();if(!J||!G||state!=='play')return;if(CAR.a
   if(d>.05){const st=Math.min(d,JT_SPD*dt*(d>80?1.6:1));e.x+=dx/d*st;e.y+=dy/d*st;e.z+=dz/d*st;if(Math.hypot(dx,dz)>2)e.a=Math.atan2(dx,dz)}e.y=Math.max(e.y,terrH(e.x,e.z)+1);
   e.cd-=dt;if(e.cd<=0){e.cd=.5;jtFire(e,J)}
   e.tt-=dt;if(e.tt<=0){e.tt=1;let n=0;for(const t of G.ents){if(isTgt(t)&&entHostile(t)&&Math.hypot(t.x-e.x,t.z-e.z)<JT_THREAT)n++}
-    if(n&&Math.random()<Math.min(.5,.08*n)){J.hp-=rnd(4,10);if(J.hp<=0){jtDown('lost');return}if(J.hp<J.max*.3&&!J.warned){J.warned=1;const m=jtMan(J);radio('ops','ops.jt_hurt',{name:m?mercName(m):''})}}}}
+    if(n&&Math.random()<Math.min(.5,.08*n)){J.hp-=rnd(4,10)*(1-pstat('wing'));if(J.hp<=0){jtDown('lost');return}if(J.hp<J.max*.3&&!J.warned){J.warned=1;const m=jtMan(J);radio('ops','ops.jt_hurt',{name:m?mercName(m):''})}}}}
 function jtDay(){const J=jtOf();if(!J)return;money(-jtFee());CAR.jtD=(CAR.jtD||0)+1}
 function jtHTML(){const J=jtOf();let s=`<div class="item"><b>${th('jt.title')}</b>`;
   if(J){const g=jtVeh(J),m=jtMan(J);return s+`<p>${th('jt.on',{name:m?mercName(m):'',veh:g?vehName(g.v):'',hp:Math.max(0,Math.round(J.hp)),max:Math.round(J.max)})}</p>`+B(th('jt.home'),()=>{jtDown('home');renderUI()},{k:'jthome'})+'</div>'}

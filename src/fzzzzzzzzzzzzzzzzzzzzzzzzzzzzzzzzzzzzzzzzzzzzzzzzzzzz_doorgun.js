@@ -2,7 +2,7 @@
 const VD_RANGE=320;
 function vdGun(h){h=h||HL;return h&&h.kind==='heli'&&h.S&&h.S.door?h.S.door:null}
 function vdMan(h){if(!CAR)return null;h=h||HL;if(!h||freeSeats(h)<1)return null;const J=CAR.jt;const ok=CAR.crew.filter(m=>m.st==='ok'&&!m.away&&!(J&&J.m===m.id));return ok.find(m=>m.role==='gunner')||ok[0]||null}
-function vdHit(h,D,m){const sp=Math.hypot(h.vx||0,h.vy||0,h.vz||0);return clamp(.6-sp/160+(m&&m.role==='gunner'?.15:0)-(D.spread||.02)*4,.08,.85)}
+function vdHit(h,D,m){const sp=Math.hypot(h.vx||0,h.vy||0,h.vz||0);return clamp(.6-sp/160+pstat('eye')+(m&&m.role==='gunner'?.15:0)-(D.spread||.02)*4,.08,.85)}
 function vdTarget(h){let best=null,bd=VD_RANGE;for(const t of G.ents){if(!isTgt(t)||!entHostile(t))continue;const d=Math.hypot(t.x-h.x,t.y-h.y,t.z-h.z);if(d<bd){bd=d;best=t}}return best}
 function updDoorGun(dt){if(!G||state!=="play")return;const h=HL;const D=vdGun(h);if(!D||!h.alive)return;const g=h.g;if(!g)return;if(g.ammo.door===undefined)g.ammo.door=D.ammo;
   if(landedOK(h)&&dist2(SITE.base,h)<200){G.vdAcc=(G.vdAcc||0)+dt*D.ammo/5;const k=G.vdAcc|0;G.vdAcc-=k;if(g.ammo.door<D.ammo){g.ammo.door=Math.min(D.ammo,g.ammo.door+k);G.vdDry=0}return}

@@ -2955,6 +2955,9 @@ try{const C=TT.CAR,g=C.gar[0],old=g.eq.engine;if(old)delete g.eq.engine;const B=
   if(old)g.eq.engine=old;else delete g.eq.engine;delete C.items[a.u];delete C.items[b.u];
   console.log('legend set',['hands','kiln','slide'].every(k=>TT.LEG[k]&&TT.IB[TT.LEG[k].b]));
 }catch(e){errors.push('legend: '+e.stack.split('\n').slice(0,4).join(' | '))}
+try{const C=TT.CAR,P=C.pilot,h=TT.HL;const D={spread:.02};const e0=P.perks.eye||0;P.perks.eye=0;const a=TT.vdHit(h,D,null);P.perks.eye=2;const b=TT.vdHit(h,D,null);P.perks.eye=e0;
+  console.log('drills',b>a||b>=.85,TT.PERK_ORDER.includes('eye'),TT.PERK_ORDER.includes('wing'));
+}catch(e){errors.push('drills: '+e.stack.split('\n').slice(0,4).join(' | '))}
 runRaf(3000,33);log('wind hud',TT.G.wHud,TT.G.wHudErr||'');log('temp hud',TT.G.tHud,TT.G.tHudErr||'');
 log('radio/toast sample:',(els.radio.children.map(c=>c.innerHTML).join(' ')||'').replace(/<[^>]*>/g,' ').replace(/\s+/g,' ').slice(0,300));leak('radio',els.radio.children.map(c=>c.innerHTML).join(' '));leak('toasts',els.toasts.children.map(c=>c.innerHTML+c.textContent).join(' '));leak('prompt',els.prompt.innerHTML);
 const miss=win.__vlMissing?[...win.__vlMissing]:[];

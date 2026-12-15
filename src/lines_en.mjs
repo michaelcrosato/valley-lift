@@ -5572,5 +5572,9 @@ export const L={
   "leg.slide": "Landslide",
   "legfx.twin": "Fires two rounds for every one it uses",
   "legfx.cool": "Full power with no extra fuel burned",
-  "legfx.quake": "Grenades burst 80% wider"
+  "legfx.quake": "Grenades burst 80% wider",
+  "perk.eye": "Door gun drill",
+  "perkd.eye": "+{v}% door gun hits per rank",
+  "perk.wing": "Close formation",
+  "perkd.wing": "Your wingman takes {v}% less damage per rank"
 };
