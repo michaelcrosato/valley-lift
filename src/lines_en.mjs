@@ -5562,5 +5562,7 @@ export const L={
   "vd.nocrew": "Door gun fitted, {ammo} of {max} rounds. Nobody is free to work it: it needs a fit crew member and a free seat.",
   "vd.on": "{name} is on the door gun, {ammo} of {max} rounds. It fires on its own at anything hostile beside you, and hits less the faster you fly.",
   "vd.tally": "Door gun kills: {n}",
-  "ops.vd_dry": "{name} here, the door gun is dry. Set down on the base pads to rearm."
+  "ops.vd_dry": "{name} here, the door gun is dry. Set down on the base pads to rearm.",
+  "veh.hare": "Hare",
+  "vehd.hare": "A light, fast scout buggy. Thin skin and only two seats, but nothing else on the road can catch it."
 };

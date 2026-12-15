@@ -83,9 +83,9 @@ function drawVeh(h){const k=h.kind;
     drawMesh(armed?MESH.heliArmed:MESH.heli,M,vehTint(h,h.v==='ox'?[.85,.9,.8]:h.v==='shrike'?[.8,.82,.86]:h.v==='wren'?[.92,.8,.42]:h.v==='stork'?[.62,.56,.48]:h.v==='kestrel'?[.55,.62,.5]:W1));
     drawMesh(MESH.rotor,M4.mul(M,model(0,HUB,0,h.rot,0,0,1)),W1);drawMesh(MESH.trotor,M4.mul(M,model(.34,2.05,9.75,0,h.trot,0,1)),W1);return}
   const M=heliMatrix(h);
-  if(k==='car'){const m=h.v==='mule'||h.v==='dray'?MESH.mule:h.v==='bulwark'?MESH.bulwark:MESH.ironside;drawMesh(m,M,vehTint(h,h.v==='dray'?[.9,.85,.7]:W1));
+  if(k==='car'){const m=h.v==='mule'||h.v==='dray'||h.v==='hare'?MESH.mule:h.v==='bulwark'?MESH.bulwark:MESH.ironside;drawMesh(m,M,vehTint(h,h.v==='dray'?[.9,.85,.7]:h.v==='hare'?[.95,.62,.38]:W1));
     const tm=h.S.gun&&h.S.gun.turret?(h.v==='ironside'?MESH.tcanT:h.v==='bulwark'?MESH.tacT:MESH.tmgT):h.S.gun?MESH.tmgT:null;
-    if(tm){const ty=h.v==='ironside'?2.25:h.v==='bulwark'?2.35:2.05;const rel=-(h.tyaw-h.yaw);drawMesh(tm,M4.mul(M,model(0,ty,h.v==='mule'?.6:0,rel,h.tpitch,0,1)),W1)}return}
+    if(tm){const ty=h.v==='ironside'?2.25:h.v==='bulwark'?2.35:2.05;const rel=-(h.tyaw-h.yaw);drawMesh(tm,M4.mul(M,model(0,ty,h.v==='mule'||h.v==='hare'?.6:0,rel,h.tpitch,0,1)),W1)}return}
   drawMesh(h.v==='talon'?MESH.talon:MESH.lark,M,vehTint(h,W1));const pz=h.v==='talon'?-4.9:-3.9;drawMesh(MESH.prop,M4.mul(M,model(0,0,pz,0,0,h.rot,1)),W1)}
 let LVP=new Float32Array(16),flareVis=0,ftAvg=16,rsT=0,curAd=0;
 function updRS(dt){ftAvg=lerp(ftAvg,dt*1000,.05);rsT+=dt;if(rsT<2.5)return;

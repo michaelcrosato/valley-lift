@@ -14,7 +14,7 @@ function entHostile(e){if(e.rival)return !!(CAR&&CAR.rv&&CAR.rv.war);if(!e.fac||
 function provoke(e){const key=e.site||e.grp;if(!key||G.prov[key]>0)return;G.prov[key]=420;if(e.fac&&e.fac!=='you'&&!hostileTo(e.fac)){addRep(e.fac,-7);radio('fac:'+e.fac,'fac.fired_on',{fac:facName(e.fac)})}}
 // aiming: the gun points along the nose (helicopters and planes) or along the turret (cars)
 function aimBase(h){if(h.kind==='car'){const cp=Math.cos(h.tpitch);return[Math.sin(h.tyaw)*cp,Math.sin(h.tpitch),-Math.cos(h.tyaw)*cp]}return nrm([-h.az[0]-h.ay[0]*.04,-h.az[1]-h.ay[1]*.04,-h.az[2]-h.ay[2]*.04])}
-function muzzle(h){if(h.kind==='car'){const d=aimBase(h),top=h.v==='mule'?2.2:h.v==='ironside'?2.6:2.8;return[h.x+d[0]*2.6,h.y+top+d[1]*2.6,h.z+d[2]*2.6]}
+function muzzle(h){if(h.kind==='car'){const d=aimBase(h),top=h.v==='mule'||h.v==='hare'?2.2:h.v==='ironside'?2.6:2.8;return[h.x+d[0]*2.6,h.y+top+d[1]*2.6,h.z+d[2]*2.6]}
   const r=h.kind==='plane'?5:6.4*h.sc;return[h.x-h.ay[0]*(h.kind==='plane'?.2:1)-h.az[0]*r,h.y-h.ay[1]*(h.kind==='plane'?.2:1)-h.az[1]*r,h.z-h.ay[2]*(h.kind==='plane'?.2:1)-h.az[2]*r]}
 // aim help: snaps a little toward the nearest enemy inside a cone
 function assistTgt(h,cone,range){const d=aimBase(h),[mx,my,mz]=muzzle(h);let best=null,bs=cone;

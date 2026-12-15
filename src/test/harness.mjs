@@ -2946,6 +2946,8 @@ try{const C=TT.CAR,G=TT.G;let g=C.gar.find(x=>x.v==='heron'&&x.hull>0);if(!g){TT
   h.x=TT.SITE.base.x;h.z=TT.SITE.base.z;h.y=TT.terrH(h.x,h.z)+.5;h.vx=h.vz=0;h.onGround=true;h.landT=1;for(let i=0;i<60;i++)TT.updDoorGun(.1);console.log('door rearm',g.ammo.door>0);
   delete g.eq.door;delete C.items[it.u];h.S=TT.vstats(g);console.log('door off',!TT.vdGun(h));
 }catch(e){errors.push('door: '+e.stack.split('\n').slice(0,4).join(' | '))}
+try{const V=TT.VEH;console.log('hare car',V.hare.kind==='car',V.hare.vmax>V.mule.vmax,V.hare.hull<V.mule.hull,TT.VEH_ORDER.includes('hare'),!V.hare.slots.includes('armor'));
+}catch(e){errors.push('hare: '+e.stack.split('\n').slice(0,4).join(' | '))}
 runRaf(3000,33);log('wind hud',TT.G.wHud,TT.G.wHudErr||'');log('temp hud',TT.G.tHud,TT.G.tHudErr||'');
 log('radio/toast sample:',(els.radio.children.map(c=>c.innerHTML).join(' ')||'').replace(/<[^>]*>/g,' ').replace(/\s+/g,' ').slice(0,300));leak('radio',els.radio.children.map(c=>c.innerHTML).join(' '));leak('toasts',els.toasts.children.map(c=>c.innerHTML+c.textContent).join(' '));leak('prompt',els.prompt.innerHTML);
 const miss=win.__vlMissing?[...win.__vlMissing]:[];

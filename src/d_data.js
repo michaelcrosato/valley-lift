@@ -15,12 +15,13 @@ const VEH={
   stork:{kind:'heli',seats:2,crates:6,hull:120,mass:5000,tmax:2.55,agil:.8,price:38000,req:['hangar',2],slots:['armor','engine','avion','counter'],fuel:950},
   ox:{kind:'heli',seats:16,crates:4,hull:190,mass:7600,tmax:2.0,agil:.72,price:56000,req:['hangar',2],slots:['gun','armor','engine','avion','counter','door'],fuel:1000,kit:['flr']},
   mule:{kind:'car',seats:3,crates:0,hull:70,vmax:30,accel:7,turn:1.15,price:6000,req:['motor',1],slots:['turret','armor','engine','smoke'],kit:['tmg']},
+  hare:{kind:'car',seats:2,crates:0,hull:48,vmax:38,accel:9.5,turn:1.35,price:4500,req:['motor',1],slots:['turret','engine','smoke']},
   dray:{kind:'car',seats:10,crates:3,hull:110,vmax:22,accel:4.5,turn:.8,price:9000,req:['motor',1],slots:['armor','engine','smoke']},
   bulwark:{kind:'car',seats:8,crates:0,hull:240,vmax:19,accel:3.6,turn:.75,dr:.25,price:28000,req:['motor',2],slots:['turret','launcher','armor','engine','smoke'],kit:['tac']},
   ironside:{kind:'car',seats:0,crates:0,hull:460,vmax:13,accel:2.6,turn:.6,dr:.5,price:64000,req:['motor',3],slots:['turret','launcher','armor','engine','smoke'],kit:['tcan']},
   lark:{kind:'plane',seats:4,crates:1,hull:70,vmin:27,vmax:78,price:18000,req:['strip',1],slots:['gun','armor','engine','counter'],fuel:1400},
   talon:{kind:'plane',seats:0,crates:0,hull:140,vmin:40,vmax:150,price:72000,req:['strip',2],slots:['gun','pod','armor','engine','counter'],fuel:1000,dmg:1.2,kit:['can','rp19']}};
-const VEH_ORDER=['heron','wren','kestrel','shrike','stork','ox','mule','dray','bulwark','ironside','lark','talon'];
+const VEH_ORDER=['heron','wren','kestrel','shrike','stork','ox','mule','hare','dray','bulwark','ironside','lark','talon'];
 // item bases: slot, which vehicle kinds take it, and base stats
 const IB={
   dg:{slot:'gun',k:'heli plane',dmg:9,rof:10,spd:900,spread:.004,ammo:500,cost:900},
