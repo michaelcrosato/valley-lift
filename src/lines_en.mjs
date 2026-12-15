@@ -4925,5 +4925,22 @@ export const L={
 "ui.yk_closer":"Bring the decoy closer to the photographer.",
 "ui.yk_how":"Drag it over the water, {lo} to {hi} m up, at a slow cruise.",
 "ui.yk_film":"The photographer's shooting... {p}%",
-"log.yk":"River monster job, {cr} cr"
+"log.yk":"River monster job, {cr} cr",
+"vj.title":"The runaway balloon",
+"vj.n":"Brought down {a} \u00b7 Lost {b}",
+"vj.none":"All the balloons are tied down.",
+"vj.drift":"A balloon broke loose near {town} with a child aboard. Match its drift above the basket so the crew can grab the rope. About {m} min before it's over the range.",
+"vj.tow":"The balloon is on the line. Ease it down and set the basket on dry ground. About {m} min left.",
+"ops.vj_call":"Mayday from {town}! A balloon broke its moorings with a child in the basket. It's drifting off with the wind!",
+"pilot.vj_got":"Got the rope! Easy now, nice and slow.",
+"pilot.vj_snap":"The rope's snapped! It's drifting again.",
+"ops.vj_saved":"The basket's down and the child's in their parents' arms. {town} pays {cr} cr.",
+"ops.vj_lost":"The balloon drifted out over the range. A mountain team has gone after it.",
+"mark.vj_ball":"Balloon",
+"ui.vj_match":"Come in {lo} to {hi} m above the basket and match its drift",
+"ui.vj_grab":"Hold steady, the crew's reaching for the rope... {s}",
+"ui.vj_strain":"Too hard! The rope is straining {p}%",
+"ui.vj_tow":"Lower gently until you're {lo} to {hi} m up over dry ground",
+"ui.vj_down":"Setting the basket down... {s}",
+"log.vj":"Runaway balloon, {cr} cr"
 };
