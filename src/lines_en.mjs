@@ -5608,5 +5608,10 @@ export const L={
   "ld.title": "Loader's rack",
   "ld.rack": "{n} of {max} spare rockets",
   "ld.how": "The rack fills on the base pads. In the air your loader moves one rocket into the pod every few seconds.",
-  "ui.ld_feed": "Your loader is feeding spare rockets into the pod"
+  "ui.ld_feed": "Your loader is feeding spare rockets into the pod",
+  "role.navigator": "Navigator",
+  "roled.navigator": "Plots the economical line while aboard, so the tanks last longer.",
+  "nav.title": "Navigator aboard",
+  "nav.save": "{n}% less fuel burned",
+  "nav.how": "Your navigator picks the economical line and power setting. Lose them and the saving goes with them."
 };
