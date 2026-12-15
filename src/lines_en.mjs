@@ -249,7 +249,7 @@ export const L={
 // ---- crew
 "role.rifle":["Rifle","Crew job",16],"role.gunner":["Gunner","Crew job",16],"role.medic":["Medic","Crew job",16],"role.engineer":["Engineer","Crew job",16],"role.mechanic":["Mechanic","Crew job",16],"role.qm":["Quartermaster","Crew job",16],
 "roled.rifle":"Fights on the ground.",
-"roled.gunner":"Makes your guns hit harder while aboard.",
+"roled.gunner":"Makes your guns hit harder while aboard, and cools hot barrels faster.",
 "roled.medic":"Patches up downed crew in the field, and the wounded on board in flight.",
 "roled.engineer":"Builds faster at the base.",
 "roled.mechanic":"Repairs cost less.",
@@ -5655,5 +5655,7 @@ export const L={
   "gh.level": "{n}% hot",
   "gh.locked": "Too hot to fire",
   "gh.how": "Long bursts heat the barrel. Let it get too hot and the gun stops for a few seconds while it cools. Short bursts keep it firing.",
-  "ui.gh_hot": "The gun is too hot to fire. Let it cool"
+  "ui.gh_hot": "The gun is too hot to fire. Let it cool",
+  "leg.frost": "Frostbite",
+  "legfx.cold": "The barrels heat up half as fast"
 };

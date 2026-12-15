@@ -3019,6 +3019,9 @@ try{const f={S:{gun:{heat:.11},fx:{}},gh:0};for(let i=0;i<9;i++)TT.ghShot(f);con
   const w={S:{gun:{heat:0},fx:{}},gh:0};for(let i=0;i<50;i++)TT.ghShot(w);
   console.log('gunheat',warm,locked,cool,w.gh===0,!!TT.IB.rot.heat,!TT.IB.wmg.heat);
 }catch(e){errors.push('gunheat: '+e.stack.split('\n').slice(0,4).join(' | '))}
+try{const a={S:{gun:{heat:.1},fx:{cold:1}},gh:0};TT.ghShot(a);const b={gh:.5,mercs:[{role:'gunner',st:'ok'}]},c={gh:.5,mercs:[]};TT.ghStep(b,1);TT.ghStep(c,1);
+  console.log('frost',Math.abs(a.gh-.05)<1e-9,b.gh<c.gh,TT.LEG.frost.b==='rot');
+}catch(e){errors.push('frost: '+e.stack.split('\n').slice(0,4).join(' | '))}
 runRaf(3000,33);log('wind hud',TT.G.wHud,TT.G.wHudErr||'');log('temp hud',TT.G.tHud,TT.G.tHudErr||'');
 log('radio/toast sample:',(els.radio.children.map(c=>c.innerHTML).join(' ')||'').replace(/<[^>]*>/g,' ').replace(/\s+/g,' ').slice(0,300));leak('radio',els.radio.children.map(c=>c.innerHTML).join(' '));leak('toasts',els.toasts.children.map(c=>c.innerHTML+c.textContent).join(' '));leak('prompt',els.prompt.innerHTML);
 const miss=win.__vlMissing?[...win.__vlMissing]:[];
