@@ -147,7 +147,7 @@ function updEnts(dt){const h=HL;for(const k in G.prov)if(G.prov[k]>0)G.prov[k]-=
           const sx=e.x,sy=e.y+3.2,sz=e.z,u=nrm([dx,dy+80,dz]);G.missiles.push({x:sx,y:sy,z:sz,vx:u[0]*60,vy:u[1]*60,vz:u[2]*60,t:0,tgt:'heli'});SFX.launch&&SFX.launch();rumble(.6,.4);
           for(let i=0;i<16;i++)emit(sx,sy,sz,rnd(-6,6),rnd(0,6),rnd(-6,6),rnd(1.5,3),1.5,6,.6,.58,.56,1,2,-.5);radio('pilot','pilot.missile')}}
       else e.lock=Math.max(0,e.lock-dt*1.5)}
-    else if(e.k==='inf'){if(e.raid&&!e.seen)raidMove(e,dt);e.cd-=dt*supK(e);const v=pickVictim(e,430);
+    else if(e.k==='inf'){if(e.raid&&!e.seen&&!(e.sup>=SUP_PIN))raidMove(e,dt);e.cd-=dt*supK(e);const v=pickVictim(e,430);
       if(v&&(v!=='p'||e.seen)){const tx=v==='p'?h.x:v.x,ty=v==='p'?h.y:v.y+1,tz=v==='p'?h.z:v.z,ddx=tx-e.x,ddz=tz-e.z;e.ry=Math.atan2(-ddx,-ddz);if(e.cd<=0){e.cd=rnd(2,4);e.burstN=4;e.vic=v;if(v!=='p')supUs(v)}}
       if(e.burstN>0&&(e.rofT=(e.rofT||0)-dt)<=0){e.rofT=.12;e.burstN--;const v=e.vic,sp=.06*(1+supSpread(e));let u;
         if(v==='p'){const dd=Math.max(1,d);u=nrm([dx+h.vx*dd/500,dy+h.vy*dd/500,dz+h.vz*dd/500])}else if(v&&v.hp>0)u=nrm([v.x-e.x,v.y+1-e.y-1.4,v.z-e.z]);else{e.burstN=0;continue}

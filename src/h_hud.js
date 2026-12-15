@@ -103,7 +103,7 @@ function drawMini(cx,cy,r,h){hx.save();hx.beginPath();hx.arc(cx,cy,r,0,TAU);hx.f
   const range=miniRange(h),hd=vehHeading(h),k=r/range,inf=miniInf(h);hx.translate(cx,cy);hx.rotate(-hd);
   if(MAPIMG){const S=MAPR*2.2,px=S*k;hx.globalAlpha=.85;hx.drawImage(MAPIMG,(-MAPR*1.1-h.x)*k,(-MAPR*1.1-h.z)*k,px,px);hx.globalAlpha=1}
   for(const s of SITES){const x=(s.x-h.x)*k,y=(s.z-h.z)*k;if(Math.abs(x)>r*1.5||Math.abs(y)>r*1.5)continue;hx.fillStyle=s.type==='base'?'#7dff9a':FAC[s.own]?FAC[s.own].col:'#fff';hx.fillRect(x-3*U,y-3*U,6*U,6*U)}
-  for(const e of G.ents){if(e.hp<=0)continue;let c=null;if((e.k==='aa'||e.k==='sam')&&entHostile(e))c=HR;else if((e.k==='tech'||e.k==='truck')&&(entHostile(e)||e.esc))c=e.esc?'#9effb0':HR;else if(e.k==='loot')c=RARITY[e.it.r].col;else if(e.k==='merc')c='#9effb0';else if(e.k==='rh')c=entHostile(e)?HR:'#c98bff';else if(inf&&e.k==='inf'&&entHostile(e))c='#ff9a7a';if(!c)continue;
+  for(const e of G.ents){if(e.hp<=0)continue;let c=null;if((e.k==='aa'||e.k==='sam')&&entHostile(e))c=HR;else if((e.k==='tech'||e.k==='truck')&&(entHostile(e)||e.esc))c=e.esc?'#9effb0':HR;else if(e.k==='loot')c=RARITY[e.it.r].col;else if(e.k==='merc')c=e.sup>=1?'#ffd27f':'#9effb0';else if(e.k==='rh')c=entHostile(e)?HR:'#c98bff';else if(inf&&e.k==='inf'&&entHostile(e))c=e.sup>=1?'#c8d0ff':'#ff9a7a';if(!c)continue;
     const x=(e.x-h.x)*k,y=(e.z-h.z)*k;if(Math.hypot(x,y)>r*1.4)continue;hx.fillStyle=c;hx.beginPath();hx.arc(x,y,2.2*U,0,TAU);hx.fill()}
   for(const m of G.missiles){const x=(m.x-h.x)*k,y=(m.z-h.z)*k;hx.fillStyle='#fff';hx.fillRect(x-1.5,y-1.5,3,3)}
   const o=objective();if(o){let x=(o.x-h.x)*k,y=(o.z-h.z)*k;const l=Math.hypot(x,y);if(l>r-6*U){x*=(r-6*U)/l;y*=(r-6*U)/l}hx.fillStyle=HY;hx.beginPath();hx.arc(x,y,4*U,0,TAU);hx.fill()}

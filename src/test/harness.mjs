@@ -3060,6 +3060,9 @@ try{const G=TT.G,gy=TT.groundAt?TT.groundAt(6000,6000):0,mk=howl=>({alive:true,k
   const h0=mk(0),h1=mk(1),r0=TT.hwRate(h0),r1=TT.hwRate(h1),slow=Object.assign(mk(1),{vx:5}),high=Object.assign(mk(1),{y:gy+200});const n=TT.hwStep(h1,1);
   console.log('howl',r0>0&&Math.abs(r1-3*r0)<1e-9,TT.hwRate(slow)===0,TT.hwRate(high)===0,n===1&&e.sup>0,TT.IB.howl.slot==='avion');G.ents=G.ents.filter(x=>x!==e);
 }catch(e){errors.push('howl: '+e.stack.split('\n').slice(0,4).join(' | '))}
+try{const G=TT.G,h=TT.HL,e={k:'inf',hp:10,x:h.x+30,y:h.y,z:h.z,raid:1,fac:'x',sup:2},m={k:'merc',hp:50,x:h.x+20,y:h.y,z:h.z,sup:2,m:{n1:'a',n2:'b',lvl:1,hist:[]}};G.ents.push(e);let ok=true;try{TT.drawHUD&&TT.drawHUD(1/60)}catch(x){ok=false;errors.push('pinmap draw: '+x.message)}
+  console.log('pinmap',ok);G.ents=G.ents.filter(x=>x!==e&&x!==m);
+}catch(e){errors.push('pinmap: '+e.stack.split('\n').slice(0,4).join(' | '))}
 runRaf(3000,33);log('wind hud',TT.G.wHud,TT.G.wHudErr||'');log('temp hud',TT.G.tHud,TT.G.tHudErr||'');
 log('radio/toast sample:',(els.radio.children.map(c=>c.innerHTML).join(' ')||'').replace(/<[^>]*>/g,' ').replace(/\s+/g,' ').slice(0,300));leak('radio',els.radio.children.map(c=>c.innerHTML).join(' '));leak('toasts',els.toasts.children.map(c=>c.innerHTML+c.textContent).join(' '));leak('prompt',els.prompt.innerHTML);
 const miss=win.__vlMissing?[...win.__vlMissing]:[];
