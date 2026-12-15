@@ -5493,5 +5493,19 @@ export const L={
   "jn.none": "No fields need sweeping right now.",
   "jn.offer": "A farmer near {town} has old mines under a field. The relief office pays up to {cr} to find them all.",
   "jn.take": "Sweep the field",
-  "jn.on": "Sweep the field near {town}. {n} of {m} mines marked."
+  "jn.on": "Sweep the field near {town}. {n} of {m} mines marked.",
+  "ops.xw_call": "{f} has closed the sky over {town} for {n} days. Anything flying in without their permit will be fired on.",
+  "ops.xw_permit": "{f} has your permit on file. You can fly their closed sky.",
+  "ops.xw_warn": "This is {f}. You are in closed sky. Turn back now or we open fire.",
+  "ops.xw_open": "The sky over {town} is open again.",
+  "mark.xw_zone": "Closed sky",
+  "ui.xw_warn": "Closed sky! The guns open up in {s} s. Turn back",
+  "ui.xw_flak": "Under fire in closed sky. {d} m to the edge",
+  "xw.title": "Closed skies",
+  "xw.none": "The skies are open.",
+  "xw.on": "{f} has closed the sky over {town} for {n} more days.",
+  "xw.have": "You hold a permit to fly it.",
+  "xw.friend": "You are on good enough terms with them to fly it.",
+  "xw.buy": "Buy a permit for {cr}",
+  "xw.poor": "You can't afford the permit."
 };
