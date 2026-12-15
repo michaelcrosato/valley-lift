@@ -5617,5 +5617,7 @@ export const L={
   "leg.veil": "Long Veil",
   "leg.owl": "Night Owl",
   "legfx.veil": "Smoke lasts twice as long and spreads half again as wide",
-  "legfx.owl": "After dark the map reaches far further and shows enemy foot soldiers"
+  "legfx.owl": "After dark the map reaches far further and shows enemy foot soldiers",
+  "veh.magpie": "Magpie",
+  "vehd.magpie": "A white air ambulance with a stretcher bay. Light armour, but wounded crew riding in it heal on the way home."
 };
