@@ -5629,5 +5629,7 @@ export const L={
   "leg.nest": "Hornet's Nest",
   "leg.collar": "Iron Collar",
   "legfx.swarm": "Three more rockets in every fan",
-  "legfx.iron": "Hits almost never reach the engine or tail rotor"
+  "legfx.iron": "Hits almost never reach the engine or tail rotor",
+  "veh.jackal": "Jackal",
+  "vehd.jackal": "A gun truck with a turret up top and a second gunner riding in the back. Put a door gun in the bed and a crew member works it on the move."
 };
