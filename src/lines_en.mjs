@@ -250,7 +250,7 @@ export const L={
 "role.rifle":["Rifle","Crew job",16],"role.gunner":["Gunner","Crew job",16],"role.medic":["Medic","Crew job",16],"role.engineer":["Engineer","Crew job",16],"role.mechanic":["Mechanic","Crew job",16],"role.qm":["Quartermaster","Crew job",16],
 "roled.rifle":"Fights on the ground.",
 "roled.gunner":"Makes your guns hit harder while aboard.",
-"roled.medic":"Patches up downed crew in the field.",
+"roled.medic":"Patches up downed crew in the field, and the wounded on board in flight.",
 "roled.engineer":"Builds faster at the base.",
 "roled.mechanic":"Repairs cost less.",
 "roled.qm":"Better prices and more loot.",
@@ -5639,5 +5639,8 @@ export const L={
   "rx.back": "Back",
   "rx.done": "{name} is now a {role}",
   "hist.retrained": "Retrained as a {role}",
-  "log.retrained": "{name} retrained as a {role}"
+  "log.retrained": "{name} retrained as a {role}",
+  "mg.title": "Patching up on the way",
+  "mg.rate": "{n} health a minute",
+  "mg.how": "Wounded crew riding with you heal while you fly. A medic aboard helps, and the Magpie's stretcher bay helps most."
 };
