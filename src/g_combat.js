@@ -138,8 +138,8 @@ function updEnts(dt){const h=HL;for(const k in G.prov)if(G.prov[k]>0)G.prov[k]-=
       e.seen=(air||gnd||h.onGround&&h.alive)&&d<rng&&!(G.smokeT>0&&gnd&&d>80)&&los(e.x,e.y+3,e.z,h.x,h.y+1,h.z);if(e.seen&&!was)e.cd=Math.max(e.cd,1.6)}
     if(e.k==='aa'||e.k==='tech'){const sp0=e.k==='tech'?600:700,t=d/sp0,ax=dx+h.vx*t,ay=dy+h.vy*t+GRAV*t*t*.5,az=dz+h.vz*t,wy=Math.atan2(ax,-az),wp=Math.atan2(ay,Math.hypot(ax,az));
       if(e.seen){e.yaw+=clamp(angd(wy,e.yaw),-1.3*dt,1.3*dt);e.pitch+=clamp(wp-e.pitch,-1*dt,1*dt)}
-      e.cd-=dt;if(e.seen&&e.cd<=0&&Math.abs(angd(wy,e.yaw))<.12){e.burst=e.k==='tech'?1.6:1.2;e.cd=rnd(3,5)}
-      if(e.burst>0){e.burst-=dt;e.rof-=dt;while(e.rof<=0){e.rof+=.1;const sp=.01+d*.000022+(G.smokeT>0?.03:0),cp=Math.cos(e.pitch),dd=[Math.sin(e.yaw)*cp+rnd(-sp,sp),Math.sin(e.pitch)+rnd(-sp,sp),-Math.cos(e.yaw)*cp+rnd(-sp,sp)];
+      e.cd-=dt*supK(e);if(e.seen&&e.cd<=0&&Math.abs(angd(wy,e.yaw))<.12){e.burst=e.k==='tech'?1.6:1.2;e.cd=rnd(3,5)}
+      if(e.burst>0){e.burst-=dt;e.rof-=dt;while(e.rof<=0){e.rof+=.1;const sp=.01+d*.000022+(G.smokeT>0?.03:0)+supSpread(e)*.01,cp=Math.cos(e.pitch),dd=[Math.sin(e.yaw)*cp+rnd(-sp,sp),Math.sin(e.pitch)+rnd(-sp,sp),-Math.cos(e.yaw)*cp+rnd(-sp,sp)];
         const top=e.k==='tech'?2.2:2,mx=e.x+dd[0]*3.5,my=e.y+top+dd[1]*3.5,mz=e.z+dd[2]*3.5;G.eshots.push({x:mx,y:my,z:mz,vx:dd[0]*sp0,vy:dd[1]*sp0,vz:dd[2]*sp0,life:2.2,dmg:e.k==='tech'?2.2:3,c:[1,.45,.2]});
         emit(mx,my,mz,0,0,0,.05,1.6,.6,3,1.8,.8,0);SFX.aa&&SFX.aa(d)}}}
     else if(e.k==='sam'){const wy=Math.atan2(dx,-dz);e.yaw+=clamp(angd(wy,e.yaw),-.8*dt,.8*dt);e.cd-=dt;

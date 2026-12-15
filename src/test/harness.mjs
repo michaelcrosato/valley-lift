@@ -3067,6 +3067,9 @@ try{const P=TT.CAR.pilot,l0=P.perks.leader;P.perks.leader=0;const gy=TT.groundAt
   const a=TT.supRally(e,far),b=TT.supRally(e,near);P.perks.leader=2;const c=TT.supRally(e,far);P.perks.leader=l0;
   console.log('rally',Math.abs(b-2*a)<1e-9,c>a,TT.supRally({k:'inf'},near)===1);
 }catch(e){errors.push('rally: '+e.stack.split('\n').slice(0,4).join(' | '))}
+try{const G=TT.G,i={k:'inf',hp:10,x:8000,y:0,z:8000,raid:1,fac:'x'},a={k:'aa',hp:100,x:8000,y:0,z:8000,raid:1,fac:'x'};G.ents.push(i,a);TT.supAt(8000,0,8000,'r');
+  console.log('gunpin',a.sup>0&&Math.abs(a.sup-i.sup*.5)<1e-9);G.ents=G.ents.filter(x=>x!==i&&x!==a);
+}catch(e){errors.push('gunpin: '+e.stack.split('\n').slice(0,4).join(' | '))}
 runRaf(3000,33);log('wind hud',TT.G.wHud,TT.G.wHudErr||'');log('temp hud',TT.G.tHud,TT.G.tHudErr||'');
 log('radio/toast sample:',(els.radio.children.map(c=>c.innerHTML).join(' ')||'').replace(/<[^>]*>/g,' ').replace(/\s+/g,' ').slice(0,300));leak('radio',els.radio.children.map(c=>c.innerHTML).join(' '));leak('toasts',els.toasts.children.map(c=>c.innerHTML+c.textContent).join(' '));leak('prompt',els.prompt.innerHTML);
 const miss=win.__vlMissing?[...win.__vlMissing]:[];

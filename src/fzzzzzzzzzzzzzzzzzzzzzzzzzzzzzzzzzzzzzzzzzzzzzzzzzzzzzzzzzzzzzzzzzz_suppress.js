@@ -1,9 +1,10 @@
 // ---------------------------------------------------------------- suppression: rounds landing close make riflemen keep their heads down. They fire less often and less accurately until the fire stops. A gunner aboard makes every burst count for more
-const SUP_R={g:6,r:14},SUP_ADD={g:.35,r:1.2},SUP_MAX=3,SUP_FADE=.6,SUP_PIN=1;
+// gun crews behind a shield duck too, but only half as readily
+const SUP_GUN=.5,SUP_R={g:6,r:14},SUP_ADD={g:.35,r:1.2},SUP_MAX=3,SUP_FADE=.6,SUP_PIN=1;
 function supGain(){const h=HL;return (h&&h.mercs&&h.mercs.some(m=>m&&m.role==='gunner'&&m.st==='ok')?1.3:1)*(1+pstat('pin'))}
 function supAt(x,y,z,k){if(!G)return 0;const g=k==='g'?'g':'r',R=SUP_R[g],add=SUP_ADD[g]*supGain();let n=0;
-  for(const e of G.ents){if(e.k!=='inf'||e.hp<=0||!entHostile(e))continue;const d=Math.hypot(e.x-x,e.z-z);if(d>R||Math.abs(e.y-y)>R)continue;
-    const was=(e.sup||0)>=SUP_PIN;e.sup=Math.min(SUP_MAX,(e.sup||0)+add*(1-d/R*.5));n++;if(!was&&e.sup>=SUP_PIN&&CAR){CAR.supN=(CAR.supN||0)+1;if(!G.supSaid){G.supSaid=1;radio('pilot','pilot.sup_pin')}}}return n}
+  for(const e of G.ents){const gun=e.k==='aa'||e.k==='tech';if((e.k!=='inf'&&!gun)||e.hp<=0||!entHostile(e))continue;const d=Math.hypot(e.x-x,e.z-z);if(d>R||Math.abs(e.y-y)>R)continue;
+    const was=(e.sup||0)>=SUP_PIN;e.sup=Math.min(SUP_MAX,(e.sup||0)+add*(1-d/R*.5)*(gun?SUP_GUN:1));n++;if(!was&&e.sup>=SUP_PIN&&CAR){CAR.supN=(CAR.supN||0)+1;if(!G.supSaid){G.supSaid=1;radio('pilot','pilot.sup_pin')}}}return n}
 // fire rate and spread for a rifleman: pinned riflemen shoot about a third as often, and wider
 function supK(e){return (e.sup||0)>=SUP_PIN?.35:1}
 function supSpread(e){return Math.min(SUP_MAX,e.sup||0)*.6}
