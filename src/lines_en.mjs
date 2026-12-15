@@ -5578,7 +5578,7 @@ export const L={
   "perk.wing": "Close formation",
   "perkd.wing": "Your wingman takes {v}% less damage per rank",
   "role.spotter": "Spotter",
-  "roled.spotter": "Widens your map and marks enemy foot soldiers on it while aboard.",
+  "roled.spotter": "Widens your map and marks enemy foot soldiers on it while aboard, marksmen in bright red.",
   "ib.guard": "Armoured cowling",
   "stat.sys": "{v}% fewer hits to the engine and tail rotor",
   "tab.guide": "Guide",
@@ -5683,5 +5683,5 @@ export const L={
   "ops.sup_us": "{name} is pinned down. Put some fire on those riflemen so the squad can get back in the fight.",
   "ib.howl": "Howler siren",
   "stat.howl": "Low fast passes pin riflemen three times as hard",
-  "pilot.sniper": "Scoped rifle out there, a long way off. Keep moving, or put rounds near them and make them duck."
+  "pilot.sniper": "Scoped rifle out there, a long way off. Watch for the glint. Keep moving, or put rounds near them and make them duck."
 };
