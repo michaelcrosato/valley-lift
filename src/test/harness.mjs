@@ -2950,6 +2950,11 @@ try{const V=TT.VEH;console.log('hare car',V.hare.kind==='car',V.hare.vmax>V.mule
 }catch(e){errors.push('hare: '+e.stack.split('\n').slice(0,4).join(' | '))}
 try{const V=TT.VEH;console.log('swift plane',V.swift.kind==='plane',V.swift.fuel>V.lark.fuel,V.swift.crates>V.lark.crates,V.swift.vmin<V.lark.vmin,!V.swift.slots.includes('gun'));
 }catch(e){errors.push('swift: '+e.stack.split('\n').slice(0,4).join(' | '))}
+try{const C=TT.CAR,g=C.gar[0],old=g.eq.engine;if(old)delete g.eq.engine;const B=TT.vstats(g);const a=TT.makeItem('hot',4,5,'kiln'),b=TT.makeItem('hot',1,5);a.a=[];b.a=[];C.items[a.u]=a;C.items[b.u]=b;
+  g.eq.engine=a.u;const S1=TT.vstats(g);g.eq.engine=b.u;const S2=TT.vstats(g);console.log('legend kiln',S1.fuel<S2.fuel,S1.power>B.power,!!S1.fx.cool,TT.itemName(a).length>0);
+  if(old)g.eq.engine=old;else delete g.eq.engine;delete C.items[a.u];delete C.items[b.u];
+  console.log('legend set',['hands','kiln','slide'].every(k=>TT.LEG[k]&&TT.IB[TT.LEG[k].b]));
+}catch(e){errors.push('legend: '+e.stack.split('\n').slice(0,4).join(' | '))}
 runRaf(3000,33);log('wind hud',TT.G.wHud,TT.G.wHudErr||'');log('temp hud',TT.G.tHud,TT.G.tHudErr||'');
 log('radio/toast sample:',(els.radio.children.map(c=>c.innerHTML).join(' ')||'').replace(/<[^>]*>/g,' ').replace(/\s+/g,' ').slice(0,300));leak('radio',els.radio.children.map(c=>c.innerHTML).join(' '));leak('toasts',els.toasts.children.map(c=>c.innerHTML+c.textContent).join(' '));leak('prompt',els.prompt.innerHTML);
 const miss=win.__vlMissing?[...win.__vlMissing]:[];

@@ -5566,5 +5566,11 @@ export const L={
   "veh.hare": "Hare",
   "vehd.hare": "A light, fast scout buggy. Thin skin and only two seats, but nothing else on the road can catch it.",
   "veh.swift": "Swift",
-  "vehd.swift": "A light mail plane. No guns and a thin skin, but a big tank and room in the back for three crates, and it lands slow."
+  "vehd.swift": "A light mail plane. No guns and a thin skin, but a big tank and room in the back for three crates, and it lands slow.",
+  "leg.hands": "Two Hands",
+  "leg.kiln": "Cold Furnace",
+  "leg.slide": "Landslide",
+  "legfx.twin": "Fires two rounds for every one it uses",
+  "legfx.cool": "Full power with no extra fuel burned",
+  "legfx.quake": "Grenades burst 80% wider"
 };

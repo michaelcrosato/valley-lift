@@ -11,7 +11,7 @@ function updDoorGun(dt){if(!G||state!=="play")return;const h=HL;const D=vdGun(h)
   G.vdCd=1/Math.max(.5,D.rof||4);g.ammo.door--;CAR.vdN=(CAR.vdN||0)+1;
   const ax=h.ax||[1,0,0],sd=((t.x-h.x)*ax[0]+(t.z-h.z)*ax[2])>0?1:-1,ox=h.x+ax[0]*1.4*sd,oz=h.z+ax[2]*1.4*sd,oy=h.y+.4;
   for(let i=1;i<=6;i++){const q=i/6;emit(ox+(t.x-ox)*q,oy+(t.y+1-oy)*q,oz+(t.z-oz)*q,0,0,0,.07,.5,.35,1,.8,.35,0,2,0)}
-  if(Math.random()<vdHit(h,D,m)){const was=t.hp;hitEnt(t,(D.dmg||12)*(m.role==='gunner'?1.2:1),true);if(was>0&&t.hp<=0)CAR.vdK=(CAR.vdK||0)+1}}
+  for(let r=h.S.fx&&h.S.fx.twin?2:1;r>0;r--)if(Math.random()<vdHit(h,D,m)){const was=t.hp;hitEnt(t,(D.dmg||12)*(m.role==='gunner'?1.2:1),true);if(was>0&&t.hp<=0)CAR.vdK=(CAR.vdK||0)+1}}
 {const vs=vstats;vstats=function(g){const S=vs(g);const it=CAR&&g&&g.eq&&g.eq.door?CAR.items[g.eq.door]:null;if(it&&IB[it.b]&&IB[it.b].slot==='door'&&VEH[g.v].slots.includes('door'))S.door=Object.assign({b:it.b},itemStats(it));return S}}
 function vdHTML(){const h=HL;if(!h||h.kind!=='heli'||!VEH[h.v].slots.includes('door'))return'';const D=vdGun(h);let s=`<div class="item"><b>${th('vd.title')}</b>`;
   if(!D)return s+`<p>${th('vd.none')}</p></div>`;const m=vdMan(h),a=h.g&&h.g.ammo.door!==undefined?h.g.ammo.door:D.ammo;

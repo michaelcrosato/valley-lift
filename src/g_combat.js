@@ -25,7 +25,7 @@ function gunDir(h){let d=aimBase(h);const help=h.S.aim||(LASTDEV==='touch')||(LA
     const v=nrm([e.x+(e.vx||0)*tt-mx,e.y+1.2+GRAV*tt*tt*.5-my,e.z+(e.vz||0)*tt-mz]);d=nrm([lerp(d[0],v[0],.8),lerp(d[1],v[1],.8),lerp(d[2],v[2],.8)])}}return d}
 function fireGun(h){const W=h.S.gun;if(!W)return;if(h.gun<=0){if(!G.dryT){SFX.click&&SFX.click();G.dryT=.6;G.prompt={k:'ui.out_of_ammo',age:0}}return}h.gun--;const d=gunDir(h),s=W.spread||.004;
   const[mx,my,mz]=muzzle(h);let dmg=W.dmg*h.S.dmg*(1+(G.squadBoost||0));if(Math.random()<h.S.crit)dmg*=2;
-  G.shots.push({k:'g',x:mx,y:my,z:mz,vx:h.vx+(d[0]+rnd(-s,s))*W.spd,vy:h.vy+(d[1]+rnd(-s,s))*W.spd,vz:h.vz+(d[2]+rnd(-s,s))*W.spd,life:2.6,tr:(G.gunN++%3)===0,dmg,spl:W.splash||0,blast:h.S.fx.blast?1:0});
+  G.shots.push({k:'g',x:mx,y:my,z:mz,vx:h.vx+(d[0]+rnd(-s,s))*W.spd,vy:h.vy+(d[1]+rnd(-s,s))*W.spd,vz:h.vz+(d[2]+rnd(-s,s))*W.spd,life:2.6,tr:(G.gunN++%3)===0,dmg,spl:(W.splash||0)*(h.S.fx.quake?1.8:1),blast:h.S.fx.blast?1:0});
   emit(mx+d[0]*.6,my+d[1]*.6,mz+d[2]*.6,h.vx,h.vy,h.vz,.05,1.1,.5+(W.splash?.5:0),3,2.2,1.2,0);if(G.gunN%2)addLight(mx,my,mz,14,[120,80,30],.05);
   emit(mx,my,mz,h.vx*.6,h.vy*.6+1,h.vz*.6,rnd(.4,.8),.3,1.6,.3,.29,.27,2,2,-1);SFX.gun&&SFX.gun();if(G.gunN%3===0)rumble(W.dmg>25?.35:.12,.06)}
 function fireRocket(h){const W=h.S.pod;if(!W){G.prompt={k:'ui.no_pod',age:0};return}if(h.rkt<=0){SFX.click&&SFX.click();G.prompt={k:'ui.out_of_ammo',age:0};return}if(G.rktCD>0)return;G.rktCD=1/(W.rof||3);
