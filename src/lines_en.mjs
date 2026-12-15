@@ -5576,5 +5576,7 @@ export const L={
   "perk.eye": "Door gun drill",
   "perkd.eye": "+{v}% door gun hits per rank",
   "perk.wing": "Close formation",
-  "perkd.wing": "Your wingman takes {v}% less damage per rank"
+  "perkd.wing": "Your wingman takes {v}% less damage per rank",
+  "role.spotter": "Spotter",
+  "roled.spotter": "Widens your map and marks enemy foot soldiers on it while aboard."
 };
