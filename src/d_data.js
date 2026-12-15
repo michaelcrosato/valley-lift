@@ -8,12 +8,12 @@ let DREL=null;const relKey=(a,b)=>a<b?a+'|'+b:b+'|'+a;
 const rel=(a,b)=>a===b?1:Math.max(-1,Math.min(1,((REL[a]&&REL[a][b])||0)+((DREL&&DREL[relKey(a,b)])||0)));
 // vehicles the player can own. kind: heli, car, plane
 const VEH={
-  heron:{kind:'heli',seats:8,crates:2,hull:100,mass:4200,tmax:2.05,agil:1,price:0,slots:['gun','pod','armor','engine','avion','counter'],fuel:840},
+  heron:{kind:'heli',seats:8,crates:2,hull:100,mass:4200,tmax:2.05,agil:1,price:0,slots:['gun','pod','armor','engine','avion','counter','door'],fuel:840},
   wren:{kind:'heli',seats:3,crates:0,hull:70,mass:1500,tmax:2.45,agil:1.55,price:15000,req:['hangar',1],slots:['gun','engine','avion','counter'],fuel:520},
-  kestrel:{kind:'heli',seats:6,crates:1,hull:125,mass:3900,tmax:2.2,agil:1.15,price:30000,req:['hangar',1],slots:['gun','pod','armor','engine','avion','counter'],fuel:800},
+  kestrel:{kind:'heli',seats:6,crates:1,hull:125,mass:3900,tmax:2.2,agil:1.15,price:30000,req:['hangar',1],slots:['gun','pod','armor','engine','avion','counter','door'],fuel:800},
   shrike:{kind:'heli',seats:2,crates:0,hull:150,mass:3400,tmax:2.3,agil:1.3,price:42000,req:['hangar',1],dmg:1.25,slots:['gun','pod','armor','engine','avion','counter'],fuel:780,kit:['hmg','rp7','flr']},
   stork:{kind:'heli',seats:2,crates:6,hull:120,mass:5000,tmax:2.55,agil:.8,price:38000,req:['hangar',2],slots:['armor','engine','avion','counter'],fuel:950},
-  ox:{kind:'heli',seats:16,crates:4,hull:190,mass:7600,tmax:2.0,agil:.72,price:56000,req:['hangar',2],slots:['gun','armor','engine','avion','counter'],fuel:1000,kit:['flr']},
+  ox:{kind:'heli',seats:16,crates:4,hull:190,mass:7600,tmax:2.0,agil:.72,price:56000,req:['hangar',2],slots:['gun','armor','engine','avion','counter','door'],fuel:1000,kit:['flr']},
   mule:{kind:'car',seats:3,crates:0,hull:70,vmax:30,accel:7,turn:1.15,price:6000,req:['motor',1],slots:['turret','armor','engine','smoke'],kit:['tmg']},
   dray:{kind:'car',seats:10,crates:3,hull:110,vmax:22,accel:4.5,turn:.8,price:9000,req:['motor',1],slots:['armor','engine','smoke']},
   bulwark:{kind:'car',seats:8,crates:0,hull:240,vmax:19,accel:3.6,turn:.75,dr:.25,price:28000,req:['motor',2],slots:['turret','launcher','armor','engine','smoke'],kit:['tac']},
@@ -28,6 +28,7 @@ const IB={
   rot:{slot:'gun',k:'heli plane',dmg:8,rof:28,spd:900,spread:.009,ammo:1600,cost:3400},
   can:{slot:'gun',k:'heli plane',dmg:30,rof:5,spd:820,spread:.004,ammo:260,splash:3,cost:3000},
   gl:{slot:'gun',k:'heli',dmg:40,rof:2,spd:240,spread:.012,ammo:90,splash:6,cost:2400},
+  door:{slot:'door',k:'heli',dmg:12,rof:5,spread:.02,ammo:400,cost:1400},
   tmg:{slot:'turret',k:'car',dmg:12,rof:9,spd:850,spread:.006,ammo:600,cost:900},
   tac:{slot:'turret',k:'car',dmg:34,rof:3,spd:800,spread:.003,ammo:200,splash:3.5,cost:2600},
   tcan:{slot:'turret',k:'car',v:'ironside',dmg:260,rof:.4,spd:700,spread:.0015,ammo:40,splash:8,cost:6000},
@@ -56,7 +57,7 @@ const IB={
 const IB_ORDER=Object.keys(IB);
 // affixes: stat, value range at item level 1 and at item level 20
 const AFX={
-  dmg:{r:[.05,.3],for:'gun turret pod launcher'},rof:{r:[.05,.25],for:'gun turret'},ammo:{r:[.2,.8],for:'gun turret pod launcher'},acc:{r:[.1,.4],for:'gun turret'},
+  dmg:{r:[.05,.3],for:'gun turret pod launcher door'},rof:{r:[.05,.25],for:'gun turret door'},ammo:{r:[.2,.8],for:'gun turret pod launcher door'},acc:{r:[.1,.4],for:'gun turret door'},
   splash:{r:[.1,.4],for:'pod launcher'},crit:{r:[.02,.1],for:'gun turret pod launcher'},leech:{r:[2,8],for:'gun turret pod'},
   hull:{r:[10,60],for:'armor engine'},dr:{r:[.02,.1],for:'armor'},regen:{r:[.3,1.5],for:'armor'},
   power:{r:[.03,.12],for:'engine'},fuel:{r:[.05,.25],for:'engine'},speed:{r:[.03,.1],for:'engine'},

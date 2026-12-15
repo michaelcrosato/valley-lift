@@ -5554,5 +5554,13 @@ export const L={
   "ib.scan": "Salvage scanner",
   "ib.liai": "Liaison radio",
   "stat.loot": "Wrecks drop gear {v}% more often",
-  "stat.rep": "+{v}% standing gains"
+  "stat.rep": "+{v}% standing gains",
+  "ib.door": "Door gun",
+  "slot.door": "Door",
+  "vd.title": "Door gun",
+  "vd.none": "This helicopter has a mount in the cabin door. Fit a door gun in the hangar and one of your crew will work it in flight.",
+  "vd.nocrew": "Door gun fitted, {ammo} of {max} rounds. Nobody is free to work it: it needs a fit crew member and a free seat.",
+  "vd.on": "{name} is on the door gun, {ammo} of {max} rounds. It fires on its own at anything hostile beside you, and hits less the faster you fly.",
+  "vd.tally": "Door gun kills: {n}",
+  "ops.vd_dry": "{name} here, the door gun is dry. Set down on the base pads to rearm."
 };
