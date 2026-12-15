@@ -3077,6 +3077,8 @@ try{const C=TT.CAR,G=TT.G,lv0=C.pilot.lvl,f=Object.keys(C.fac).find(k=>k!=='you'
 try{const e={sn:1,hp:10,seen:true,cd:1,x:0,y:0,z:0},f={sn:1,hp:10,seen:true,cd:4,x:0,y:0,z:0};const a=TT.snGlint(e,.1),b=TT.snGlint(e,.1),c=TT.snGlint(f,.1);let ok=true;try{TT.drawHUD&&TT.drawHUD(1/60)}catch(x){ok=false}
   console.log('glint',a,!b,!c,TT.snSpot({mercs:[{role:'spotter',st:'ok'}]}),!TT.snSpot({mercs:[]}),ok);
 }catch(e){errors.push('glint: '+e.stack.split('\n').slice(0,4).join(' | '))}
+try{console.log('marksman',TT.ROLES.includes('marksman'));
+}catch(e){errors.push('marksman: '+e.stack.split('\n').slice(0,4).join(' | '))}
 runRaf(3000,33);log('wind hud',TT.G.wHud,TT.G.wHudErr||'');log('temp hud',TT.G.tHud,TT.G.tHudErr||'');
 log('radio/toast sample:',(els.radio.children.map(c=>c.innerHTML).join(' ')||'').replace(/<[^>]*>/g,' ').replace(/\s+/g,' ').slice(0,300));leak('radio',els.radio.children.map(c=>c.innerHTML).join(' '));leak('toasts',els.toasts.children.map(c=>c.innerHTML+c.textContent).join(' '));leak('prompt',els.prompt.innerHTML);
 const miss=win.__vlMissing?[...win.__vlMissing]:[];

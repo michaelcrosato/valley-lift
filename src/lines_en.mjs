@@ -5683,5 +5683,7 @@ export const L={
   "ops.sup_us": "{name} is pinned down. Put some fire on those riflemen so the squad can get back in the fight.",
   "ib.howl": "Howler siren",
   "stat.howl": "Low fast passes pin riflemen three times as hard",
-  "pilot.sniper": "Scoped rifle out there, a long way off. Watch for the glint. Keep moving, or put rounds near them and make them duck."
+  "pilot.sniper": "Scoped rifle out there, a long way off. Watch for the glint. Keep moving, or put rounds near them and make them duck.",
+  "role.marksman": "Marksman",
+  "roled.marksman": "On the ground, picks off enemies from far out with one careful shot at a time."
 };
