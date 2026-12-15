@@ -1,8 +1,8 @@
 // ---------------------------------------------------------------- the knife ridge: a walker has broken an ankle on a ridge so sharp there is nowhere to land. Bring one skid down onto the rock and hold the hover there, steady, while they crawl aboard, with gusts tugging at you. Set the aircraft down and the tail swings into the rock. Then fly them to any town
 const zfOf=()=>CAR&&CAR.zf||null;
 const ZF_R=8,ZF_SKID=1,ZF_HS=.8,ZF_VY=.5,ZF_HOLD=8,ZF_TOWN=60,ZF_GUST=.6,ZF_LIMIT=900;
-function zfMake(){const tw=towns();for(let k=0;k<300;k++){const T=pick(tw);if(!T)continue;const a=Math.random()*TAU,r=rnd(1500,4500),x=T.x+Math.cos(a)*r,z=T.z+Math.sin(a)*r;if(Math.abs(x)>MAPR*.85||Math.abs(z)>MAPR*.85)continue;const g=terrH(x,z);if(g<WATER+60)continue;
-    const need=k<200?4:2.5;for(let i=0;i<4;i++){const t=i*Math.PI/4,px=Math.cos(t)*12,pz=Math.sin(t)*12;if(g-terrH(x+px,z+pz)>need&&g-terrH(x-px,z-pz)>need)return{town:T.id,x,z,g,st:'offer',ph:'go',hold:0,gust:0,scr:0,down:false,t:0,per:Math.round((60+CAR.pilot.lvl*5)/10)*10}}}return null}
+function zfMake(){const tw=towns();for(let k=0;k<400;k++){const T=pick(tw);if(!T)continue;const a=Math.random()*TAU,r=rnd(1500,4500),x=T.x+Math.cos(a)*r,z=T.z+Math.sin(a)*r;if(Math.abs(x)>MAPR*.85||Math.abs(z)>MAPR*.85)continue;const g=terrH(x,z);if(g<(k<350?WATER+60:WATER+10))continue;
+    const need=k<200?4:k<300?2.5:-99;for(let i=0;i<4;i++){const t=i*Math.PI/4,px=Math.cos(t)*12,pz=Math.sin(t)*12;if(g-terrH(x+px,z+pz)>need&&g-terrH(x-px,z-pz)>need)return{town:T.id,x,z,g,st:'offer',ph:'go',hold:0,gust:0,scr:0,down:false,t:0,per:Math.round((60+CAR.pilot.lvl*5)/10)*10}}}return null}
 function zfStart(){if(zfOf())return null;const J=zfMake();if(!J)return null;CAR.zf=J;radio('ops','ops.zf_call',{town:siteName(J.town)});zfMarks();saveCareer();return J}
 function zfTake(){const J=zfOf();if(!J||J.st!=='offer')return'no';J.st='on';J.t=0;radio('ops','ops.zf_take');zfEnts();zfMarks();saveCareer();return'ok'}
 function zfMarks(){if(!G)return;G.marks=(G.marks||[]).filter(k=>!k.zf2);const J=zfOf();if(!J||J.ph==='carry')return;G.marks.push({x:J.x,z:J.z,k:'mark.zf_ridge',zf2:1})}
