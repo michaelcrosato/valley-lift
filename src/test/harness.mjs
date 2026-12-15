@@ -3022,6 +3022,9 @@ try{const f={S:{gun:{heat:.11},fx:{}},gh:0};for(let i=0;i<9;i++)TT.ghShot(f);con
 try{const a={S:{gun:{heat:.1},fx:{cold:1}},gh:0};TT.ghShot(a);const b={gh:.5,mercs:[{role:'gunner',st:'ok'}]},c={gh:.5,mercs:[]};TT.ghStep(b,1);TT.ghStep(c,1);
   console.log('frost',Math.abs(a.gh-.05)<1e-9,b.gh<c.gh,TT.LEG.frost.b==='rot');
 }catch(e){errors.push('frost: '+e.stack.split('\n').slice(0,4).join(' | '))}
+try{const G=TT.G,h=TT.HL,S0=h.S;h.S=Object.assign({},S0,{gun:Object.assign({},TT.IB.rot,{b:'rot'})});h.gh=.9;h.ghL=1;let ok=true;try{TT.drawHUD&&TT.drawHUD(1/60)}catch(e){ok=false;errors.push('hudheat draw: '+e.message)}h.S=S0;h.gh=0;h.ghL=0;
+  console.log('hudheat',ok,!!TT.drawHUD);
+}catch(e){errors.push('hudheat: '+e.stack.split('\n').slice(0,4).join(' | '))}
 runRaf(3000,33);log('wind hud',TT.G.wHud,TT.G.wHudErr||'');log('temp hud',TT.G.tHud,TT.G.tHudErr||'');
 log('radio/toast sample:',(els.radio.children.map(c=>c.innerHTML).join(' ')||'').replace(/<[^>]*>/g,' ').replace(/\s+/g,' ').slice(0,300));leak('radio',els.radio.children.map(c=>c.innerHTML).join(' '));leak('toasts',els.toasts.children.map(c=>c.innerHTML+c.textContent).join(' '));leak('prompt',els.prompt.innerHTML);
 const miss=win.__vlMissing?[...win.__vlMissing]:[];

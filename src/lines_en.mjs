@@ -5657,5 +5657,7 @@ export const L={
   "gh.how": "Long bursts heat the barrel. Let it get too hot and the gun stops for a few seconds while it cools. Short bursts keep it firing.",
   "ui.gh_hot": "The gun is too hot to fire. Let it cool",
   "leg.frost": "Frostbite",
-  "legfx.cold": "The barrels heat up half as fast"
+  "legfx.cold": "The barrels heat up half as fast",
+  "hud.heat": "Barrel",
+  "hud.hot": "HOT"
 };

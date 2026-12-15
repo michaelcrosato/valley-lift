@@ -74,9 +74,9 @@ function drawHUD(dt){hx.setTransform(DPR,0,0,DPR,0,0);hx.clearRect(0,0,CW,CHh);i
   else bar(px+10*U,y,pw-10*U,t('hud.power'),h.thrust/1.7,h.thrust>1.45?HY:HG,nf(Math.round(clamp(h.col*(h.eng?1:0)*100,0,120)))+'%');
   y+=20*U;txt(fitTxt(vehLabel(h.g||h)+'  ·  '+t(h.eng?'hud.eng_on':'hud.eng_off')+(k==='heli'?'  ·  '+t(SET.assist?'hud.assist':'hud.manual'):''),pw-20*U,10),px+10*U,y,10,h.eng?HGD:HR);
   // weapons and cabin, bottom right
-  const qw=Math.min(210*U,cw*.42),qr=[];if(h.S.gun)qr.push([t('hud.gun'),h.gun,h.gun<h.S.gun.ammo*.15]);if(h.S.pod)qr.push([t(h.S.pod.bomb?'hud.bombs':k==='car'?'hud.launcher':'hud.pod'),h.rkt,h.rkt<3]);if(h.S.flares)qr.push([t(k==='car'?'hud.smoke':'hud.flares'),h.flr,h.flr<3]);
+  const qw=Math.min(210*U,cw*.42),qr=[];if(h.S.gun){qr.push([t('hud.gun'),h.gun,h.gun<h.S.gun.ammo*.15]);if(h.S.gun.heat)qr.push(['',0,0,1])}if(h.S.pod)qr.push([t(h.S.pod.bomb?'hud.bombs':k==='car'?'hud.launcher':'hud.pod'),h.rkt,h.rkt<3]);if(h.S.flares)qr.push([t(k==='car'?'hud.smoke':'hud.flares'),h.flr,h.flr<3]);
   const qh=(qr.length*19+44)*U,qx=cw-qw-12*U,qy=ch-qh-12*U-bot;panel(qx,qy,qw,qh);let q=qy+22*U;
-  for(const r of qr){txt(fitTxt(r[0],qw*.6,11),qx+12*U,q,11,HGD);txt(nf(r[1]),qx+qw-12*U,q,14,r[2]?HR:HG,'right',700);q+=19*U}
+  for(const r of qr){if(r[3]){const hv=h.gh||0,hot=h.ghL>0||hv>.8;bar(qx+12*U,q,qw-18*U,t('hud.heat'),hv,hot?HR:HG,h.ghL>0?t('hud.hot'):Math.round(hv*100)+'%');q+=19*U;continue}txt(fitTxt(r[0],qw*.6,11),qx+12*U,q,11,HGD);txt(nf(r[1]),qx+qw-12*U,q,14,r[2]?HR:HG,'right',700);q+=19*U}
   if(!qr.length){txt(t('hud.unarmed'),qx+12*U,q,11,HGD);q+=19*U}
   const pax=paxN(h);txt(fitTxt(t('hud.cabin',{n:pax,cap:h.S.seats})+(h.S.crates?'  '+t('hud.crates',{n:h.crates,cap:h.S.crates}):''),qw-24*U,11),qx+12*U,q+2*U,11,pax||h.crates?HY:HGD);
   if(h.mercs.length)txt(fitTxt(t('hud.squad_aboard',{count:h.mercs.length}),qw-24*U,10),qx+12*U,q+18*U,10,HG);
