@@ -53,6 +53,7 @@ const IB={
   tgt:{slot:'avion',k:'heli',aim:1,lock:.15,cost:2200},
   scan:{slot:'avion',k:'heli',loot:.3,cost:1800},
   liai:{slot:'avion',k:'heli plane',rep:.15,cost:2000},
+  nvg:{slot:'avion',k:'heli plane',nv:1,cost:2200},
   nav:{slot:'avion',k:'heli',stab:1,pay:.04,cost:1500},
   flr:{slot:'counter',k:'heli plane',flares:12,fe:.75,cost:700},
   flr2:{slot:'counter',k:'heli plane',flares:24,fe:.8,cost:1700},

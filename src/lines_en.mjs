@@ -5600,5 +5600,7 @@ export const L={
   "gd.fits": "Fits: {list}",
   "gd.leg_intro": "One of a kind. These only turn up as the rarest loot, and each is built on an ordinary piece of gear.",
   "ib.smkr": "Smoke rockets",
-  "stat.smoke": "Bursts into a smoke screen nobody can see through"
+  "stat.smoke": "Bursts into a smoke screen nobody can see through",
+  "ib.nvg": "Night goggles",
+  "stat.nv": "Your guns shoot as straight at night as by day"
 };
