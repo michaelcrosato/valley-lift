@@ -5619,5 +5619,9 @@ export const L={
   "legfx.veil": "Smoke lasts twice as long and spreads half again as wide",
   "legfx.owl": "After dark the map reaches far further and shows enemy foot soldiers",
   "veh.magpie": "Magpie",
-  "vehd.magpie": "A white air ambulance with a stretcher bay. Light armour, but wounded crew riding in it heal on the way home."
+  "vehd.magpie": "A white air ambulance with a stretcher bay. Light armour, but wounded crew riding in it heal on the way home.",
+  "perk.rack": "Loading drill",
+  "perkd.rack": "Your loader feeds rockets {v}% faster per rank",
+  "perk.chart": "Map reading",
+  "perkd.chart": "A navigator aboard saves {v}% more fuel per rank"
 };

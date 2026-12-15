@@ -2989,6 +2989,10 @@ try{const G=TT.G;G.clouds=[];TT.smokeCloud(0,100,0,2);const c=G.clouds[0];const 
 try{const m={st:'ok',hp:40};const f={alive:true,v:'magpie',mercs:[m]};for(let i=0;i<20;i++)TT.mgStep(f,1);const a=Math.abs(m.hp-50)<1e-6;const m2={st:'ok',hp:40};TT.mgStep({alive:true,v:'heron',mercs:[m2]},20);
   console.log('magpie',a,m2.hp===40,TT.VEH_ORDER.includes('magpie'),TT.VEH.magpie.kind==='heli');
 }catch(e){errors.push('magpie: '+e.stack.split('\n').slice(0,4).join(' | '))}
+try{const P=TT.CAR.pilot.perks,r0=P.rack,c0=P.chart;P.rack=2;P.chart=1;const f={alive:true,S:{pod:{ammo:12}},rkt:0,ldR:6,mercs:[{role:'loader',st:'ok'}]};let fed=0;for(let i=0;i<40;i++)if(TT.ldStep(f,.1,false))fed++;
+  const n={alive:true,S:{fuel:1},mercs:[{role:'navigator',st:'ok'}]};TT.navStep(n);const a=Math.abs(n.S.fuel-.85)<1e-9;n.mercs=[];TT.navStep(n);const b=Math.abs(n.S.fuel-1)<1e-9;P.rack=r0;P.chart=c0;
+  console.log('crewperk',fed===1,a,b,TT.PERK_ORDER.includes('rack'),TT.PERK_ORDER.includes('chart'));
+}catch(e){errors.push('crewperk: '+e.stack.split('\n').slice(0,4).join(' | '))}
 runRaf(3000,33);log('wind hud',TT.G.wHud,TT.G.wHudErr||'');log('temp hud',TT.G.tHud,TT.G.tHudErr||'');
 log('radio/toast sample:',(els.radio.children.map(c=>c.innerHTML).join(' ')||'').replace(/<[^>]*>/g,' ').replace(/\s+/g,' ').slice(0,300));leak('radio',els.radio.children.map(c=>c.innerHTML).join(' '));leak('toasts',els.toasts.children.map(c=>c.innerHTML+c.textContent).join(' '));leak('prompt',els.prompt.innerHTML);
 const miss=win.__vlMissing?[...win.__vlMissing]:[];
