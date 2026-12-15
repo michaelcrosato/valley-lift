@@ -86,7 +86,7 @@ function drawVeh(h){const k=h.kind;
   if(k==='car'){const m=h.v==='mule'||h.v==='dray'||h.v==='hare'?MESH.mule:h.v==='bulwark'?MESH.bulwark:MESH.ironside;drawMesh(m,M,vehTint(h,h.v==='dray'?[.9,.85,.7]:h.v==='hare'?[.95,.62,.38]:W1));
     const tm=h.S.gun&&h.S.gun.turret?(h.v==='ironside'?MESH.tcanT:h.v==='bulwark'?MESH.tacT:MESH.tmgT):h.S.gun?MESH.tmgT:null;
     if(tm){const ty=h.v==='ironside'?2.25:h.v==='bulwark'?2.35:2.05;const rel=-(h.tyaw-h.yaw);drawMesh(tm,M4.mul(M,model(0,ty,h.v==='mule'||h.v==='hare'?.6:0,rel,h.tpitch,0,1)),W1)}return}
-  drawMesh(h.v==='talon'?MESH.talon:MESH.lark,M,vehTint(h,W1));const pz=h.v==='talon'?-4.9:-3.9;drawMesh(MESH.prop,M4.mul(M,model(0,0,pz,0,0,h.rot,1)),W1)}
+  drawMesh(h.v==='talon'?MESH.talon:MESH.lark,M,vehTint(h,h.v==='swift'?[.92,.9,.82]:W1));const pz=h.v==='talon'?-4.9:-3.9;drawMesh(MESH.prop,M4.mul(M,model(0,0,pz,0,0,h.rot,1)),W1)}
 let LVP=new Float32Array(16),flareVis=0,ftAvg=16,rsT=0,curAd=0;
 function updRS(dt){ftAvg=lerp(ftAvg,dt*1000,.05);rsT+=dt;if(rsT<2.5)return;
   if(ftAvg>21&&RS>.6){RS=Math.max(.6,RS-.1);rsT=0;allocRT()}else if(ftAvg<14.5&&RS<1){RS=Math.min(1,RS+.1);rsT=0;allocRT()}}

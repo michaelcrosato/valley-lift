@@ -5564,5 +5564,7 @@ export const L={
   "vd.tally": "Door gun kills: {n}",
   "ops.vd_dry": "{name} here, the door gun is dry. Set down on the base pads to rearm.",
   "veh.hare": "Hare",
-  "vehd.hare": "A light, fast scout buggy. Thin skin and only two seats, but nothing else on the road can catch it."
+  "vehd.hare": "A light, fast scout buggy. Thin skin and only two seats, but nothing else on the road can catch it.",
+  "veh.swift": "Swift",
+  "vehd.swift": "A light mail plane. No guns and a thin skin, but a big tank and room in the back for three crates, and it lands slow."
 };

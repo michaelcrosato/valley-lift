@@ -20,8 +20,9 @@ const VEH={
   bulwark:{kind:'car',seats:8,crates:0,hull:240,vmax:19,accel:3.6,turn:.75,dr:.25,price:28000,req:['motor',2],slots:['turret','launcher','armor','engine','smoke'],kit:['tac']},
   ironside:{kind:'car',seats:0,crates:0,hull:460,vmax:13,accel:2.6,turn:.6,dr:.5,price:64000,req:['motor',3],slots:['turret','launcher','armor','engine','smoke'],kit:['tcan']},
   lark:{kind:'plane',seats:4,crates:1,hull:70,vmin:27,vmax:78,price:18000,req:['strip',1],slots:['gun','armor','engine','counter'],fuel:1400},
+  swift:{kind:'plane',seats:2,crates:3,hull:55,vmin:24,vmax:70,price:12000,req:['strip',1],slots:['armor','engine','counter'],fuel:1900},
   talon:{kind:'plane',seats:0,crates:0,hull:140,vmin:40,vmax:150,price:72000,req:['strip',2],slots:['gun','pod','armor','engine','counter'],fuel:1000,dmg:1.2,kit:['can','rp19']}};
-const VEH_ORDER=['heron','wren','kestrel','shrike','stork','ox','mule','hare','dray','bulwark','ironside','lark','talon'];
+const VEH_ORDER=['heron','wren','kestrel','shrike','stork','ox','mule','hare','dray','bulwark','ironside','lark','swift','talon'];
 // item bases: slot, which vehicle kinds take it, and base stats
 const IB={
   dg:{slot:'gun',k:'heli plane',dmg:9,rof:10,spd:900,spread:.004,ammo:500,cost:900},

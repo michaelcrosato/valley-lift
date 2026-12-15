@@ -2948,6 +2948,8 @@ try{const C=TT.CAR,G=TT.G;let g=C.gar.find(x=>x.v==='heron'&&x.hull>0);if(!g){TT
 }catch(e){errors.push('door: '+e.stack.split('\n').slice(0,4).join(' | '))}
 try{const V=TT.VEH;console.log('hare car',V.hare.kind==='car',V.hare.vmax>V.mule.vmax,V.hare.hull<V.mule.hull,TT.VEH_ORDER.includes('hare'),!V.hare.slots.includes('armor'));
 }catch(e){errors.push('hare: '+e.stack.split('\n').slice(0,4).join(' | '))}
+try{const V=TT.VEH;console.log('swift plane',V.swift.kind==='plane',V.swift.fuel>V.lark.fuel,V.swift.crates>V.lark.crates,V.swift.vmin<V.lark.vmin,!V.swift.slots.includes('gun'));
+}catch(e){errors.push('swift: '+e.stack.split('\n').slice(0,4).join(' | '))}
 runRaf(3000,33);log('wind hud',TT.G.wHud,TT.G.wHudErr||'');log('temp hud',TT.G.tHud,TT.G.tHudErr||'');
 log('radio/toast sample:',(els.radio.children.map(c=>c.innerHTML).join(' ')||'').replace(/<[^>]*>/g,' ').replace(/\s+/g,' ').slice(0,300));leak('radio',els.radio.children.map(c=>c.innerHTML).join(' '));leak('toasts',els.toasts.children.map(c=>c.innerHTML+c.textContent).join(' '));leak('prompt',els.prompt.innerHTML);
 const miss=win.__vlMissing?[...win.__vlMissing]:[];
