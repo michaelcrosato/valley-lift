@@ -5669,7 +5669,7 @@ export const L={
   "pilot.sup_pin": "They've got their heads down. Keep the fire on them and they'll barely shoot back.",
   "sup.title": "Pinning them down",
   "sup.n": "{n} riflemen pinned",
-  "sup.how": "Rounds and rockets landing close make riflemen crouch and take cover. While they're pinned they shoot less often and wider, and they're likelier to give up when they go down. A gunner aboard makes it work better. It works both ways: your squad slows down under fire, though veterans and anyone in a vest hold up better.",
+  "sup.how": "Rounds and rockets landing close make riflemen crouch and take cover. While they're pinned they shoot less often and wider, and they're likelier to give up when they go down. A gunner aboard makes it work better. Low, fast passes over them pin them too, and a Howler siren makes that much stronger. It works both ways: your squad slows down under fire, though veterans and anyone in a vest hold up better.",
   "perk.pin": "Covering fire",
   "perkd.pin": "Your fire and your squad's pin riflemen down {v}% faster per rank",
   "vs.title": "Flak vests",
@@ -5680,5 +5680,7 @@ export const L={
   "vs.done": "{name} has a new vest",
   "hist.vest_gone": "A vest took enough hits to save a life, then fell apart",
   "log.vest_gone": "{name}'s flak vest is shot through",
-  "ops.sup_us": "{name} is pinned down. Put some fire on those riflemen so the squad can get back in the fight."
+  "ops.sup_us": "{name} is pinned down. Put some fire on those riflemen so the squad can get back in the fight.",
+  "ib.howl": "Howler siren",
+  "stat.howl": "Low fast passes pin riflemen three times as hard"
 };
