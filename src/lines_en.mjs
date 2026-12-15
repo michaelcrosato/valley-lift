@@ -252,7 +252,7 @@ export const L={
 "roled.gunner":"Makes your guns hit harder while aboard, and cools hot barrels faster.",
 "roled.medic":"Patches up downed crew in the field, and the wounded on board in flight.",
 "roled.engineer":"Builds faster at the base.",
-"roled.mechanic":"Repairs cost less.",
+"roled.mechanic":"Repairs cost less, and patches the hull in the field when you land.",
 "roled.qm":"Better prices and more loot.",
 "trait.sharp":["Sharp-eyed","Personality trait",16],"trait.tough":["Tough","Personality trait",16],"trait.cheap":["Frugal","Personality trait",16],"trait.swift":["Quick","Personality trait",16],"trait.lucky":["Lucky","Personality trait",16],"trait.greedy":["Greedy","Personality trait",16],
 "traitd.sharp":"Hits more often.","traitd.tough":"Takes less damage.","traitd.cheap":"Asks for a smaller wage.","traitd.swift":"Moves faster on foot.","traitd.lucky":"Finds more loot.","traitd.greedy":"Unhappy when pay is late.",
@@ -5659,5 +5659,9 @@ export const L={
   "leg.frost": "Frostbite",
   "legfx.cold": "The barrels heat up half as fast",
   "hud.heat": "Barrel",
-  "hud.hot": "HOT"
+  "hud.hot": "HOT",
+  "fp.title": "Field patch kit",
+  "fp.left": "{n} hull left in the kits",
+  "fp.how": "Set down away from base and your mechanic patches the hull, up to {n}% of full. Kits refill at base.",
+  "ui.fp_work": "Your mechanic is patching the hull while you're on the ground"
 };
