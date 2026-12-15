@@ -5631,5 +5631,13 @@ export const L={
   "legfx.swarm": "Three more rockets in every fan",
   "legfx.iron": "Hits almost never reach the engine or tail rotor",
   "veh.jackal": "Jackal",
-  "vehd.jackal": "A gun truck with a turret up top and a second gunner riding in the back. Put a door gun in the bed and a crew member works it on the move."
+  "vehd.jackal": "A gun truck with a turret up top and a second gunner riding in the back. Put a door gun in the bed and a crew member works it on the move.",
+  "rx.title": "Retraining",
+  "rx.note": "Send someone on a course to learn a different job. The longer they've served, the more it costs, and it puts them in a bad mood for a while.",
+  "rx.pick": "Retrain {name} ({role})",
+  "rx.who": "{name} can learn a new job for {cr} cr.",
+  "rx.back": "Back",
+  "rx.done": "{name} is now a {role}",
+  "hist.retrained": "Retrained as a {role}",
+  "log.retrained": "{name} retrained as a {role}"
 };
