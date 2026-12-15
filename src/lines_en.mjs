@@ -5685,5 +5685,6 @@ export const L={
   "stat.howl": "Low fast passes pin riflemen three times as hard",
   "pilot.sniper": "Scoped rifle out there, a long way off. Watch for the glint. Keep moving, or put rounds near them and make them duck.",
   "role.marksman": "Marksman",
-  "roled.marksman": "On the ground, picks off enemies from far out with one careful shot at a time."
+  "roled.marksman": "On the ground, picks off enemies from far out with one careful shot at a time, and hunts enemy marksmen first.",
+  "pilot.sniper_down": "That's the scoped rifle down. Everyone breathe."
 };

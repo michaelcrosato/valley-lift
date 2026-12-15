@@ -9,3 +9,6 @@ const SN_GLINT=1.5;
 function snSpot(h){return !!(h&&h.mercs&&h.mercs.some(m=>m&&m.role==='spotter'&&m.st==='ok'))}
 function snGlint(e,dt){if(!e.sn||e.hp<=0||!e.seen||!(e.cd<SN_GLINT))return false;e.glT=(e.glT||0)-dt;if(e.glT>0)return false;e.glT=.35;emit(e.x,e.y+1.55,e.z,0,0,0,.05,1.2,.5,3,3,2.4,0);return true}
 function updSniper(dt){if(!G||state!=='play')return;for(const e of G.ents)if(e.sn)snGlint(e,dt)}
+// downing a marksman is worth more experience, and the first one each day gets a word on the radio
+const SN_XP=24;
+function snDown(e){if(!CAR)return;CAR.snK=(CAR.snK||0)+1;if(CAR.snD!==CAR.day){CAR.snD=CAR.day;radio('pilot','pilot.sniper_down')}}
