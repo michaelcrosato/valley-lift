@@ -10,3 +10,9 @@ function ncHTML(){if(!CAR)return'';const c=(CAR.crew||[]).filter(m=>m&&m.st!=='d
   const soon=s&&CAR.ncD!==undefined&&(CAR.day||0)-CAR.ncD<NC_GAP;
   return'<h3>'+th('nc.title')+'</h3><p class="small dim">'+th(s?'nc.now':'nc.none',{name:s?mercName(s):''})+'</p><div class="stat">'+c.filter(m=>m!==s).map(m=>B(th('nc.make',{name:mercName(m)}),()=>{const r=ncSet(m.id);if(r==='soon')toast(t('nc.soon'),'bad');renderUI()},{k:'nc'+m.id,off:soon})).join(' ')+'</div>'}
 {const cr=TAB.crew;TAB.crew=()=>cr()+ncHTML()}
+// on the ground: anyone within shouting distance of a standing sergeant shoots steadier; a veteran sergeant steadies them more
+const NC_R=45,NC_K=1.06,NC_VET_K=1.1;
+function ncStep(out){const s=ncOf();for(const m of CAR&&CAR.crew||[])if(m&&!out.some(e=>e.m===m))m.ncNear=0;const se=s&&out.find(e=>e.m===s&&!e.down&&e.st!=='board');let n=0;
+  for(const e of out){const on=!!(se&&e!==se&&!e.down&&Math.hypot(e.x-se.x,e.z-se.z)<NC_R);e.m.ncNear=on?(s.quirk==='veteran'?NC_VET_K:NC_K):0;if(on)n++}return n}
+{const ur=updRout;updRout=function(dt){ur(dt);if(!G||!CAR||state!=='play')return;G.ncT=(G.ncT||0)-dt;if(G.ncT<=0){G.ncT=1;ncStep(fdOut())}}}
+{const la=lifeAcc;lifeAcc=function(m){return la(m)*(m&&m.ncNear?m.ncNear:1)}}
