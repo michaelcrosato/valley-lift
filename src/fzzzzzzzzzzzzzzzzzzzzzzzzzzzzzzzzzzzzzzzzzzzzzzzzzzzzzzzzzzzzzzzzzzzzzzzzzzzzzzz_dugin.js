@@ -7,3 +7,8 @@ function diStep(e,dt){if(!G||!e||e.k!=='merc'||e.down||!(e.hp>0))return false;if
 function updDugIn(dt){if(!G||state!=='play')return;for(const e of G.ents)if(e.k==='merc')diStep(e,dt)}
 {const su=supUs;supUs=function(e){const b=e&&e.sup||0;const r=su(e);if(e&&e.dug&&(e.sup||0)>b)e.sup=b+(e.sup-b)*DI_SUP;return e?e.sup:r}}
 {const mh=mercHit;mercHit=function(e,n){if(e&&e.dug)n*=DI_DMG;return mh(e,n)}}
+// the scrape shows: a ring of sandbags and turned earth grows around crew as they dig, so you can see from the air who's dug in
+const DI_BAGS=6;
+function diBags(e){if(!e||e.k!=='merc'||e.down)return 0;return e.dug?DI_BAGS:Math.floor(Math.min(1,(e.digT||0)/DI_T)*DI_BAGS)}
+{const d2=drawEnt2;drawEnt2=function(e,s){const r=d2(e,s);const n=diBags(e);if(n>0){const gy=groundAt(e.x,e.z);
+  for(let i=0;i<n;i++){const a=i/DI_BAGS*TAU+.3,x=e.x+Math.cos(a)*1.3,z=e.z+Math.sin(a)*1.3;drawMesh(MESH.crate,model(x,gy+.12,z,-a,0,0,.55,.28,.3),[.44,.38,.26])}}return r}}
