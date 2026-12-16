@@ -5889,5 +5889,6 @@ export const L={
   "pilot.fy_tip":P("The people in the back know where the siege guns are. I've marked {count} camp.","The people in the back know where the siege guns are. I've marked {count} camps."),
   "ops.fy_anger":"The {fac} have noticed people leaving the town you keep flying into. They're not happy about it.",
   "pilot.fy_gift_cash":"Some of the folks we flew into {place} came down to the pad with an envelope. {cr} in small notes. I tried to give it back.",
-  "pilot.fy_gift_meal":"A family we flew into {place} brought hot food out to the pad. The crew ate standing up and didn't complain once."
+  "pilot.fy_gift_meal":"A family we flew into {place} brought hot food out to the pad. The crew ate standing up and didn't complain once.",
+  "crew.fy_cook":"I gave the kids in the back the last of the biscuits. Nobody's allowed to complain about lunch."
 };

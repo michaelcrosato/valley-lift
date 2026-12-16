@@ -33,3 +33,9 @@ function fyGiftAt(s){if(!s||!CAR.fyAt||!CAR.fyAt[s.id])return 0;const D=CAR.fyG=
   moodAll(2);radio('pilot','pilot.fy_gift_meal',{place:siteName(s.id)});return 1}
 function fyGift(h){if(!h||!CAR||!landedOK(h))return 0;const s=towns().find(s=>dist2(s,h)<320);return s?fyGiftAt(s):0}
 {const ur=updRout;updRout=function(dt){ur(dt);if(G&&CAR&&state==='play'&&HL&&HL.onGround)fyGift(HL)}}
+// how the crew aboard takes it: the soft-hearted are moved, the loner hates the crush, and a cook hands round whatever's in the galley
+const FY_KIND={pious:2,homesick:2,romantic:2,loner:-1};
+function fyCrew(f,h){if(!f||f.k!=='refugee'||!h)return 0;const ms=(h.mercs||[]).filter(m=>m&&m.st!=='dead');let n=0,cook=null;
+  for(const m of ms){const d=FY_KIND[m.quirk]||0;if(d){m.mood=clamp((m.mood||0)+d,0,100);n++}if(m.quirk==='cook')cook=m}
+  if(cook){ms.forEach(m=>m.mood=clamp((m.mood||0)+1,0,100));radio('m:'+mercName(cook),'crew.fy_cook',{});n++}return n}
+{const fd=fareDone;fareDone=function(f,s){fd(f,s);fyCrew(f,HL)}}
