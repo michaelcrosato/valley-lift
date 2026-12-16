@@ -5900,5 +5900,7 @@ export const L={
   "crew.sx_back_hard":"{place} again. Good. I owe this place one.",
   "crew.sx_hard":"That's three times {name} has gone down and got back up. I'm starting to think nothing can kill them.",
   "sx.hard":"{name}: hard to kill",
-  "sx.shaken":"{name}: still shaken"
+  "sx.shaken":"{name}: still shaken",
+  "crew.sx_owe":"{name} stayed with me the whole time. I owe them one. A big one.",
+  "sx.owes":"{name} owes {other} one"
 };

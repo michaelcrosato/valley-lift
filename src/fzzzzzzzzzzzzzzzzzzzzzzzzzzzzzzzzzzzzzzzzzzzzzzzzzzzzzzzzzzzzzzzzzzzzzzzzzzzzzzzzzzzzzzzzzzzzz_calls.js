@@ -31,3 +31,10 @@ const sxShaken=m=>!!m&&m.sxShk!==undefined&&CAR&&(CAR.day||0)<m.sxShk&&!sxHard(m
 {const sm=sxMark;sxMark=function(m,x,z){const r=sm(m,x,z);if(m&&CAR)m.sxShk=(CAR.day||0)+SX_SHK_DAYS;return r}}
 {const la=lifeAcc;lifeAcc=function(m){return la(m)*(sxShaken(m)?SX_SHK_K:1)}}
 {const sh=sxHTML;sxHTML=function(){const c=(CAR&&CAR.crew||[]).filter(m=>sxShaken(m)&&m.st!=='dead');let s=sh();if(s&&c.length)s+='<div class="stat">'+c.map(m=>chip(th('sx.shaken',{name:mercName(m)}),'#9a8fb5')).join(' ')+'</div>';return s}}
+// a life owed: when someone gets back up, whoever stayed closest while they were down is the one who pulled them out, and both of them know it
+const SX_OWE_R=25,SX_OWE_BOND=6;
+function sxPulled(e){if(!G||!e||!e.m||e.down)return null;let b=null,bd=SX_OWE_R;for(const o of G.ents)if(o!==e&&o.k==='merc'&&o.m&&!o.down&&o.hp>0&&!o.gone){const d=Math.hypot(o.x-e.x,o.z-e.z);if(d<bd){bd=d;b=o}}
+  if(!b)return null;const m=e.m,r=b.m;m.sxOwe=r.id;if(m.rel&&r.rel)bond([m,r],SX_OWE_BOND);CAR.sxO=(CAR.sxO||0)+1;radio('m:'+mercName(m),'crew.sx_owe',{name:mercName(r)});return r}
+{const um=updMerc;updMerc=function(e,dt){const was=!!(e&&e.down);const r=um(e,dt);if(was&&e&&!e.down&&!e.gone)sxPulled(e);return r}}
+{const sh=sxHTML;sxHTML=function(){const c=(CAR&&CAR.crew||[]).filter(m=>m&&m.sxOwe&&m.st!=='dead');let s=sh();const nm=id=>{const o=(CAR.crew||[]).find(x=>x&&x.id===id);return o?mercName(o):null};
+  const rows=c.map(m=>{const n=nm(m.sxOwe);return n?chip(th('sx.owes',{name:mercName(m),other:n}),'#7fa8c9'):''}).filter(Boolean);if(rows.length)s=(s||'<div class="stat">'+th('sx.tab_h')+'</div>')+'<div class="stat">'+rows.join(' ')+'</div>';return s}}
