@@ -5784,5 +5784,8 @@ export const L={
   "nk.quill": "Postman",
   "nk.magpie": "Magpie",
   "hist.nk": "The crew started calling them {nick}",
-  "ops.nk": "The crew has a new name for {name}: {nick}. It's sticking."
+  "ops.nk": "The crew has a new name for {name}: {nick}. It's sticking.",
+  "nk.stitch": "Stitches",
+  "nk.hawk": "Longsight",
+  "nk.iron": "Patchwork"
 };

@@ -3254,6 +3254,9 @@ try{const m={n1:'A',n2:'B',role:'engineer',hp:100,lvl:1,mood:50,hist:[],rel:{},k
 TT.ptTrap(e,{k:'inf',ptX:1,x:0,y:0,z:0});const k1=m.nk||'';TT.ptTrap(e,{k:'inf',ptX:1,x:0,y:0,z:0});const k2=m.nk;const n1=TT.mercName(m);
 console.log('nicknames',k1===''&&k2==='wire'&&n1!==n0&&n1.length>n0.length&&m.hist.some(h=>h.k==='hist.nk'),k1,k2,n0,n1)}catch(e){errors.push('nicknames: '+e.stack.split('\n').slice(0,4).join(' | '))}
 
+try{const a={n1:'A',n2:'B',role:'medic',hist:[{k:'hist.saved'},{k:'hist.saved'},{k:'hist.saved'}],kills:0},b={n1:'C',n2:'D',role:'marksman',hist:[],kills:30},c={n1:'E',n2:'F',role:'rifle',hist:[],kills:3};
+console.log('nicknames more',TT.nkCheck(a)==='stitch'&&TT.nkCheck(b)==='hawk'&&TT.nkCheck(c)===''&&TT.nkCheck(a)==='',a.nk,b.nk,c.nk)}catch(e){errors.push('nicknames more: '+e.stack.split('\n').slice(0,4).join(' | '))}
+
 runRaf(3000,33);log('wind hud',TT.G.wHud,TT.G.wHudErr||'');log('temp hud',TT.G.tHud,TT.G.tHudErr||'');
 log('radio/toast sample:',(els.radio.children.map(c=>c.innerHTML).join(' ')||'').replace(/<[^>]*>/g,' ').replace(/\s+/g,' ').slice(0,300));leak('radio',els.radio.children.map(c=>c.innerHTML).join(' '));leak('toasts',els.toasts.children.map(c=>c.innerHTML+c.textContent).join(' '));leak('prompt',els.prompt.innerHTML);
 const miss=win.__vlMissing?[...win.__vlMissing]:[];

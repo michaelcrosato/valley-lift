@@ -4,3 +4,6 @@ function nkCheck(m){if(!m||m.nk||!CAR)return'';for(const[k,f]of NK_RULES)if(f(m)
 {const tr=ptTrap;ptTrap=function(e,b){const r=tr(e,b);if(r===1&&e&&e.m){e.m.nkD=(e.m.nkD||0)+1;nkCheck(e.m)}return r}}
 {const tk=ptTake;ptTake=function(e,b){const was=b&&!b.ptk;const r=tk(e,b);if(was&&b.ptk&&e&&e.m&&r){e.m.nkS=(e.m.nkS||0)+1;nkCheck(e.m)}else if(e&&e.m)nkCheck(e.m);return r}}
 {const fh=fdpHeld;fdpHeld=function(){const out=fdOut();const r=fh();if(r)for(const e of out){e.m.nkH=(e.m.nkH||0)+1;nkCheck(e.m)}return r}}
+// more names for older habits: the medic who keeps dragging people back, the marksman who doesn't miss. The crew checks every few seconds; once a name sticks it stays
+NK_RULES.push(['stitch',m=>(m.hist||[]).filter(h=>h.k==='hist.saved').length>=3],['hawk',m=>m.role==='marksman'&&(m.kills||0)>=25],['iron',m=>(m.hist||[]).filter(h=>h.k==='hist.crash').length>=2&&m.st!=='dead']);
+{const ur=updRout;updRout=function(dt){ur(dt);if(!G||!CAR||state!=='play')return;if((G.nkT=(G.nkT||0)-dt)>0)return;G.nkT=5;for(const m of CAR.crew||[])nkCheck(m)}}
