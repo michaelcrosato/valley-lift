@@ -5911,5 +5911,8 @@ export const L={
   "nc.now":"{name} runs the squad on the ground.",
   "nc.none":"Nobody runs the squad on the ground yet. Pick someone.",
   "nc.make":"Make {name} sergeant",
-  "nc.soon":"You just named a sergeant. Give it a few days."
+  "nc.soon":"You just named a sergeant. Give it a few days.",
+  "nc.days":P("{count} day with the stripes.","{count} days with the stripes."),
+  "nc.tone_up":"The squad is in better spirits for it.",
+  "nc.tone_down":"The squad is getting tired of them."
 };

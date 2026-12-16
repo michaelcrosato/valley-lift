@@ -16,3 +16,9 @@ function ncStep(out){const s=ncOf();for(const m of CAR&&CAR.crew||[])if(m&&!out.
   for(const e of out){const on=!!(se&&e!==se&&!e.down&&Math.hypot(e.x-se.x,e.z-se.z)<NC_R);e.m.ncNear=on?(s.quirk==='veteran'?NC_VET_K:NC_K):0;if(on)n++}return n}
 {const ur=updRout;updRout=function(dt){ur(dt);if(!G||!CAR||state!=='play')return;G.ncT=(G.ncT||0)-dt;if(G.ncT<=0){G.ncT=1;ncStep(fdOut())}}}
 {const la=lifeAcc;lifeAcc=function(m){return la(m)*(m&&m.ncNear?m.ncNear:1)}}
+// every day with stripes: the sergeant grows into the job and more loyal; the squad takes on their temper. A joker or a storyteller keeps spirits up, a hothead rubs everyone the wrong way, a loner barely talks to them
+const NC_TONE={joker:1,storyteller:1,cook:1,hothead:-1,loner:-1};
+function ncDaily(){const s=ncOf();if(!s)return 0;s.loy=clamp((s.loy||0)+1,0,100);s.ncDays=(s.ncDays||0)+1;const d=NC_TONE[s.quirk]||0;if(!d)return 0;let n=0;
+  for(const m of CAR.crew)if(m&&m!==s&&m.st!=='dead'){m.mood=clamp((m.mood||0)+d,0,100);n++}return d*n}
+{const ur=updRout;updRout=function(dt){ur(dt);if(!CAR||state!=='play')return;if(CAR.ncDay===CAR.day)return;if(CAR.ncDay!==undefined)ncDaily();CAR.ncDay=CAR.day}}
+{const nh=ncHTML;ncHTML=function(){const s=ncOf();let h=nh();if(s&&s.ncDays){const d=NC_TONE[s.quirk]||0;h=h.replace('</p>',' '+th('nc.days',{count:s.ncDays})+(d?' '+th(d>0?'nc.tone_up':'nc.tone_down'):'')+'</p>')}return h}}
