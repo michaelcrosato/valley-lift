@@ -5754,5 +5754,6 @@ export const L={
   "fo.near": "Nearest first",
   "fo.lead": "Leaders first",
   "fo.hold": "Hold fire",
-  "fo.hold_d": "Holding fire, your people wait until a camp is awake: someone there is down or pinned, has seen the helicopter, or has shot at them."
+  "fo.hold_d": "Holding fire, your people wait until a camp is awake: someone there is down or pinned, has seen the helicopter, or has shot at them.",
+  "pilot.ambush": "They're awake, and our people are already set. Let them have it."
 };
