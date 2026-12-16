@@ -18,3 +18,11 @@ function jmFit(g){if(!g||!g.eq||!CAR)return false;for(const k in g.eq){const it=
 {const vs=vstats;vstats=function(g){const S=vs(g);if(jmFit(g))S.jam=1;return S}}
 function jmOn(e){const h=HL;return !!(h&&h.alive&&h.S&&h.S.jam&&e&&Math.hypot(h.x-e.x,h.z-e.z)<JM_R)}
 {const rs=roStep;roStep=function(e,dt){const j=jmOn(e);if(j&&e&&e.rad&&!e.jmSaid&&e.roSaid){e.jmSaid=1;radio('pilot','pilot.jam')}return rs(e,j?dt*JM_K:dt)}}
+// the column dismounts: when a called-in vehicle reaches the outpost, the riflemen riding in it jump down and join the fight
+const QR_N=3;
+function qrUnload(v,site){if(!G||!v||!v.qrf||v.unloaded||!(v.hp>0)||!v.arrived)return 0;v.unloaded=1;let n=0;
+  for(let i=0;i<QR_N;i++){const a=rnd(0,TAU),x=v.x+Math.cos(a)*4,z=v.z+Math.sin(a)*4;const e=infantry(x,z,'e',site||v.qsite);e.fac=v.fac;e.qrf=1;G.ents.push(e);n++}
+  if(n&&!G.qrSaid){G.qrSaid=1;radio('pilot','pilot.qrf_out')}return n}
+{const rq=roQrf;roQrf=function(e){const c=rq(e);if(c)for(const v of c)v.qsite=e.site;return c}}
+function updQrf(){if(!G||state!=='play')return;for(const v of G.ents)if(v.qrf&&v.arrived&&!v.unloaded&&(v.k==='tech'||v.k==='truck'))qrUnload(v)}
+{const ur=updRadioOp;updRadioOp=function(dt){ur(dt);updQrf()}}

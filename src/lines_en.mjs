@@ -5716,5 +5716,6 @@ export const L={
   "ops.ro_qrf": "They got the call out. An armed column is heading for {place}.",
   "ib.jam": "Radio jammer",
   "stat.jam": "Within 1200 m, enemy radiomen take twice as long to get a call through",
-  "pilot.jam": "Jammer's on. Their radioman is shouting into static."
+  "pilot.jam": "Jammer's on. Their radioman is shouting into static.",
+  "pilot.qrf_out": "Their column's here and dropping riflemen. Watch the trucks."
 };
