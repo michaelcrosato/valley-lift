@@ -5877,5 +5877,8 @@ export const L={
   "crew.gv_take":"{item} was still on {name}'s grave. I'll look after it now.",
   "crew.gv_rite":"Rest easy, {name}. We'll carry on from here.",
   "crew.gv_vigil":"Camping this close to {name}, the stories all ended up being about them. Good stories, mostly.",
-  "gv.tended":"Tended by locals"
+  "gv.tended":"Tended by locals",
+  "fare.k.refugee":P("A refugee","Refugees, {count} of them"),
+  "fare.d.refugee":"They left with what they could carry. They can't pay much, and they don't care where, as long as it's away from here.",
+  "pilot.fy_done":"Set them down in {place}. They didn't say much. They didn't have to."
 };
