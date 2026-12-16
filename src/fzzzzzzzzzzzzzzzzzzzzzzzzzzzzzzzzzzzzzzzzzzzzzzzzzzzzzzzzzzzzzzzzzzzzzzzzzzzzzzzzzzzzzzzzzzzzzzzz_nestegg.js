@@ -19,3 +19,11 @@ function nxStay(){const m=CAR&&(CAR.crew||[]).find(x=>x&&x.id===CAR.nxAsk&&x.st!
   m.hist=m.hist||[];m.hist.push({d:CAR.day,k:'hist.nx_retired'});CAR.nxGone=(CAR.nxGone||[]).concat({n1:m.n1,n2:m.n2,d:CAR.day});radio('m:'+mercName(m),'crew.nx_go_anyway',{});dismiss(m.id);moodAll(-NX_SOUR);return'left'}
 {const nh=nxHTML;nxHTML=function(){const h=nh();const m=CAR&&(CAR.crew||[]).find(x=>x&&x.id===CAR.nxAsk&&x.st!=='dead');if(!m)return h;
   return h+'<div class="stat">'+B(th('nx.stay'),()=>{const r=nxStay();if(r==='left')toast(t('nx.left_anyway',{name:mercName(m)}),'bad');renderUI()},{k:'nxstay'})+'</div>'}}
+// the retired settle somewhere in the valley, and a week or two later they send word: a bit of money, someone they think you should hire, or just news
+const NX_WORD_MIN=5,NX_WORD_SPAN=10;
+{const lg=nxLetGo;nxLetGo=function(){const id=CAR&&CAR.nxAsk;const r=lg();if(r===''){const g=CAR.nxGone[CAR.nxGone.length-1];const s=pick(towns());if(g){g.at=s&&s.id;g.word=(CAR.day||0)+NX_WORD_MIN+(Math.random()*NX_WORD_SPAN|0)}}return r}}
+function nxWord(g,roll){if(!g||g.said)return null;g.said=1;const r=roll===undefined?Math.random():roll;const name=g.n1+' '+g.n2;const place=g.at?siteName(g.at):'';
+  if(r<.35){const cr=40+(Math.random()*80|0);money(cr);radio('ops','ops.nx_gift',{name,place,cr:nf(cr)});return'gift'}
+  if(r<.65&&CAR.cands){const m=genMerc();CAR.cands.unshift(m);radio('ops','ops.nx_refer',{name,who:mercName(m)});return'refer'}
+  moodAll(1);radio('ops','ops.nx_news',{name,place});return'news'}
+{const nd=nxDaily;nxDaily=function(){const r=nd();for(const g of CAR.nxGone||[])if(!g.said&&g.word!==undefined&&(CAR.day||0)>=g.word)nxWord(g);return r}}

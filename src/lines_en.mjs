@@ -5958,5 +5958,8 @@ export const L={
   "nx.left_anyway":"{name} wasn't loyal enough to stay and left anyway.",
   "hist.nx_stayed":"Agreed to stay on a while longer",
   "crew.nx_stay":"All right. A while longer. Don't make me regret it.",
-  "crew.nx_go_anyway":"Sorry. I've made up my mind. Good luck out there."
+  "crew.nx_go_anyway":"Sorry. I've made up my mind. Good luck out there.",
+  "ops.nx_gift":"Word from {name}, retired out at {place}. They sent {cr} credits with a note: for the next round of drinks.",
+  "ops.nx_refer":"Word from {name}. They say {who} is looking for work and is worth a look. {who} is on the hiring list.",
+  "ops.nx_news":"Word from {name}, settled at {place}. Sounds like the quiet life suits them. The crew were glad to hear it."
 };
