@@ -11,3 +11,5 @@ function updField(dt){if(!G||!CAR||state!=='play')return;if(HL&&HL.mercs)for(con
   const h=HL;if(h&&h.alive&&h.onGround){const near=out.filter(e=>Math.hypot(e.x-h.x,e.z-h.z)<FD_R);if(near.length&&near.some(e=>(e.fdT||0)>=60||e.m.fdH)){fdResupply(h,near);G.fdSaid=0}}}
 {const ur=updRout;updRout=function(dt){ur(dt);updField(dt)}}
 {const la=lifeAcc;lifeAcc=function(m){return la(m)*(m&&m.fdH?FD_ACC:1)}}
+// you can see it from the cockpit: while anyone on the ground has run dry, the cabin panel says so
+{const hf=hudFo;hudFo=function(){const r=hf();if(!G||!fdOut().some(e=>e.m.fdH))return r;const d=t('hud.fd_dry');return r?r+' · '+d:d}}

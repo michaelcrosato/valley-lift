@@ -5771,5 +5771,6 @@ export const L={
   "crew.pt_trap": "Wired! They wired their own dead. I'm hit!",
   "crew.fd_hungry": "We're running dry out here. Water's low, nobody's eaten. Swing by when you can.",
   "ops.fd_meal": "Your people on the ground got water and a hot meal out of the stores. Spirits are up.",
-  "ops.fd_water": "Your people on the ground topped up their water. The stores had no food to spare."
+  "ops.fd_water": "Your people on the ground topped up their water. The stores had no food to spare.",
+  "hud.fd_dry": "GROUND TEAM DRY"
 };

@@ -3226,6 +3226,9 @@ for(let i=0;i<60;i++)TT.updField(10);const hun=!!a.m.fdH&&a.m.mood<50;const acc=
 C.store=C.store||{};C.store.food=3;h.alive=true;h.onGround=true;h.x=9005;h.z=9000;TT.updField(.1);
 console.log('field time',l1===480&&l2===720&&hun&&acc<acc2&&!a.m.fdH&&C.store.food===2&&a.fdT<1,l1,l2,hun,acc<acc2,a.m.fdH,C.store.food)}catch(e){errors.push('field time: '+e.stack.split('\n').slice(0,4).join(' | '))}
 
+try{const G=TT.G;G.ents=G.ents.filter(e=>e.k!=='merc');const e={k:'merc',m:{n1:'A',n2:'B',role:'rifle',hp:100,lvl:1,mood:50,hist:[],rel:{},kills:0,fdH:1},x:9000,y:0,z:9000,hp:100};G.ents.push(e);
+const s1=TT.hudFo();e.m.fdH=0;const s2=TT.hudFo();G.ents=G.ents.filter(x=>x!==e);console.log('field hud',s1.length>0&&s1!==s2&&!s2.includes(s1),JSON.stringify(s1),JSON.stringify(s2))}catch(e){errors.push('field hud: '+e.stack.split('\n').slice(0,4).join(' | '))}
+
 runRaf(3000,33);log('wind hud',TT.G.wHud,TT.G.wHudErr||'');log('temp hud',TT.G.tHud,TT.G.tHudErr||'');
 log('radio/toast sample:',(els.radio.children.map(c=>c.innerHTML).join(' ')||'').replace(/<[^>]*>/g,' ').replace(/\s+/g,' ').slice(0,300));leak('radio',els.radio.children.map(c=>c.innerHTML).join(' '));leak('toasts',els.toasts.children.map(c=>c.innerHTML+c.textContent).join(' '));leak('prompt',els.prompt.innerHTML);
 const miss=win.__vlMissing?[...win.__vlMissing]:[];
