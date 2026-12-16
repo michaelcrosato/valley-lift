@@ -5718,5 +5718,7 @@ export const L={
   "stat.jam": "Within 1200 m, enemy radiomen take twice as long to get a call through",
   "pilot.jam": "Jammer's on. Their radioman is shouting into static.",
   "pilot.qrf_out": "Their column's here and dropping riflemen. Watch the trucks.",
-  "crew.dug_in": "We're dug in here. They'll have a harder time shifting us now."
+  "crew.dug_in": "We're dug in here. They'll have a harder time shifting us now.",
+  "pilot.rout": "{place} has had enough. What's left of them is running. Catch them on foot and they'll give up.",
+  "ops.rt_give": "A {fac} rifleman running from the fight has stopped and put their hands up. Land and take them in."
 };
