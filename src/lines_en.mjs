@@ -5903,5 +5903,13 @@ export const L={
   "sx.shaken":"{name}: still shaken",
   "crew.sx_owe":"{name} stayed with me the whole time. I owe them one. A big one.",
   "sx.owes":"{name} owes {other} one",
-  "crew.sx_even":"There you go, {name}. Now we're even. Don't make me do that again."
+  "crew.sx_even":"There you go, {name}. Now we're even. Don't make me do that again.",
+  "hist.nc_made":"Made sergeant",
+  "crew.nc_made":"Sergeant? Me? All right. I won't let you down.",
+  "crew.nc_made_passed":P("Sergeant. Fine. {count} of the others won't like it, but I'll earn it.","Sergeant. Fine. {count} of the others won't like it, but I'll earn it."),
+  "nc.title":"Sergeant",
+  "nc.now":"{name} runs the squad on the ground.",
+  "nc.none":"Nobody runs the squad on the ground yet. Pick someone.",
+  "nc.make":"Make {name} sergeant",
+  "nc.soon":"You just named a sergeant. Give it a few days."
 };
