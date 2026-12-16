@@ -5933,5 +5933,12 @@ export const L={
   "crew.nc_refused":"Right. Same work, same pay. Noted.",
   "nc.sore":"{name} is still sore about the raise and only half tries in the field.",
   "nc.mend":"Pay the raise after all ({amount} a day)",
-  "crew.nc_mended":"Took you long enough. Fine, we're square."
+  "crew.nc_mended":"Took you long enough. Fine, we're square.",
+  "ct.title":"Citations",
+  "ct.ready":"You can single out one of the crew for good work this week.",
+  "ct.give":"Cite {name}",
+  "ct.soon":"You've already given a citation this week.",
+  "hist.ct_given":"Cited for good work",
+  "crew.ct_given":"Didn't think anyone noticed. Thanks, boss.",
+  "ct.wait":P("Next citation in {count} day.","Next citation in {count} days.")
 };
