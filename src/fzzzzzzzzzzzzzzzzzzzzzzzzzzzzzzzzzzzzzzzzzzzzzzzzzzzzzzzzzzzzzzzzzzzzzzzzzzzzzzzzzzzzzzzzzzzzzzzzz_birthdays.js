@@ -1,0 +1,15 @@
+// birthdays: every merc has a day in the season. Throw a party and it lifts the whole crew; forget it and they notice
+const BD_YEAR=60,BD_PARTY=40;
+function bdOf(m){if(m.bdDay===undefined)m.bdDay=(Math.random()*BD_YEAR)|0;return m.bdDay}
+function bdToday(){if(!CAR)return[];const d=CAR.day%BD_YEAR;return(CAR.crew||[]).filter(m=>m&&m.st!=='dead'&&bdOf(m)===d)}
+function bdParty(id){if(!CAR)return'none';const m=bdToday().find(x=>x.id===id);if(!m)return'none';if(m.bdParty===CAR.day)return'done';if((CAR.cr||0)<BD_PARTY)return'cash';
+  CAR.cr-=BD_PARTY;m.bdParty=CAR.day;m.mood=clamp((m.mood||0)+8,0,100);for(const o of CAR.crew||[])if(o&&o!==m&&o.st!=='dead')o.mood=clamp((o.mood||0)+2,0,100);
+  radio('m:'+mercName(m),'crew.bd_party',{});saveCareer&&saveCareer();return''}
+// at the end of the day: a birthday nobody marked stings
+function bdDaily(prev){if(!CAR)return 0;const d=prev%BD_YEAR;let n=0;
+  for(const m of CAR.crew||[]){if(!m||m.st==='dead'||bdOf(m)!==d)continue;if(m.bdParty===prev)continue;m.mood=clamp((m.mood||0)-3,0,100);n++;radio('m:'+mercName(m),'crew.bd_forgot',{})}
+  for(const m of bdToday())radio('ops','ops.bd_today',{name:mercName(m)});return n}
+{const ur=updRout;updRout=function(dt){ur(dt);if(!CAR||state!=='play')return;if(CAR.bdD===CAR.day)return;if(CAR.bdD!==undefined)bdDaily(CAR.bdD);CAR.bdD=CAR.day}}
+function bdHTML(){if(!CAR)return'';const b=bdToday();if(!b.length)return'';
+  return b.map(m=>'<div class="stat">'+chip(t('bd.today',{name:mercName(m)}),'#d8a')+' '+(m.bdParty===CAR.day?chip(t('bd.done'),'#8c8'):B(th('bd.party',{cr:nf(BD_PARTY)+' '+t('ui.cr')}),()=>{const e=bdParty(m.id);if(e)toast(t(e==='cash'?'bd.poor':'bd.none'),'bad');renderUI()},{k:'bdp'+m.id}))+'</div>').join('')}
+{const cr=TAB.crew;TAB.crew=()=>cr()+bdHTML()}

@@ -5989,5 +5989,13 @@ export const L={
   "nx.broke":"{name} is broke after cards",
   "nx.gift":"Slip them {cr}",
   "nx.gift_poor":"Not enough cash for that.",
-  "nx.gift_none":"Nobody here needs that now."
+  "nx.gift_none":"Nobody here needs that now.",
+  "crew.bd_party":"Cake, out here? You lot are ridiculous. Thank you.",
+  "crew.bd_forgot":"Birthday came and went. Nobody said a word.",
+  "ops.bd_today":"Heads up, it's {name}'s birthday today.",
+  "bd.today":"{name}'s birthday",
+  "bd.party":"Throw a party ({cr})",
+  "bd.done":"Party thrown",
+  "bd.poor":"Not enough cash for a party.",
+  "bd.none":"No birthday to celebrate today."
 };
