@@ -5802,5 +5802,12 @@ export const L={
   "pnk.surr":P("{count} gave up because of your name","{count} gave up because of your name"),
   "pnk.fear":P("{count} rifleman kept low after a friend fell","{count} riflemen kept low after a friend fell"),
   "pnk.post":P("{count} town greeting","{count} town greetings"),
-  "ops.pnk_post":"People in {place} come out to ask for news and press a few coins on you."
+  "ops.pnk_post":"People in {place} come out to ask for news and press a few coins on you.",
+  "crew.cf_lit":"Quiet out here. We've got a small fire going.",
+  "crew.cf_cold":"Holding fire, so no fire tonight. We'll keep it dark and cold.",
+  "crew.cf_story":"{b} and I are swapping stories by the fire.",
+  "crew.cf_seen":"Someone saw our fire. Movement on the ridge, heading this way.",
+  "mark.campfire":"Camp",
+  "hud.cf_lit":"Camp: fire lit",
+  "hud.cf_cold":"Camp: cold, no fire"
 };
