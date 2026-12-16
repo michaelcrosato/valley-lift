@@ -5739,5 +5739,6 @@ export const L={
   "cd.ruthless": "Known to shoot the ones who run",
   "cd.ruthless_d": "Camps break sooner out of fear, but nobody expects mercy from you. Prisoners arrive sullen and look for a way out.",
   "ops.cd_merciful": "Word is out that you let beaten fighters live. Expect more of them to give up when it goes badly.",
-  "ops.cd_ruthless": "Word is out that you shoot people who run. Camps will break faster, and they'll know what to expect."
+  "ops.cd_ruthless": "Word is out that you shoot people who run. Camps will break faster, and they'll know what to expect.",
+  "ops.cd_known": "One of the {fac} recognises your people. You let them walk away from the last fight, and they're giving up rather than test you twice."
 };
