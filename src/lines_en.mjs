@@ -5943,5 +5943,8 @@ export const L={
   "ct.wait":P("Next citation in {count} day.","Next citation in {count} days."),
   "ct.proud":"{name}: proud",
   "crew.ct_lost":P("{name} was cited once. That one's going to hurt for a while.","{name} was cited {count} times. That one's going to hurt for a while."),
-  "crew.ct_fav":"{name} again? Some of us are out here too, you know."
+  "crew.ct_fav":"{name} again? Some of us are out here too, you know.",
+  "ct.bonus_h":"Or cite someone with a {amount} bonus. It means more, and nobody resents it.",
+  "ct.bonus":"Cite {name} with a bonus",
+  "ct.poor":"You can't afford the bonus right now."
 };

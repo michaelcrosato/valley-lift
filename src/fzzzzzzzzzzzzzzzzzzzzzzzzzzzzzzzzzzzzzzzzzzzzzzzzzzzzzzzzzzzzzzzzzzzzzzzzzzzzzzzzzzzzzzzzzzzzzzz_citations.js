@@ -27,3 +27,11 @@ function ctFav(id){CAR.ctLast=(CAR.ctLast||[]).concat(id).slice(-CT_FAV_RUN);if(
   const m=(CAR.crew||[]).find(x=>x&&x.id===id);let n=0;for(const o of CAR.crew||[]){if(!o||o.id===id||o.st==='dead')continue;o.mood=clamp((o.mood||0)-CT_FAV,0,100);n++}
   if(n){const o=(CAR.crew||[]).find(x=>x&&x.id!==id&&x.st!=='dead');radio('m:'+mercName(o),'crew.ct_fav',{name:m?mercName(m):''})}return n}
 {const g=ctGive;ctGive=function(id){const r=g(id);if(r==='')ctFav(id);return r}}
+// a citation can come with a cash bonus: it costs you, it means more to them, and nobody resents a bonus that came with a reason
+const CT_BONUS=60,CT_BONUS_MOOD=4;
+const ctCr=n=>nf(n)+' '+t('ui.cr');
+function ctBonus(id){if(!CAR)return'none';if((CAR.cr||0)<CT_BONUS)return'cash';const m=(CAR.crew||[]).find(x=>x&&x.id===id&&x.st!=='dead');if(!m)return'none';
+  const hot=(CAR.crew||[]).filter(o=>o&&o!==m&&o.st!=='dead'&&o.quirk==='hothead').map(o=>[o,o.mood]);const r=ctGive(id);if(r!=='')return r;
+  for(const [o,v] of hot)o.mood=Math.max(o.mood,v);money(-CT_BONUS);m.mood=clamp((m.mood||0)+CT_BONUS_MOOD,0,100);m.ctCash=(m.ctCash||0)+CT_BONUS;return''}
+{const ch=ctHTML;ctHTML=function(){const h=ch();if(!CAR||ctSoon())return h;const c=(CAR.crew||[]).filter(m=>m&&m.st!=='dead');if(!c.length)return h;const poor=(CAR.cr||0)<CT_BONUS;
+  return h+'<p class="small dim">'+th('ct.bonus_h',{amount:ctCr(CT_BONUS)})+'</p><div class="stat">'+c.map(m=>B(th('ct.bonus',{name:mercName(m)}),()=>{const r=ctBonus(m.id);if(r==='cash')toast(t('ct.poor'),'bad');renderUI()},{k:'ctb'+m.id,off:poor})).join(' ')+'</div>'}}

@@ -55,17 +55,18 @@ function ncDrop(){const s=ncOf();if(!s)return'none';if(CAR.ncD!==undefined&&(CAR
   return h+'<div class="stat">'+B(th('nc.drop',{name:mercName(s)}),()=>{if(ncDrop()==='soon')toast(t('nc.soon'),'bad');renderUI()},{k:'ncdrop',off:soon})+'</div>'}}
 // after ten days running the squad, the sergeant asks to be paid for it. Pay, and they're proud; refuse, and they remember
 const NC_ASK_DAYS=10,NC_RAISE=.15;
+const ncCr=n=>nf(n)+' '+t('ui.cr');
 const ncRaise=m=>Math.max(5,Math.round((m.wage||0)*NC_RAISE/5)*5);
-function ncAsk(){const s=ncOf();if(!s||s.ncAsked||(s.ncDays||0)<NC_ASK_DAYS)return false;s.ncAsked=1;CAR.ncAsk=s.id;radio('m:'+mercName(s),'crew.nc_ask',{amount:money(ncRaise(s))});return true}
+function ncAsk(){const s=ncOf();if(!s||s.ncAsked||(s.ncDays||0)<NC_ASK_DAYS)return false;s.ncAsked=1;CAR.ncAsk=s.id;radio('m:'+mercName(s),'crew.nc_ask',{amount:ncCr(ncRaise(s))});return true}
 function ncAnswer(yes){const s=ncOf();if(!s||CAR.ncAsk!==s.id)return'none';CAR.ncAsk=null;
   if(yes){s.wage=(s.wage||0)+ncRaise(s);s.mood=clamp((s.mood||0)+5,0,100);s.loy=clamp((s.loy||0)+3,0,100);radio('m:'+mercName(s),'crew.nc_paid',{})}
   else{s.mood=clamp((s.mood||0)-(s.trait==='greedy'?12:8),0,100);s.loy=clamp((s.loy||0)-5,0,100);s.ncSore=1;radio('m:'+mercName(s),'crew.nc_refused',{})}
   saveCareer&&saveCareer();return''}
 {const nd=ncDaily;ncDaily=function(){const r=nd();ncAsk();return r}}
 {const nh=ncHTML;ncHTML=function(){const h=nh();const s=ncOf();if(!s||CAR.ncAsk!==s.id)return h;
-  return h+'<p class="small">'+th('nc.ask',{name:mercName(s),amount:money(ncRaise(s))})+'</p><div class="stat">'+B(th('nc.pay_yes'),()=>{ncAnswer(true);renderUI()},{k:'ncyes',cls:'primary'})+' '+B(th('nc.pay_no'),()=>{ncAnswer(false);renderUI()},{k:'ncno'})+'</div>'}}
+  return h+'<p class="small">'+th('nc.ask',{name:mercName(s),amount:ncCr(ncRaise(s))})+'</p><div class="stat">'+B(th('nc.pay_yes'),()=>{ncAnswer(true);renderUI()},{k:'ncyes',cls:'primary'})+' '+B(th('nc.pay_no'),()=>{ncAnswer(false);renderUI()},{k:'ncno'})+'</div>'}}
 // a sergeant you refused does the job, but only just: half the steadying in the field until you make it right
 function ncMend(){const s=ncOf();if(!s||!s.ncSore)return'none';s.ncSore=0;s.wage=(s.wage||0)+ncRaise(s);s.mood=clamp((s.mood||0)+2,0,100);radio('m:'+mercName(s),'crew.nc_mended',{});saveCareer&&saveCareer();return''}
 {const st=ncStep;ncStep=function(out){const r=st(out);const s=ncOf();if(s&&s.ncSore)for(const m of CAR.crew||[])if(m&&m.ncNear>1)m.ncNear=1+(m.ncNear-1)/2;return r}}
 {const nh=ncHTML;ncHTML=function(){const h=nh();const s=ncOf();if(!s||!s.ncSore)return h;
-  return h+'<p class="small dim">'+th('nc.sore',{name:mercName(s)})+'</p><div class="stat">'+B(th('nc.mend',{amount:money(ncRaise(s))}),()=>{ncMend();renderUI()},{k:'ncmend'})+'</div>'}}
+  return h+'<p class="small dim">'+th('nc.sore',{name:mercName(s)})+'</p><div class="stat">'+B(th('nc.mend',{amount:ncCr(ncRaise(s))}),()=>{ncMend();renderUI()},{k:'ncmend'})+'</div>'}}
