@@ -5689,6 +5689,7 @@ export const L={
   "pilot.sniper_down": "That's the scoped rifle down. Everyone breathe.",
   "ops.gr_pop": "{name} is pinned down and popping smoke.",
   "gr.title": "Smoke grenades",
-  "gr.note": "Each of your people carries {n} smoke grenade(s), refilled overnight. A pinned crew member pops one, and riflemen can't target anyone hidden behind the smoke. A quartermaster at base adds one more.",
-  "gr.used": "Smoke grenades thrown: {n}"
+  "gr.note": "Each of your people carries {n} smoke grenade(s), refilled overnight. A pinned crew member pops one. Nobody can target through smoke, and your people steady faster under it. Riflemen at stronger outposts carry smoke too. A quartermaster at base adds one more.",
+  "gr.used": "Smoke grenades thrown: {n}",
+  "pilot.en_smoke": "They're popping smoke down there. Nobody can see through it, us included."
 };

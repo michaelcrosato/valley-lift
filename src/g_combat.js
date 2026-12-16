@@ -202,7 +202,7 @@ function updMerc(e,dt){const h=HL,m=e.m;e.ph+=dt*8;
   // fight: role decides how
   e.cd-=dt*supK(e);if(e.cd>0)return;const lv=m.lvl,acc=((m.trait==='sharp'?.5:.35)*(.6+m.mood/250)+lv*.02+(m.role==='marksman'?MK_ACC:0))*lifeAcc(m);
   if(m.role==='medic'){const hurtOne=G.ents.find(o=>o.k==='merc'&&o!==e&&!o.down&&o.hp<o.m.hp+1&&o.hp<70&&Math.hypot(o.x-e.x,o.z-e.z)<30);if(hurtOne){hurtOne.hp=Math.min(100,hurtOne.hp+8);e.cd=2;return}}
-  let best=null,bd=m.role==='gunner'?320:m.role==='marksman'?MK_RNG:260;for(const f of G.ents)if(isTgt(f)&&entHostile(f)&&f.k!=='sam'&&f.k!=='aa'||isTgt(f)&&entHostile(f)&&m.role==='engineer'){const dd=Math.hypot(f.x-e.x,f.z-e.z)*(m.role==='marksman'&&f.sn?.5:1);if(dd<bd){bd=dd;best=f}}
+  let best=null,bd=m.role==='gunner'?320:m.role==='marksman'?MK_RNG:260;for(const f of G.ents)if(isTgt(f)&&entHostile(f)&&f.k!=='sam'&&f.k!=='aa'||isTgt(f)&&entHostile(f)&&m.role==='engineer'){if(grHid(f,e))continue;const dd=Math.hypot(f.x-e.x,f.z-e.z)*(m.role==='marksman'&&f.sn?.5:1);if(dd<bd){bd=dd;best=f}}
   if(!best){e.cd=1;return}e.ry=Math.atan2(-(best.x-e.x),-(best.z-e.z));const u=nrm([best.x-e.x,best.y+1-e.y-1.4,best.z-e.z]),n=m.role==='gunner'?6:m.role==='marksman'?1:3;
   for(let i=0;i<n;i++)G.fshots.push({x:e.x,y:e.y+1.4,z:e.z,vx:(u[0]+rnd(-.02,.02))*500,vy:u[1]*500,vz:(u[2]+rnd(-.02,.02))*500,life:bd/500});SFX.gun&&Math.random()<.3&&SFX.gun();supSquad(best,m);
   e.cd=m.role==='gunner'?rnd(1.2,2):m.role==='marksman'?rnd(3,4.5):rnd(1.6,2.6);

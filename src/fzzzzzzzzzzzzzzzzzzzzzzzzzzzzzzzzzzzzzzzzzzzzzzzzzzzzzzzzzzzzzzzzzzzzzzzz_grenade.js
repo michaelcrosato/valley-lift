@@ -11,3 +11,11 @@ function updGrenade(dt){if(!G||state!=='play')return;for(const e of G.ents)if(e.
 function grDay(){if(!CAR)return 0;const n=grMax();for(const m of CAR.crew)m.smk=n;return n}
 function grHTML(){if(!CAR||!CAR.crew.length)return'';const n=grMax();return`<h3>${th('gr.title')}</h3><div class="item"><p class="small dim">${th('gr.note',{n})}</p>${chip(th('gr.used',{n:CAR.grN||0}),'#c9c9c0')}</div>`}
 {const cr=TAB.crew;TAB.crew=()=>cr()+grHTML()}
+// the other side carries smoke too: riflemen at stronger outposts pop it when pinned. Nobody, theirs or yours, can pick a target through smoke, so it cuts both ways. Your people under their own smoke steady faster
+const GR_EN_STR=60,GR_SUP_K=2;
+function grArm(s){if(!G||!CAR||!s||s.own==='you'||s.own==='relief')return 0;const str=(CAR.fac[s.own]||{}).str||50;const n=str>GR_EN_STR?2:CAR.pilot.lvl>=5?1:0;let k=0;
+  for(const e of G.ents){if(k>=n)break;if(e.k==='inf'&&e.site===s.id&&!e.sn&&!e.smk&&e.fac===s.own){e.smk=1;k++}}return k}
+{const sc=spawnCampDefences;spawnCampDefences=function(s){const r=sc(s);if(G)grArm(s);return r}}
+function grEnPop(e){if(!G||!e||e.k!=='inf'||!(e.hp>0)||!(e.smk>0)||(e.sup||0)<SUP_PIN||grInCloud(e.x,e.z))return false;e.smk--;smokeCloud(e.x,terrH(e.x,e.z),e.z,GR_K);
+  if(CAR&&CAR.grE!==CAR.day){CAR.grE=CAR.day;radio('pilot','pilot.en_smoke')}return true}
+{const ug=updGrenade;updGrenade=function(dt){ug(dt);if(!G||state!=='play')return;for(const e of G.ents){if(e.k==='inf'&&e.smk>0)grEnPop(e);else if(e.k==='merc'&&e.sup>0&&grInCloud(e.x,e.z))e.sup=Math.max(0,e.sup-dt*SUP_FADE*(GR_SUP_K-1))}}}
