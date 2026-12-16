@@ -25,3 +25,8 @@ function gvWeek(day,crew){let n=0;for(const g of CAR.graves||[]){const age=day-g
   const kept=g.fl!==undefined&&day-g.fl<=GV_RECENT;for(const m of fr)m.mood=clamp((m.mood||0)+(kept?2:-1),0,100);n++;
   const best=fr.reduce((b,m)=>!b||m.rel[g.id]>b.rel[g.id]?m:b,null);radio('m:'+mercName(best),kept?'crew.gv_week_kept':'crew.gv_week',{name:g.n,count:age/GV_WEEK})}return n}
 {const ur=updRout;updRout=function(dt){ur(dt);if(!CAR||state!=='play'||!CAR.graves||!CAR.graves.length)return;if(CAR.gvWD===CAR.day)return;const first=CAR.gvWD===undefined;CAR.gvWD=CAR.day;if(!first)gvWeek(CAR.day||0,CAR.crew)}}
+// left on the grave: if nobody was there to take what the fallen carried, it is buried with them on top of the mound, and the first friend to visit takes it home
+{const gb=gvBury;gvBury=function(m,x,z){const g=gb(m,x,z);if(g&&m.ks){g.ks=m.ks;m.ks=null}return g}}
+function gvTake(g,mercs){if(!g||!g.ks)return null;const f=(mercs||[]).filter(m=>m&&!m.ks&&m.rel&&m.rel[g.id]>0).sort((a,b)=>b.rel[g.id]-a.rel[g.id])[0];if(!f)return null;
+  f.ks=g.ks;f.ksFrom=g.n;g.ks=null;CAR.gvT=(CAR.gvT||0)+1;radio('m:'+mercName(f),'crew.gv_take',{name:g.n,item:t('ks.'+f.ks)});return f}
+{const gv=gvVisit;gvVisit=function(h){const n=gv(h);if(n>0){const g=CAR.graves.find(g=>Math.hypot(g.x-h.x,g.z-h.z)<GV_R);gvTake(g,h.mercs)}return n}}
