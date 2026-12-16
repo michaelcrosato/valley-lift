@@ -7,3 +7,7 @@ function cdHTML(){if(!CAR)return'';const k=cdName(),rows=[['cd.of',CAR.ofK||0],[
   return`<h3>${th('cd.title')}</h3><div class="item"><p class="small dim">${th('cd.note')}</p>${rows.map(([s,v])=>`<div class="stat"><span>${th(s)}</span><b>${nf(v)}</b></div>`).join('')}${k?chip(th('cd.'+k),k==='merciful'?'#b9c7a0':'#d08a6a'):''}${k?`<p class="small dim">${th('cd.'+k+'_d')}</p>`:''}</div>`}
 {const pl=TAB.pilot;TAB.pilot=()=>pl()+cdHTML()}
 {const ur=updRout;updRout=function(dt){ur(dt);if(!CAR||!G||G.rtT!==1)return;const k=cdName();if(k!==(CAR.cdK||'')){CAR.cdK=k;if(k)radio('ops','ops.cd_'+k)}}}
+// prisoners have heard the stories too. Taken by a crew known for mercy, they settle in and listen; taken by a crew known for shooting runners, they're sullen and watch for a way out
+const CD_PM=15;
+function cdPris(p){if(!p||p.cdSet)return 0;p.cdSet=1;const k=cdName();const d=k==='merciful'?CD_PM:k==='ruthless'?-CD_PM:0;if(d)p.mood=clamp(p.mood+d,0,100);return d}
+{const pa=prisAction;prisAction=function(h){const r=pa(h);if(!r||!r.fn)return r;const fn=r.fn;r.fn=()=>{const n=(h.pris||[]).length;fn();if(h.pris&&h.pris.length>n)cdPris(h.pris[h.pris.length-1])};return r}}
