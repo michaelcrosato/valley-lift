@@ -5859,5 +5859,7 @@ export const L={
   "ks.badge":"A unit badge",
   "ks.tab_h":"Keepsakes",
   "ks.row":"{name}: {item}",
-  "ks.fits":"Means a lot"
+  "ks.fits":"Means a lot",
+  "crew.ks_pass":"{name} would want someone to have this. I'll carry {item} for them.",
+  "ks.from":"From {name}"
 };
