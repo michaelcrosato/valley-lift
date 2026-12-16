@@ -5977,5 +5977,9 @@ export const L={
   "ops.nx_repaid":"The crew's loan is paid back, with a bit extra. They noticed.",
   "nx.savings_h":"Putting money by:",
   "nx.savings":"{name} {pct}%",
-  "crew.nx_cards":"Three nights running {name} has cleaned me out at cards. I'm done. Probably."
+  "crew.nx_cards":"Three nights running {name} has cleaned me out at cards. I'm done. Probably.",
+  "nx.ban_cards":"Ban card games for money",
+  "nx.allow_cards":"Allow card games again",
+  "pilot.nx_ban":"No more cards for money. I don't want anyone broke and bitter on my crew.",
+  "pilot.nx_unban":"All right, the cards can come back out. Keep the stakes sensible."
 };

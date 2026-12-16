@@ -79,3 +79,10 @@ function nxCards(roll,roll2){if(!CAR)return null;const live=(CAR.crew||[]).filte
   w.nxSave+=st;l.nxSave-=st;l.nxLoss=(l.nxLoss||0)+1;w.nxLoss=0;if(l.nxLoss>=3){l.mood=clamp((l.mood||0)-2,0,100);l.nxLoss=0;radio('m:'+mercName(l),'crew.nx_cards',{name:mercName(w)})}
   return{w,l,st}}
 {const nd=nxDaily;nxDaily=function(){const r=nd();nxCards();return r}}
+// you can ban the card games. The gamblers hate it and the pious are pleased; lift the ban and it all swings back
+function nxBan(on){if(!CAR)return'none';on=!!on;if(!!CAR.nxNoCards===on)return'same';CAR.nxNoCards=on;
+  for(const m of CAR.crew||[]){if(!m||m.st==='dead')continue;const d=m.quirk==='gambler'?(on?-4:3):m.quirk==='pious'?(on?2:-1):0;if(d)m.mood=clamp((m.mood||0)+d,0,100)}
+  radio('pilot',on?'pilot.nx_ban':'pilot.nx_unban',{});saveCareer&&saveCareer();return''}
+{const c=nxCards;nxCards=function(a,b){if(CAR&&CAR.nxNoCards)return null;return c(a,b)}}
+{const nh=nxHTML;nxHTML=function(){const h=nh();if(!CAR||!(CAR.crew||[]).some(m=>m&&m.st!=='dead'&&m.quirk==='gambler'))return h;
+  return h+'<div class="stat">'+B(th(CAR.nxNoCards?'nx.allow_cards':'nx.ban_cards'),()=>{nxBan(!CAR.nxNoCards);renderUI()},{k:'nxban'})+'</div>'}}
