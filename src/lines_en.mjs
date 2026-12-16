@@ -5717,5 +5717,6 @@ export const L={
   "ib.jam": "Radio jammer",
   "stat.jam": "Within 1200 m, enemy radiomen take twice as long to get a call through",
   "pilot.jam": "Jammer's on. Their radioman is shouting into static.",
-  "pilot.qrf_out": "Their column's here and dropping riflemen. Watch the trucks."
+  "pilot.qrf_out": "Their column's here and dropping riflemen. Watch the trucks.",
+  "crew.dug_in": "We're dug in here. They'll have a harder time shifting us now."
 };
