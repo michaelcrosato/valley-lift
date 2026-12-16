@@ -34,3 +34,8 @@ function ncSettle(F,roll){const s=ncOf();if(!F||!s||(s.ncDays||0)<NC_SETTLE_DAYS
   const ch=NC_SETTLE+(s.quirk==='veteran'?.15:0)-(s.quirk==='hothead'?.15:0);if((roll===undefined?Math.random():roll)>=ch)return false;
   a.rel[b.id]=b.rel[a.id]=-10;feudEnd(F,'nc',{a:mercName(a),b:mercName(b),name:mercName(s)});s.loy=clamp((s.loy||0)+2,0,100);CAR.ncS=(CAR.ncS||0)+1;radio('m:'+mercName(s),'crew.nc_settle',{a:mercName(a),b:mercName(b)});return true}
 {const fd=feudDay;feudDay=function(){fd();for(const F of feuds().slice())ncSettle(F)}}
+// every week the squad takes its lead from the sergeant: a loyal one makes everyone a little more loyal, a sergeant who's had enough of you spreads it
+const NC_WEEK=7,NC_LOY_HI=60,NC_LOY_LO=30;
+function ncWeek(){const s=ncOf();if(!s||!s.ncDays||s.ncDays%NC_WEEK)return 0;const l=s.loy||0;const d=l>=NC_LOY_HI?2:l<NC_LOY_LO?-1:0;if(!d)return 0;
+  for(const m of CAR.crew)if(m&&m!==s&&m.st!=='dead')m.loy=clamp((m.loy||0)+d,0,100);radio('m:'+mercName(s),d>0?'crew.nc_week_up':'crew.nc_week_down',{});return d}
+{const nd=ncDaily;ncDaily=function(){const r=nd();ncWeek();return r}}
