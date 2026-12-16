@@ -5692,5 +5692,6 @@ export const L={
   "gr.note": "Each of your people carries {n} smoke grenade(s), refilled overnight. A pinned crew member pops one. Nobody can target through smoke, and your people steady faster under it. Riflemen at stronger outposts carry smoke too. A quartermaster at base adds one more.",
   "gr.used": "Smoke grenades thrown: {n}",
   "pilot.en_smoke": "They're popping smoke down there. Nobody can see through it, us included.",
-  "crew.buddy": "I've got {name}! Keeping pressure on it, get a medic here."
+  "crew.buddy": "I've got {name}! Keeping pressure on it, get a medic here.",
+  "hist.carried": "Carried {name} to the helicopter under fire"
 };
