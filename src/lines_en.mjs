@@ -5867,5 +5867,9 @@ export const L={
   "crew.ks_bet_keep":"Nice try, {name}. I'm keeping what's mine.",
   "crew.ks_luck":"That should have put me down. The charm's in pieces, but I'm still standing.",
   "crew.ks_badge":"They saw the {fac} badge on my jacket. That took the fight right out of them.",
-  "crew.ks_letter":"Posted a letter home from {place}. Told them I'm fine. Mostly true."
+  "crew.ks_letter":"Posted a letter home from {place}. Told them I'm fine. Mostly true.",
+  "mark.grave":"Grave",
+  "crew.gv_visit":"We stopped at {name}'s grave. Good to see it's still there.",
+  "gv.tab_h":"Buried in the field",
+  "gv.row":"{name}, day {day}"
 };
