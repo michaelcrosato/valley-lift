@@ -5811,5 +5811,8 @@ export const L={
   "hud.cf_lit":"Camp: fire lit",
   "hud.cf_cold":"Camp: cold, no fire",
   "crew.cf_watch":"On watch. I see them coming before they see us. Up, everyone.",
-  "hud.cf_watch":"On watch: {name}"
+  "hud.cf_watch":"On watch: {name}",
+  "crew.cf_hunter":"A hunter came in out of the dark and shared a pot of stew. Everyone's fed.",
+  "crew.cf_deserter":"Someone walked in off the hill, done with the {fac}. Says they keep a camp at {place}. I've marked it.",
+  "mark.cf_intel":"Camp a deserter told us about"
 };

@@ -16,7 +16,7 @@ function updCampfire(dt){if(!G||!CAR||state!=='play')return;const out=cfOut();if
   if(Math.random()<dt*14){const y=terrH(f.x,f.z)+.3;emit(f.x+rnd(-.3,.3),y,f.z+rnd(-.3,.3),rnd(-.2,.2),rnd(.8,1.6),rnd(-.2,.2),.6,.5,1.1,1,.6,.2,.5,1,0)}
   if(Math.random()<dt*2)addLight(f.x,terrH(f.x,f.z)+1,f.z,14,[1,.6,.3],.6);
   f.m+=dt;if(f.m>=CF_MOOD){f.m=0;for(const e of out)e.m.mood=clamp(e.m.mood+1,0,100)}
-  if(f.t>=CF_STORY)cfStory(out);
+  if(f.t>=CF_STORY)cfStory(out);if(f.t>=CF_VISIT&&!f.vr){f.vr=1;cfVisit(out)}
   if(G.fdPat||!out.some(e=>(e.fdT||0)>=FDP_T))return;if((G.cfP=(G.cfP||FDP_EVERY)-dt)>0)return;G.cfP=FDP_EVERY;
   if(Math.random()<FDP_P&&fdpSpawn(out)){G.fdPat=1;CAR.cfSeen=(CAR.cfSeen||0)+1;radio('m:'+mercName(out[0].m),'crew.cf_seen')}}
 {const ur=updRout;updRout=function(dt){ur(dt);updCampfire(dt)}}
@@ -31,3 +31,11 @@ function cfWatch(){const f=G&&G.cf;if(!f||!f.w)return 0;const out=cfOut(),w=out.
   if(n){CAR.cfW=(CAR.cfW||0)+1;radio('m:'+mercName(w.m),'crew.cf_watch')}return n}
 {const fs=fdpSpawn;fdpSpawn=function(out){const k=fs(out);if(k&&G&&G.cf)cfWatch();return k}}
 {const hf=hudFo;hudFo=function(){const r=hf();const f=G&&G.cf;if(!f||!f.w)return r;const w=cfOut().find(e=>e.m.id===f.w);if(!w)return r;const d=t('hud.cf_watch',{name:mercName(w.m)});return r?r+' · '+d:d}}
+// someone walks in out of the dark, once a night at most: a hunter shares a meal, or a deserter trades what they know for a seat by the fire
+const CF_VISIT=120,CF_VISIT_P=.25;
+function cfVisit(out,roll,kind){if(!G||!G.cf||G.cf.cold||CAR.cfVD===CAR.day)return null;if((roll===undefined?Math.random():roll)>=CF_VISIT_P)return null;CAR.cfVD=CAR.day;
+  const c=cfCentre(out);let k=kind||(Math.random()<.5?'hunter':'deserter'),s=null;
+  if(k==='deserter'){let bd=1e9;for(const x of camps()){if(!x.own||x.own==='you'||x.own==='relief'||!hostileTo(x.own))continue;const d=Math.hypot(x.x-c.x,x.z-c.z);if(d<bd){bd=d;s=x}}if(!s)k='hunter'}
+  const w=out[0];CAR.cfV=(CAR.cfV||0)+1;
+  if(k==='hunter'){for(const e of out){e.fdT=0;e.m.fdH=0;e.m.mood=clamp(e.m.mood+2,0,100)}radio('m:'+mercName(w.m),'crew.cf_hunter');return'hunter'}
+  G.marks=(G.marks||[]).filter(m=>m.intel!==s.id);G.marks.push({x:s.x,z:s.z,k:'mark.cf_intel',intel:s.id});addXP(10);radio('m:'+mercName(w.m),'crew.cf_deserter',{place:siteName(s.id),fac:facName(s.own)});return'deserter'}
