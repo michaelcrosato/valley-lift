@@ -5710,5 +5710,8 @@ export const L={
   "pilot.officer_down": "Their officer's down. The rest of them won't hold long now.",
   "ops.of_taken": "{name} ran that camp. An officer is worth a lot more to their side, and they know things.",
   "ops.of_intel": "{name} knew exactly where the good stuff is: out past {place}. I've marked it.",
-  "of.ransom": "They paid {cr} extra to get their officer back."
+  "of.ransom": "They paid {cr} extra to get their officer back.",
+  "pilot.ro_call": "Someone down there is on the radio. Shut them up or we'll have company.",
+  "pilot.ro_dead": "Radio's gone quiet down there. Nobody's coming for them now.",
+  "ops.ro_qrf": "They got the call out. An armed column is heading for {place}."
 };
