@@ -13,3 +13,11 @@ function ptStep(e,dt){if(!G||!e||e.k!=='merc'||e.down||!(e.hp>0))return false;co
   if(e.st!=='hold')return false;if((e.ptC=(e.ptC||0)-dt)>0)return false;e.ptC=1;if(!ptQuiet(e))return false;const nb=ptBody(e);if(!nb)return false;
   nb.ptBy=e;e.ptB=nb;e.ptT=0;const a=Math.atan2(e.x-nb.x,e.z-nb.z);e.tx=nb.x+Math.sin(a)*.9;e.tz=nb.z+Math.cos(a)*.9;e.st='out';return true}
 {const um=updMerc;updMerc=function(e,dt){if(ptStep(e,dt)&&e.ptT>0)return;um(e,dt)}}
+// who goes through the pockets matters: a pious merc hates doing it, a gambler is in their element. And sometimes there's a letter home, unsent. It stays with whoever found it
+const PT_LET=.08;
+function ptFeel(e,b){const m=e&&e.m;if(!m||!CAR)return 0;let d=0;if(m.quirk==='pious')d=-3;else if(m.quirk==='gambler')d=3;
+  if(d&&m.ptF!==CAR.day){m.ptF=CAR.day;m.mood=clamp(m.mood+d,0,100);if(d<0)radio('m:'+mercName(m),'crew.pt_pious')}else d=0;
+  if(b&&b.ptL==null)b.ptL=Math.random()<PT_LET?1:0;if(!b||!b.ptL)return d;
+  CAR.ptL=(CAR.ptL||0)+1;m.hist=m.hist||[];m.hist.push({d:CAR.day,k:'hist.pt_letter'});if(m.quirk==='romantic'||m.quirk==='homesick')m.mood=clamp(m.mood-4,0,100);
+  radio('m:'+mercName(m),'crew.pt_letter');return d}
+{const tk=ptTake;ptTake=function(e,b){const was=b&&!b.ptk;const r=tk(e,b);if(was&&b.ptk)ptFeel(e,b);return r}}

@@ -5758,5 +5758,8 @@ export const L={
   "pilot.ambush": "They're awake, and our people are already set. Let them have it.",
   "hud.fo_hold": "HOLD FIRE",
   "hud.fo_lead": "LEADERS FIRST",
-  "crew.pockets": "Going through their pockets. Waste not."
+  "crew.pockets": "Going through their pockets. Waste not.",
+  "crew.pt_pious": "I'll do it. I don't like it. Their families wouldn't like it either.",
+  "crew.pt_letter": "There's a letter in here. Never sent. I'll hold on to it.",
+  "hist.pt_letter": "Found an unsent letter on an enemy soldier, and kept it"
 };
