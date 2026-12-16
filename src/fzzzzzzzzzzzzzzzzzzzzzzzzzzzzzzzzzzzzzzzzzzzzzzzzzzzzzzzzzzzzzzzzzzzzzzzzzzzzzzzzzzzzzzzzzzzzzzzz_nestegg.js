@@ -48,3 +48,16 @@ function nxLegacy(m){if(!m||!(m.nxSave>0)||!CAR)return null;const p=m.partner&&(
   if(p){p.nxSave=(p.nxSave||0)+n;p.hist=p.hist||[];p.hist.push({d:CAR.day,k:'hist.nx_left'});radio('m:'+mercName(p),'crew.nx_left',{name:mercName(m)});return p}
   logE('log.nx_home',{name:mercName(m),cr:nf(n)});return null}
 {const md=mercDies;mercDies=function(m,why){md(m,why);nxLegacy(m)}}
+// when money is tight the crew can lend the outfit some of what they've put by. You pay it back with a little extra once you're flush; leave it too long and they start to fret
+const NX_LEND=.3,NX_LEND_LOY=40,NX_LEND_MIN=50,NX_LEND_INT=1.1,NX_FLUSH=200,NX_FRET=14;
+const nxLenders=()=>(CAR&&CAR.crew||[]).filter(m=>m&&m.st!=='dead'&&(m.loy||0)>=NX_LEND_LOY&&(m.nxSave||0)>0);
+const nxLendable=()=>nxLenders().reduce((a,m)=>a+Math.floor(m.nxSave*NX_LEND),0);
+function nxBorrow(){if(!CAR)return'none';if(CAR.nxDebt>0)return'owed';const amt=nxLendable();if(amt<NX_LEND_MIN)return'none';
+  for(const m of nxLenders()){const s=Math.floor(m.nxSave*NX_LEND);m.nxSave-=s;m.nxLent=(m.nxLent||0)+s}
+  CAR.nxDebt=Math.round(amt*NX_LEND_INT);CAR.nxDebtD=CAR.day||0;money(amt);radio('ops','ops.nx_borrow',{cr:nf(amt),back:nf(CAR.nxDebt)});saveCareer&&saveCareer();return''}
+function nxRepay(){if(!CAR||!(CAR.nxDebt>0))return'none';if((CAR.cr||0)<CAR.nxDebt+NX_FLUSH)return'cr';money(-CAR.nxDebt);
+  for(const m of CAR.crew||[])if(m&&m.nxLent){if(m.st!=='dead'){m.nxSave=(m.nxSave||0)+Math.round(m.nxLent*NX_LEND_INT);m.mood=clamp((m.mood||0)+2,0,100)}m.nxLent=0}
+  CAR.nxDebt=0;radio('ops','ops.nx_repaid',{});return''}
+{const nd=nxDaily;nxDaily=function(){const r=nd();if(CAR.nxDebt>0){if(nxRepay()==='cr'&&(CAR.day||0)-CAR.nxDebtD>=NX_FRET)for(const m of CAR.crew||[])if(m&&m.nxLent&&m.st!=='dead')m.mood=clamp((m.mood||0)-1,0,100)}return r}}
+{const nh=nxHTML;nxHTML=function(){const h=nh();if(!CAR)return h;if(CAR.nxDebt>0)return h+'<p class="small dim">'+th('nx.owed',{cr:nf(CAR.nxDebt)})+'</p>';const a=nxLendable();if(a<NX_LEND_MIN)return h;
+  return h+'<div class="stat">'+B(th('nx.borrow',{cr:nf(a)}),()=>{nxBorrow();renderUI()},{k:'nxborrow'})+'</div>'}}

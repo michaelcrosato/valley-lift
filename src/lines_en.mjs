@@ -5970,5 +5970,9 @@ export const L={
   "crew.nx_back":"One more stint. The quiet life was getting too quiet anyway.",
   "hist.nx_left":"Was left a partner's savings",
   "crew.nx_left":"{name} left me everything they'd put by. I don't want it. I'd rather have them.",
-  "log.nx_home":"{name}'s savings, {cr} credits, were sent home to their family."
+  "log.nx_home":"{name}'s savings, {cr} credits, were sent home to their family.",
+  "nx.borrow":"Borrow {cr} credits from the crew's savings",
+  "nx.owed":"You owe the crew {cr} credits. It goes back to them as soon as you can spare it.",
+  "ops.nx_borrow":"The crew pooled {cr} credits from their savings. They'll want {back} back when things look up.",
+  "ops.nx_repaid":"The crew's loan is paid back, with a bit extra. They noticed."
 };
