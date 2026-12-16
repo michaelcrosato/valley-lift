@@ -49,3 +49,9 @@ function amCall(out){out=out||fdOut();if(!out.length||!G)return 0;const k=amNeed
   let x=0,z=0;for(const e of out){x+=e.x;z+=e.z}x/=out.length;z/=out.length;G.marks=(G.marks||[]);G.marks.push({x,z,k:'mark.am_need',am:1});
   CAR.amCall=(CAR.amCall||0)+1;radio('m:'+mercName(out[0].m),'crew.am_call');return 1}
 {const ur=updRout;updRout=function(dt){ur(dt);if(!G||!CAR||state!=='play')return;if((G.amCT=(G.amCT||5)-dt)>0)return;G.amCT=5;amCall()}}
+// evening out at camp: once a night, around the fire, the team pools what it carries and splits it fairly by what each one can carry
+function amPool(out){out=(out||[]).filter(e=>e.m&&!e.down);if(out.length<2)return 0;let a=0,c=0;for(const e of out){amInit(e);a+=e.am;c+=e.amC}if(!c)return 0;
+  const k=a/c;let left=a,moved=0;const s=out.slice().sort((p,q)=>q.amC-p.amC);
+  for(let i=0;i<s.length;i++){const e=s[i],n=i===s.length-1?Math.min(e.amC,left):Math.min(e.amC,Math.floor(e.amC*k));moved+=Math.abs(n-e.am);e.am=n;left-=n;if(e.am/e.amC>AM_LOW)e.amL=0}
+  return moved}
+{const cr=cfRest;cfRest=function(out){const r=cr(out);const f=G&&G.cf;if(f&&!f.amP&&out&&out.length>=2){f.amP=1;const mv=amPool(out);if(mv>0){CAR.amPool=(CAR.amPool||0)+1;radio('m:'+mercName(out[0].m),'crew.am_pool')}}return r}}

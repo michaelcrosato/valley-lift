@@ -5848,5 +5848,6 @@ export const L={
   "am.tab_kick":P("one hover drop","{count} hover drops"),
   "am.tab_disc":P("one merc saving rounds","{count} times saving rounds"),
   "mark.am_need":"Rounds needed",
-  "crew.am_call":"We're nearly dry. I've marked where we are, so drop what you can."
+  "crew.am_call":"We're nearly dry. I've marked where we are, so drop what you can.",
+  "crew.am_pool":"Everyone empty your pouches. We split it even and nobody starts tomorrow dry."
 };
