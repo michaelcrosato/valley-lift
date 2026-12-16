@@ -5865,5 +5865,6 @@ export const L={
   "crew.ks_trade":"Swapped {was} for {item} at the market in {place}. Worth it.",
   "crew.ks_bet_win":"Should have folded, {name}. {item} is mine now.",
   "crew.ks_bet_keep":"Nice try, {name}. I'm keeping what's mine.",
-  "crew.ks_luck":"That should have put me down. The charm's in pieces, but I'm still standing."
+  "crew.ks_luck":"That should have put me down. The charm's in pieces, but I'm still standing.",
+  "crew.ks_badge":"They saw the {fac} badge on my jacket. That took the fight right out of them."
 };

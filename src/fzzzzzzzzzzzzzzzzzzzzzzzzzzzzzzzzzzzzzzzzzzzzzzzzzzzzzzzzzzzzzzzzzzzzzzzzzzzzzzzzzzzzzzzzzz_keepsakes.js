@@ -44,3 +44,11 @@ function ksPace(e){return e&&e.m&&e.m.ks==='knife'&&e.ptB?KS_KNIFE:1}
 {const ps=ptStep;ptStep=function(e,dt){return ps(e,dt*ksPace(e))}}
 {const cr=cfRest;cfRest=function(out){const f=G&&G.cf;const r=cr(out);const w=f&&f.w&&(out||[]).find(e=>e.m&&e.m.id===f.w);
   if(w&&w.m.ks==='watch'){w.m.fat=clamp((w.m.fat||0)-1,0,100);CAR.ksW=(CAR.ksW||0)+1}return r}}
+// a unit badge remembers where it came from: when soldiers of that faction are wavering, a merc nearby wearing one of their own badges tips them into giving up
+const KS_BADGE_R=60,KS_BADGE_P=.35;
+{const pt=ptTake;ptTake=function(e,b){const had=e&&e.m&&e.m.ks;const r=pt(e,b);if(e&&e.m&&!had&&e.m.ks==='badge'&&b&&b.fac)e.m.ksFac=b.fac;return r}}
+function ksBadge(e,roll){if(!e||e.surr||!e.fac||e.k!=='inf'||!G)return false;const w=fdOut().find(o=>o.m&&o.m.ks==='badge'&&o.m.ksFac===e.fac&&!o.down&&Math.hypot(o.x-e.x,o.z-e.z)<KS_BADGE_R);
+  if(!w||(roll===undefined?Math.random():roll)>=KS_BADGE_P)return false;ksMs(e);if(!e.surr)return false;CAR.ksBg=(CAR.ksBg||0)+1;radio('m:'+mercName(w.m),'crew.ks_badge',{fac:facName(e.fac)});return true}
+let ksMs=maybeSurrender;
+{const ms=maybeSurrender;ksMs=ms;maybeSurrender=function(e){ms(e);ksBadge(e)}}
+{const kh=ksHTML;ksHTML=function(){let s=kh();if(!s)return s;for(const m of (CAR.crew||[]))if(m&&m.ks==='badge'&&m.ksFac&&FAC[m.ksFac]){const row=th('ks.row',{name:mercName(m),item:t('ks.badge')});s=s.split(row).join(row+' '+chip(facName(m.ksFac),'#8a9aa8'))}return s}}
