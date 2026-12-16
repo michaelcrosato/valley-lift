@@ -32,3 +32,9 @@ function ksBet(a,b,roll){if(!a||!b)return null;const g=a.quirk==='gambler'?a:b.q
   if(win){g.ks=o.ks;o.ks=null;o.mood=clamp((o.mood||0)-KS_BET_LOSS,0,100);radio('m:'+mercName(g),'crew.ks_bet_win',{name:mercName(o),item:t('ks.'+g.ks)});return g}
   g.mood=clamp((g.mood||0)-1,0,100);radio('m:'+mercName(o),'crew.ks_bet_keep',{name:mercName(g)});return o}
 {const cs=cfStory;cfStory=function(out){const r=cs(out);if(r&&r.length===2)ksBet(r[0],r[1]);return r}}
+// a lucky charm: a hit that would have dropped a merc carrying a charm sometimes doesn't, and the charm breaks instead. The pious believe in it more, and they're right more often
+const KS_LUCK=.3,KS_LUCK_FIT=.5;
+function ksLuck(e,n,roll){const m=e&&e.m;if(!m||m.ks!=='charm'||e.down||!(e.hp>0)||n<e.hp)return n;
+  if((roll===undefined?Math.random():roll)>=(m.quirk==='pious'?KS_LUCK_FIT:KS_LUCK))return n;m.ks=null;m.ksFrom=null;CAR.ksL=(CAR.ksL||0)+1;
+  radio('m:'+mercName(m),'crew.ks_luck');return Math.max(0,e.hp-1)}
+{const mh=mercHit;mercHit=function(e,n){return mh(e,ksLuck(e,n))}}
