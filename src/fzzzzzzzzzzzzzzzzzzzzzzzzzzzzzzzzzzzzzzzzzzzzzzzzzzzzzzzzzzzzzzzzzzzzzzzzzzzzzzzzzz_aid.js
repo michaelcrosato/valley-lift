@@ -27,3 +27,10 @@ function emStep(m,dt){if(!G||!m||!m.emd||!(m.hp>0)||m.surr||m.rout)return false;
   w.wnd=0;w.dead=0;w.hp=EM_HP;w.sup=1;m.emT=0;m.emW=null;G.emN=(G.emN||0)+1;if(CAR&&CAR.emD!==CAR.day&&(m.seen||w.seen)){CAR.emD=CAR.day;radio('pilot','pilot.en_medic')}return true}
 function updEnMedic(dt){if(!G||state!=='play')return;for(const e of G.ents)if(e.emd)emStep(e,dt)}
 {const ua=updAid;updAid=function(dt){ua(dt);updEnMedic(dt)}}
+// a captured enemy medic keeps their trade: win them over and they join you as a medic
+function emTag(p){if(!p||p.emd)return false;p.emd=1;radio('ops','ops.em_taken',{name:prisName(p)});return true}
+{const pa=prisAction;prisAction=function(h){const r=pa(h);if(!r||!r.fn)return r;const e=surrNear(h);if(!e||!e.emd)return r;const fn=r.fn;r.fn=()=>{const n=(h.pris||[]).length;fn();if(h.pris&&h.pris.length>n)emTag(h.pris[h.pris.length-1])};return r}}
+function emNew(p,c0,k0){if(!CAR||!p)return null;const m=CAR.crew.length>c0?CAR.crew[CAR.crew.length-1]:(CAR.cands||[]).length>k0?CAR.cands[0]:null;
+  if(!m||m.n1!==p.n1||m.n2!==p.n2)return null;return m}
+{const tu=PRIS_ACT.turn;PRIS_ACT.turn=p=>{const c0=CAR.crew.length,k0=(CAR.cands||[]).length;tu(p);if(!p||!p.emd)return;const m=emNew(p,c0,k0);if(!m)return;m.role='medic';
+  toast(t('em.joined',{name:mercName(m)}),'good')}}

@@ -5746,5 +5746,7 @@ export const L={
   "hist.aid_enemy": "Saved the life of a wounded enemy after a fight",
   "cd.aid": "Enemy wounded saved",
   "ops.aid_taken": "{name} knows who patched them up. They'll be easier to talk to than most.",
-  "pilot.en_medic": "They've got a medic. I just watched one of theirs get back up. Find the medic, or get to their wounded first."
+  "pilot.en_medic": "They've got a medic. I just watched one of theirs get back up. Find the medic, or get to their wounded first.",
+  "ops.em_taken": "{name} was their medic. Win them over and they'll patch up our people instead.",
+  "em.joined": "{name} joins as a medic"
 };
