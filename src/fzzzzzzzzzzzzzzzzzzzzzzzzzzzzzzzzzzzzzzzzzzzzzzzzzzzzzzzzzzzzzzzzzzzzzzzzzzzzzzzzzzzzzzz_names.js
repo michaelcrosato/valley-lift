@@ -18,3 +18,9 @@ function pnkCheck(){if(!CAR||!CAR.pilot||CAR.pilot.nk)return'';for(const[k,f]of 
 {const fk=fdKick;fdKick=function(h,dt){const r=fk(h,dt);if(r&&CAR)CAR.fdKN=(CAR.fdKN||0)+1;return r}}
 {const ur=updRout;updRout=function(dt){ur(dt);if(G&&CAR&&state==='play'&&G.nkT===5)pnkCheck()}}
 {const pl=TAB.pilot;TAB.pilot=()=>{const nk=CAR&&CAR.pilot&&CAR.pilot.nk;return(nk?`<div class="item"><div class="stat"><span>${th('pnk.label')}</span><b>${th('pnk.'+nk)}</b></div></div>`:'')+pl()}}
+// your name travels ahead of you: people who'd follow a Shepherd come looking, and so do people who'd follow a Reaper. A Courier or a Treetop is simply well thought of, and hires a little cheaper
+const PNK_Q=.3,PNK_FEE=.9;
+function pnkShape(m){const nk=CAR&&CAR.pilot&&CAR.pilot.nk;if(!m||!nk)return m;
+  if(nk==='shepherd'&&Math.random()<PNK_Q)m.quirk=pick(['pious','romantic','veteran']);else if(nk==='reaper'&&Math.random()<PNK_Q)m.quirk=pick(['hothead','gambler']);
+  else if(nk==='courier'||nk==='treetop'){m.fee=Math.round(m.fee*PNK_FEE/5)*5;m.pnk=1}return m}
+{const gm=genMerc;genMerc=function(){return pnkShape(gm())}}
