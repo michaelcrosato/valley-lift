@@ -8,3 +8,9 @@ function aidStep(e){if(!G||!e||!e.wnd||e.aided||e.surr||e.gone||e.hp>0)return fa
   if(CAR){CAR.aidN=(CAR.aidN||0)+1;const m=md.m;m.hist=m.hist||[];if(!m.hist.some(h=>h.k==='hist.aid_enemy'))m.hist.push({d:CAR.day,k:'hist.aid_enemy'});mercXP(m,6)}
   radio('m:'+mercName(md.m),'crew.aid');return true}
 function updAid(dt){if(!G||state!=='play')return;if((G.aidT=(G.aidT||0)-dt)>0)return;G.aidT=.5;for(const e of G.ents)if(e.wnd)aidStep(e)}
+// you can see who's still alive: the wounded stir, and a thin trail of breath and dust rises off them in the cold. And someone you patched up doesn't forget it: they arrive at the cells grateful and far easier to win over
+const AID_PM=20;
+{const ua=updAid;updAid=function(dt){ua(dt);if(!G||state!=='play'||G.aidT!==.5)return;G.aidP=(G.aidP||0)+1;if(G.aidP%3)return;
+  for(const e of G.ents)if(e.wnd&&!e.gone&&e.hp<=0)emit(e.x+rnd(-.3,.3),e.y+.5,e.z+rnd(-.3,.3),rnd(-.2,.2),.7,rnd(-.2,.2),1.6,.25,.9,.86,.55,.5,1.2,2,-.05)}}
+function aidTake(p){if(!p||p.aid)return false;p.aid=1;p.mood=clamp(p.mood+AID_PM,0,100);radio('ops','ops.aid_taken',{name:prisName(p)});return true}
+{const pa=prisAction;prisAction=function(h){const r=pa(h);if(!r||!r.fn)return r;const e=surrNear(h);if(!e||!e.surr||!e.surr.aid)return r;const fn=r.fn;r.fn=()=>{const n=(h.pris||[]).length;fn();if(h.pris&&h.pris.length>n)aidTake(h.pris[h.pris.length-1])};return r}}

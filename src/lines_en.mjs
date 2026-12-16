@@ -5744,5 +5744,6 @@ export const L={
   "ops.aid_hint": "Some of the ones you put down are only wounded. A medic who reaches them in the next couple of minutes can bring them in alive.",
   "crew.aid": "This one's still breathing. Patched up. They're ours now, so land and take them in.",
   "hist.aid_enemy": "Saved the life of a wounded enemy after a fight",
-  "cd.aid": "Enemy wounded saved"
+  "cd.aid": "Enemy wounded saved",
+  "ops.aid_taken": "{name} knows who patched them up. They'll be easier to talk to than most."
 };
