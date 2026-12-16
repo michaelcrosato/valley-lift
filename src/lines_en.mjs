@@ -5849,5 +5849,15 @@ export const L={
   "am.tab_disc":P("one merc saving rounds","{count} times saving rounds"),
   "mark.am_need":"Rounds needed",
   "crew.am_call":"We're nearly dry. I've marked where we are, so drop what you can.",
-  "crew.am_pool":"Everyone empty your pouches. We split it even and nobody starts tomorrow dry."
+  "crew.am_pool":"Everyone empty your pouches. We split it even and nobody starts tomorrow dry.",
+  "crew.ks_find":"Found something worth keeping. {item}. It stays with me.",
+  "ks.coin":"An old silver coin",
+  "ks.photo":"A creased photo of someone's family",
+  "ks.charm":"A small carved charm",
+  "ks.knife":"A good folding knife",
+  "ks.watch":"A wind-up watch that still runs",
+  "ks.badge":"A unit badge",
+  "ks.tab_h":"Keepsakes",
+  "ks.row":"{name}: {item}",
+  "ks.fits":"Means a lot"
 };
