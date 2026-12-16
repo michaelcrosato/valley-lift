@@ -16,3 +16,8 @@ const ctProud=m=>!!(m&&m.ctUntil!==undefined&&CAR&&(CAR.day||0)<m.ctUntil);
 {const g=ctGive;ctGive=function(id){const r=g(id);if(r==='')for(const m of CAR.crew||[])if(m&&m.id===id)m.ctUntil=(CAR.day||0)+CT_PROUD_DAYS;return r}}
 {const la=lifeAcc;lifeAcc=function(m){const v=la(m);return ctProud(m)?v*CT_PROUD:v}}
 {const ch=ctHTML;ctHTML=function(){let h=ch();const p=(CAR&&CAR.crew||[]).filter(m=>m&&m.st!=='dead'&&ctProud(m));if(p.length)h=h.replace('</p>',' '+p.map(m=>chip(th('ct.proud',{name:mercName(m)}),'#e0c060')).join(' ')+'</p>');return h}}
+// losing someone the outfit singled out hits harder, and the record keeps their citations
+const CT_GRIEF_MAX=3;
+{const md=mercDies;mercDies=function(m,why){md(m,why);if(!m||!m.ctN||!CAR)return;const live=(CAR.crew||[]).filter(o=>o&&o!==m&&o.st!=='dead');
+  moodAll(-Math.min(CT_GRIEF_MAX,m.ctN),live);const d=CAR.dead&&CAR.dead[CAR.dead.length-1];if(d&&d.n1===m.n1&&d.n2===m.n2)d.ct=m.ctN;
+  if(live.length)radio('m:'+mercName(live[0]),'crew.ct_lost',{name:mercName(m),count:m.ctN})}}

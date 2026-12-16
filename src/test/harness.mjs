@@ -3568,6 +3568,10 @@ try{const C=TT.CAR;const a=TT.genMerc(),b=TT.genMerc(),c=TT.genMerc();a.mood=50;
 try{const C=TT.CAR;const a=TT.genMerc();TT.ensureLife(a);const was=C.crew,d0=C.ctD;C.crew=[a];C.ctD=undefined;TT.ctGive(a.id);const u0=a.ctUntil;a.ctUntil=undefined;const k0=TT.lifeAcc(a);a.ctUntil=u0;
   const on=TT.ctProud(a)&&Math.abs(TT.lifeAcc(a)-k0*1.05)<1e-9&&TT.ctHTML().indexOf('#e0c060')>0;a.ctUntil=(C.day||0);const off=!TT.ctProud(a)&&Math.abs(TT.lifeAcc(a)-k0)<1e-9;
   C.crew=was;C.ctD=d0;console.log('citation pride',on&&off,on,off)}catch(e){errors.push('citation pride: '+e.stack.split('\n').slice(0,4).join(' | '))}
+try{const C=TT.CAR;const was=C.crew,dec0=C.dec&&C.dec.slice(),dead0=C.dead&&C.dead.slice(),nc0=C.ncId;const b=TT.genMerc();b.trait='steady';C.ncId=null;
+  const run=n=>{const a=TT.genMerc();a.ctN=n;b.mood=60;C.crew=[a,b];TT.mercDies(a,'hist.killed');return 60-b.mood};const d0=run(0),d2=run(2),d9=run(9);
+  const rec=C.dead[C.dead.length-1].ct===9;C.crew=was;if(dec0)C.dec=dec0;if(dead0)C.dead=dead0;C.ncId=nc0;
+  console.log('citation grief',Math.abs(d2-d0-2)<1e-9&&Math.abs(d9-d0-3)<1e-9&&rec,d0,d2,d9,rec)}catch(e){errors.push('citation grief: '+e.stack.split('\n').slice(0,4).join(' | '))}
 runRaf(3000,33);log('wind hud',TT.G.wHud,TT.G.wHudErr||'');log('temp hud',TT.G.tHud,TT.G.tHudErr||'');
 log('radio/toast sample:',(els.radio.children.map(c=>c.innerHTML).join(' ')||'').replace(/<[^>]*>/g,' ').replace(/\s+/g,' ').slice(0,300));leak('radio',els.radio.children.map(c=>c.innerHTML).join(' '));leak('toasts',els.toasts.children.map(c=>c.innerHTML+c.textContent).join(' '));leak('prompt',els.prompt.innerHTML);
 const miss=win.__vlMissing?[...win.__vlMissing]:[];
