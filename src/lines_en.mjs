@@ -5974,5 +5974,7 @@ export const L={
   "nx.borrow":"Borrow {cr} credits from the crew's savings",
   "nx.owed":"You owe the crew {cr} credits. It goes back to them as soon as you can spare it.",
   "ops.nx_borrow":"The crew pooled {cr} credits from their savings. They'll want {back} back when things look up.",
-  "ops.nx_repaid":"The crew's loan is paid back, with a bit extra. They noticed."
+  "ops.nx_repaid":"The crew's loan is paid back, with a bit extra. They noticed.",
+  "nx.savings_h":"Putting money by:",
+  "nx.savings":"{name} {pct}%"
 };

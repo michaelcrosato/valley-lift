@@ -61,3 +61,9 @@ function nxRepay(){if(!CAR||!(CAR.nxDebt>0))return'none';if((CAR.cr||0)<CAR.nxDe
 {const nd=nxDaily;nxDaily=function(){const r=nd();if(CAR.nxDebt>0){if(nxRepay()==='cr'&&(CAR.day||0)-CAR.nxDebtD>=NX_FRET)for(const m of CAR.crew||[])if(m&&m.nxLent&&m.st!=='dead')m.mood=clamp((m.mood||0)-1,0,100)}return r}}
 {const nh=nxHTML;nxHTML=function(){const h=nh();if(!CAR)return h;if(CAR.nxDebt>0)return h+'<p class="small dim">'+th('nx.owed',{cr:nf(CAR.nxDebt)})+'</p>';const a=nxLendable();if(a<NX_LEND_MIN)return h;
   return h+'<div class="stat">'+B(th('nx.borrow',{cr:nf(a)}),()=>{nxBorrow();renderUI()},{k:'nxborrow'})+'</div>'}}
+// the crew screen shows how close each older hand is to having enough put by, so a retirement never comes out of nowhere
+const NX_SHOW_AT=.5;
+function nxRows(){return(CAR&&CAR.crew||[]).filter(m=>m&&m.st!=='dead'&&(m.age||0)>=NX_AGE&&m.nxGoal&&(m.nxSave||0)>=m.nxGoal*NX_SHOW_AT&&CAR.nxAsk!==m.id)
+  .map(m=>({m,p:Math.min(100,Math.round(100*(m.nxSave||0)/m.nxGoal))})).sort((a,b)=>b.p-a.p)}
+{const nh=nxHTML;nxHTML=function(){const h=nh();const r=nxRows();if(!r.length)return h;
+  return h+'<p class="small dim">'+th('nx.savings_h')+' '+r.map(x=>chip(th('nx.savings',{name:mercName(x.m),pct:x.p}),x.p>=90?'#e0a040':'#8aa')).join(" ")+'</p>'}}
