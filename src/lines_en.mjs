@@ -5752,5 +5752,7 @@ export const L={
   "fo.title": "Fire orders",
   "fo.note": "Who your people on the ground shoot first. Marksmen always pick out officers, radiomen and medics when they can.",
   "fo.near": "Nearest first",
-  "fo.lead": "Leaders first"
+  "fo.lead": "Leaders first",
+  "fo.hold": "Hold fire",
+  "fo.hold_d": "Holding fire, your people wait until a camp is awake: someone there is down or pinned, has seen the helicopter, or has shot at them."
 };
