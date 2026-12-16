@@ -5696,5 +5696,11 @@ export const L={
   "hist.carried": "Carried {name} to the helicopter under fire",
   "pilot.withdraw": "One of them's hit bad and limping back into the camp.",
   "ops.wd_give": "A wounded {fac} rifleman is giving up to your people. Land and take them in.",
-  "pilot.downwash": "That's them eating dirt. They can't lift their heads in this wind."
+  "pilot.downwash": "That's them eating dirt. They can't lift their heads in this wind.",
+  "hist.steady": "Came through enough fire to stay steady under it",
+  "log.steady": "{name} is steady under fire now",
+  "crew.steady": "Doesn't rattle me the way it used to. Keep them coming.",
+  "nv.title": "Steady under fire",
+  "nv.note": "A crew member who spends {s} seconds pinned down and lives through it stays steady for good, and incoming fire pins them {n}% less.",
+  "nv.on": "Steady: {n} of {of}"
 };
