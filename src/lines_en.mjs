@@ -5705,5 +5705,7 @@ export const L={
   "nv.on": "Steady: {n} of {of}",
   "hist.shaken": "Went down twice in one week and came back shaken",
   "log.shaken": "{name} is shaken after going down twice this week",
-  "sh.list": "Shaken for a few days, pinned more easily: {names}"
+  "sh.list": "Shaken for a few days, pinned more easily: {names}",
+  "pilot.officer": "Someone down there is waving the others around. That's who's running this camp.",
+  "pilot.officer_down": "Their officer's down. The rest of them won't hold long now."
 };
