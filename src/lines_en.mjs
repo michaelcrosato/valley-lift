@@ -5837,5 +5837,6 @@ export const L={
   "crew.am_full":"Pouches full again. Thanks for the drop.",
   "ops.am_none":"No arms left in the store to send out to the team.",
   "hud.am_low":"Ammo low",
-  "hud.am_out":"Out of ammo"
+  "hud.am_out":"Out of ammo",
+  "crew.am_scav":"Found a few magazines on this one. That'll keep me going."
 };

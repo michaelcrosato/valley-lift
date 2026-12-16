@@ -14,3 +14,7 @@ function amRefill(out){if(!CAR||!out.length)return 0;const S=CAR.store=CAR.store
 {const hf=hudFo;hudFo=function(){const r=hf();if(!G)return r;const out=fdOut();if(!out.some(e=>e.am!==undefined&&e.amC&&e.am/e.amC<=AM_LOW))return r;const d=t(out.some(e=>e.am===0)?'hud.am_out':'hud.am_low');return r?r+' · '+d:d}}
 {const ur=updRout;updRout=function(dt){ur(dt);if(!G||!CAR||state!=='play')return;const h=HL;if(!h||!h.alive||!h.onGround){G.amLand=0;return}if(G.amLand||!landedOK(h))return;
   const near=fdOut().filter(e=>Math.hypot(e.x-h.x,e.z-h.z)<FD_R&&e.am!==undefined&&e.am<e.amC);if(!near.length)return;G.amLand=1;amRefill(near)}}
+// a dry soldier scrounges: going through a body turns up a few loose magazines, and someone with an empty rifle will crawl to a body close by even with the shooting still going on
+const AM_SCAV=8,AM_SCR=15;
+{const tk=ptTake;ptTake=function(e,b){const was=b&&!b.ptk;const r=tk(e,b);if(was&&b.ptk&&e&&e.am!==undefined&&e.amC&&e.am<e.amC){e.am=Math.min(e.amC,e.am+AM_SCAV);if(e.am/e.amC>AM_LOW)e.amL=0;CAR.amScav=(CAR.amScav||0)+1;radio('m:'+mercName(e.m),'crew.am_scav')}return r}}
+{const pq=ptQuiet;ptQuiet=function(p){if(p&&p.k==='merc'&&p.am===0){const b=ptBody(p);if(b&&Math.hypot(b.x-p.x,b.z-p.z)<AM_SCR)return true}return pq(p)}}

@@ -3352,6 +3352,11 @@ try{const C=TT.CAR,G=TT.G,h=TT.HL;const mk=(j,role)=>{const m=TT.genMerc();m.id=
   const q=mk(2,'qm');G.ents.push(q);g.am=undefined;TT.amInit(g);const qmK=g.amC===21;g.gone=r.gone=q.gone=1;
   console.log('field rounds',caps&&dry&&held&&full&&none===0&&qmK,g.amC,n,held)}catch(e){errors.push('field rounds: '+e.stack.split('\n').slice(0,4).join(' | '))}
 
+try{const C=TT.CAR,G=TT.G,h=TT.HL;const m=TT.genMerc();m.id=m.id||'sc0';m.role='rifle';const e={k:'merc',m,hp:10,st:'hold',x:h.x+4100,y:0,z:h.z+4100,gone:0,cd:0};G.ents.push(e);TT.amInit(e);e.am=0;
+  const b={k:'inf',fac:'front',x:e.x+8,y:0,z:e.z,hp:0,dead:1,ptX:0};const foe={k:'inf',fac:'front',grp:'scT',x:e.x+60,y:0,z:e.z,hp:10};G.prov.scT=99;G.ents.push(b,foe);
+  const q=TT.ptQuiet(e);TT.ptTake(e,b);const got=e.am===8;e.am=5;const q2=TT.ptQuiet(e);b.gone=foe.gone=e.gone=1;
+  console.log('scrounge',q===true&&got&&q2===false,q,e.am,q2)}catch(e){errors.push('scrounge: '+e.stack.split('\n').slice(0,4).join(' | '))}
+
 runRaf(3000,33);log('wind hud',TT.G.wHud,TT.G.wHudErr||'');log('temp hud',TT.G.tHud,TT.G.tHudErr||'');
 log('radio/toast sample:',(els.radio.children.map(c=>c.innerHTML).join(' ')||'').replace(/<[^>]*>/g,' ').replace(/\s+/g,' ').slice(0,300));leak('radio',els.radio.children.map(c=>c.innerHTML).join(' '));leak('toasts',els.toasts.children.map(c=>c.innerHTML+c.textContent).join(' '));leak('prompt',els.prompt.innerHTML);
 const miss=win.__vlMissing?[...win.__vlMissing]:[];
