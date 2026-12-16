@@ -18,3 +18,10 @@ function sxBackAt(s,ms){if(!s||!CAR)return 0;let n=0;for(const m of ms||[]){if(!
   const hard=m.quirk==='veteran'||m.quirk==='hothead';m.mood=clamp((m.mood||0)+(hard?1:-2),0,100);radio('m:'+mercName(m),hard?'crew.sx_back_hard':'crew.sx_back',{place:siteName(s.id)});n++}return n}
 function sxBack(h){if(!h||!CAR||!landedOK(h))return 0;const s=sxNear(h.x,h.z);if(!s||(s.x-h.x)**2+(s.z-h.z)**2>SX_BACK_R*SX_BACK_R)return 0;return sxBackAt(s,h.mercs)}
 {const ur=updRout;updRout=function(dt){ur(dt);if(G&&CAR&&state==='play'&&HL&&HL.onGround)sxBack(HL)}}
+// hard to kill: after three close calls a merc knows how to lie still, keep pressure on and wait. Their bleed-out clock runs a quarter slower, and the crew says so out loud the day they earn it
+const SX_HARD=3,SX_GRIT=.25;
+const sxHard=m=>!!m&&(m.sxN||0)>=SX_HARD;
+function sxGrit(e,dt){if(!e||!e.down||e.gone||!sxHard(e.m))return false;e.downT-=dt*SX_GRIT;return true}
+{const um=updMerc;updMerc=function(e,dt){const r=um(e,dt);sxGrit(e,dt);return r}}
+{const sm=sxMark;sxMark=function(m,x,z){const r=sm(m,x,z);if(m&&m.sxN===SX_HARD){const o=(CAR.crew||[]).find(c=>c&&c!==m&&c.st!=='dead');radio(o?'m:'+mercName(o):'ops','crew.sx_hard',{name:mercName(m)})}return r}}
+{const sh=sxHTML;sxHTML=function(){const c=(CAR&&CAR.crew||[]).filter(m=>sxHard(m)&&m.st!=='dead');let s=sh();if(s&&c.length)s+='<div class="stat">'+c.map(m=>chip(th('sx.hard',{name:mercName(m)}),'#d9b26a')).join(' ')+'</div>';return s}}

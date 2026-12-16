@@ -5897,5 +5897,7 @@ export const L={
   "crew.sx_tell":P("I've gone down {count} time out there. The last one was near {place}. I really thought that was it.","I've gone down {count} times out there. The last one was near {place}. I really thought that was it."),
   "sx.nowhere":"the middle of nowhere",
   "crew.sx_back":"{place}. Last time I was here I ended up on my back in the dirt. Let's not stay long.",
-  "crew.sx_back_hard":"{place} again. Good. I owe this place one."
+  "crew.sx_back_hard":"{place} again. Good. I owe this place one.",
+  "crew.sx_hard":"That's three times {name} has gone down and got back up. I'm starting to think nothing can kill them.",
+  "sx.hard":"{name}: hard to kill"
 };
