@@ -5946,5 +5946,12 @@ export const L={
   "crew.ct_fav":"{name} again? Some of us are out here too, you know.",
   "ct.bonus_h":"Or cite someone with a {amount} bonus. It means more, and nobody resents it.",
   "ct.bonus":"Cite {name} with a bonus",
-  "ct.poor":"You can't afford the bonus right now."
+  "ct.poor":"You can't afford the bonus right now.",
+  "nx.title":"Thinking of getting out",
+  "nx.ask":"{name} has put enough aside to stop and is thinking about leaving the outfit.",
+  "nx.let_go":"Wish them well",
+  "hist.nx_retired":"Retired with money put by",
+  "crew.nx_ask":"I've got enough put by now. I keep thinking about a quiet place somewhere. Just so you know.",
+  "crew.nx_bye":"Look after this lot. I'll stand you a drink if you're ever passing.",
+  "nx.gone":P("{count} of the crew has retired with money put by.","{count} of the crew have retired with money put by.")
 };
