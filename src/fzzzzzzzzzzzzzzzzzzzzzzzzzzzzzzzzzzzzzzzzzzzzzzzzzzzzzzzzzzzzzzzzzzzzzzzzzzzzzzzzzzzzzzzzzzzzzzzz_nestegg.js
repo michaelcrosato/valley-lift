@@ -71,3 +71,11 @@ function nxRows(){return(CAR&&CAR.crew||[]).filter(m=>m&&m.st!=='dead'&&(m.age||
 function nxSettle(m){if(!m||!m.nxLent||!CAR)return 0;const owed=Math.round(m.nxLent*NX_LEND_INT);m.nxLent=0;CAR.nxDebt=Math.max(0,(CAR.nxDebt||0)-owed);money(-owed);m.nxSave=(m.nxSave||0)+owed;return owed}
 {const ds=dismiss;dismiss=function(id){const m=CAR&&(CAR.crew||[]).find(x=>x&&x.id===id);if(m)nxSettle(m);return ds(id)}}
 {const md=mercDies;mercDies=function(m,why){nxSettle(m);return md(m,why)}}
+// gamblers play cards for savings most nights. Money moves around the crew; lucky ones win a bit more often, and a bad run makes the loser sulk
+const NX_CARD_P=.5,NX_STAKE=30;
+function nxCards(roll,roll2){if(!CAR)return null;const live=(CAR.crew||[]).filter(m=>m&&m.st!=='dead');const g=live.find(m=>m.quirk==='gambler'&&(m.nxSave||0)>0);if(!g)return null;
+  if((roll===undefined?Math.random():roll)>NX_CARD_P)return null;const o=live.filter(m=>m!==g&&(m.nxSave||0)>0);if(!o.length)return null;const p=o[(Math.random()*o.length)|0];
+  const st=Math.min(NX_STAKE,g.nxSave,p.nxSave);const gw=(roll2===undefined?Math.random():roll2)<.5+(g.trait==='lucky'?.1:0)-(p.trait==='lucky'?.1:0);const w=gw?g:p,l=gw?p:g;
+  w.nxSave+=st;l.nxSave-=st;l.nxLoss=(l.nxLoss||0)+1;w.nxLoss=0;if(l.nxLoss>=3){l.mood=clamp((l.mood||0)-2,0,100);l.nxLoss=0;radio('m:'+mercName(l),'crew.nx_cards',{name:mercName(w)})}
+  return{w,l,st}}
+{const nd=nxDaily;nxDaily=function(){const r=nd();nxCards();return r}}
