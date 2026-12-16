@@ -56,3 +56,8 @@ function cfDouse(f){if(!f||f.cold||!wevOn('storm'))return false;f.cold=1;f.wet=1
   for(const e of out){if(e.m.id===f.w)continue;if(f.cold){e.m.fat=clamp((e.m.fat||0)+CF_REST_COLD,0,100);e.m.mood=clamp(e.m.mood-1,0,100)}else e.m.mood=clamp(e.m.mood+1,0,100)}
   if(f.cold&&!f.said){f.said=1;radio('m:'+mercName(out[0].m),'crew.cf_freeze')}return n}}
 {const hf=hudFo;hudFo=function(){const r=hf();const f=G&&G.cf;if(!f||!f.cold||!cfFreezing(f))return r;const d=t('hud.cf_freeze');return r?r+' · '+d:d}}
+// the pilot can set down and sit with them: a landed pilot at a camp rests too, and the first time each camp they're glad of the company and a little more loyal for it
+const CF_PR=40,CF_PREST=3,CF_PREST_COLD=1,CF_PLOY=2;
+function cfPilot(h){const f=G&&G.cf;return!!(f&&h&&h.alive&&landedOK(h)&&Math.hypot(h.x-f.x,h.z-f.z)<CF_PR)}
+{const cr=cfRest;cfRest=function(out){const n=cr(out);const f=G&&G.cf;if(!f||!cfPilot(HL))return n;fatAdd(-(f.cold?CF_PREST_COLD:CF_PREST));
+  if(!f.pl&&out.length){f.pl=1;CAR.cfPl=(CAR.cfPl||0)+1;for(const e of out){e.m.mood=clamp(e.m.mood+2,0,100);e.m.loy=clamp((e.m.loy===undefined?40:e.m.loy)+CF_PLOY,0,100)}radio('m:'+mercName(out[0].m),'crew.cf_pilot')}return n}}

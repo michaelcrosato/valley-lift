@@ -5827,5 +5827,6 @@ export const L={
   "cf.how":"Land a team of two or more somewhere quiet after dark and have them hold still. They make camp: a fire lifts spirits and gets them talking, but its light carries. Under hold-fire orders they keep a cold camp.",
   "crew.cf_wet":"Rain's put the fire out. Cold camp tonight, whether we like it or not.",
   "crew.cf_freeze":"It's freezing out here with no fire. Nobody's really sleeping.",
-  "hud.cf_freeze":"Freezing"
+  "hud.cf_freeze":"Freezing",
+  "crew.cf_pilot":"The boss set down to sit with us. Pull up a rock, there's room by the fire."
 };
