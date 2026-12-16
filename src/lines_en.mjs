@@ -5702,5 +5702,8 @@ export const L={
   "crew.steady": "Doesn't rattle me the way it used to. Keep them coming.",
   "nv.title": "Steady under fire",
   "nv.note": "A crew member who spends {s} seconds pinned down and lives through it stays steady for good, and incoming fire pins them {n}% less.",
-  "nv.on": "Steady: {n} of {of}"
+  "nv.on": "Steady: {n} of {of}",
+  "hist.shaken": "Went down twice in one week and came back shaken",
+  "log.shaken": "{name} is shaken after going down twice this week",
+  "sh.list": "Shaken for a few days, pinned more easily: {names}"
 };
