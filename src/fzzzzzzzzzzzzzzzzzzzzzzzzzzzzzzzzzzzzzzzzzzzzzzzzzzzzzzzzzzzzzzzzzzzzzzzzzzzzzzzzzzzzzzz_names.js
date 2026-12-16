@@ -24,3 +24,15 @@ function pnkShape(m){const nk=CAR&&CAR.pilot&&CAR.pilot.nk;if(!m||!nk)return m;
   if(nk==='shepherd'&&Math.random()<PNK_Q)m.quirk=pick(['pious','romantic','veteran']);else if(nk==='reaper'&&Math.random()<PNK_Q)m.quirk=pick(['hothead','gambler']);
   else if(nk==='courier'||nk==='treetop'){m.fee=Math.round(m.fee*PNK_FEE/5)*5;m.pnk=1}return m}
 {const gm=genMerc;genMerc=function(){return pnkShape(gm())}}
+// the name gets ahead of you: a shepherd's downed riflemen give up more often; a reaper's kills pin the riflemen standing near the one who fell
+const PNK_SURR=.5,PNK_FEAR=1.2,PNK_FEAR_R=40;
+function pnkNick(){return CAR&&CAR.pilot&&CAR.pilot.nk||''}
+function pnkSurr(e,roll){if(!e||e.surr||pnkNick()!=='shepherd')return false;if((roll===undefined?Math.random():roll)>=PNK_SURR)return false;pnkMs(e);if(!e.surr)return false;CAR.pnkS=(CAR.pnkS||0)+1;return true}
+let pnkMs=maybeSurrender;
+{const ms=maybeSurrender;pnkMs=ms;maybeSurrender=function(e){ms(e);pnkSurr(e)}}
+function pnkFear(e){if(!e||!G||pnkNick()!=='reaper')return 0;let n=0;
+  for(const f of G.ents)if(f!==e&&f.k==='inf'&&f.hp>0&&entHostile(f)&&Math.hypot(f.x-e.x,f.z-e.z)<PNK_FEAR_R){f.sup=Math.min(SUP_MAX,(f.sup||0)+PNK_FEAR);n++}
+  if(n)CAR.pnkF=(CAR.pnkF||0)+n;return n}
+{const he=hitEnt;hitEnt=function(e,n,me){const was=e&&e.hp>0;he(e,n,me);if(was&&me&&e.hp<=0&&e.k==='inf')pnkFear(e)}}
+{const pl=TAB.pilot;TAB.pilot=()=>{const nk=pnkNick(),h=pl();if(!nk)return h;const c=nk==='shepherd'&&CAR.pnkS?chip(th('pnk.surr',{count:CAR.pnkS}),'#c8e6c9'):nk==='reaper'&&CAR.pnkF?chip(th('pnk.fear',{count:CAR.pnkF}),'#ffcdd2'):'';
+  return h.replace('</b></div></div>','</b></div><p class="small">'+th('pnk.eff_'+nk)+'</p>'+c+'</div>')}}

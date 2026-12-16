@@ -5794,5 +5794,11 @@ export const L={
   "pnk.courier": "Courier",
   "pnk.treetop": "Treetop",
   "ops.pnk": "Word is the crew has a name for you now: {nick}.",
-  "log.pnk": "The crew started calling you {nick}."
+  "log.pnk": "The crew started calling you {nick}.",
+  "pnk.eff_shepherd":"Word gets around that you spare people. Riflemen you put down give up more often, and recruits tend to be the pious, romantic or veteran kind.",
+  "pnk.eff_reaper":"Word gets around. When one of theirs drops, the riflemen near them keep their heads down, and recruits tend to be hotheads and gamblers.",
+  "pnk.eff_courier":"People trust the one who carries the mail, so recruits ask a little less to sign on.",
+  "pnk.eff_treetop":"Crews like a pilot who brings the supplies to them, so recruits ask a little less to sign on.",
+  "pnk.surr":P("{count} gave up because of your name","{count} gave up because of your name"),
+  "pnk.fear":P("{count} rifleman kept low after a friend fell","{count} riflemen kept low after a friend fell")
 };
