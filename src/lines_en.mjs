@@ -5999,5 +5999,6 @@ export const L={
   "bd.poor":"Not enough cash for a party.",
   "bd.none":"No birthday to celebrate today.",
   "crew.bd_partner":"Happy birthday, {name}. I got you a little something.",
-  "crew.bd_party_loner":"A party. For me. Right. Thanks, I suppose."
+  "crew.bd_party_loner":"A party. For me. Right. Thanks, I suppose.",
+  "ops.bd_mile":"{name} turns {n} today. That's a big one."
 };
