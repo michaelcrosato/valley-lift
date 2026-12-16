@@ -5695,5 +5695,6 @@ export const L={
   "crew.buddy": "I've got {name}! Keeping pressure on it, get a medic here.",
   "hist.carried": "Carried {name} to the helicopter under fire",
   "pilot.withdraw": "One of them's hit bad and limping back into the camp.",
-  "ops.wd_give": "A wounded {fac} rifleman is giving up to your people. Land and take them in."
+  "ops.wd_give": "A wounded {fac} rifleman is giving up to your people. Land and take them in.",
+  "pilot.downwash": "That's them eating dirt. They can't lift their heads in this wind."
 };
