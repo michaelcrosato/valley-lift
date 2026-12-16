@@ -5846,5 +5846,7 @@ export const L={
   "am.tab_scav":P("one scrounge","{count} scrounges"),
   "am.tab_share":P("one magazine shared","{count} magazines shared"),
   "am.tab_kick":P("one hover drop","{count} hover drops"),
-  "am.tab_disc":P("one merc saving rounds","{count} times saving rounds")
+  "am.tab_disc":P("one merc saving rounds","{count} times saving rounds"),
+  "mark.am_need":"Rounds needed",
+  "crew.am_call":"We're nearly dry. I've marked where we are, so drop what you can."
 };

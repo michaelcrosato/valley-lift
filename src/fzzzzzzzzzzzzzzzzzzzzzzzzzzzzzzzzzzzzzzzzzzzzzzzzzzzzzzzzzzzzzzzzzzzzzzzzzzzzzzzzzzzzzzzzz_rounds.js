@@ -42,3 +42,10 @@ function amDisc(e){amInit(e);const q=e.m&&e.m.quirk,k=e.am/e.amC;if(q==='hothead
 function amHTML(){if(!CAR)return'';const c=(k,n,col)=>n?chip(th(k,{count:n}),col):'';const s=c('am.tab_refill',CAR.amR,'#c9a227')+c('am.tab_scav',CAR.amScav,'#a0a0a0')+c('am.tab_share',CAR.amSh,'#7fb069')+c('am.tab_kick',CAR.amKN,'#6aa3d8')+c('am.tab_disc',CAR.amDisc,'#d08c60');
   return s?'<div class="stat">'+th('am.tab_h')+'</div><div class="stat">'+s+'</div>':''}
 {const pp=TAB.pilot;TAB.pilot=()=>pp()+amHTML()}
+// calling for rounds: when the team as a whole is down to a quarter, they put a mark on the map where they want the drop; the mark clears once they're topped up
+function amNeed(out){out=(out||fdOut()).filter(e=>e.m&&!e.down);if(!out.length)return 0;let a=0,c=0;for(const e of out){amInit(e);a+=e.am;c+=e.amC}return c?a/c:1}
+function amCall(out){out=out||fdOut();if(!out.length||!G)return 0;const k=amNeed(out),has=(G.marks||[]).some(m=>m.am);
+  if(k>AM_LOW){if(has)G.marks=G.marks.filter(m=>!m.am);return 0}if(has)return 0;
+  let x=0,z=0;for(const e of out){x+=e.x;z+=e.z}x/=out.length;z/=out.length;G.marks=(G.marks||[]);G.marks.push({x,z,k:'mark.am_need',am:1});
+  CAR.amCall=(CAR.amCall||0)+1;radio('m:'+mercName(out[0].m),'crew.am_call');return 1}
+{const ur=updRout;updRout=function(dt){ur(dt);if(!G||!CAR||state!=='play')return;if((G.amCT=(G.amCT||5)-dt)>0)return;G.amCT=5;amCall()}}
