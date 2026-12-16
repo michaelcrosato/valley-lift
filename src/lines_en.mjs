@@ -5768,5 +5768,8 @@ export const L={
   "cd.carry": "Letters still with your crew",
   "mark.letters": "Letters to deliver",
   "crew.pt_disarm": "Wired. Somebody wanted us to find this one. I'll keep the charge.",
-  "crew.pt_trap": "Wired! They wired their own dead. I'm hit!"
+  "crew.pt_trap": "Wired! They wired their own dead. I'm hit!",
+  "crew.fd_hungry": "We're running dry out here. Water's low, nobody's eaten. Swing by when you can.",
+  "ops.fd_meal": "Your people on the ground got water and a hot meal out of the stores. Spirits are up.",
+  "ops.fd_water": "Your people on the ground topped up their water. The stores had no food to spare."
 };
