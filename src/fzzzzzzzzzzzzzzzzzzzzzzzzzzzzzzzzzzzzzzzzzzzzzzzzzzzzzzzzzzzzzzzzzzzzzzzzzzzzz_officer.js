@@ -8,3 +8,10 @@ function ofStep(o,dt){if(!G||!o||!o.off)return 0;if(o.hp<=0){if(!o.ofDead){o.ofD
   if(o.seen&&!o.ofSaid){o.ofSaid=1;if(CAR&&CAR.ofD!==CAR.day){CAR.ofD=CAR.day;radio('pilot','pilot.officer')}}return n}
 function updOfficer(dt){if(!G||state!=='play')return;for(const e of G.ents)if(e.off)ofStep(e,dt)}
 {const ms=maybeSurrender;maybeSurrender=function(e){ms(e);if(e&&!e.surr&&e.site&&G&&G.ofDown&&G.ofDown[e.site])ms(e)}}
+// a captured officer: worth twice the usual ransom to their own side, and they always know where something good is hidden
+function ofTag(h){if(!h||!h.pris||!h.pris.length)return false;const p=h.pris[h.pris.length-1];if(p.off)return false;p.off=1;radio('ops','ops.of_taken',{name:prisName(p)});return true}
+{const pa=prisAction;prisAction=function(h){const r=pa(h);if(!r||!r.fn)return r;const e=surrNear(h);if(!e||!e.off)return r;const fn=r.fn;r.fn=()=>{fn();if(e.taken)ofTag(h)};return r}}
+function ofIntel(p){const s=pick(ownSites(p.f))||pick(SITES.filter(s=>s.type!=='base'));const spot=s&&landSpot(s.x,s.z,rnd(350,700));if(!spot)return false;
+  dropLoot(spot.x,spot.z,{r:Math.max(3,rollRarity(1))});G.marks=(G.marks||[]).concat([{x:spot.x,z:spot.z,k:'mark.stash'}]);radio('ops','ops.of_intel',{name:prisName(p),place:siteName(s.id)});return true}
+{const ask=PRIS_ACT.ask;PRIS_ACT.ask=p=>{if(p&&p.off&&!p.ofTold){p.ofTold=1;p.asked=1;p.mood=clamp(p.mood-10,0,100);if(ofIntel(p))return}return ask(p)}}
+{const rs=PRIS_ACT.ransom;PRIS_ACT.ransom=p=>{const ok=p&&p.off&&!hostileTo(p.f);const cr=ok?ransomCr(p):0;rs(p);if(ok){money(cr);toast(t('of.ransom',{cr:nf(cr)}),'good')}}}

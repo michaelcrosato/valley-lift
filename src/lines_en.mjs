@@ -5707,5 +5707,8 @@ export const L={
   "log.shaken": "{name} is shaken after going down twice this week",
   "sh.list": "Shaken for a few days, pinned more easily: {names}",
   "pilot.officer": "Someone down there is waving the others around. That's who's running this camp.",
-  "pilot.officer_down": "Their officer's down. The rest of them won't hold long now."
+  "pilot.officer_down": "Their officer's down. The rest of them won't hold long now.",
+  "ops.of_taken": "{name} ran that camp. An officer is worth a lot more to their side, and they know things.",
+  "ops.of_intel": "{name} knew exactly where the good stuff is: out past {place}. I've marked it.",
+  "of.ransom": "They paid {cr} extra to get their officer back."
 };
