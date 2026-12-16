@@ -18,3 +18,9 @@ const FD_RIV=40,FD_RIVK=.67;
 function fdRiver(e){if(typeof riverX!=='function')return false;return Math.abs(e.x-riverX(e.z))<FD_RIV}
 {const uf=updField;updField=function(dt){uf(dt);if(!G||!CAR||state!=='play')return;let said=0;for(const e of fdOut())if(fdRiver(e)&&(e.fdT||0)>0){e.fdT=Math.max(0,e.fdT-dt*FD_RIVK);
   if(!said&&!G.fdRiv&&e.fdT>60){said=1;G.fdRiv=1;radio('m:'+mercName(e.m),'crew.fd_river')}}}}
+// no need to set down in a hot spot: hold a low, steady hover over them for a couple of seconds and the cabin crew kicks a bag of water and rations out of the door
+const FD_KAGL=6,FD_KSP=3,FD_KT=2;
+function fdKick(h,dt){if(!G||!h||!h.alive||h.onGround||h.kind!=='heli'){if(G)G.fdK=0;return 0}const ok=(h.agl||99)<FD_KAGL&&Math.hypot(h.vx||0,h.vz||0)<FD_KSP;
+  const near=ok?fdOut().filter(e=>Math.hypot(e.x-h.x,e.z-h.z)<FD_R&&((e.fdT||0)>=60||e.m.fdH)):[];if(!near.length){G.fdK=0;return 0}
+  G.fdK=(G.fdK||0)+dt;if(G.fdK<FD_KT)return 0;G.fdK=0;G.fdSaid=0;fdResupply(h,near);return near.length}
+{const uf=updField;updField=function(dt){uf(dt);if(G&&CAR&&state==='play')fdKick(HL,dt)}}
