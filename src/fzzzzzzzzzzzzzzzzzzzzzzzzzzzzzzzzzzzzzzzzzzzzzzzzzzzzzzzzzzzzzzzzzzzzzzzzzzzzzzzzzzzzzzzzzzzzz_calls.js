@@ -25,3 +25,9 @@ function sxGrit(e,dt){if(!e||!e.down||e.gone||!sxHard(e.m))return false;e.downT-
 {const um=updMerc;updMerc=function(e,dt){const r=um(e,dt);sxGrit(e,dt);return r}}
 {const sm=sxMark;sxMark=function(m,x,z){const r=sm(m,x,z);if(m&&m.sxN===SX_HARD){const o=(CAR.crew||[]).find(c=>c&&c!==m&&c.st!=='dead');radio(o?'m:'+mercName(o):'ops','crew.sx_hard',{name:mercName(m)})}return r}}
 {const sh=sxHTML;sxHTML=function(){const c=(CAR&&CAR.crew||[]).filter(m=>sxHard(m)&&m.st!=='dead');let s=sh();if(s&&c.length)s+='<div class="stat">'+c.map(m=>chip(th('sx.hard',{name:mercName(m)}),'#d9b26a')).join(' ')+'</div>';return s}}
+// shaken: for two days after going down a merc's hands aren't steady and they shoot a little wide. Someone who's hard to kill has learned to shrug it off
+const SX_SHK_DAYS=2,SX_SHK_K=.88;
+const sxShaken=m=>!!m&&m.sxShk!==undefined&&CAR&&(CAR.day||0)<m.sxShk&&!sxHard(m);
+{const sm=sxMark;sxMark=function(m,x,z){const r=sm(m,x,z);if(m&&CAR)m.sxShk=(CAR.day||0)+SX_SHK_DAYS;return r}}
+{const la=lifeAcc;lifeAcc=function(m){return la(m)*(sxShaken(m)?SX_SHK_K:1)}}
+{const sh=sxHTML;sxHTML=function(){const c=(CAR&&CAR.crew||[]).filter(m=>sxShaken(m)&&m.st!=='dead');let s=sh();if(s&&c.length)s+='<div class="stat">'+c.map(m=>chip(th('sx.shaken',{name:mercName(m)}),'#9a8fb5')).join(' ')+'</div>';return s}}

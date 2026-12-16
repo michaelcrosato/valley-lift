@@ -5899,5 +5899,6 @@ export const L={
   "crew.sx_back":"{place}. Last time I was here I ended up on my back in the dirt. Let's not stay long.",
   "crew.sx_back_hard":"{place} again. Good. I owe this place one.",
   "crew.sx_hard":"That's three times {name} has gone down and got back up. I'm starting to think nothing can kill them.",
-  "sx.hard":"{name}: hard to kill"
+  "sx.hard":"{name}: hard to kill",
+  "sx.shaken":"{name}: still shaken"
 };

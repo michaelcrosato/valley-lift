@@ -3118,7 +3118,7 @@ try{const C=TT.CAR;const m=C.crew[0];const sv={p:m.pinT,s:m.steady};m.pinT=0;m.s
 
 try{const C=TT.CAR;const m=C.crew[0];const sv={d:m.downs,s:m.steady,sh:m.shaken};m.downs=[];m.steady=0;m.shaken=0;const k0=TT.supUsK(m);const a=TT.shDown(m);const b=TT.shDown(m);const k1=TT.supUsK(m);
   m.steady=1;m.shaken=0;m.downs=[];TT.shDown(m);const c=TT.shDown(m);m.downs=sv.d;m.steady=sv.s;m.shaken=sv.sh;
-  console.log('shaken',a===false&&b===true&&Math.abs(k1-k0*1.4)<1e-9&&c===false,a,b,k0,k1,c)}catch(e){errors.push('shaken: '+e.stack.split('\n').slice(0,4).join(' | '))}
+  console.log('shaken',a===false&&b===true&&Math.abs(k1-k0*1.4)<1e-9&&c===false,a,b,k0,k1,c)}catch(e){errors.push('close call shaken: '+e.stack.split('\n').slice(0,4).join(' | '))}
 
 try{const G=TT.G;const o={k:'inf',off:1,site:'zz_t',x:1000,y:0,z:1000,hp:14},a={k:'inf',site:'zz_t',x:1010,y:0,z:1000,hp:10,sup:2},b={k:'inf',site:'zz_t',x:1010,y:0,z:1000,hp:10,sup:2};
   G.ents.push(o,a);const n=TT.ofStep(o,1);const fast=a.sup<2;o.hp=0;TT.ofStep(o,1);const down=!!(G.ofDown&&G.ofDown.zz_t);const n2=TT.ofStep(o,1);G.ents=G.ents.filter(x=>x!==o&&x!==a);if(G.ofDown)delete G.ofDown.zz_t;
@@ -3515,6 +3515,9 @@ try{const s0=TT.SITES[0],s1=TT.SITES[1];const a=TT.genMerc(),b=TT.genMerc();a.qu
 try{const s0=TT.SITES[0];const m=TT.genMerc();const e={k:'merc',m,down:1,downT:10,hp:0};const no=TT.sxGrit(e,4)===false&&e.downT===10;
   for(let i=0;i<3;i++)TT.sxMark(m,s0.x,s0.z);const yes=TT.sxGrit(e,4)===true&&e.downT===9;TT.CAR.crew.push(m);const chip=TT.sxHTML().includes('#d9b26a');TT.CAR.crew.pop();
   console.log('hard to kill',no&&yes&&chip,no,yes,chip)}catch(e){errors.push('hard to kill: '+e.stack.split('\n').slice(0,4).join(' | '))}
+try{const C=TT.CAR,s0=TT.SITES[0];const m=TT.genMerc();TT.ensureLife(m);const k0=TT.lifeAcc(m);TT.sxMark(m,s0.x,s0.z);const k1=TT.lifeAcc(m);const shk=Math.abs(k1-k0*.88)<1e-9;
+  C.day+=2;const k2=TT.lifeAcc(m);const over=Math.abs(k2-k0)<1e-9;C.day-=2;TT.sxMark(m,s0.x,s0.z);TT.sxMark(m,s0.x,s0.z);const hard=Math.abs(TT.lifeAcc(m)-k0)<1e-9;
+  console.log('close call shaken',shk&&over&&hard,shk,over,hard)}catch(e){errors.push('close call shaken: '+e.stack.split('\n').slice(0,4).join(' | '))}
 runRaf(3000,33);log('wind hud',TT.G.wHud,TT.G.wHudErr||'');log('temp hud',TT.G.tHud,TT.G.tHudErr||'');
 log('radio/toast sample:',(els.radio.children.map(c=>c.innerHTML).join(' ')||'').replace(/<[^>]*>/g,' ').replace(/\s+/g,' ').slice(0,300));leak('radio',els.radio.children.map(c=>c.innerHTML).join(' '));leak('toasts',els.toasts.children.map(c=>c.innerHTML+c.textContent).join(' '));leak('prompt',els.prompt.innerHTML);
 const miss=win.__vlMissing?[...win.__vlMissing]:[];
