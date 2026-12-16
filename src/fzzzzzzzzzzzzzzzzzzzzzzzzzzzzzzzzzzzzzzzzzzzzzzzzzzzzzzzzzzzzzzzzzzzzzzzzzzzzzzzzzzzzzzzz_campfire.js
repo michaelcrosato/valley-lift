@@ -10,7 +10,7 @@ function cfLight(out){const c=cfCentre(out),cold=typeof foMode==='function'&&foM
   CAR.cfN=(CAR.cfN||0)+1;G.marks=(G.marks||[]).filter(k=>!k.cf);G.marks.push({x:c.x,z:c.z,k:'mark.campfire',cf:1});radio('m:'+mercName(out[0].m),'crew.cf_lit');return G.cf}
 function cfStory(out){if(CAR.cfDay===CAR.day||out.length<2)return null;CAR.cfDay=CAR.day;const i=Math.random()*out.length|0;let j=Math.random()*(out.length-1)|0;if(j>=i)j++;
   const a=out[i].m,b=out[j].m;social(a,b,(k,v)=>logE(k,v));CAR.cfS=(CAR.cfS||0)+1;radio('m:'+mercName(a),'crew.cf_story',{a:mercName(a),b:mercName(b)});return[a,b]}
-function updCampfire(dt){if(!G||!CAR||state!=='play')return;const out=cfOut();if(!cfCan(out)){cfOut2();return}
+function updCampfire(dt){if(!G||!CAR||state!=='play')return;const out=cfOut();if(!cfCan(out)){if(G.cf&&G.cf.t>=CF_DAWN_T&&nightK()<CF_NIGHT)cfDawn(out);cfOut2();return}
   if(!G.cf){G.cfT=(G.cfT||0)+dt;if(G.cfT>=CF_LIGHT)cfLight(out);return}
   const f=G.cf;f.t+=dt;f.r=(f.r||0)+dt;if(f.r>=CF_MOOD){f.r=0;cfRest(out)}if(f.cold)return;
   if(Math.random()<dt*14){const y=terrH(f.x,f.z)+.3;emit(f.x+rnd(-.3,.3),y,f.z+rnd(-.3,.3),rnd(-.2,.2),rnd(.8,1.6),rnd(-.2,.2),.6,.5,1.1,1,.6,.2,.5,1,0)}
@@ -39,3 +39,11 @@ function cfVisit(out,roll,kind){if(!G||!G.cf||G.cf.cold||CAR.cfVD===CAR.day)retu
   const w=out[0];CAR.cfV=(CAR.cfV||0)+1;
   if(k==='hunter'){for(const e of out){e.fdT=0;e.m.fdH=0;e.m.mood=clamp(e.m.mood+2,0,100)}radio('m:'+mercName(w.m),'crew.cf_hunter');return'hunter'}
   G.marks=(G.marks||[]).filter(m=>m.intel!==s.id);G.marks.push({x:s.x,z:s.z,k:'mark.cf_intel',intel:s.id});addXP(10);radio('m:'+mercName(w.m),'crew.cf_deserter',{place:siteName(s.id),fac:facName(s.own)});return'deserter'}
+// a camp that lasts until first light: everyone who slept out counts the night, wakes a little brighter, and whoever keeps sleeping out earns a name for it
+const CF_DAWN_T=180,CF_NK=3;
+function cfDawn(out){if(!out.length)return 0;for(const e of out){e.m.cfN=(e.m.cfN||0)+1;e.m.mood=clamp(e.m.mood+2,0,100);nkCheck(e.m)}CAR.cfD=(CAR.cfD||0)+1;radio('m:'+mercName(out[0].m),'crew.cf_dawn');return out.length}
+NK_RULES.push(['ember',m=>(m.cfN||0)>=CF_NK]);
+{const cr=cfRest;cfRest=function(out){const n=cr(out);const f=G&&G.cf;if(f&&!f.cold&&out.some(e=>e.m.nk==='ember'))for(const e of out)if(e.m.id!==f.w)e.m.fat=clamp((e.m.fat||0)-1,0,100);return n}}
+function cfHTML(){if(!CAR||!CAR.cfN&&!CAR.cfD)return'';const c=(k,n,col)=>n?chip(th(k,{count:n}),col):'';
+  return `<div class="item"><b>${th('cf.title')}</b> ${c('cf.fires',CAR.cfN,'#ffd8a8')}${c('cf.dawns',CAR.cfD,'#fff3c4')}${c('cf.stories',CAR.cfS,'#d0e8ff')}${c('cf.visits',CAR.cfV,'#d8f0d0')}${c('cf.watches',CAR.cfW,'#e0d8ff')}${c('cf.seen',CAR.cfSeen,'#ffcdd2')}<p class="small">${th('cf.how')}</p></div>`}
+{const pp=TAB.pilot;TAB.pilot=()=>pp()+cfHTML()}

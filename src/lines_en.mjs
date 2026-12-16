@@ -5814,5 +5814,15 @@ export const L={
   "hud.cf_watch":"On watch: {name}",
   "crew.cf_hunter":"A hunter came in out of the dark and shared a pot of stew. Everyone's fed.",
   "crew.cf_deserter":"Someone walked in off the hill, done with the {fac}. Says they keep a camp at {place}. I've marked it.",
-  "mark.cf_intel":"Camp a deserter told us about"
+  "mark.cf_intel":"Camp a deserter told us about",
+  "crew.cf_dawn":"First light. Everyone slept, more or less. We're up and moving.",
+  "nk.ember":"Kindling",
+  "cf.title":"Nights in the field",
+  "cf.fires":P("{count} fire","{count} fires"),
+  "cf.dawns":P("{count} night slept out","{count} nights slept out"),
+  "cf.stories":P("{count} story","{count} stories"),
+  "cf.visits":P("{count} visitor","{count} visitors"),
+  "cf.watches":P("the watch saw them first {count} time","the watch saw them first {count} times"),
+  "cf.seen":P("a fire gave you away {count} time","a fire gave you away {count} times"),
+  "cf.how":"Land a team of two or more somewhere quiet after dark and have them hold still. They make camp: a fire lifts spirits and gets them talking, but its light carries. Under hold-fire orders they keep a cold camp."
 };
