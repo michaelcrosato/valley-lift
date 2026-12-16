@@ -5871,5 +5871,7 @@ export const L={
   "mark.grave":"Grave",
   "crew.gv_visit":"We stopped at {name}'s grave. Good to see it's still there.",
   "gv.tab_h":"Buried in the field",
-  "gv.row":"{name}, day {day}"
+  "gv.row":"{name}, day {day}",
+  "crew.gv_week":P("It's been a week since we buried {name}. Nobody's been out there.","It's been {count} weeks since we buried {name}. Nobody's been out there lately."),
+  "crew.gv_week_kept":P("A week since we lost {name}. Glad we went to see them.","{count} weeks since we lost {name}. Glad we went to see them.")
 };

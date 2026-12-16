@@ -19,3 +19,9 @@ function gvEnts(){if(!G||!CAR)return 0;G.ents=G.ents.filter(e=>e.k!=='gvstone');
 {const d2=drawEnt2;drawEnt2=function(e,s){if(e.k!=='gvstone')return d2(e,s);const y=e.y;drawMesh(MESH.crate,model(e.x,y+.1,e.z,0,0,0,1.0,.25,2.0),[.32,.26,.2]);
   drawMesh(MESH.pole,model(e.x,y,e.z-.8,0,0,0,1.2,1.1/9,1.2),[.42,.33,.22]);drawMesh(MESH.crate,model(e.x,y+.8,e.z-.8,0,0,0,.7,.08,.08),[.42,.33,.22]);
   const g=(CAR.graves||[]).find(g=>g.id===e.gv);if(g&&g.fl!==undefined&&(CAR.day||0)-g.fl<4)for(let i=0;i<3;i++)drawMesh(MESH.ball,model(e.x+(i-1)*.25,y+.3,e.z+.3,0,0,0,.12,.12,.12),[[.9,.85,.3],[.85,.4,.6],[.95,.95,.95]][i])}}
+// remembering: each week after a burial, the friends of the fallen think of them. If someone has been out to the grave lately it comforts them; if nobody has, it weighs on them
+const GV_WEEK=7,GV_RECENT=3;
+function gvWeek(day,crew){let n=0;for(const g of CAR.graves||[]){const age=day-g.d;if(age<=0||age%GV_WEEK)continue;const fr=(crew||[]).filter(m=>m&&m.st!=='dead'&&m.rel&&m.rel[g.id]>0);if(!fr.length)continue;
+  const kept=g.fl!==undefined&&day-g.fl<=GV_RECENT;for(const m of fr)m.mood=clamp((m.mood||0)+(kept?2:-1),0,100);n++;
+  const best=fr.reduce((b,m)=>!b||m.rel[g.id]>b.rel[g.id]?m:b,null);radio('m:'+mercName(best),kept?'crew.gv_week_kept':'crew.gv_week',{name:g.n,count:age/GV_WEEK})}return n}
+{const ur=updRout;updRout=function(dt){ur(dt);if(!CAR||state!=='play'||!CAR.graves||!CAR.graves.length)return;if(CAR.gvWD===CAR.day)return;const first=CAR.gvWD===undefined;CAR.gvWD=CAR.day;if(!first)gvWeek(CAR.day||0,CAR.crew)}}
