@@ -27,3 +27,9 @@ const FY_ANGER=2;
 function fyAnger(f){if(!f||f.k!=='refugee'||!f.sbF||!FAC[f.sbF])return false;addRep(f.sbF,-FY_ANGER,true);CAR.fyMad=(CAR.fyMad||0)+1;if(CAR.fyMad===1||CAR.fyMad%3===0)radio('ops','ops.fy_anger',{fac:facName(f.sbF)});return true}
 {const ff=fyFare;fyFare=function(s){const f=ff(s);const J=sbOf();if(f&&J&&J.site===s.id)f.sbF=J.f;return f}}
 {const fd=fareDone;fareDone=function(f,s){fd(f,s);fyAnger(f)}}
+// the people you flew out remember: land where they settled and, once a week, someone comes down to the pad with what they can spare
+function fyGiftAt(s){if(!s||!CAR.fyAt||!CAR.fyAt[s.id])return 0;const D=CAR.fyG=CAR.fyG||{};if(D[s.id]!==undefined&&CAR.day-D[s.id]<7)return 0;D[s.id]=CAR.day;
+  const n=CAR.fyAt[s.id];CAR.fyGN=(CAR.fyGN||0)+1;if(CAR.fyGN%2){const cr=Math.round((20+Math.min(n,20)*5)/10)*10;money(cr);radio('pilot','pilot.fy_gift_cash',{place:siteName(s.id),cr:nf(cr)});return cr}
+  moodAll(2);radio('pilot','pilot.fy_gift_meal',{place:siteName(s.id)});return 1}
+function fyGift(h){if(!h||!CAR||!landedOK(h))return 0;const s=towns().find(s=>dist2(s,h)<320);return s?fyGiftAt(s):0}
+{const ur=updRout;updRout=function(dt){ur(dt);if(G&&CAR&&state==='play'&&HL&&HL.onGround)fyGift(HL)}}

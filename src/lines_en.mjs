@@ -5887,5 +5887,7 @@ export const L={
   "fy.tab_at":"{place}: {count}",
   "mark.fy_camp":"Gun camp (refugees' word)",
   "pilot.fy_tip":P("The people in the back know where the siege guns are. I've marked {count} camp.","The people in the back know where the siege guns are. I've marked {count} camps."),
-  "ops.fy_anger":"The {fac} have noticed people leaving the town you keep flying into. They're not happy about it."
+  "ops.fy_anger":"The {fac} have noticed people leaving the town you keep flying into. They're not happy about it.",
+  "pilot.fy_gift_cash":"Some of the folks we flew into {place} came down to the pad with an envelope. {cr} in small notes. I tried to give it back.",
+  "pilot.fy_gift_meal":"A family we flew into {place} brought hot food out to the pad. The crew ate standing up and didn't complain once."
 };
