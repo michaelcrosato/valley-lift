@@ -18,3 +18,11 @@ function amRefill(out){if(!CAR||!out.length)return 0;const S=CAR.store=CAR.store
 const AM_SCAV=8,AM_SCR=15;
 {const tk=ptTake;ptTake=function(e,b){const was=b&&!b.ptk;const r=tk(e,b);if(was&&b.ptk&&e&&e.am!==undefined&&e.amC&&e.am<e.amC){e.am=Math.min(e.amC,e.am+AM_SCAV);if(e.am/e.amC>AM_LOW)e.amL=0;CAR.amScav=(CAR.amScav||0)+1;radio('m:'+mercName(e.m),'crew.am_scav')}return r}}
 {const pq=ptQuiet;ptQuiet=function(p){if(p&&p.k==='merc'&&p.am===0){const b=ptBody(p);if(b&&Math.hypot(b.x-p.x,b.z-p.z)<AM_SCR)return true}return pq(p)}}
+// no need to land to rearm them: hover low and slow over a team short of rounds and the door crew kicks out a box of magazines. And you can see who's short: a dry soldier shows a red tag, a low one an amber one
+const AM_KICK=.5,AM_TAG={low:[1,.7,.2],out:[1,.25,.2]};
+function amKick(h,dt){if(!G||!h||!h.alive||h.onGround||h.kind!=='heli'){if(G)G.amK=0;return 0}const ok=(h.agl||99)<FD_KAGL&&Math.hypot(h.vx||0,h.vz||0)<FD_KSP;
+  const near=ok?fdOut().filter(e=>Math.hypot(e.x-h.x,e.z-h.z)<FD_R&&e.am!==undefined&&e.amC&&e.am/e.amC<AM_KICK):[];if(!near.length){G.amK=0;return 0}
+  G.amK=(G.amK||0)+dt;if(G.amK<FD_KT)return 0;G.amK=0;CAR.amKN=(CAR.amKN||0)+1;return amRefill(near)}
+{const ur=updRout;updRout=function(dt){ur(dt);if(G&&CAR&&state==='play')amKick(HL,dt)}}
+function amTag(e){if(!e||e.k!=='merc'||e.down||e.am===undefined||!e.amC)return'';return e.am===0?'out':e.am/e.amC<=AM_LOW?'low':''}
+{const d2=drawEnt2;drawEnt2=function(e,sh){const r=d2(e,sh);if(sh||e.k!=='merc')return r;const k=amTag(e);if(k)drawMesh(MESH.crate,model(e.x,e.y+2.25,e.z,e.ry,0,0,.12,.12,.12),AM_TAG[k]);return r}}
