@@ -34,3 +34,9 @@ function ptMarks(){if(!G||!CAR)return 0;const fs=new Set((CAR.ptLs||[]).map(l=>l
   for(const s of towns())if(fs.has(s.own)){G.marks.push({x:s.x,z:s.z,k:'mark.letters',ptm:1});n++}return n}
 {const ur=updRout;updRout=function(dt){ur(dt);if(!G||!CAR||state!=='play')return;if((G.ptMT=(G.ptMT||0)-dt)>0)return;G.ptMT=2;
   const k=(CAR.ptLs||[]).map(l=>l.f).sort().join()+'|'+towns().map(s=>s.own).join();if(k!==G.ptMK||!(G.marks||[]).some(m=>m.ptm)&&(CAR.ptLs||[]).length){G.ptMK=k;ptMarks()}}}
+// some sides wire their dead. A camp that knows you as ruthless does it more often. An engineer spots the wire and takes the charge for the armoury; anyone else finds out the hard way
+const PT_TRAP=.05,PT_TRAP_R=.15,PT_TDMG=35;
+function ptTrap(e,b){if(!b||b.ptX!=null&&b.ptX!==1)return 0;if(b.ptX==null){b.ptX=Math.random()<(typeof cdName==='function'&&cdName()==='ruthless'?PT_TRAP_R:PT_TRAP)?1:0;if(!b.ptX)return 0}
+  b.ptX=2;const m=e&&e.m;if(m&&m.role==='engineer'){storeAdd('arms',1);mercXP(m,8);radio('m:'+mercName(m),'crew.pt_disarm');return 1}
+  boom(b.x,(b.y||0)+.4,b.z,.8);if(SFX.boom)SFX.boom();if(e)mercHit(e,PT_TDMG);if(m)radio('m:'+mercName(m),'crew.pt_trap');return 2}
+{const tk=ptTake;ptTake=function(e,b){if(b&&!b.ptk&&ptTrap(e,b)===2){b.ptk=1;return 0}return tk(e,b)}}

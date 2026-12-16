@@ -5766,5 +5766,7 @@ export const L={
   "ops.pt_deliver":P("The letter is with their people in {place} now. They'll remember who brought it.","{count} letters are with their people in {place} now. They'll remember who brought them."),
   "cd.letters": "Letters taken home",
   "cd.carry": "Letters still with your crew",
-  "mark.letters": "Letters to deliver"
+  "mark.letters": "Letters to deliver",
+  "crew.pt_disarm": "Wired. Somebody wanted us to find this one. I'll keep the charge.",
+  "crew.pt_trap": "Wired! They wired their own dead. I'm hit!"
 };
