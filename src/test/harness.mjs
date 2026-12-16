@@ -3257,6 +3257,11 @@ console.log('nicknames',k1===''&&k2==='wire'&&n1!==n0&&n1.length>n0.length&&m.hi
 try{const a={n1:'A',n2:'B',role:'medic',hist:[{k:'hist.saved'},{k:'hist.saved'},{k:'hist.saved'}],kills:0},b={n1:'C',n2:'D',role:'marksman',hist:[],kills:30},c={n1:'E',n2:'F',role:'rifle',hist:[],kills:3};
 console.log('nicknames more',TT.nkCheck(a)==='stitch'&&TT.nkCheck(b)==='hawk'&&TT.nkCheck(c)===''&&TT.nkCheck(a)==='',a.nk,b.nk,c.nk)}catch(e){errors.push('nicknames more: '+e.stack.split('\n').slice(0,4).join(' | '))}
 
+try{const C=TT.CAR;const mk=(r,nk)=>({k:'merc',m:{n1:'A',n2:'B',role:r,nk,hp:100,lvl:1,mood:50,hist:[],rel:{},kills:0,xp:0,trait:''},x:0,y:0,z:0,hp:100});
+const h=mk('marksman','hawk'),p=mk('marksman',undefined);const ah=TT.lifeAcc(h.m),ap=TT.lifeAcc(p.m);const w=mk('rifle','wire');const r=TT.ptTrap(w,{k:'inf',ptX:1,x:0,y:0,z:0});
+const g=mk('rifle','magpie');const cr0=C.cr;const got=TT.ptTake(g,{k:'inf',x:0,y:0,z:0,hp:0,ptX:0,ptL:0});
+console.log('nickname perks',ah>ap&&r===1&&w.m.role==='rifle'&&w.hp===100&&got>0&&C.cr-cr0===got,ah>ap,r,w.m.role,got,C.cr-cr0)}catch(e){errors.push('nickname perks: '+e.stack.split('\n').slice(0,4).join(' | '))}
+
 runRaf(3000,33);log('wind hud',TT.G.wHud,TT.G.wHudErr||'');log('temp hud',TT.G.tHud,TT.G.tHudErr||'');
 log('radio/toast sample:',(els.radio.children.map(c=>c.innerHTML).join(' ')||'').replace(/<[^>]*>/g,' ').replace(/\s+/g,' ').slice(0,300));leak('radio',els.radio.children.map(c=>c.innerHTML).join(' '));leak('toasts',els.toasts.children.map(c=>c.innerHTML+c.textContent).join(' '));leak('prompt',els.prompt.innerHTML);
 const miss=win.__vlMissing?[...win.__vlMissing]:[];
