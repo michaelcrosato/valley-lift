@@ -5809,5 +5809,7 @@ export const L={
   "crew.cf_seen":"Someone saw our fire. Movement on the ridge, heading this way.",
   "mark.campfire":"Camp",
   "hud.cf_lit":"Camp: fire lit",
-  "hud.cf_cold":"Camp: cold, no fire"
+  "hud.cf_cold":"Camp: cold, no fire",
+  "crew.cf_watch":"On watch. I see them coming before they see us. Up, everyone.",
+  "hud.cf_watch":"On watch: {name}"
 };

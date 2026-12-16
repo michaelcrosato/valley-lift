@@ -12,7 +12,7 @@ function cfStory(out){if(CAR.cfDay===CAR.day||out.length<2)return null;CAR.cfDay
   const a=out[i].m,b=out[j].m;social(a,b,(k,v)=>logE(k,v));CAR.cfS=(CAR.cfS||0)+1;radio('m:'+mercName(a),'crew.cf_story',{a:mercName(a),b:mercName(b)});return[a,b]}
 function updCampfire(dt){if(!G||!CAR||state!=='play')return;const out=cfOut();if(!cfCan(out)){cfOut2();return}
   if(!G.cf){G.cfT=(G.cfT||0)+dt;if(G.cfT>=CF_LIGHT)cfLight(out);return}
-  const f=G.cf;f.t+=dt;if(f.cold)return;
+  const f=G.cf;f.t+=dt;f.r=(f.r||0)+dt;if(f.r>=CF_MOOD){f.r=0;cfRest(out)}if(f.cold)return;
   if(Math.random()<dt*14){const y=terrH(f.x,f.z)+.3;emit(f.x+rnd(-.3,.3),y,f.z+rnd(-.3,.3),rnd(-.2,.2),rnd(.8,1.6),rnd(-.2,.2),.6,.5,1.1,1,.6,.2,.5,1,0)}
   if(Math.random()<dt*2)addLight(f.x,terrH(f.x,f.z)+1,f.z,14,[1,.6,.3],.6);
   f.m+=dt;if(f.m>=CF_MOOD){f.m=0;for(const e of out)e.m.mood=clamp(e.m.mood+1,0,100)}
@@ -21,3 +21,13 @@ function updCampfire(dt){if(!G||!CAR||state!=='play')return;const out=cfOut();if
   if(Math.random()<FDP_P&&fdpSpawn(out)){G.fdPat=1;CAR.cfSeen=(CAR.cfSeen||0)+1;radio('m:'+mercName(out[0].m),'crew.cf_seen')}}
 {const ur=updRout;updRout=function(dt){ur(dt);updCampfire(dt)}}
 {const hf=hudFo;hudFo=function(){const r=hf();if(!G||!G.cf)return r;const d=t(G.cf.cold?'hud.cf_cold':'hud.cf_lit');return r?r+' · '+d:d}}
+// a camp rests: every minute the team sheds fatigue, more by a fire. With three or more, one keeps watch instead, and a watch spots a patrol before it can open fire
+const CF_REST=3,CF_REST_COLD=2,CF_WATCH_N=3,CF_WARN=6;
+function cfSentry(out){if(out.length<CF_WATCH_N)return null;const sc=e=>(e.m.role==='marksman'?100:0)+(e.m.quirk==='loner'?50:0)-(e.m.fat||0);return out.reduce((b,e)=>!b||sc(e)>sc(b)?e:b,null)}
+function cfRest(out){const f=G.cf;if(!f)return 0;const w=cfSentry(out);f.w=w?w.m.id:null;let n=0;
+  for(const e of out){if(w&&e===w){e.m.fat=clamp((e.m.fat||0)+1,0,100);continue}e.m.fat=clamp((e.m.fat||0)-(f.cold?CF_REST_COLD:CF_REST),0,100);n++}return n}
+function cfWatch(){const f=G&&G.cf;if(!f||!f.w)return 0;const out=cfOut(),w=out.find(e=>e.m.id===f.w);if(!w)return 0;let n=0;
+  for(const e of G.ents)if(e.grp==='fdp'&&e.k==='inf'&&e.hp>0){e.cd=Math.max(e.cd||0,CF_WARN);n++}
+  if(n){CAR.cfW=(CAR.cfW||0)+1;radio('m:'+mercName(w.m),'crew.cf_watch')}return n}
+{const fs=fdpSpawn;fdpSpawn=function(out){const k=fs(out);if(k&&G&&G.cf)cfWatch();return k}}
+{const hf=hudFo;hudFo=function(){const r=hf();const f=G&&G.cf;if(!f||!f.w)return r;const w=cfOut().find(e=>e.m.id===f.w);if(!w)return r;const d=t('hud.cf_watch',{name:mercName(w.m)});return r?r+' · '+d:d}}
