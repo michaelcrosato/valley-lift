@@ -5920,5 +5920,6 @@ export const L={
   "log.feud_nc":"Your sergeant {name} sat {a} and {b} down and settled it. They still don't like each other.",
   "crew.nc_settle":"I've had a word with {a} and {b}. They'll keep it civil, or they'll answer to me.",
   "crew.nc_week_up":"Another week. The squad's solid, and they know who they're working for.",
-  "crew.nc_week_down":"Another week. I'll be honest, I'm not sure what we're doing out here, and the others can tell."
+  "crew.nc_week_down":"Another week. I'll be honest, I'm not sure what we're doing out here, and the others can tell.",
+  "nc.drill":"Drilling {name}."
 };

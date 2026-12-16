@@ -39,3 +39,9 @@ const NC_WEEK=7,NC_LOY_HI=60,NC_LOY_LO=30;
 function ncWeek(){const s=ncOf();if(!s||!s.ncDays||s.ncDays%NC_WEEK)return 0;const l=s.loy||0;const d=l>=NC_LOY_HI?2:l<NC_LOY_LO?-1:0;if(!d)return 0;
   for(const m of CAR.crew)if(m&&m!==s&&m.st!=='dead')m.loy=clamp((m.loy||0)+d,0,100);radio('m:'+mercName(s),d>0?'crew.nc_week_up':'crew.nc_week_down',{});return d}
 {const nd=ncDaily;ncDaily=function(){const r=nd();ncWeek();return r}}
+// the sergeant drills the greenest hand each day, a little more the wider the gap; a loner won't bother
+const NC_DRILL_MAX=20;
+function ncDrill(){const s=ncOf();if(!s||s.quirk==='loner')return null;const g=(CAR.crew||[]).filter(m=>m&&m!==s&&m.st!=='dead'&&(m.lvl||1)<(s.lvl||1));if(!g.length)return null;
+  g.sort((a,b)=>(a.lvl||1)-(b.lvl||1)||(a.xp||0)-(b.xp||0));const m=g[0];const n=Math.min(NC_DRILL_MAX,6+2*((s.lvl||1)-(m.lvl||1)));mercXP(m,n);CAR.ncDrill=m.id;return{m,n}}
+{const nd=ncDaily;ncDaily=function(){const r=nd();ncDrill();return r}}
+{const nh=ncHTML;ncHTML=function(){let h=nh();const s=ncOf(),m=CAR&&CAR.ncDrill&&crewById(CAR.ncDrill);if(s&&m&&m.st!=='dead'&&s.quirk!=='loner')h=h.replace('</p>',' '+th('nc.drill',{name:mercName(m)})+'</p>');return h}}
