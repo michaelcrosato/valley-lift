@@ -9,3 +9,10 @@ function fyFare(s){const f=makeFare(s);if(!f)return null;f.k='refugee';f.n=3+(Ma
 const FY_JOIN=.25;
 function fyRecruit(f,roll){if(f.k!=='refugee')return null;if((roll===undefined?Math.random():roll)>=FY_JOIN)return null;const m=genMerc();m.fee=0;m.wage=Math.max(5,Math.round(m.wage*.7/5)*5);m.lvl=Math.max(1,m.lvl-1);m.hist=m.hist||[];m.hist.push({d:CAR.day,k:'hist.fy_fled'});m.fy=1;(CAR.cands=CAR.cands||[]).unshift(m);radio('pilot','pilot.fy_join',{name:mercName(m)});return m}
 {const fd=fareDone;fareDone=function(f,s){fd(f,s);fyRecruit(f)}}
+// where they end up: a town you hold grows more loyal but more crowded, anyone else's town thinks better of you
+function fySettle(f,s){if(f.k!=='refugee'||!s)return;CAR.fyAt=CAR.fyAt||{};CAR.fyAt[s.id]=(CAR.fyAt[s.id]||0)+f.n;
+  const T=s.own==='you'&&typeof tw==='function'?tw(s):null;if(T){T.loy=Math.min(100,T.loy+2);T.unrest=Math.min(100,T.unrest+(f.n>=5?3:1))}else if(s.own&&FAC[s.own])addRep(s.own,1,true)}
+{const fd=fareDone;fareDone=function(f,s){fd(f,s);fySettle(f,s)}}
+function fyHTML(){if(!CAR||!CAR.fyAt)return'';const ids=Object.keys(CAR.fyAt);if(!ids.length)return'';
+  return'<div class="stat">'+th('fy.tab_h',{count:CAR.fyN||0})+'</div><div class="stat">'+ids.map(id=>chip(th('fy.tab_at',{place:siteName(id),count:CAR.fyAt[id]}),'#c98a5a')).join(' ')+'</div>'}
+{const pp=TAB.pilot;TAB.pilot=()=>pp()+fyHTML()}

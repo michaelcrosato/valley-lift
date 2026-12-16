@@ -5882,5 +5882,7 @@ export const L={
   "fare.d.refugee":"They left with what they could carry. They can't pay much, and they don't care where, as long as it's away from here.",
   "pilot.fy_done":"Set them down in {place}. They didn't say much. They didn't have to.",
   "hist.fy_fled":"Flown out of a town under siege",
-  "pilot.fy_join":"{name} stayed behind at the pad and asked if we're hiring."
+  "pilot.fy_join":"{name} stayed behind at the pad and asked if we're hiring.",
+  "fy.tab_h":"Refugees flown out: {count}",
+  "fy.tab_at":"{place}: {count}"
 };
