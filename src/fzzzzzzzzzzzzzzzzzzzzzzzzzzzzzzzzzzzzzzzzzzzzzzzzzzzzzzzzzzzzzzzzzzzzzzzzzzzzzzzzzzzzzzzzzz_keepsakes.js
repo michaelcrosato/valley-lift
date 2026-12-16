@@ -25,3 +25,10 @@ function ksTrade(h){if(!h||!CAR||!landedOK(h))return 0;const s=towns().find(s=>d
   for(const m of h.mercs||[]){const w=ksWant(m);if(!m||!m.ks||m.ksFrom||!w||m.ks===w||CAR.cr<KS_SWAP)continue;money(-KS_SWAP);const was=m.ks;m.ks=w;n++;CAR.ksT=(CAR.ksT||0)+1;
     radio('m:'+mercName(m),'crew.ks_trade',{was:t('ks.'+was),item:t('ks.'+w),place:siteName(s.id)})}return n}
 {const ur=updRout;updRout=function(dt){ur(dt);if(G&&CAR&&state==='play'&&HL&&HL.onGround)ksTrade(HL)}}
+// cards by the fire: when a gambler shares a story with someone carrying a keepsake, they talk them into a bet over it. The winner keeps it, and the loser takes it badly
+const KS_BET_LOSS=4;
+function ksBet(a,b,roll){if(!a||!b)return null;const g=a.quirk==='gambler'?a:b.quirk==='gambler'?b:null;if(!g)return null;const o=g===a?b:a;
+  if(!o.ks||o.ksFrom||g.ks)return null;const win=(roll===undefined?Math.random():roll)<.5;CAR.ksB=(CAR.ksB||0)+1;
+  if(win){g.ks=o.ks;o.ks=null;o.mood=clamp((o.mood||0)-KS_BET_LOSS,0,100);radio('m:'+mercName(g),'crew.ks_bet_win',{name:mercName(o),item:t('ks.'+g.ks)});return g}
+  g.mood=clamp((g.mood||0)-1,0,100);radio('m:'+mercName(o),'crew.ks_bet_keep',{name:mercName(g)});return o}
+{const cs=cfStory;cfStory=function(out){const r=cs(out);if(r&&r.length===2)ksBet(r[0],r[1]);return r}}
