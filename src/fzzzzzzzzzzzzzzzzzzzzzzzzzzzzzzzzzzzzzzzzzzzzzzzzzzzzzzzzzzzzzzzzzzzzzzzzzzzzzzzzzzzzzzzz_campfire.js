@@ -47,3 +47,12 @@ NK_RULES.push(['ember',m=>(m.cfN||0)>=CF_NK]);
 function cfHTML(){if(!CAR||!CAR.cfN&&!CAR.cfD)return'';const c=(k,n,col)=>n?chip(th(k,{count:n}),col):'';
   return `<div class="item"><b>${th('cf.title')}</b> ${c('cf.fires',CAR.cfN,'#ffd8a8')}${c('cf.dawns',CAR.cfD,'#fff3c4')}${c('cf.stories',CAR.cfS,'#d0e8ff')}${c('cf.visits',CAR.cfV,'#d8f0d0')}${c('cf.watches',CAR.cfW,'#e0d8ff')}${c('cf.seen',CAR.cfSeen,'#ffcdd2')}<p class="small">${th('cf.how')}</p></div>`}
 {const pp=TAB.pilot;TAB.pilot=()=>pp()+cfHTML()}
+// weather reaches a camp too: rain won't let a fire take, a storm puts one out, and on a freezing night a cold camp gets no real rest and low spirits, while a fire counts for more
+const CF_FREEZE=2;
+function cfFreezing(f){return!!f&&tempAt(terrH(f.x,f.z))<CF_FREEZE}
+function cfDouse(f){if(!f||f.cold||!wevOn('storm'))return false;f.cold=1;f.wet=1;G.marks=(G.marks||[]).filter(k=>!k.cf);const o=cfOut();if(o.length)radio('m:'+mercName(o[0].m),'crew.cf_wet');return true}
+{const cl=cfLight;cfLight=function(out){const f=cl(out);if(f&&!f.cold&&wevOn('storm'))cfDouse(f);return f}}
+{const cr=cfRest;cfRest=function(out){const n=cr(out);const f=G&&G.cf;if(!f)return n;cfDouse(f);if(!cfFreezing(f))return n;
+  for(const e of out){if(e.m.id===f.w)continue;if(f.cold){e.m.fat=clamp((e.m.fat||0)+CF_REST_COLD,0,100);e.m.mood=clamp(e.m.mood-1,0,100)}else e.m.mood=clamp(e.m.mood+1,0,100)}
+  if(f.cold&&!f.said){f.said=1;radio('m:'+mercName(out[0].m),'crew.cf_freeze')}return n}}
+{const hf=hudFo;hudFo=function(){const r=hf();const f=G&&G.cf;if(!f||!f.cold||!cfFreezing(f))return r;const d=t('hud.cf_freeze');return r?r+' · '+d:d}}
