@@ -5840,5 +5840,11 @@ export const L={
   "hud.am_out":"Out of ammo",
   "crew.am_scav":"Found a few magazines on this one. That'll keep me going.",
   "crew.am_share":"Passing magazines around. Nobody's running dry on my watch.",
-  "crew.am_box":"Opening the spare box. That's the last of it, so make it count."
+  "crew.am_box":"Opening the spare box. That's the last of it, so make it count.",
+  "am.tab_h":"Rounds in the field",
+  "am.tab_refill":P("one refill","{count} refills"),
+  "am.tab_scav":P("one scrounge","{count} scrounges"),
+  "am.tab_share":P("one magazine shared","{count} magazines shared"),
+  "am.tab_kick":P("one hover drop","{count} hover drops"),
+  "am.tab_disc":P("one merc saving rounds","{count} times saving rounds")
 };

@@ -35,3 +35,10 @@ function amShare(out){out=out||fdOut();const q=out.find(e=>e.m&&e.m.role==='qm'&
   if(!n&&!q.amBox){q.amBox=1;for(const r of low){r.am=Math.max(r.am,Math.ceil(r.amC*AM_BOX));r.amL=0;n++}if(n)radio('m:'+mercName(q.m),'crew.am_box')}
   else if(n)radio('m:'+mercName(q.m),'crew.am_share');if(n)CAR.amSh=(CAR.amSh||0)+n;return n}
 {const ur=updRout;updRout=function(dt){ur(dt);if(!G||!CAR||state!=='play')return;if((G.amShT=(G.amShT||AM_SHARE_T)-dt)>0)return;G.amShT=AM_SHARE_T;amShare()}}
+// fire discipline: a merc who's running low slows down and picks shots; a veteran starts saving at half, a hothead never does and burns through faster
+const AM_SLOW=1.6,AM_HOT=.85,AM_VET=.5;
+function amDisc(e){amInit(e);const q=e.m&&e.m.quirk,k=e.am/e.amC;if(q==='hothead')return AM_HOT;if(e.am>0&&k<=(q==='veteran'?AM_VET:AM_LOW))return AM_SLOW;return 1}
+{const sp=amSpend;amSpend=function(e){const r=sp(e);const f=amDisc(e);if(f!==1&&e.cd>0){e.cd*=f;if(f>1&&!e.amD){e.amD=1;CAR.amDisc=(CAR.amDisc||0)+1}}return r}}
+function amHTML(){if(!CAR)return'';const c=(k,n,col)=>n?chip(th(k,{count:n}),col):'';const s=c('am.tab_refill',CAR.amR,'#c9a227')+c('am.tab_scav',CAR.amScav,'#a0a0a0')+c('am.tab_share',CAR.amSh,'#7fb069')+c('am.tab_kick',CAR.amKN,'#6aa3d8')+c('am.tab_disc',CAR.amDisc,'#d08c60');
+  return s?'<div class="stat">'+th('am.tab_h')+'</div><div class="stat">'+s+'</div>':''}
+{const pp=TAB.pilot;TAB.pilot=()=>pp()+amHTML()}
