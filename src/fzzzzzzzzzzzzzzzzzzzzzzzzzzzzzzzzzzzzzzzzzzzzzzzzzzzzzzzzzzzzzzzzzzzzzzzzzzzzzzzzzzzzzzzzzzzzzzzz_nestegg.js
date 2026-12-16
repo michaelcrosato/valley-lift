@@ -43,3 +43,8 @@ function nxBack(i){const g=CAR&&(CAR.nxGone||[])[i];if(!g||g.back||g.lvl===undef
   m.hist.push({d:CAR.day,k:'hist.nx_back'});g.back=1;CAR.crew.push(m);radio('m:'+mercName(m),'crew.nx_back',{});saveCareer&&saveCareer();return''}
 {const nh=nxHTML;nxHTML=function(){const h=nh();const g=(CAR&&CAR.nxGone||[]);const can=g.map((x,i)=>[x,i]).filter(([x])=>!x.back&&x.lvl!==undefined);if(!can.length)return h;
   return h+'<div class="stat">'+can.map(([x,i])=>B(th('nx.back',{name:x.n1+' '+x.n2,cr:nf(nxFee(x))}),()=>{const r=nxBack(i);if(r)toast(t(r==='full'?'nx.full':r==='cr'?'nx.poor':'nx.title'),'bad');renderUI()},{k:'nxb'+i})).join(' ')+'</div>'}}
+// when someone dies, what they saved goes to their partner in the crew if they had one, which may bring that partner's own retirement closer
+function nxLegacy(m){if(!m||!(m.nxSave>0)||!CAR)return null;const p=m.partner&&(CAR.crew||[]).find(o=>o&&o.id===m.partner&&o.st!=='dead');const n=m.nxSave;m.nxSave=0;
+  if(p){p.nxSave=(p.nxSave||0)+n;p.hist=p.hist||[];p.hist.push({d:CAR.day,k:'hist.nx_left'});radio('m:'+mercName(p),'crew.nx_left',{name:mercName(m)});return p}
+  logE('log.nx_home',{name:mercName(m),cr:nf(n)});return null}
+{const md=mercDies;mercDies=function(m,why){md(m,why);nxLegacy(m)}}

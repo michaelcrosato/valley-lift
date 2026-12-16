@@ -5967,5 +5967,8 @@ export const L={
   "nx.full":"There's no bunk free for them.",
   "nx.poor":"You can't afford their fee.",
   "hist.nx_back":"Came out of retirement",
-  "crew.nx_back":"One more stint. The quiet life was getting too quiet anyway."
+  "crew.nx_back":"One more stint. The quiet life was getting too quiet anyway.",
+  "hist.nx_left":"Was left a partner's savings",
+  "crew.nx_left":"{name} left me everything they'd put by. I don't want it. I'd rather have them.",
+  "log.nx_home":"{name}'s savings, {cr} credits, were sent home to their family."
 };
