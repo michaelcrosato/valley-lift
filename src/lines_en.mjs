@@ -5884,5 +5884,7 @@ export const L={
   "hist.fy_fled":"Flown out of a town under siege",
   "pilot.fy_join":"{name} stayed behind at the pad and asked if we're hiring.",
   "fy.tab_h":"Refugees flown out: {count}",
-  "fy.tab_at":"{place}: {count}"
+  "fy.tab_at":"{place}: {count}",
+  "mark.fy_camp":"Gun camp (refugees' word)",
+  "pilot.fy_tip":P("The people in the back know where the siege guns are. I've marked {count} camp.","The people in the back know where the siege guns are. I've marked {count} camps.")
 };

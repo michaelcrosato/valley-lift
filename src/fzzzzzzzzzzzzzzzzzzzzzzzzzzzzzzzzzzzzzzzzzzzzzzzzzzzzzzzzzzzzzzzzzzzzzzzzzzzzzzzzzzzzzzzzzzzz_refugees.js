@@ -16,3 +16,9 @@ function fySettle(f,s){if(f.k!=='refugee'||!s)return;CAR.fyAt=CAR.fyAt||{};CAR.f
 function fyHTML(){if(!CAR||!CAR.fyAt)return'';const ids=Object.keys(CAR.fyAt);if(!ids.length)return'';
   return'<div class="stat">'+th('fy.tab_h',{count:CAR.fyN||0})+'</div><div class="stat">'+ids.map(id=>chip(th('fy.tab_at',{place:siteName(id),count:CAR.fyAt[id]}),'#c98a5a')).join(' ')+'</div>'}
 {const pp=TAB.pilot;TAB.pilot=()=>pp()+fyHTML()}
+// people leaving a besieged town know exactly where the guns are: taking them aboard marks every siege camp on the map
+function fyCampMarks(){if(!G)return;G.marks=(G.marks||[]).filter(k=>!k.fyc);const J=sbOf();if(!J||!J.fyTip||J.sold)return;J.camps.forEach(c=>G.marks.push({x:c.x,z:c.z,k:'mark.fy_camp',fyc:1}))}
+function fyTip(f){if(!f||f.k!=='refugee')return false;const J=sbOf();if(!J||J.site!==f.from||J.fyTip)return false;J.fyTip=1;fyCampMarks();radio('pilot','pilot.fy_tip',{count:J.camps.length});return true}
+{const tf=takeFare;takeFare=function(s,id){const f=fareBoard(s).list.find(x=>x.id===id);const r=tf(s,id);if(r===''&&f)fyTip(f);return r}}
+{const sm=sbMarks;sbMarks=function(){sm();fyCampMarks()}}
+{const sc=sbClean;sbClean=function(){sc();if(G)G.marks=(G.marks||[]).filter(k=>!k.fyc)}}
