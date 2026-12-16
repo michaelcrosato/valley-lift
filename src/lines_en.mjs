@@ -5722,5 +5722,9 @@ export const L={
   "pilot.rout": "{place} has had enough. What's left of them is running. Catch them on foot and they'll give up.",
   "ops.rt_give": "A {fac} rifleman running from the fight has stopped and put their hands up. Land and take them in.",
   "ops.rt_shot": "We shot people who were already running. The {fac} will hear about that, and they won't forget it.",
-  "ops.rt_mercy": "We let {n} of the {fac} walk away from a lost fight. Word gets round. They think a little better of us for it."
+  "ops.rt_mercy": "We let {n} of the {fac} walk away from a lost fight. Word gets round. They think a little better of us for it.",
+  "crew.rt_shot": "They were running. They'd already given up. That's not what I signed on for.",
+  "crew.rt_mercy": "Good call letting them go. They'll remember who didn't shoot them in the back.",
+  "hist.rt_shot": "Watched people shot while they ran from a lost fight",
+  "hist.rt_mercy": "Saw a beaten camp allowed to walk away"
 };

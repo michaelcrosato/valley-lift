@@ -27,3 +27,11 @@ function rtSettle(id){if(!G||!G.rtDone||!G.rtDone[id])return false;G.rtSet=G.rtS
   addRep(f,RT_MERCY_REP,true);CAR.rtM=(CAR.rtM||0)+1;radio('ops','ops.rt_mercy',{fac:facName(f),n:esc});return true}
 {const rs=rtStep;rtStep=function(e,dt){const r=rs(e,dt);if(e&&e.gone&&e.rout&&!e.surr&&e.site){e.rout=0;G.rtEsc=G.rtEsc||{};G.rtEsc[e.site]=(G.rtEsc[e.site]||0)+1}return r}}
 {const ur=updRout;updRout=function(dt){ur(dt);if(G&&state==='play'&&G.rtDone&&G.rtT===1)for(const id in G.rtDone)rtSettle(id)}}
+// your people see it too. The devout and the romantics take it hard when someone running away gets shot; hotheads don't mind. Old hands and the devout respect it when a beaten camp is let go
+const RT_SEE=300;
+function rtWitness(x,z){if(!G)return[];return G.ents.filter(o=>o.k==='merc'&&o.m&&!o.down&&o.hp>0&&!o.gone&&Math.hypot(o.x-x,o.z-z)<RT_SEE).map(o=>o.m)}
+function rtFeel(ms,kind){let said=0,n=0;for(const m of ms){let d=0;if(kind==='shot'){if(m.quirk==='pious'||m.quirk==='romantic')d=-6;else if(m.quirk==='hothead')d=2}else if(m.quirk==='pious'||m.quirk==='veteran')d=4;
+  if(!d)continue;m.mood=clamp(m.mood+d,0,100);n++;if(d<0||kind==='mercy'){const k=kind==='shot'?'hist.rt_shot':'hist.rt_mercy';if(!(m.hist||[]).some(h=>h.k===k&&h.d===CAR.day))(m.hist=m.hist||[]).push({d:CAR.day,k})}
+  if(!said&&(d<0||kind==='mercy')&&CAR[kind==='shot'?'rtFS':'rtFM']!==CAR.day){said=1;CAR[kind==='shot'?'rtFS':'rtFM']=CAR.day;radio('m:'+mercName(m),kind==='shot'?'crew.rt_shot':'crew.rt_mercy')}}return n}
+{const rs=rtShot;rtShot=function(e){const r=rs(e);if(r&&CAR)rtFeel(rtWitness(e.x,e.z),'shot');return r}}
+{const st=rtSettle;rtSettle=function(id){const r=st(id);const s=SITE[id];if(r&&s&&CAR)rtFeel(rtWitness(s.x,s.z),'mercy');return r}}
