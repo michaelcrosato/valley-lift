@@ -5726,5 +5726,18 @@ export const L={
   "crew.rt_shot": "They were running. They'd already given up. That's not what I signed on for.",
   "crew.rt_mercy": "Good call letting them go. They'll remember who didn't shoot them in the back.",
   "hist.rt_shot": "Watched people shot while they ran from a lost fight",
-  "hist.rt_mercy": "Saw a beaten camp allowed to walk away"
+  "hist.rt_mercy": "Saw a beaten camp allowed to walk away",
+  "cd.title": "How you fight",
+  "cd.note": "The valley watches what you do once a fight is already won.",
+  "cd.of": "Officers dropped",
+  "cd.rt": "Camps broken",
+  "cd.give": "Wounded who gave up to you",
+  "cd.mercy": "Broken camps let go",
+  "cd.shot": "Runners shot",
+  "cd.merciful": "Known to spare the beaten",
+  "cd.merciful_d": "Enemies give up to you more easily, because they expect to live.",
+  "cd.ruthless": "Known to shoot the ones who run",
+  "cd.ruthless_d": "Camps break sooner out of fear, but nobody expects mercy from you.",
+  "ops.cd_merciful": "Word is out that you let beaten fighters live. Expect more of them to give up when it goes badly.",
+  "ops.cd_ruthless": "Word is out that you shoot people who run. Camps will break faster, and they'll know what to expect."
 };
