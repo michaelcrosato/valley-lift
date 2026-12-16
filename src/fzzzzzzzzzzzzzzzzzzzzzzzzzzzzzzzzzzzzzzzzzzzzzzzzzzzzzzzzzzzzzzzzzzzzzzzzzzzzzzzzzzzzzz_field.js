@@ -44,3 +44,9 @@ const FDP_QK=.5;
 function fdpHeld(){if(!G||!G.fdPat||G.fdPat===2)return 0;const ps=G.ents.filter(e=>e.grp==='fdp'&&e.k==='inf');if(ps.some(e=>e.hp>0&&!e.surr))return 0;const out=fdOut();if(!out.length)return 0;
   G.fdPat=2;for(const e of out){e.m.mood=clamp(e.m.mood+2,0,100);mercXP(e.m,10)}addXP(40);radio('m:'+mercName(out[0].m),'crew.fdp_held');return out.length}
 {const uf=updField;updField=function(dt){uf(dt);if(G&&CAR&&state==='play'&&G.fdPat===1&&(G.fdpH=(G.fdpH||0)-dt)<=0){G.fdpH=1;fdpHeld()}}}
+// once a patrol is on its way, the map shows roughly where it is, and the team calls out when it's close
+const FDP_CLOSE=150;
+function fdpMark(){if(!G)return 0;G.marks=(G.marks||[]).filter(m=>!m.fdp);const ps=G.ents.filter(e=>e.grp==='fdp'&&e.k==='inf'&&e.hp>0&&!e.surr);if(!ps.length)return 0;
+  const x=ps.reduce((a,e)=>a+e.x,0)/ps.length,z=ps.reduce((a,e)=>a+e.z,0)/ps.length;G.marks.push({x,z,k:'mark.patrol',fdp:1});
+  if(G.fdPat===1&&!G.fdpCl){const out=fdOut();const c=out.find(m=>ps.some(e=>Math.hypot(e.x-m.x,e.z-m.z)<FDP_CLOSE));if(c){G.fdpCl=1;radio('m:'+mercName(c.m),'crew.fdp_close')}}return ps.length}
+{const uf=updField;updField=function(dt){uf(dt);if(!G||!CAR||state!=='play')return;if((G.fdpM=(G.fdpM||0)-dt)>0)return;G.fdpM=2;if(!G.fdPat){G.fdpCl=0;if((G.marks||[]).some(m=>m.fdp))G.marks=G.marks.filter(m=>!m.fdp);return}fdpMark()}}
