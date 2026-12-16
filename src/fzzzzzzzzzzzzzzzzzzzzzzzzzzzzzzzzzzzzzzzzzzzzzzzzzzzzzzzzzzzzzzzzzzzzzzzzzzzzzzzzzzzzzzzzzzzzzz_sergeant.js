@@ -22,3 +22,9 @@ function ncDaily(){const s=ncOf();if(!s)return 0;s.loy=clamp((s.loy||0)+1,0,100)
   for(const m of CAR.crew)if(m&&m!==s&&m.st!=='dead'){m.mood=clamp((m.mood||0)+d,0,100);n++}return d*n}
 {const ur=updRout;updRout=function(dt){ur(dt);if(!CAR||state!=='play')return;if(CAR.ncDay===CAR.day)return;if(CAR.ncDay!==undefined)ncDaily();CAR.ncDay=CAR.day}}
 {const nh=ncHTML;ncHTML=function(){const s=ncOf();let h=nh();if(s&&s.ncDays){const d=NC_TONE[s.quirk]||0;h=h.replace('</p>',' '+th('nc.days',{count:s.ncDays})+(d?' '+th(d>0?'nc.tone_up':'nc.tone_down'):'')+'</p>')}return h}}
+// losing the sergeant: the squad takes it hard, and the most experienced one left steps up on their own until you name someone
+const NC_LOSS=4;
+function ncLost(m){if(!CAR||!m||CAR.ncId!==m.id)return null;CAR.ncId=null;CAR.ncD=undefined;moodAll(-NC_LOSS);
+  const left=(CAR.crew||[]).filter(o=>o&&o!==m&&o.st!=='dead');if(!left.length)return null;const n=left.reduce((a,b)=>(b.lvl||1)>(a.lvl||1)?b:a);
+  CAR.ncId=n.id;CAR.ncD=undefined;n.hist=n.hist||[];n.hist.push({d:CAR.day,k:'hist.nc_step'});radio('m:'+mercName(n),'crew.nc_step',{name:mercName(m)});return n}
+{const md=mercDies;mercDies=function(m,why){const was=CAR&&m&&CAR.ncId===m.id;const r=md(m,why);if(was)ncLost(m);return r}}

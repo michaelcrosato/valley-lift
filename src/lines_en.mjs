@@ -5914,5 +5914,7 @@ export const L={
   "nc.soon":"You just named a sergeant. Give it a few days.",
   "nc.days":P("{count} day with the stripes.","{count} days with the stripes."),
   "nc.tone_up":"The squad is in better spirits for it.",
-  "nc.tone_down":"The squad is getting tired of them."
+  "nc.tone_down":"The squad is getting tired of them.",
+  "hist.nc_step":"Stepped up as sergeant",
+  "crew.nc_step":"{name} would want someone to keep us together. Until you say otherwise, that's me."
 };
