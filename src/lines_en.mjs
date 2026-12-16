@@ -5940,5 +5940,6 @@ export const L={
   "ct.soon":"You've already given a citation this week.",
   "hist.ct_given":"Cited for good work",
   "crew.ct_given":"Didn't think anyone noticed. Thanks, boss.",
-  "ct.wait":P("Next citation in {count} day.","Next citation in {count} days.")
+  "ct.wait":P("Next citation in {count} day.","Next citation in {count} days."),
+  "ct.proud":"{name}: proud"
 };

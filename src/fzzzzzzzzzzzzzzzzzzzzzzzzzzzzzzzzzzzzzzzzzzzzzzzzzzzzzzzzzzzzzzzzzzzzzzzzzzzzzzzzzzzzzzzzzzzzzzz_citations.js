@@ -10,3 +10,9 @@ function ctHTML(){if(!CAR)return'';const c=(CAR.crew||[]).filter(m=>m&&m.st!=='d
   return'<h3>'+th('ct.title')+'</h3><p class="small dim">'+(soon?th('ct.wait',{count:left}):th('ct.ready'))+'</p><div class="stat">'+
     c.map(m=>B(th('ct.give',{name:mercName(m)})+(m.ctN?' ('+m.ctN+')':''),()=>{if(ctGive(m.id)==='soon')toast(t('ct.soon'),'bad');renderUI()},{k:'ct'+m.id,off:soon})).join(' ')+'</div>'}
 {const cr=TAB.crew;TAB.crew=()=>cr()+ctHTML()}
+// a fresh citation puts a little extra into someone's aim for a few days
+const CT_PROUD_DAYS=3,CT_PROUD=1.05;
+const ctProud=m=>!!(m&&m.ctUntil!==undefined&&CAR&&(CAR.day||0)<m.ctUntil);
+{const g=ctGive;ctGive=function(id){const r=g(id);if(r==='')for(const m of CAR.crew||[])if(m&&m.id===id)m.ctUntil=(CAR.day||0)+CT_PROUD_DAYS;return r}}
+{const la=lifeAcc;lifeAcc=function(m){const v=la(m);return ctProud(m)?v*CT_PROUD:v}}
+{const ch=ctHTML;ctHTML=function(){let h=ch();const p=(CAR&&CAR.crew||[]).filter(m=>m&&m.st!=='dead'&&ctProud(m));if(p.length)h=h.replace('</p>',' '+p.map(m=>chip(th('ct.proud',{name:mercName(m)}),'#e0c060')).join(' ')+'</p>');return h}}
