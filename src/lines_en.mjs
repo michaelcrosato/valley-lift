@@ -5930,5 +5930,8 @@ export const L={
   "nc.pay_no":"Refuse",
   "crew.nc_ask":"Ten days running this squad. I'd like {amount} more a day for it. Think it over.",
   "crew.nc_paid":"Thanks. I won't forget it.",
-  "crew.nc_refused":"Right. Same work, same pay. Noted."
+  "crew.nc_refused":"Right. Same work, same pay. Noted.",
+  "nc.sore":"{name} is still sore about the raise and only half tries in the field.",
+  "nc.mend":"Pay the raise after all ({amount} a day)",
+  "crew.nc_mended":"Took you long enough. Fine, we're square."
 };

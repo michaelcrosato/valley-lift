@@ -64,3 +64,8 @@ function ncAnswer(yes){const s=ncOf();if(!s||CAR.ncAsk!==s.id)return'none';CAR.n
 {const nd=ncDaily;ncDaily=function(){const r=nd();ncAsk();return r}}
 {const nh=ncHTML;ncHTML=function(){const h=nh();const s=ncOf();if(!s||CAR.ncAsk!==s.id)return h;
   return h+'<p class="small">'+th('nc.ask',{name:mercName(s),amount:money(ncRaise(s))})+'</p><div class="stat">'+B(th('nc.pay_yes'),()=>{ncAnswer(true);renderUI()},{k:'ncyes',cls:'primary'})+' '+B(th('nc.pay_no'),()=>{ncAnswer(false);renderUI()},{k:'ncno'})+'</div>'}}
+// a sergeant you refused does the job, but only just: half the steadying in the field until you make it right
+function ncMend(){const s=ncOf();if(!s||!s.ncSore)return'none';s.ncSore=0;s.wage=(s.wage||0)+ncRaise(s);s.mood=clamp((s.mood||0)+2,0,100);radio('m:'+mercName(s),'crew.nc_mended',{});saveCareer&&saveCareer();return''}
+{const st=ncStep;ncStep=function(out){const r=st(out);const s=ncOf();if(s&&s.ncSore)for(const m of CAR.crew||[])if(m&&m.ncNear>1)m.ncNear=1+(m.ncNear-1)/2;return r}}
+{const nh=ncHTML;ncHTML=function(){const h=nh();const s=ncOf();if(!s||!s.ncSore)return h;
+  return h+'<p class="small dim">'+th('nc.sore',{name:mercName(s)})+'</p><div class="stat">'+B(th('nc.mend',{amount:money(ncRaise(s))}),()=>{ncMend();renderUI()},{k:'ncmend'})+'</div>'}}
