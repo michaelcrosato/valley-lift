@@ -5777,5 +5777,12 @@ export const L={
   "crew.fdp_seen": "Movement, coming from the {place} side. They've found us. Get ready, or get us out.",
   "crew.fdp_held": "That's the last of them. We held. Nobody's sneaking up on us twice.",
   "crew.fdp_close": "They're close now. Weapons up, everyone.",
-  "mark.patrol": "Enemy patrol"
+  "mark.patrol": "Enemy patrol",
+  "nk.fmt": "{first} “{nick}” {last}",
+  "nk.wire": "Wirecutter",
+  "nk.post": "Fencepost",
+  "nk.quill": "Postman",
+  "nk.magpie": "Magpie",
+  "hist.nk": "The crew started calling them {nick}",
+  "ops.nk": "The crew has a new name for {name}: {nick}. It's sticking."
 };

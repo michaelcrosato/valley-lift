@@ -94,7 +94,7 @@ const boardSize=()=>2+bldLv('hq');
 const crewCap=()=>[2,4,6,8][bldLv('bunk')];
 // ---------------------------------------------------------------- crew: hired hands with roles, traits, moods and friendships
 const staffN=role=>CAR?CAR.crew.filter(m=>m.assign==='base'&&m.role===role&&m.st==='ok'&&postOf(m)==='trade').length:0;
-const mercName=m=>tn(m.n1)+' '+tn(m.n2);
+const mercName=m=>m&&m.nk?t('nk.fmt',{first:tn(m.n1),nick:t('nk.'+m.nk),last:tn(m.n2)}):tn(m.n1)+' '+tn(m.n2);
 function genMerc(){const role=pick(ROLES),lvl=Math.max(1,CAR.pilot.lvl-1+(Math.random()*3|0)),tr=pick(TRAITS);
   let wage=Math.round((90+lvl*35)*(tr==='cheap'?.7:tr==='greedy'?1.4:1)/5)*5;
   return nmCand(ensureLife({id:uid(),n1:pick(NAMES1),n2:pick(NAMES2),role,lvl,xp:0,hp:100,trait:tr,wage,fee:wage*4,mood:55,st:'ok',hurtT:0,assign:'squad',kills:0,jobs:0,rel:{},hist:[],age:22+(Math.random()*30|0)}))}

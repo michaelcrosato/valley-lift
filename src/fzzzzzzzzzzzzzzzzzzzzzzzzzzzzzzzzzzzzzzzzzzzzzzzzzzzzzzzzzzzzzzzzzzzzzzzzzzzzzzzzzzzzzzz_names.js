@@ -1,0 +1,6 @@
+// ---------------------------------------------------------------- names earned in the field: the crew hands out nicknames for what people keep doing. Disarm enough wired bodies, hold the line against patrols, carry other people's letters, go through enough pockets, and the name sticks
+const NK_RULES=[['wire',m=>(m.nkD||0)>=2],['post',m=>(m.nkH||0)>=2],['quill',m=>(m.hist||[]).filter(h=>h.k==='hist.pt_letter').length>=2],['magpie',m=>(m.nkS||0)>=15]];
+function nkCheck(m){if(!m||m.nk||!CAR)return'';for(const[k,f]of NK_RULES)if(f(m)){m.nk=k;m.hist=m.hist||[];m.hist.push({d:CAR.day,k:'hist.nk',v:{nick:t('nk.'+k)}});radio('ops','ops.nk',{name:tn(m.n1)+' '+tn(m.n2),nick:t('nk.'+k)});return k}return''}
+{const tr=ptTrap;ptTrap=function(e,b){const r=tr(e,b);if(r===1&&e&&e.m){e.m.nkD=(e.m.nkD||0)+1;nkCheck(e.m)}return r}}
+{const tk=ptTake;ptTake=function(e,b){const was=b&&!b.ptk;const r=tk(e,b);if(was&&b.ptk&&e&&e.m&&r){e.m.nkS=(e.m.nkS||0)+1;nkCheck(e.m)}else if(e&&e.m)nkCheck(e.m);return r}}
+{const fh=fdpHeld;fdpHeld=function(){const out=fdOut();const r=fh();if(r)for(const e of out){e.m.nkH=(e.m.nkH||0)+1;nkCheck(e.m)}return r}}
