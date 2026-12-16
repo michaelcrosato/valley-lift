@@ -5713,5 +5713,8 @@ export const L={
   "of.ransom": "They paid {cr} extra to get their officer back.",
   "pilot.ro_call": "Someone down there is on the radio. Shut them up or we'll have company.",
   "pilot.ro_dead": "Radio's gone quiet down there. Nobody's coming for them now.",
-  "ops.ro_qrf": "They got the call out. An armed column is heading for {place}."
+  "ops.ro_qrf": "They got the call out. An armed column is heading for {place}.",
+  "ib.jam": "Radio jammer",
+  "stat.jam": "Within 1200 m, enemy radiomen take twice as long to get a call through",
+  "pilot.jam": "Jammer's on. Their radioman is shouting into static."
 };

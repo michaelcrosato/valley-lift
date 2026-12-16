@@ -57,7 +57,7 @@ const IB={
   tgt:{slot:'avion',k:'heli',aim:1,lock:.15,cost:2200},
   scan:{slot:'avion',k:'heli',loot:.3,cost:1800},
   liai:{slot:'avion',k:'heli plane',rep:.15,cost:2000},
-  nvg:{slot:'avion',k:'heli plane',nv:1,cost:2200},howl:{slot:'avion',k:'heli',howl:1,cost:1300},
+  nvg:{slot:'avion',k:'heli plane',nv:1,cost:2200},howl:{slot:'avion',k:'heli',howl:1,cost:1300},jam:{slot:'avion',k:'heli plane',jam:1,cost:1600},
   auto:{slot:'avion',k:'plane',fuel:.12,stab:1,cost:1900},
   nav:{slot:'avion',k:'heli plane',stab:1,pay:.04,cost:1500},
   flr:{slot:'counter',k:'heli plane',flares:12,fe:.75,cost:700},

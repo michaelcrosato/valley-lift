@@ -12,3 +12,9 @@ function roQrf(e){const S=SITE[e.site],f=roFrom(e);if(!S||!f)return null;const n
 function roStep(e,dt){if(!G||!e||!e.rad||e.roDone)return 0;if(!(e.hp>0)){e.roDone=1;if(e.roT>0)radio('pilot','pilot.ro_dead');return 0}if(!roAlert(e))return 0;
   if(!e.roSaid){e.roSaid=1;radio('pilot','pilot.ro_call')}if((e.sup||0)>=SUP_PIN)return 0;e.roT+=dt;if(e.roT>=RO_T){e.roDone=1;roQrf(e);return 2}return 1}
 function updRadioOp(dt){if(!G||state!=='play')return;for(const e of G.ents)if(e.rad)roStep(e,dt)}
+// the radio jammer: fit one and, while you're within range of a radioman, their call takes twice as long to get through
+const JM_R=1200,JM_K=.5;
+function jmFit(g){if(!g||!g.eq||!CAR)return false;for(const k in g.eq){const it=CAR.items[g.eq[k]];if(it&&IB[it.b]&&IB[it.b].jam)return true}return false}
+{const vs=vstats;vstats=function(g){const S=vs(g);if(jmFit(g))S.jam=1;return S}}
+function jmOn(e){const h=HL;return !!(h&&h.alive&&h.S&&h.S.jam&&e&&Math.hypot(h.x-e.x,h.z-e.z)<JM_R)}
+{const rs=roStep;roStep=function(e,dt){const j=jmOn(e);if(j&&e&&e.rad&&!e.jmSaid&&e.roSaid){e.jmSaid=1;radio('pilot','pilot.jam')}return rs(e,j?dt*JM_K:dt)}}
