@@ -5720,5 +5720,7 @@ export const L={
   "pilot.qrf_out": "Their column's here and dropping riflemen. Watch the trucks.",
   "crew.dug_in": "We're dug in here. They'll have a harder time shifting us now.",
   "pilot.rout": "{place} has had enough. What's left of them is running. Catch them on foot and they'll give up.",
-  "ops.rt_give": "A {fac} rifleman running from the fight has stopped and put their hands up. Land and take them in."
+  "ops.rt_give": "A {fac} rifleman running from the fight has stopped and put their hands up. Land and take them in.",
+  "ops.rt_shot": "We shot people who were already running. The {fac} will hear about that, and they won't forget it.",
+  "ops.rt_mercy": "We let {n} of the {fac} walk away from a lost fight. Word gets round. They think a little better of us for it."
 };

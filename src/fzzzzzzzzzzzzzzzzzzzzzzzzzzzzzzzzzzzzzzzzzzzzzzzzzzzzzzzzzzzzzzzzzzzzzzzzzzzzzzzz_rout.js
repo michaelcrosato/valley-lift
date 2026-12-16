@@ -17,3 +17,13 @@ function rtStep(e,dt){if(!G||!e||!e.rout||!(e.hp>0)||e.surr)return false;const s
   if(s&&Math.hypot(e.x-s.x,e.z-s.z)>RT_FAR){e.gone=1;e.hp=0;return true}return true}
 function updRout(dt){if(!G||state!=='play')return;if(G.rtN&&((G.rtT=(G.rtT||0)-dt)<=0)){G.rtT=1;for(const id in G.rtN)rtCheck(id)}for(const e of G.ents)if(e.rout)rtStep(e,dt)}
 {const ws=wdStep;wdStep=function(e,dt){if(e&&e.rout)return false;return ws(e,dt)}}
+// shooting the ones who run: word gets round. Gun down people who've already quit and their side remembers it; let a broken camp walk away and they remember that too
+const RT_SHOT_REP=-2,RT_MERCY_REP=1.5;
+{const he=hitEnt;hitEnt=function(e,n,me){const was=e&&e.rout&&e.hp>0;he(e,n,me);if(was&&me&&e.hp<=0&&!e.surr)rtShot(e)}}
+function rtShot(e){if(!G||!e||!e.site)return false;G.rtShot=G.rtShot||{};G.rtShot[e.site]=1;e.rout=0;if(CAR){CAR.rtS=(CAR.rtS||0)+1;addRep(e.fac,RT_SHOT_REP,true);
+  if(CAR.rtSD!==CAR.day){CAR.rtSD=CAR.day;radio('ops','ops.rt_shot',{fac:facName(e.fac)})}}return true}
+function rtSettle(id){if(!G||!G.rtDone||!G.rtDone[id])return false;G.rtSet=G.rtSet||{};if(G.rtSet[id])return false;if(G.ents.some(e=>e.rout&&e.site===id&&e.hp>0))return false;
+  G.rtSet[id]=1;const esc=(G.rtEsc||{})[id]||0;if(!esc||(G.rtShot||{})[id])return false;const s=SITE[id],f=s&&s.own;if(!f||!CAR||!CAR.fac[f])return false;
+  addRep(f,RT_MERCY_REP,true);CAR.rtM=(CAR.rtM||0)+1;radio('ops','ops.rt_mercy',{fac:facName(f),n:esc});return true}
+{const rs=rtStep;rtStep=function(e,dt){const r=rs(e,dt);if(e&&e.gone&&e.rout&&!e.surr&&e.site){e.rout=0;G.rtEsc=G.rtEsc||{};G.rtEsc[e.site]=(G.rtEsc[e.site]||0)+1}return r}}
+{const ur=updRout;updRout=function(dt){ur(dt);if(G&&state==='play'&&G.rtDone&&G.rtT===1)for(const id in G.rtDone)rtSettle(id)}}
