@@ -58,7 +58,7 @@ function drawWorld(eye,shadow,cx,cz){const R=shadow?170:2300;
       if(!dead)drawMesh(e.k==='aa'?MESH.aaHead:MESH.samHead,model(e.x,e.y+(e.k==='aa'?2.1:2.2),e.z,-e.yaw,e.k==='aa'?e.pitch:.45,0,1),t,Z3,fl);
       else drawMesh(MESH.wreck,model(e.x,e.y+.8,e.z,e.yaw,0,0,.8),DARKT)}
     else if(e.k==='inf'||e.k==='sol'){const bob=e.run?Math.abs(Math.sin(e.ph))*.12:0;const t=e.k==='inf'?ENT:e.surv?SURT:SOLT;
-      if(e.hp<=0)drawMesh(MESH.soldier,model(e.x,e.y+.25,e.z,e.ry,-Math.PI/2,0,1),t);else{const pin=e.k==='inf'&&e.sup>=1;drawMesh(MESH.soldier,model(e.x,e.y+bob-(pin?.35:0),e.z,e.ry,e.run?-.12:pin?-.4:0,0,1),t,Z3,fl)}}
+      if(e.hp<=0)drawMesh(MESH.soldier,model(e.x,e.y+.25,e.z,e.ry,-Math.PI/2,0,1),t);else{const pin=e.k==='inf'&&e.sup>=1;drawMesh(MESH.soldier,model(e.x,e.y+bob-(pin?.35:0),e.z,e.ry,e.run?-.12:pin?-.4:0,0,1),t,Z3,fl);if(!shadow)infExtra(e,bob-(pin?.35:0))}}
     else if(e.k==='crate')drawMesh(MESH.crate,model(e.x,e.y,e.z,.2,0,0,1.2),W1);
     else drawEnt2(e,shadow)}
   for(const w of G.wrecks){const dx=w.x-cx,dz=w.z-cz;if(dx*dx+dz*dz>R*R||w.water)continue;drawMesh(MESH.wreck,model(w.x,w.y+.6,w.z,w.ry,0,.2,1.6),DARKT)}
@@ -69,6 +69,8 @@ function drawWorld(eye,shadow,cx,cz){const R=shadow?170:2300;
 let TITLEH=null;function titleHeli(){if(state!=='title'||!SITE.base.pads.length)return null;if(!TITLEH||TITLEH.siteX!==SITE.base.x){try{TITLEH=newHeli(SITE.base.pads[0],SITE.base.a+Math.PI,{u:0,v:'heron',eq:{},hull:VEH.heron.hull,fuel:1,ammo:{gun:0,pod:0,fl:0},over:0});TITLEH.siteX=SITE.base.x;TITLEH.rpm=0}catch(e){TITLEH=null}}return TITLEH}
 const hexRGB=c=>[parseInt(c.slice(1,3),16)/255,parseInt(c.slice(3,5),16)/255,parseInt(c.slice(5,7),16)/255];
 const RARRGB=RARITY.map(r=>hexRGB(r.col)),MERCT=[.75,.95,.8],TRKT=[.8,.78,.7];
+// extra kit on a rifleman: modules add an officer's cap, a radio pack, a medic's bag
+function infExtra(e,dy){}
 function drawEnt2(e,shadow){const fl=e.fl>0?.6:0;if(e.k==='rh'){drawRival(e);return}
   if(e.k==='tech'||e.k==='truck'){const dead=e.hp<=0,t=dead?DARKT:FAC[e.fac]?FAC[e.fac].rgb.map(v=>.55+v*.45):TRKT;
     if(e.k==='tech'){drawMesh(MESH.mule,model(e.x,e.y,e.z,e.ry,0,0,1),t,Z3,fl);if(!dead)drawMesh(MESH.tmgT,model(e.x,e.y+2.05,e.z,(e.yaw?-e.yaw:e.ry),e.pitch||0,0,1),t)}
