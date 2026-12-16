@@ -27,3 +27,9 @@ function nxWord(g,roll){if(!g||g.said)return null;g.said=1;const r=roll===undefi
   if(r<.65&&CAR.cands){const m=genMerc();CAR.cands.unshift(m);radio('ops','ops.nx_refer',{name,who:mercName(m)});return'refer'}
   moodAll(1);radio('ops','ops.nx_news',{name,place});return'news'}
 {const nd=nxDaily;nxDaily=function(){const r=nd();for(const g of CAR.nxGone||[])if(!g.said&&g.word!==undefined&&(CAR.day||0)>=g.word)nxWord(g);return r}}
+// land where one of your retired hands settled and they come out to say hello; the crew like seeing them doing well. Once a week each
+const NX_VISIT_GAP=7,NX_VISIT_MOOD=2;
+function nxVisitAt(s){if(!CAR||!s)return null;const g=(CAR.nxGone||[]).find(g=>g.at===s.id&&(g.seen===undefined||(CAR.day||0)-g.seen>=NX_VISIT_GAP));if(!g)return null;
+  g.seen=CAR.day||0;moodAll(NX_VISIT_MOOD);const o=(CAR.crew||[]).find(m=>m&&m.st!=='dead');radio(o?'m:'+mercName(o):'pilot','crew.nx_visit',{name:g.n1+' '+g.n2});return g}
+{const ur=updRout;updRout=function(dt){ur(dt);if(!G||!CAR||state!=='play'||!HL||!HL.onGround||!(CAR.nxGone||[]).length)return;G.nxT=(G.nxT||0)-dt;if(G.nxT>0)return;G.nxT=1;
+  if(!landedOK(HL))return;const s=towns().find(s=>dist2(s,HL)<320);if(s)nxVisitAt(s)}}
