@@ -5876,5 +5876,6 @@ export const L={
   "crew.gv_week_kept":P("A week since we lost {name}. Glad we went to see them.","{count} weeks since we lost {name}. Glad we went to see them."),
   "crew.gv_take":"{item} was still on {name}'s grave. I'll look after it now.",
   "crew.gv_rite":"Rest easy, {name}. We'll carry on from here.",
-  "crew.gv_vigil":"Camping this close to {name}, the stories all ended up being about them. Good stories, mostly."
+  "crew.gv_vigil":"Camping this close to {name}, the stories all ended up being about them. Good stories, mostly.",
+  "gv.tended":"Tended by locals"
 };

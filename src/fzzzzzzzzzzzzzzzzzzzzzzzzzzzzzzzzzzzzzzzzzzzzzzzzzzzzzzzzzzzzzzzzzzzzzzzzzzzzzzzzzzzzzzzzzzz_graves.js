@@ -41,3 +41,9 @@ function gvVigil(f,out){if(!f||f.gvV||!CAR.graves)return 0;const g=CAR.graves.fi
   for(const e of out||[])if(e.m&&!e.down&&e.m.rel&&e.m.rel[g.id]>0){e.m.mood=clamp((e.m.mood||0)+GV_VIGIL,0,100);n++}
   if(n){CAR.gvVg=(CAR.gvVg||0)+1;radio('m:'+mercName(out.find(e=>e.m&&e.m.rel&&e.m.rel[g.id]>0).m),'crew.gv_vigil',{name:g.n})}return n}
 {const cs=cfStory;cfStory=function(out){const r=cs(out);const f=G&&G.cf;if(f&&!f.cold)gvVigil(f,out);return r}}
+// tended by the locals: a grave near a town that likes you is looked after by the people there, so it never sits forgotten; near a town that hates you, nobody touches it
+const GV_TOWN_R=500,GV_LIKED=20;
+function gvTown(g){let b=null,d=1e9;for(const s of towns()){const k=Math.hypot(s.x-g.x,s.z-g.z);if(k<d){d=k;b=s}}return d<GV_TOWN_R?b:null}
+function gvTended(g){const s=gvTown(g);return!!(s&&s.own&&s.own!=='you'&&(s.own==='relief'||rep(s.own)>=GV_LIKED))}
+{const gw=gvWeek;gvWeek=function(day,crew){for(const g of CAR.graves||[]){const age=day-g.d;if(age>0&&age%GV_WEEK===0&&gvTended(g)&&!(g.fl!==undefined&&day-g.fl<=GV_RECENT)){g.fl=day;g.tend=(g.tend||0)+1}}return gw(day,crew)}}
+{const gh=gvHTML;gvHTML=function(){let s=gh();for(const g of (CAR&&CAR.graves)||[])if(g.tend){const row=th('gv.row',{name:g.n,day:g.d});s=s.split(row).join(row+' '+chip(th('gv.tended'),'#7fb069'))}return s}}
