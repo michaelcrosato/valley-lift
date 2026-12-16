@@ -13,3 +13,8 @@ function updField(dt){if(!G||!CAR||state!=='play')return;if(HL&&HL.mercs)for(con
 {const la=lifeAcc;lifeAcc=function(m){return la(m)*(m&&m.fdH?FD_ACC:1)}}
 // you can see it from the cockpit: while anyone on the ground has run dry, the cabin panel says so
 {const hf=hudFo;hudFo=function(){const r=hf();if(!G||!fdOut().some(e=>e.m.fdH))return r;const d=t('hud.fd_dry');return r?r+' · '+d:d}}
+// put them down by the river and they can fill their bottles: field time runs at a third of the pace while they're on the bank. It won't feed them, so hunger still comes, only later
+const FD_RIV=40,FD_RIVK=.67;
+function fdRiver(e){if(typeof riverX!=='function')return false;return Math.abs(e.x-riverX(e.z))<FD_RIV}
+{const uf=updField;updField=function(dt){uf(dt);if(!G||!CAR||state!=='play')return;let said=0;for(const e of fdOut())if(fdRiver(e)&&(e.fdT||0)>0){e.fdT=Math.max(0,e.fdT-dt*FD_RIVK);
+  if(!said&&!G.fdRiv&&e.fdT>60){said=1;G.fdRiv=1;radio('m:'+mercName(e.m),'crew.fd_river')}}}}
