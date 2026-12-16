@@ -18,3 +18,10 @@ function ksPass(m){if(!m||!m.ks||!CAR)return null;const live=(CAR.crew||[]).filt
 {const md=mercDies;mercDies=function(m,why){const r=md(m,why);try{ksPass(m)}catch(e){}return r}}
 {const kd=ksDaily;ksDaily=function(crew){const n=kd(crew);for(const m of crew||[])if(m&&m.ks&&m.ksFrom&&m.st!=='dead'&&!m.dead)m.mood=clamp((m.mood||0)+1,0,100);return n}}
 {const kh=ksHTML;ksHTML=function(){const h=kh();if(!h)return h;let s=h;for(const m of (CAR.crew||[]))if(m&&m.ks&&m.ksFrom){const row=th('ks.row',{name:mercName(m),item:t('ks.'+m.ks)});s=s.split(row).join(row+' '+chip(th('ks.from',{name:m.ksFrom}),'#9a8fc0'))}return s}}
+// trading at the market: landed at a town, a merc carrying something that doesn't speak to them can swap it for something that does, for a small fee; a keepsake from a friend is never traded
+const KS_SWAP=15;
+function ksWant(m){if(!m||!m.quirk)return null;for(const k in KS_FIT)if(KS_FIT[k]===m.quirk)return k;return null}
+function ksTrade(h){if(!h||!CAR||!landedOK(h))return 0;const s=towns().find(s=>dist2(s,h)<320);if(!s)return 0;const D=CAR.ksTD=CAR.ksTD||{};if(D[s.id]===CAR.day)return 0;D[s.id]=CAR.day;let n=0;
+  for(const m of h.mercs||[]){const w=ksWant(m);if(!m||!m.ks||m.ksFrom||!w||m.ks===w||CAR.cr<KS_SWAP)continue;money(-KS_SWAP);const was=m.ks;m.ks=w;n++;CAR.ksT=(CAR.ksT||0)+1;
+    radio('m:'+mercName(m),'crew.ks_trade',{was:t('ks.'+was),item:t('ks.'+w),place:siteName(s.id)})}return n}
+{const ur=updRout;updRout=function(dt){ur(dt);if(G&&CAR&&state==='play'&&HL&&HL.onGround)ksTrade(HL)}}

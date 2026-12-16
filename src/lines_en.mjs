@@ -5861,5 +5861,6 @@ export const L={
   "ks.row":"{name}: {item}",
   "ks.fits":"Means a lot",
   "crew.ks_pass":"{name} would want someone to have this. I'll carry {item} for them.",
-  "ks.from":"From {name}"
+  "ks.from":"From {name}",
+  "crew.ks_trade":"Swapped {was} for {item} at the market in {place}. Worth it."
 };
