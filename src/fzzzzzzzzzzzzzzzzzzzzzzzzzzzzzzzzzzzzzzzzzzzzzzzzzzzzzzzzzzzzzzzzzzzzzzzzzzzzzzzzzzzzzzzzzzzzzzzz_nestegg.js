@@ -67,3 +67,7 @@ function nxRows(){return(CAR&&CAR.crew||[]).filter(m=>m&&m.st!=='dead'&&(m.age||
   .map(m=>({m,p:Math.min(100,Math.round(100*(m.nxSave||0)/m.nxGoal))})).sort((a,b)=>b.p-a.p)}
 {const nh=nxHTML;nxHTML=function(){const h=nh();const r=nxRows();if(!r.length)return h;
   return h+'<p class="small dim">'+th('nx.savings_h')+' '+r.map(x=>chip(th('nx.savings',{name:mercName(x.m),pct:x.p}),x.p>=90?'#e0a040':'#8aa')).join(" ")+'</p>'}}
+// anyone leaving or killed while the outfit still owes them from a crew loan is paid their share first; the dead's share joins what they leave behind
+function nxSettle(m){if(!m||!m.nxLent||!CAR)return 0;const owed=Math.round(m.nxLent*NX_LEND_INT);m.nxLent=0;CAR.nxDebt=Math.max(0,(CAR.nxDebt||0)-owed);money(-owed);m.nxSave=(m.nxSave||0)+owed;return owed}
+{const ds=dismiss;dismiss=function(id){const m=CAR&&(CAR.crew||[]).find(x=>x&&x.id===id);if(m)nxSettle(m);return ds(id)}}
+{const md=mercDies;mercDies=function(m,why){nxSettle(m);return md(m,why)}}
