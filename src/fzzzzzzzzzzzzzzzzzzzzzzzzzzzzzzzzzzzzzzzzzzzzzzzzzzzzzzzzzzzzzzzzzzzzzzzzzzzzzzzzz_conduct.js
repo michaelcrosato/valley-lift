@@ -1,9 +1,9 @@
 // ---------------------------------------------------------------- how you fight: the valley keeps score of what you do once a fight is won. Spare the ones who run and enemies give up to you more easily. Shoot them and camps break sooner out of fear, but fewer will trust you with their lives
 const CD_N=3;
-function cdName(){if(!CAR)return'';const s=CAR.rtS||0,m=CAR.rtM||0,g=(CAR.wdG||0)+(CAR.aidN||0)+m;if(s>=CD_N&&s>m)return'ruthless';if(m>=CD_N-1&&s===0&&g>=CD_N)return'merciful';return''}
+function cdName(){if(!CAR)return'';const s=CAR.rtS||0,m=CAR.rtM||0,g=(CAR.wdG||0)+(CAR.aidN||0)+(CAR.ptDel||0)+m;if(s>=CD_N&&s>m)return'ruthless';if(m>=CD_N-1&&s===0&&g>=CD_N)return'merciful';return''}
 {const ms=maybeSurrender;maybeSurrender=function(e){ms(e);if(e&&!e.surr&&cdName()==='merciful'&&Math.random()<.5)ms(e)}}
 {const rc=rtCheck;rtCheck=function(id){if(cdName()!=='ruthless'||!G||!G.rtN||!G.rtN[id])return rc(id);const n=G.rtN[id];G.rtN[id]=Math.round(n*.75);const r=rc(id);if(G.rtN)G.rtN[id]=n;return r}}
-function cdHTML(){if(!CAR)return'';const k=cdName(),rows=[['cd.of',CAR.ofK||0],['cd.rt',CAR.rtK||0],['cd.give',CAR.wdG||0],['cd.mercy',CAR.rtM||0],['cd.aid',CAR.aidN||0],['cd.shot',CAR.rtS||0]];
+function cdHTML(){if(!CAR)return'';const k=cdName(),rows=[['cd.of',CAR.ofK||0],['cd.rt',CAR.rtK||0],['cd.give',CAR.wdG||0],['cd.mercy',CAR.rtM||0],['cd.aid',CAR.aidN||0],['cd.shot',CAR.rtS||0],['cd.letters',CAR.ptDel||0]];if((CAR.ptLs||[]).length)rows.push(['cd.carry',CAR.ptLs.length]);
   return`<h3>${th('cd.title')}</h3><div class="item"><p class="small dim">${th('cd.note')}</p>${rows.map(([s,v])=>`<div class="stat"><span>${th(s)}</span><b>${nf(v)}</b></div>`).join('')}${k?chip(th('cd.'+k),k==='merciful'?'#b9c7a0':'#d08a6a'):''}${k?`<p class="small dim">${th('cd.'+k+'_d')}</p>`:''}</div>`}
 {const pl=TAB.pilot;TAB.pilot=()=>pl()+cdHTML()}
 {const ur=updRout;updRout=function(dt){ur(dt);if(!CAR||!G||G.rtT!==1)return;const k=cdName();if(k!==(CAR.cdK||'')){CAR.cdK=k;if(k)radio('ops','ops.cd_'+k)}}}

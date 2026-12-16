@@ -3210,6 +3210,9 @@ try{const C=TT.CAR,h=TT.HL;const s=TT.towns().find(x=>x.own&&x.own!=="you");if(!
 h.kind='heli';h.alive=true;h.x=s.x;h.z=s.z;h.y=TT.terrH(s.x,s.z);h.onGround=true;h.vx=h.vy=h.vz=0;const L=TT.ptLetFor(h);const a=TT.ptAction(h);const d0=C.ptDel||0;const r=a&&a.fn();
 console.log('pocket deliver',!!L&&L.n===2&&!!a&&a.k==='act.pt_letters'&&r==='ok'&&C.ptLs.length===1&&(C.ptDel||0)===d0+2&&TT.ptLetFor(h)===null,!!L,a&&a.k,r,C.ptLs.length)}catch(e){errors.push('pocket deliver: '+e.stack.split('\n').slice(0,4).join(' | '))}
 
+try{const C=TT.CAR;const keep=[C.rtS,C.rtM,C.wdG,C.aidN,C.ptDel,C.ptLs];C.rtS=0;C.rtM=2;C.wdG=0;C.aidN=0;C.ptDel=2;C.ptLs=[{f:'x',d:1}];const k=TT.cdName();const html=TT.cdHTML();
+[C.rtS,C.rtM,C.wdG,C.aidN,C.ptDel,C.ptLs]=keep;console.log('conduct letters',k==='merciful'&&html.includes('cd.letters')===false&&html.length>50,k)}catch(e){errors.push('conduct letters: '+e.stack.split('\n').slice(0,4).join(' | '))}
+
 runRaf(3000,33);log('wind hud',TT.G.wHud,TT.G.wHudErr||'');log('temp hud',TT.G.tHud,TT.G.tHudErr||'');
 log('radio/toast sample:',(els.radio.children.map(c=>c.innerHTML).join(' ')||'').replace(/<[^>]*>/g,' ').replace(/\s+/g,' ').slice(0,300));leak('radio',els.radio.children.map(c=>c.innerHTML).join(' '));leak('toasts',els.toasts.children.map(c=>c.innerHTML+c.textContent).join(' '));leak('prompt',els.prompt.innerHTML);
 const miss=win.__vlMissing?[...win.__vlMissing]:[];
