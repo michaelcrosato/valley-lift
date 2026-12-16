@@ -12,3 +12,10 @@ function gvVisit(h){if(!h||!CAR||!CAR.graves||!landedOK(h))return 0;const g=CAR.
 {const ur=updRout;updRout=function(dt){ur(dt);if(!G||!CAR||state!=='play')return;if(CAR.graves&&!G.gvM){G.gvM=1;for(const g of CAR.graves)gvMark(g)}if(HL&&HL.onGround)gvVisit(HL)}}
 function gvHTML(){const L=CAR&&CAR.graves||[];if(!L.length)return'';return'<div class="stat">'+th('gv.tab_h')+'</div>'+L.slice(-8).map(g=>'<div class="stat">'+th('gv.row',{name:g.n,day:g.d})+'</div>').join('')}
 {const cr=TAB.crew;TAB.crew=()=>cr()+gvHTML()}
+// you can see them: each grave is a low mound with a wooden marker, and after a visit someone has left wildflowers on it
+function gvEnts(){if(!G||!CAR)return 0;G.ents=G.ents.filter(e=>e.k!=='gvstone');let n=0;for(const g of CAR.graves||[]){G.ents.push({k:'gvstone',x:g.x,y:terrH(g.x,g.z),z:g.z,gv:g.id});n++}G.gvE=1;return n}
+{const ur=updRout;updRout=function(dt){ur(dt);if(G&&CAR&&state==='play'&&CAR.graves&&CAR.graves.length&&(!G.gvE||G.ents.filter(e=>e.k==='gvstone').length!==CAR.graves.length))gvEnts()}}
+{const gv=gvVisit;gvVisit=function(h){const n=gv(h);if(n>0){const g=CAR.graves.find(g=>Math.hypot(g.x-h.x,g.z-h.z)<GV_R);if(g)g.fl=CAR.day||0}return n}}
+{const d2=drawEnt2;drawEnt2=function(e,s){if(e.k!=='gvstone')return d2(e,s);const y=e.y;drawMesh(MESH.crate,model(e.x,y+.1,e.z,0,0,0,1.0,.25,2.0),[.32,.26,.2]);
+  drawMesh(MESH.pole,model(e.x,y,e.z-.8,0,0,0,1.2,1.1/9,1.2),[.42,.33,.22]);drawMesh(MESH.crate,model(e.x,y+.8,e.z-.8,0,0,0,.7,.08,.08),[.42,.33,.22]);
+  const g=(CAR.graves||[]).find(g=>g.id===e.gv);if(g&&g.fl!==undefined&&(CAR.day||0)-g.fl<4)for(let i=0;i<3;i++)drawMesh(MESH.ball,model(e.x+(i-1)*.25,y+.3,e.z+.3,0,0,0,.12,.12,.12),[[.9,.85,.3],[.85,.4,.6],[.95,.95,.95]][i])}}
