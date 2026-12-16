@@ -5874,5 +5874,6 @@ export const L={
   "gv.row":"{name}, day {day}",
   "crew.gv_week":P("It's been a week since we buried {name}. Nobody's been out there.","It's been {count} weeks since we buried {name}. Nobody's been out there lately."),
   "crew.gv_week_kept":P("A week since we lost {name}. Glad we went to see them.","{count} weeks since we lost {name}. Glad we went to see them."),
-  "crew.gv_take":"{item} was still on {name}'s grave. I'll look after it now."
+  "crew.gv_take":"{item} was still on {name}'s grave. I'll look after it now.",
+  "crew.gv_rite":"Rest easy, {name}. We'll carry on from here."
 };

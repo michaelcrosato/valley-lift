@@ -30,3 +30,8 @@ function gvWeek(day,crew){let n=0;for(const g of CAR.graves||[]){const age=day-g
 function gvTake(g,mercs){if(!g||!g.ks)return null;const f=(mercs||[]).filter(m=>m&&!m.ks&&m.rel&&m.rel[g.id]>0).sort((a,b)=>b.rel[g.id]-a.rel[g.id])[0];if(!f)return null;
   f.ks=g.ks;f.ksFrom=g.n;g.ks=null;CAR.gvT=(CAR.gvT||0)+1;radio('m:'+mercName(f),'crew.gv_take',{name:g.n,item:t('ks.'+f.ks)});return f}
 {const gv=gvVisit;gvVisit=function(h){const n=gv(h);if(n>0){const g=CAR.graves.find(g=>Math.hypot(g.x-h.x,g.z-h.z)<GV_R);gvTake(g,h.mercs)}return n}}
+// a few words: when someone pious is in the field at a burial, they say something over the grave, and the rest of the team takes some comfort from it
+const GV_RITE=2;
+function gvRite(g,out){if(!g||g.rite)return null;const p=(out||[]).find(e=>e.m&&!e.down&&e.m.quirk==='pious');if(!p)return null;g.rite=1;
+  for(const e of out)if(e.m&&!e.down)e.m.mood=clamp((e.m.mood||0)+GV_RITE,0,100);CAR.gvR=(CAR.gvR||0)+1;radio('m:'+mercName(p.m),'crew.gv_rite',{name:g.n});return p}
+{const gb=gvBury;gvBury=function(m,x,z){const g=gb(m,x,z);if(g&&G)gvRite(g,fdOut().filter(e=>e.m!==m));return g}}
