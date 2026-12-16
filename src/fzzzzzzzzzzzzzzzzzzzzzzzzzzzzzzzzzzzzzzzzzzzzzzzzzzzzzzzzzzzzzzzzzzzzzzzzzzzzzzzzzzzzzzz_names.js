@@ -36,3 +36,12 @@ function pnkFear(e){if(!e||!G||pnkNick()!=='reaper')return 0;let n=0;
 {const he=hitEnt;hitEnt=function(e,n,me){const was=e&&e.hp>0;he(e,n,me);if(was&&me&&e.hp<=0&&e.k==='inf')pnkFear(e)}}
 {const pl=TAB.pilot;TAB.pilot=()=>{const nk=pnkNick(),h=pl();if(!nk)return h;const c=nk==='shepherd'&&CAR.pnkS?chip(th('pnk.surr',{count:CAR.pnkS}),'#c8e6c9'):nk==='reaper'&&CAR.pnkF?chip(th('pnk.fear',{count:CAR.pnkF}),'#ffcdd2'):'';
   return h.replace('</b></div></div>','</b></div><p class="small">'+th('pnk.eff_'+nk)+'</p>'+c+'</div>')}}
+// a treetop's squads hold out longer, trusting the supplies will come; a courier is greeted in any town where someone holds the place, once a day
+const PNK_TREE=1.25,PNK_POST_REP=1,PNK_POST_TIP=10;
+{const fl=fdLimit;fdLimit=function(out){return fl(out)*(pnkNick()==='treetop'?PNK_TREE:1)}}
+function pnkPost(h){if(pnkNick()!=='courier'||!h||!landedOK(h))return null;
+  const s=towns().find(s=>s.own&&s.own!=='you'&&s.own!=='relief'&&dist2(s,h)<320);if(!s)return null;
+  const D=CAR.pnkPD=CAR.pnkPD||{};if(D[s.id]===CAR.day)return null;D[s.id]=CAR.day;
+  addRep(s.own,PNK_POST_REP,true);money(PNK_POST_TIP);CAR.pnkP=(CAR.pnkP||0)+1;radio('ops','ops.pnk_post',{place:siteName(s.id)});return s.id}
+{const ur=updRout;updRout=function(dt){ur(dt);if(G&&CAR&&state==='play'&&HL&&HL.onGround)pnkPost(HL)}}
+{const pl=TAB.pilot;TAB.pilot=()=>{const h=pl();return pnkNick()==='courier'&&CAR.pnkP?h.replace('</b></div>','</b></div>'+chip(th('pnk.post',{count:CAR.pnkP}),'#fff3c4')):h}}
