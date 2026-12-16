@@ -35,3 +35,9 @@ const GV_RITE=2;
 function gvRite(g,out){if(!g||g.rite)return null;const p=(out||[]).find(e=>e.m&&!e.down&&e.m.quirk==='pious');if(!p)return null;g.rite=1;
   for(const e of out)if(e.m&&!e.down)e.m.mood=clamp((e.m.mood||0)+GV_RITE,0,100);CAR.gvR=(CAR.gvR||0)+1;radio('m:'+mercName(p.m),'crew.gv_rite',{name:g.n});return p}
 {const gb=gvBury;gvBury=function(m,x,z){const g=gb(m,x,z);if(g&&G)gvRite(g,fdOut().filter(e=>e.m!==m));return g}}
+// a vigil: a team that makes camp near a grave spends the evening telling stories about whoever lies there; the ones who knew them come away steadier
+const GV_VIGIL_R=60,GV_VIGIL=2;
+function gvVigil(f,out){if(!f||f.gvV||!CAR.graves)return 0;const g=CAR.graves.find(g=>Math.hypot(g.x-f.x,g.z-f.z)<GV_VIGIL_R);if(!g)return 0;f.gvV=1;let n=0;
+  for(const e of out||[])if(e.m&&!e.down&&e.m.rel&&e.m.rel[g.id]>0){e.m.mood=clamp((e.m.mood||0)+GV_VIGIL,0,100);n++}
+  if(n){CAR.gvVg=(CAR.gvVg||0)+1;radio('m:'+mercName(out.find(e=>e.m&&e.m.rel&&e.m.rel[g.id]>0).m),'crew.gv_vigil',{name:g.n})}return n}
+{const cs=cfStory;cfStory=function(out){const r=cs(out);const f=G&&G.cf;if(f&&!f.cold)gvVigil(f,out);return r}}
