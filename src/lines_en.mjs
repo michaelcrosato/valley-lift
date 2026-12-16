@@ -5893,5 +5893,7 @@ export const L={
   "crew.fy_cook":"I gave the kids in the back the last of the biscuits. Nobody's allowed to complain about lunch.",
   "sx.tab_h":"Close calls",
   "sx.row":P("{name}: down {count} time","{name}: down {count} times"),
-  "sx.last":"Latest near {place}"
+  "sx.last":"Latest near {place}",
+  "crew.sx_tell":P("I've gone down {count} time out there. The last one was near {place}. I really thought that was it.","I've gone down {count} times out there. The last one was near {place}. I really thought that was it."),
+  "sx.nowhere":"the middle of nowhere"
 };

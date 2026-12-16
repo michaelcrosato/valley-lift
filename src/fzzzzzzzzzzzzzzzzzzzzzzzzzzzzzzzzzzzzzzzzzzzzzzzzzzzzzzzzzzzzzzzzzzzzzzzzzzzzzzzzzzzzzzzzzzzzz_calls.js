@@ -6,3 +6,9 @@ function sxMark(m,x,z){if(!m||!CAR)return null;m.sxN=(m.sxN||0)+1;const s=sxNear
 function sxHTML(){const c=(CAR&&CAR.crew||[]).filter(m=>m&&m.sxN&&m.st!=='dead');if(!c.length)return'';
   return'<div class="stat">'+th('sx.tab_h')+'</div>'+c.map(m=>{const l=m.sxL&&m.sxL[m.sxL.length-1];return'<div class="stat">'+th('sx.row',{name:mercName(m),count:m.sxN})+(l&&l.p?' '+chip(th('sx.last',{place:siteName(l.p)}),'#b5654a'):'')+'</div>'}).join('')}
 {const cr=TAB.crew;TAB.crew=()=>cr()+sxHTML()}
+// round the fire, the one with the most close calls tells about the worst of them; the listener hangs on every word, the teller laughs it off
+const SX_TELL=2;
+function sxTell(a,b){if(!a||!b)return null;const te=(a.sxN||0)>=(b.sxN||0)?a:b,l=te===a?b:a;if((te.sxN||0)<SX_TELL||!te.sxL||!te.sxL.length)return null;
+  const p=te.sxL[te.sxL.length-1].p;te.mood=clamp((te.mood||0)+2,0,100);l.mood=clamp((l.mood||0)+2,0,100);if(te.rel&&l.rel)bond([te,l],3);
+  CAR.sxT=(CAR.sxT||0)+1;radio('m:'+mercName(te),'crew.sx_tell',{place:p?siteName(p):t('sx.nowhere'),count:te.sxN});return te}
+{const cs=cfStory;cfStory=function(out){const r=cs(out);if(r&&r.length===2)sxTell(r[0],r[1]);return r}}
