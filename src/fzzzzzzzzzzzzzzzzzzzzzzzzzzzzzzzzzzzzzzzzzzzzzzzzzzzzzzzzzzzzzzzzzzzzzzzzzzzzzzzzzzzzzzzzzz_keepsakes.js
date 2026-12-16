@@ -38,3 +38,9 @@ function ksLuck(e,n,roll){const m=e&&e.m;if(!m||m.ks!=='charm'||e.down||!(e.hp>0
   if((roll===undefined?Math.random():roll)>=(m.quirk==='pious'?KS_LUCK_FIT:KS_LUCK))return n;m.ks=null;m.ksFrom=null;CAR.ksL=(CAR.ksL||0)+1;
   radio('m:'+mercName(m),'crew.ks_luck');return Math.max(0,e.hp-1)}
 {const mh=mercHit;mercHit=function(e,n){return mh(e,ksLuck(e,n))}}
+// handy things: a good knife makes short work of a search, and a watch lets the one on sentry wake the next at the right time so the watch costs them nothing
+const KS_KNIFE=2;
+function ksPace(e){return e&&e.m&&e.m.ks==='knife'&&e.ptB?KS_KNIFE:1}
+{const ps=ptStep;ptStep=function(e,dt){return ps(e,dt*ksPace(e))}}
+{const cr=cfRest;cfRest=function(out){const f=G&&G.cf;const r=cr(out);const w=f&&f.w&&(out||[]).find(e=>e.m&&e.m.id===f.w);
+  if(w&&w.m.ks==='watch'){w.m.fat=clamp((w.m.fat||0)-1,0,100);CAR.ksW=(CAR.ksW||0)+1}return r}}
