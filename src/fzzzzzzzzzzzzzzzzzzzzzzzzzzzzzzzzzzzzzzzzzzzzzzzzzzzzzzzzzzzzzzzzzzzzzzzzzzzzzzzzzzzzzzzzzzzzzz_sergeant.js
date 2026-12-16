@@ -53,3 +53,14 @@ function ncDemote(m){if(!m)return;m.mood=clamp((m.mood||0)-(m.quirk==='hothead'?
 function ncDrop(){const s=ncOf();if(!s)return'none';if(CAR.ncD!==undefined&&(CAR.day||0)-CAR.ncD<NC_GAP)return'soon';CAR.ncId=null;CAR.ncD=CAR.day||0;ncDemote(s);saveCareer&&saveCareer();return''}
 {const nh=ncHTML;ncHTML=function(){const h=nh();const s=ncOf();if(!s)return h;const soon=CAR.ncD!==undefined&&(CAR.day||0)-CAR.ncD<NC_GAP;
   return h+'<div class="stat">'+B(th('nc.drop',{name:mercName(s)}),()=>{if(ncDrop()==='soon')toast(t('nc.soon'),'bad');renderUI()},{k:'ncdrop',off:soon})+'</div>'}}
+// after ten days running the squad, the sergeant asks to be paid for it. Pay, and they're proud; refuse, and they remember
+const NC_ASK_DAYS=10,NC_RAISE=.15;
+const ncRaise=m=>Math.max(5,Math.round((m.wage||0)*NC_RAISE/5)*5);
+function ncAsk(){const s=ncOf();if(!s||s.ncAsked||(s.ncDays||0)<NC_ASK_DAYS)return false;s.ncAsked=1;CAR.ncAsk=s.id;radio('m:'+mercName(s),'crew.nc_ask',{amount:money(ncRaise(s))});return true}
+function ncAnswer(yes){const s=ncOf();if(!s||CAR.ncAsk!==s.id)return'none';CAR.ncAsk=null;
+  if(yes){s.wage=(s.wage||0)+ncRaise(s);s.mood=clamp((s.mood||0)+5,0,100);s.loy=clamp((s.loy||0)+3,0,100);radio('m:'+mercName(s),'crew.nc_paid',{})}
+  else{s.mood=clamp((s.mood||0)-(s.trait==='greedy'?12:8),0,100);s.loy=clamp((s.loy||0)-5,0,100);s.ncSore=1;radio('m:'+mercName(s),'crew.nc_refused',{})}
+  saveCareer&&saveCareer();return''}
+{const nd=ncDaily;ncDaily=function(){const r=nd();ncAsk();return r}}
+{const nh=ncHTML;ncHTML=function(){const h=nh();const s=ncOf();if(!s||CAR.ncAsk!==s.id)return h;
+  return h+'<p class="small">'+th('nc.ask',{name:mercName(s),amount:money(ncRaise(s))})+'</p><div class="stat">'+B(th('nc.pay_yes'),()=>{ncAnswer(true);renderUI()},{k:'ncyes',cls:'primary'})+' '+B(th('nc.pay_no'),()=>{ncAnswer(false);renderUI()},{k:'ncno'})+'</div>'}}

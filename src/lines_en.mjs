@@ -5924,5 +5924,11 @@ export const L={
   "nc.drill":"Drilling {name}.",
   "nc.drop":"Stand {name} down",
   "hist.nc_dropped":"Stood down as sergeant",
-  "crew.nc_dropped":"Fine. Somebody else can carry it, then."
+  "crew.nc_dropped":"Fine. Somebody else can carry it, then.",
+  "nc.ask":"{name} has run the squad for ten days and wants {amount} more a day for it.",
+  "nc.pay_yes":"Pay the raise",
+  "nc.pay_no":"Refuse",
+  "crew.nc_ask":"Ten days running this squad. I'd like {amount} more a day for it. Think it over.",
+  "crew.nc_paid":"Thanks. I won't forget it.",
+  "crew.nc_refused":"Right. Same work, same pay. Noted."
 };
