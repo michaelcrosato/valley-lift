@@ -5982,5 +5982,6 @@ export const L={
   "nx.allow_cards":"Allow card games again",
   "pilot.nx_ban":"No more cards for money. I don't want anyone broke and bitter on my crew.",
   "pilot.nx_unban":"All right, the cards can come back out. Keep the stakes sensible.",
-  "ops.nx_caught":"Word is {name} has been running card games behind the hangar, ban or no ban."
+  "ops.nx_caught":"Word is {name} has been running card games behind the hangar, ban or no ban.",
+  "crew.nx_round":"Three hands in a row! Next round's on me, everyone."
 };

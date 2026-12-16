@@ -92,3 +92,8 @@ function nxSecret(roll,caught){if(!CAR||!CAR.nxNoCards)return null;const g=(CAR.
   if((roll===undefined?Math.random():roll)>NX_SECRET_P)return null;CAR.nxNoCards=false;const r=nxCards(0,undefined);CAR.nxNoCards=true;if(!r)return null;
   if((caught===undefined?Math.random():caught)<NX_CAUGHT_P){g.loy=clamp((g.loy||0)-2,0,100);radio('ops','ops.nx_caught',{name:mercName(g)});r.caught=1}return r}
 {const nd=nxDaily;nxDaily=function(){const r=nd();nxSecret();return r}}
+// a winner on a run of three hands spends part of the pot on a round for everyone
+const NX_ROUND=15;
+function nxRound(r){if(!r||!r.w||!r.l)return false;const w=r.w;r.l.nxWin=0;w.nxWin=(w.nxWin||0)+1;if(w.nxWin<3)return false;w.nxWin=0;if((w.nxSave||0)<NX_ROUND)return false;
+  w.nxSave-=NX_ROUND;for(const m of CAR.crew||[])if(m&&m!==w&&m.st!=='dead')m.mood=clamp((m.mood||0)+1,0,100);radio('m:'+mercName(w),'crew.nx_round',{});return true}
+{const c=nxCards;nxCards=function(a,b){const r=c(a,b);if(r)nxRound(r);return r}}
