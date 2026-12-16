@@ -5895,5 +5895,7 @@ export const L={
   "sx.row":P("{name}: down {count} time","{name}: down {count} times"),
   "sx.last":"Latest near {place}",
   "crew.sx_tell":P("I've gone down {count} time out there. The last one was near {place}. I really thought that was it.","I've gone down {count} times out there. The last one was near {place}. I really thought that was it."),
-  "sx.nowhere":"the middle of nowhere"
+  "sx.nowhere":"the middle of nowhere",
+  "crew.sx_back":"{place}. Last time I was here I ended up on my back in the dirt. Let's not stay long.",
+  "crew.sx_back_hard":"{place} again. Good. I owe this place one."
 };

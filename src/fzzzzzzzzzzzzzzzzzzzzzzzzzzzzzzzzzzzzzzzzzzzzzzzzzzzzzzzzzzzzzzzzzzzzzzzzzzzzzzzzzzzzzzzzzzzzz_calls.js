@@ -12,3 +12,9 @@ function sxTell(a,b){if(!a||!b)return null;const te=(a.sxN||0)>=(b.sxN||0)?a:b,l
   const p=te.sxL[te.sxL.length-1].p;te.mood=clamp((te.mood||0)+2,0,100);l.mood=clamp((l.mood||0)+2,0,100);if(te.rel&&l.rel)bond([te,l],3);
   CAR.sxT=(CAR.sxT||0)+1;radio('m:'+mercName(te),'crew.sx_tell',{place:p?siteName(p):t('sx.nowhere'),count:te.sxN});return te}
 {const cs=cfStory;cfStory=function(out){const r=cs(out);if(r&&r.length===2)sxTell(r[0],r[1]);return r}}
+// going back: land near a place where someone aboard went down and they feel it; most go quiet, a veteran or a hothead wants a word with whoever's still there
+const SX_BACK_R=600;
+function sxBackAt(s,ms){if(!s||!CAR)return 0;let n=0;for(const m of ms||[]){if(!m||m.st==='dead'||!m.sxL||!m.sxL.some(l=>l.p===s.id))continue;m.sxB=m.sxB||{};if(m.sxB[s.id]===CAR.day)continue;m.sxB[s.id]=CAR.day;
+  const hard=m.quirk==='veteran'||m.quirk==='hothead';m.mood=clamp((m.mood||0)+(hard?1:-2),0,100);radio('m:'+mercName(m),hard?'crew.sx_back_hard':'crew.sx_back',{place:siteName(s.id)});n++}return n}
+function sxBack(h){if(!h||!CAR||!landedOK(h))return 0;const s=sxNear(h.x,h.z);if(!s||(s.x-h.x)**2+(s.z-h.z)**2>SX_BACK_R*SX_BACK_R)return 0;return sxBackAt(s,h.mercs)}
+{const ur=updRout;updRout=function(dt){ur(dt);if(G&&CAR&&state==='play'&&HL&&HL.onGround)sxBack(HL)}}
