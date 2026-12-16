@@ -28,3 +28,9 @@ function ncLost(m){if(!CAR||!m||CAR.ncId!==m.id)return null;CAR.ncId=null;CAR.nc
   const left=(CAR.crew||[]).filter(o=>o&&o!==m&&o.st!=='dead');if(!left.length)return null;const n=left.reduce((a,b)=>(b.lvl||1)>(a.lvl||1)?b:a);
   CAR.ncId=n.id;CAR.ncD=undefined;n.hist=n.hist||[];n.hist.push({d:CAR.day,k:'hist.nc_step'});radio('m:'+mercName(n),'crew.nc_step',{name:mercName(m)});return n}
 {const md=mercDies;mercDies=function(m,why){const was=CAR&&m&&CAR.ncId===m.id;const r=md(m,why);if(was)ncLost(m);return r}}
+// knocking heads together: a sergeant who has had the stripes a few days steps into a crew feud before you have to. They won't be friends, but it stops
+const NC_SETTLE=.25,NC_SETTLE_DAYS=3;
+function ncSettle(F,roll){const s=ncOf();if(!F||!s||(s.ncDays||0)<NC_SETTLE_DAYS||F.a===s.id||F.b===s.id)return false;const a=crewById(F.a),b=crewById(F.b);if(!a||!b)return false;
+  const ch=NC_SETTLE+(s.quirk==='veteran'?.15:0)-(s.quirk==='hothead'?.15:0);if((roll===undefined?Math.random():roll)>=ch)return false;
+  a.rel[b.id]=b.rel[a.id]=-10;feudEnd(F,'nc',{a:mercName(a),b:mercName(b),name:mercName(s)});s.loy=clamp((s.loy||0)+2,0,100);CAR.ncS=(CAR.ncS||0)+1;radio('m:'+mercName(s),'crew.nc_settle',{a:mercName(a),b:mercName(b)});return true}
+{const fd=feudDay;feudDay=function(){fd();for(const F of feuds().slice())ncSettle(F)}}

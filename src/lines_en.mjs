@@ -5916,5 +5916,7 @@ export const L={
   "nc.tone_up":"The squad is in better spirits for it.",
   "nc.tone_down":"The squad is getting tired of them.",
   "hist.nc_step":"Stepped up as sergeant",
-  "crew.nc_step":"{name} would want someone to keep us together. Until you say otherwise, that's me."
+  "crew.nc_step":"{name} would want someone to keep us together. Until you say otherwise, that's me.",
+  "log.feud_nc":"Your sergeant {name} sat {a} and {b} down and settled it. They still don't like each other.",
+  "crew.nc_settle":"I've had a word with {a} and {b}. They'll keep it civil, or they'll answer to me."
 };
