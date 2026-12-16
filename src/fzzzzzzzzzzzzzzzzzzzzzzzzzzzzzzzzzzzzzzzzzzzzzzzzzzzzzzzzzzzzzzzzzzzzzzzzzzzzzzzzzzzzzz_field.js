@@ -24,3 +24,17 @@ function fdKick(h,dt){if(!G||!h||!h.alive||h.onGround||h.kind!=='heli'){if(G)G.f
   const near=ok?fdOut().filter(e=>Math.hypot(e.x-h.x,e.z-h.z)<FD_R&&((e.fdT||0)>=60||e.m.fdH)):[];if(!near.length){G.fdK=0;return 0}
   G.fdK=(G.fdK||0)+dt;if(G.fdK<FD_KT)return 0;G.fdK=0;G.fdSaid=0;fdResupply(h,near);return near.length}
 {const uf=updField;updField=function(dt){uf(dt);if(G&&CAR&&state==='play')fdKick(HL,dt)}}
+// stay out long enough near people you're at war with and they come looking: a patrol from the nearest hostile camp walks in on your ground team. Pick them up in time, or be ready
+const FDP_T=300,FDP_R=2000,FDP_P=.25,FDP_EVERY=20,FDP_NEAR=80,FDP_SP=2.4;
+function fdpFrom(cx,cz){let b=null,bd=FDP_R;for(const s of SITES){if(s.type!=='camp'||!s.own||s.own==='you'||s.own==='relief')continue;if(!(hostileTo(s.own)||(G.prov[s.id]||0)>0))continue;
+  const d=Math.hypot(s.x-cx,s.z-cz);if(d<bd){bd=d;b=s}}return b}
+function fdpSpawn(out){if(!G||!out.length)return 0;const cx=out.reduce((a,e)=>a+e.x,0)/out.length,cz=out.reduce((a,e)=>a+e.z,0)/out.length;const s=fdpFrom(cx,cz);if(!s)return 0;
+  const n=3+(CAR?Math.min(3,Math.floor(CAR.pilot.lvl/4)):0);let k=0;const a0=Math.atan2(s.x-cx,s.z-cz);
+  for(let i=0;i<n;i++){const a=a0+rnd(-.4,.4),d=rnd(200,260);let x=cx+Math.sin(a)*d,z=cz+Math.cos(a)*d;if(terrH(x,z)<WATER+1){const p=landSpot(cx,cz,d);if(!p)continue;x=p.x;z=p.z}
+    const e=infantry(x,z,'e',null);e.fac=s.own;e.grp='fdp';G.ents.push(e);k++}
+  if(k){G.prov.fdp=900;const w=out[0];radio('m:'+mercName(w.m),'crew.fdp_seen',{place:siteName(s.id)})}return k}
+function fdpMove(e,dt,out){if(e.hp<=0||e.surr||e.rout||(e.sup||0)>=SUP_PIN)return;let t=null,bd=1e9;for(const m of out){const d=Math.hypot(m.x-e.x,m.z-e.z);if(d<bd){bd=d;t=m}}
+  if(!t||bd<FDP_NEAR)return;const dx=t.x-e.x,dz=t.z-e.z,s=FDP_SP*dt;e.x+=dx/bd*s;e.z+=dz/bd*s;e.y=terrH(e.x,e.z);e.ry=Math.atan2(-dx,-dz);e.run=true;e.ph=(e.ph||0)+dt*8}
+{const uf=updField;updField=function(dt){uf(dt);if(!G||!CAR||state!=='play')return;const out=fdOut();if(!out.length){G.fdPat=0;return}
+  for(const e of G.ents)if(e.grp==='fdp'&&e.k==='inf')fdpMove(e,dt,out);if(G.fdPat)return;if(!out.some(e=>(e.fdT||0)>=FDP_T))return;
+  if((G.fdpC=(G.fdpC||0)-dt)>0)return;G.fdpC=FDP_EVERY;if(Math.random()<FDP_P&&fdpSpawn(out))G.fdPat=1}}
