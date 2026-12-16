@@ -5761,5 +5761,7 @@ export const L={
   "crew.pockets": "Going through their pockets. Waste not.",
   "crew.pt_pious": "I'll do it. I don't like it. Their families wouldn't like it either.",
   "crew.pt_letter": "There's a letter in here. Never sent. I'll hold on to it.",
-  "hist.pt_letter": "Found an unsent letter on an enemy soldier, and kept it"
+  "hist.pt_letter": "Found an unsent letter on an enemy soldier, and kept it",
+  "act.pt_letters":P("Hand over the letter you found","Hand over the {count} letters you found"),
+  "ops.pt_deliver":P("The letter is with their people in {place} now. They'll remember who brought it.","{count} letters are with their people in {place} now. They'll remember who brought them.")
 };

@@ -14,10 +14,18 @@ function ptStep(e,dt){if(!G||!e||e.k!=='merc'||e.down||!(e.hp>0))return false;co
   nb.ptBy=e;e.ptB=nb;e.ptT=0;const a=Math.atan2(e.x-nb.x,e.z-nb.z);e.tx=nb.x+Math.sin(a)*.9;e.tz=nb.z+Math.cos(a)*.9;e.st='out';return true}
 {const um=updMerc;updMerc=function(e,dt){if(ptStep(e,dt)&&e.ptT>0)return;um(e,dt)}}
 // who goes through the pockets matters: a pious merc hates doing it, a gambler is in their element. And sometimes there's a letter home, unsent. It stays with whoever found it
-const PT_LET=.08;
+const PT_LET=.08,PT_LMAX=8;
 function ptFeel(e,b){const m=e&&e.m;if(!m||!CAR)return 0;let d=0;if(m.quirk==='pious')d=-3;else if(m.quirk==='gambler')d=3;
   if(d&&m.ptF!==CAR.day){m.ptF=CAR.day;m.mood=clamp(m.mood+d,0,100);if(d<0)radio('m:'+mercName(m),'crew.pt_pious')}else d=0;
   if(b&&b.ptL==null)b.ptL=Math.random()<PT_LET?1:0;if(!b||!b.ptL)return d;
-  CAR.ptL=(CAR.ptL||0)+1;m.hist=m.hist||[];m.hist.push({d:CAR.day,k:'hist.pt_letter'});if(m.quirk==='romantic'||m.quirk==='homesick')m.mood=clamp(m.mood-4,0,100);
+  CAR.ptL=(CAR.ptL||0)+1;if(b.fac&&FAC[b.fac]){CAR.ptLs=CAR.ptLs||[];if(CAR.ptLs.length<PT_LMAX)CAR.ptLs.push({f:b.fac,d:CAR.day})}m.hist=m.hist||[];m.hist.push({d:CAR.day,k:'hist.pt_letter'});if(m.quirk==='romantic'||m.quirk==='homesick')m.mood=clamp(m.mood-4,0,100);
   radio('m:'+mercName(m),'crew.pt_letter');return d}
 {const tk=ptTake;ptTake=function(e,b){const was=b&&!b.ptk;const r=tk(e,b);if(was&&b.ptk)ptFeel(e,b);return r}}
+// the letters can go home. Land at a town their side holds and hand them over: it won't end a war, but people remember who brought word of their dead
+const PT_REP=2;
+function ptLetFor(h){if(!CAR||!(CAR.ptLs||[]).length||!h||h.kind!=='heli')return null;for(const s of towns()){if(!atTown(h,s.id))continue;const n=CAR.ptLs.filter(l=>l.f===s.own).length;if(n)return{s,n}}return null}
+function ptDeliver(s){if(!CAR||!s)return 0;const mine=(CAR.ptLs||[]).filter(l=>l.f===s.own);if(!mine.length)return 0;CAR.ptLs=CAR.ptLs.filter(l=>l.f!==s.own);
+  addRep(s.own,PT_REP*mine.length);CAR.ptDel=(CAR.ptDel||0)+mine.length;radio('ops','ops.pt_deliver',{count:mine.length,place:siteName(s.id)});
+  for(const m of CAR.crew||[])if(m.quirk==='pious'||m.quirk==='romantic')m.mood=clamp(m.mood+2,0,100);saveCareer();return mine.length}
+function ptAction(h){const L=ptLetFor(h);if(!L)return null;return{k:'act.pt_letters',v:{count:L.n},fn:()=>{ptDeliver(L.s);return'ok'}}}
+{const pa=pkAction;pkAction=function(h){return pa(h)||ptAction(h)}}
