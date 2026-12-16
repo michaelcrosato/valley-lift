@@ -52,3 +52,9 @@ function ksBadge(e,roll){if(!e||e.surr||!e.fac||e.k!=='inf'||!G)return false;con
 let ksMs=maybeSurrender;
 {const ms=maybeSurrender;ksMs=ms;maybeSurrender=function(e){ms(e);ksBadge(e)}}
 {const kh=ksHTML;ksHTML=function(){let s=kh();if(!s)return s;for(const m of (CAR.crew||[]))if(m&&m.ks==='badge'&&m.ksFac&&FAC[m.ksFac]){const row=th('ks.row',{name:mercName(m),item:t('ks.badge')});s=s.split(row).join(row+' '+chip(facName(m.ksFac),'#8a9aa8'))}return s}}
+// writing home: landed at a town, a merc carrying a photo who misses home or is low posts a letter. It costs a little and lifts them a lot, every few days at most
+const KS_LETTER=5,KS_LET_MOOD=6,KS_LET_DAYS=3,KS_LOW=40;
+function ksLetter(h){if(!h||!CAR||!landedOK(h))return 0;const s=towns().find(s=>dist2(s,h)<320);if(!s)return 0;let n=0;
+  for(const m of h.mercs||[]){if(!m||m.ks!=='photo'||!(m.quirk==='homesick'||(m.mood||0)<KS_LOW))continue;if(m.ksLet!==undefined&&(CAR.day||0)-m.ksLet<KS_LET_DAYS)continue;if(CAR.cr<KS_LETTER)continue;
+    money(-KS_LETTER);m.ksLet=CAR.day||0;m.mood=clamp((m.mood||0)+KS_LET_MOOD,0,100);n++;CAR.ksLt=(CAR.ksLt||0)+1;radio('m:'+mercName(m),'crew.ks_letter',{place:siteName(s.id)})}return n}
+{const ur=updRout;updRout=function(dt){ur(dt);if(G&&CAR&&state==='play'&&HL&&HL.onGround)ksLetter(HL)}}
