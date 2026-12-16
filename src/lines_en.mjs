@@ -5748,5 +5748,9 @@ export const L={
   "ops.aid_taken": "{name} knows who patched them up. They'll be easier to talk to than most.",
   "pilot.en_medic": "They've got a medic. I just watched one of theirs get back up. Find the medic, or get to their wounded first.",
   "ops.em_taken": "{name} was their medic. Win them over and they'll patch up our people instead.",
-  "em.joined": "{name} joins as a medic"
+  "em.joined": "{name} joins as a medic",
+  "fo.title": "Fire orders",
+  "fo.note": "Who your people on the ground shoot first. Marksmen always pick out officers, radiomen and medics when they can.",
+  "fo.near": "Nearest first",
+  "fo.lead": "Leaders first"
 };

@@ -41,6 +41,8 @@ function fireFlares(h){if(h.flr<=0){SFX.click&&SFX.click();return}if(G.flrCD>0)r
   if(h.kind==='car'){for(let i=0;i<10;i++)emit(h.x+rnd(-4,4),h.y+1,h.z+rnd(-4,4),rnd(-3,3),rnd(1,3),rnd(-3,3),rnd(4,8),4,14,.8,.8,.78,.6,2,-.2);G.smokeT=8;return}
   for(let i=0;i<4;i++){const s=i%2?1:-1;G.flares.push({x:h.x-h.ay[0]*1.2,y:h.y-1.2,z:h.z,vx:h.vx+h.ax[0]*s*rnd(8,16)+rnd(-3,3),vy:h.vy-rnd(2,6),vz:h.vz+h.ax[2]*s*rnd(8,16)+rnd(-3,3),life:rnd(3.2,4.2)})}
   for(const m of G.missiles)if(m.tgt==='heli'&&Math.random()<fe){m.tgt=G.flares[G.flares.length-1-(Math.random()*4|0)]}}
+// how much nearer a target seems to one of your crew: modules make some targets matter more
+function tgtK(m,f){return 1}
 // damage to things on the ground
 function hitEnt(e,n,me){if(e.hp<=0)return;if(me&&e.rival)rivalHit(e);if(me&&e.fac&&!entHostile(e))provoke(e);e.hp-=n;e.fl=.12;if(me&&e.site)G.prov[e.site]=Math.max(G.prov[e.site]||0,G.prov[e.site]>0?420:0);
   if(e.hp>0)return;e.hp=0;const h=HL;if(e.rival)rivalDown(e);
@@ -202,7 +204,7 @@ function updMerc(e,dt){const h=HL,m=e.m;e.ph+=dt*8;
   // fight: role decides how
   e.cd-=dt*supK(e);if(e.cd>0)return;const lv=m.lvl,acc=((m.trait==='sharp'?.5:.35)*(.6+m.mood/250)+lv*.02+(m.role==='marksman'?MK_ACC:0))*lifeAcc(m);
   if(m.role==='medic'){const hurtOne=G.ents.find(o=>o.k==='merc'&&o!==e&&!o.down&&o.hp<o.m.hp+1&&o.hp<70&&Math.hypot(o.x-e.x,o.z-e.z)<30);if(hurtOne){hurtOne.hp=Math.min(100,hurtOne.hp+8);e.cd=2;return}}
-  let best=null,bd=m.role==='gunner'?320:m.role==='marksman'?MK_RNG:260;for(const f of G.ents)if(isTgt(f)&&entHostile(f)&&f.k!=='sam'&&f.k!=='aa'||isTgt(f)&&entHostile(f)&&m.role==='engineer'){if(grHid(f,e))continue;const dd=Math.hypot(f.x-e.x,f.z-e.z)*(m.role==='marksman'&&f.sn?.5:1);if(dd<bd){bd=dd;best=f}}
+  let best=null,bd=m.role==='gunner'?320:m.role==='marksman'?MK_RNG:260;for(const f of G.ents)if(isTgt(f)&&entHostile(f)&&f.k!=='sam'&&f.k!=='aa'||isTgt(f)&&entHostile(f)&&m.role==='engineer'){if(grHid(f,e))continue;const dd=Math.hypot(f.x-e.x,f.z-e.z)*(m.role==='marksman'&&f.sn?.5:1)*tgtK(m,f);if(dd<bd){bd=dd;best=f}}
   if(!best){e.cd=1;return}e.ry=Math.atan2(-(best.x-e.x),-(best.z-e.z));const u=nrm([best.x-e.x,best.y+1-e.y-1.4,best.z-e.z]),n=m.role==='gunner'?6:m.role==='marksman'?1:3;
   for(let i=0;i<n;i++)G.fshots.push({x:e.x,y:e.y+1.4,z:e.z,vx:(u[0]+rnd(-.02,.02))*500,vy:u[1]*500,vz:(u[2]+rnd(-.02,.02))*500,life:bd/500});SFX.gun&&Math.random()<.3&&SFX.gun();supSquad(best,m);
   e.cd=m.role==='gunner'?rnd(1.2,2):m.role==='marksman'?rnd(3,4.5):rnd(1.6,2.6);
