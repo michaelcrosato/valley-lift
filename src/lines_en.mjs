@@ -253,7 +253,7 @@ export const L={
 "roled.medic":"Patches up downed crew in the field, and the wounded on board in flight.",
 "roled.engineer":"Builds faster at the base.",
 "roled.mechanic":"Repairs cost less, and patches the hull in the field when you land.",
-"roled.qm":"Better prices and more loot, and mends flak vests at base.",
+"roled.qm":"Better prices and more loot, mends flak vests and adds a smoke grenade for each of your people at base.",
 "trait.sharp":["Sharp-eyed","Personality trait",16],"trait.tough":["Tough","Personality trait",16],"trait.cheap":["Frugal","Personality trait",16],"trait.swift":["Quick","Personality trait",16],"trait.lucky":["Lucky","Personality trait",16],"trait.greedy":["Greedy","Personality trait",16],
 "traitd.sharp":"Hits more often.","traitd.tough":"Takes less damage.","traitd.cheap":"Asks for a smaller wage.","traitd.swift":"Moves faster on foot.","traitd.lucky":"Finds more loot.","traitd.greedy":"Unhappy when pay is late.",
 "assign.squad":["Flies with you","Crew duty",18],"assign.base":["Guards base","Crew duty",18],"assign.idle":["Rests","Crew duty",18],
@@ -5686,5 +5686,9 @@ export const L={
   "pilot.sniper": "Scoped rifle out there, a long way off. Watch for the glint. Keep moving, or put rounds near them and make them duck.",
   "role.marksman": "Marksman",
   "roled.marksman": "On the ground, picks off enemies from far out with one careful shot at a time, and hunts enemy marksmen first.",
-  "pilot.sniper_down": "That's the scoped rifle down. Everyone breathe."
+  "pilot.sniper_down": "That's the scoped rifle down. Everyone breathe.",
+  "ops.gr_pop": "{name} is pinned down and popping smoke.",
+  "gr.title": "Smoke grenades",
+  "gr.note": "Each of your people carries {n} smoke grenade(s), refilled overnight. A pinned crew member pops one, and riflemen can't target anyone hidden behind the smoke. A quartermaster at base adds one more.",
+  "gr.used": "Smoke grenades thrown: {n}"
 };

@@ -119,7 +119,7 @@ function spawnBaseGuns(){if(!G)return;G.ents=G.ents.filter(e=>e.k!=='bg');const 
 // nearest living thing a shooter can aim at: the player, your crew on the ground, friendly soldiers
 function pickVictim(e,range){const h=HL;let best=null,bd=range;
   if(h.alive&&state==='play'&&!(G.smokeT>0&&h.kind==='car')){const d=Math.hypot(h.x-e.x,h.y-e.y,h.z-e.z);if(d<bd){bd=d;best='p'}}
-  for(const m of G.ents)if((m.k==='merc'||m.k==='sol'&&m.st==='hold')&&m.hp>0&&!m.down){const d=Math.hypot(m.x-e.x,m.z-e.z);if(d<bd*.85){bd=d;best=m}}return best}
+  for(const m of G.ents)if((m.k==='merc'||m.k==='sol'&&m.st==='hold')&&m.hp>0&&!m.down&&!grHid(m,e)){const d=Math.hypot(m.x-e.x,m.z-e.z);if(d<bd*.85){bd=d;best=m}}return best}
 function updEnts(dt){const h=HL;for(const k in G.prov)if(G.prov[k]>0)G.prov[k]-=dt;G.smokeT=Math.max(0,(G.smokeT||0)-dt);
   for(const e of G.ents){e.fl=Math.max(0,(e.fl||0)-dt);
     if(e.hp<=0){if(e.burn>0){e.burn-=dt;if(Math.random()<dt*8)emit(e.x+rnd(-1,1),e.y+2,e.z+rnd(-1,1),rnd(-1,1),rnd(3,6),rnd(-1,1),rnd(3,5),1.5,6,.14,.13,.12,.6,2,-.6);
