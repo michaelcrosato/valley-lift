@@ -5774,5 +5774,6 @@ export const L={
   "ops.fd_water": "Your people on the ground topped up their water. The stores had no food to spare.",
   "hud.fd_dry": "GROUND TEAM DRY",
   "crew.fd_river": "River's right here. Filling the bottles. That'll keep us going a while.",
-  "crew.fdp_seen": "Movement, coming from the {place} side. They've found us. Get ready, or get us out."
+  "crew.fdp_seen": "Movement, coming from the {place} side. They've found us. Get ready, or get us out.",
+  "crew.fdp_held": "That's the last of them. We held. Nobody's sneaking up on us twice."
 };

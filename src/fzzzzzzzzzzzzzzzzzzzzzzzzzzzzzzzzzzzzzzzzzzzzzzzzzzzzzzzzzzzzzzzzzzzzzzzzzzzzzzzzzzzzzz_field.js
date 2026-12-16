@@ -38,3 +38,9 @@ function fdpMove(e,dt,out){if(e.hp<=0||e.surr||e.rout||(e.sup||0)>=SUP_PIN)retur
 {const uf=updField;updField=function(dt){uf(dt);if(!G||!CAR||state!=='play')return;const out=fdOut();if(!out.length){G.fdPat=0;return}
   for(const e of G.ents)if(e.grp==='fdp'&&e.k==='inf')fdpMove(e,dt,out);if(G.fdPat)return;if(!out.some(e=>(e.fdT||0)>=FDP_T))return;
   if((G.fdpC=(G.fdpC||0)-dt)>0)return;G.fdpC=FDP_EVERY;if(Math.random()<FDP_P&&fdpSpawn(out))G.fdPat=1}}
+// a quiet team is harder to find: under hold-fire orders the chance of a patrol is halved. And a team that beats the patrol off is proud of it
+const FDP_QK=.5;
+{const fs=fdpSpawn;fdpSpawn=function(out){if(typeof foMode==='function'&&foMode()==='hold'&&Math.random()<FDP_QK)return 0;return fs(out)}}
+function fdpHeld(){if(!G||!G.fdPat||G.fdPat===2)return 0;const ps=G.ents.filter(e=>e.grp==='fdp'&&e.k==='inf');if(ps.some(e=>e.hp>0&&!e.surr))return 0;const out=fdOut();if(!out.length)return 0;
+  G.fdPat=2;for(const e of out){e.m.mood=clamp(e.m.mood+2,0,100);mercXP(e.m,10)}addXP(40);radio('m:'+mercName(out[0].m),'crew.fdp_held');return out.length}
+{const uf=updField;updField=function(dt){uf(dt);if(G&&CAR&&state==='play'&&G.fdPat===1&&(G.fdpH=(G.fdpH||0)-dt)<=0){G.fdpH=1;fdpHeld()}}}
