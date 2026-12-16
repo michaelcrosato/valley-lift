@@ -22,3 +22,8 @@ function fyTip(f){if(!f||f.k!=='refugee')return false;const J=sbOf();if(!J||J.si
 {const tf=takeFare;takeFare=function(s,id){const f=fareBoard(s).list.find(x=>x.id===id);const r=tf(s,id);if(r===''&&f)fyTip(f);return r}}
 {const sm=sbMarks;sbMarks=function(){sm();fyCampMarks()}}
 {const sc=sbClean;sbClean=function(){sc();if(G)G.marks=(G.marks||[]).filter(k=>!k.fyc)}}
+// the besiegers want the town to starve, and every mouth you fly out is one less reason for it to open its gates
+const FY_ANGER=2;
+function fyAnger(f){if(!f||f.k!=='refugee'||!f.sbF||!FAC[f.sbF])return false;addRep(f.sbF,-FY_ANGER,true);CAR.fyMad=(CAR.fyMad||0)+1;if(CAR.fyMad===1||CAR.fyMad%3===0)radio('ops','ops.fy_anger',{fac:facName(f.sbF)});return true}
+{const ff=fyFare;fyFare=function(s){const f=ff(s);const J=sbOf();if(f&&J&&J.site===s.id)f.sbF=J.f;return f}}
+{const fd=fareDone;fareDone=function(f,s){fd(f,s);fyAnger(f)}}
