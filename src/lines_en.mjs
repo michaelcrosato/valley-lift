@@ -5880,5 +5880,7 @@ export const L={
   "gv.tended":"Tended by locals",
   "fare.k.refugee":P("A refugee","Refugees, {count} of them"),
   "fare.d.refugee":"They left with what they could carry. They can't pay much, and they don't care where, as long as it's away from here.",
-  "pilot.fy_done":"Set them down in {place}. They didn't say much. They didn't have to."
+  "pilot.fy_done":"Set them down in {place}. They didn't say much. They didn't have to.",
+  "hist.fy_fled":"Flown out of a town under siege",
+  "pilot.fy_join":"{name} stayed behind at the pad and asked if we're hiring."
 };
