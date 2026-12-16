@@ -5765,5 +5765,6 @@ export const L={
   "act.pt_letters":P("Hand over the letter you found","Hand over the {count} letters you found"),
   "ops.pt_deliver":P("The letter is with their people in {place} now. They'll remember who brought it.","{count} letters are with their people in {place} now. They'll remember who brought them."),
   "cd.letters": "Letters taken home",
-  "cd.carry": "Letters still with your crew"
+  "cd.carry": "Letters still with your crew",
+  "mark.letters": "Letters to deliver"
 };

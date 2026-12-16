@@ -29,3 +29,8 @@ function ptDeliver(s){if(!CAR||!s)return 0;const mine=(CAR.ptLs||[]).filter(l=>l
   for(const m of CAR.crew||[])if(m.quirk==='pious'||m.quirk==='romantic')m.mood=clamp(m.mood+2,0,100);saveCareer();return mine.length}
 function ptAction(h){const L=ptLetFor(h);if(!L)return null;return{k:'act.pt_letters',v:{count:L.n},fn:()=>{ptDeliver(L.s);return'ok'}}}
 {const pa=pkAction;pkAction=function(h){return pa(h)||ptAction(h)}}
+// the map remembers where the letters go: each town whose people you're carrying letters for gets a mark until you've been
+function ptMarks(){if(!G||!CAR)return 0;const fs=new Set((CAR.ptLs||[]).map(l=>l.f));G.marks=(G.marks||[]).filter(m=>!m.ptm);let n=0;
+  for(const s of towns())if(fs.has(s.own)){G.marks.push({x:s.x,z:s.z,k:'mark.letters',ptm:1});n++}return n}
+{const ur=updRout;updRout=function(dt){ur(dt);if(!G||!CAR||state!=='play')return;if((G.ptMT=(G.ptMT||0)-dt)>0)return;G.ptMT=2;
+  const k=(CAR.ptLs||[]).map(l=>l.f).sort().join()+'|'+towns().map(s=>s.own).join();if(k!==G.ptMK||!(G.marks||[]).some(m=>m.ptm)&&(CAR.ptLs||[]).length){G.ptMK=k;ptMarks()}}}
