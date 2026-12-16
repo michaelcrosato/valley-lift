@@ -45,3 +45,11 @@ function ncDrill(){const s=ncOf();if(!s||s.quirk==='loner')return null;const g=(
   g.sort((a,b)=>(a.lvl||1)-(b.lvl||1)||(a.xp||0)-(b.xp||0));const m=g[0];const n=Math.min(NC_DRILL_MAX,6+2*((s.lvl||1)-(m.lvl||1)));mercXP(m,n);CAR.ncDrill=m.id;return{m,n}}
 {const nd=ncDaily;ncDaily=function(){const r=nd();ncDrill();return r}}
 {const nh=ncHTML;ncHTML=function(){let h=nh();const s=ncOf(),m=CAR&&CAR.ncDrill&&crewById(CAR.ncDrill);if(s&&m&&m.st!=='dead'&&s.quirk!=='loner')h=h.replace('</p>',' '+th('nc.drill',{name:mercName(m)})+'</p>');return h}}
+// standing a sergeant down, or replacing one, stings: they lose face in front of the crew
+const NC_DROP=6,NC_DROP_HOT=10,NC_DROP_LOY=3;
+function ncDemote(m){if(!m)return;m.mood=clamp((m.mood||0)-(m.quirk==='hothead'?NC_DROP_HOT:NC_DROP),0,100);m.loy=clamp((m.loy||0)-NC_DROP_LOY,0,100);
+  m.hist=m.hist||[];m.hist.push({d:CAR.day,k:'hist.nc_dropped'});radio('m:'+mercName(m),'crew.nc_dropped',{})}
+{const ns=ncSet;ncSet=function(id){const old=ncOf();const r=ns(id);if(r===''&&old&&old.id!==id)ncDemote(old);return r}}
+function ncDrop(){const s=ncOf();if(!s)return'none';if(CAR.ncD!==undefined&&(CAR.day||0)-CAR.ncD<NC_GAP)return'soon';CAR.ncId=null;CAR.ncD=CAR.day||0;ncDemote(s);saveCareer&&saveCareer();return''}
+{const nh=ncHTML;ncHTML=function(){const h=nh();const s=ncOf();if(!s)return h;const soon=CAR.ncD!==undefined&&(CAR.day||0)-CAR.ncD<NC_GAP;
+  return h+'<div class="stat">'+B(th('nc.drop',{name:mercName(s)}),()=>{if(ncDrop()==='soon')toast(t('nc.soon'),'bad');renderUI()},{k:'ncdrop',off:soon})+'</div>'}}

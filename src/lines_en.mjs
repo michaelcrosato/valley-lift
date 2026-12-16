@@ -5921,5 +5921,8 @@ export const L={
   "crew.nc_settle":"I've had a word with {a} and {b}. They'll keep it civil, or they'll answer to me.",
   "crew.nc_week_up":"Another week. The squad's solid, and they know who they're working for.",
   "crew.nc_week_down":"Another week. I'll be honest, I'm not sure what we're doing out here, and the others can tell.",
-  "nc.drill":"Drilling {name}."
+  "nc.drill":"Drilling {name}.",
+  "nc.drop":"Stand {name} down",
+  "hist.nc_dropped":"Stood down as sergeant",
+  "crew.nc_dropped":"Fine. Somebody else can carry it, then."
 };
