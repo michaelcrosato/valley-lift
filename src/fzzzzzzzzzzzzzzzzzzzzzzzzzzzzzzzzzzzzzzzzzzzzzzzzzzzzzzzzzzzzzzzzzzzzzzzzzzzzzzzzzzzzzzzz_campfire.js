@@ -17,7 +17,7 @@ function updCampfire(dt){if(!G||!CAR||state!=='play')return;const out=cfOut();if
   if(Math.random()<dt*2)addLight(f.x,terrH(f.x,f.z)+1,f.z,14,[1,.6,.3],.6);
   f.m+=dt;if(f.m>=CF_MOOD){f.m=0;for(const e of out)e.m.mood=clamp(e.m.mood+1,0,100)}
   if(f.t>=CF_STORY)cfStory(out);if(f.t>=CF_VISIT&&!f.vr){f.vr=1;cfVisit(out)}
-  if(G.fdPat||!out.some(e=>(e.fdT||0)>=FDP_T))return;if((G.cfP=(G.cfP||FDP_EVERY)-dt)>0)return;G.cfP=FDP_EVERY;
+  if(G.fdPat||f.site==='hollow'||!out.some(e=>(e.fdT||0)>=FDP_T))return;if((G.cfP=(G.cfP||FDP_EVERY)-dt)>0)return;G.cfP=FDP_EVERY;
   if(Math.random()<FDP_P&&fdpSpawn(out)){G.fdPat=1;CAR.cfSeen=(CAR.cfSeen||0)+1;radio('m:'+mercName(out[0].m),'crew.cf_seen')}}
 {const ur=updRout;updRout=function(dt){ur(dt);updCampfire(dt)}}
 {const hf=hudFo;hudFo=function(){const r=hf();if(!G||!G.cf)return r;const d=t(G.cf.cold?'hud.cf_cold':'hud.cf_lit');return r?r+' · '+d:d}}
@@ -61,3 +61,13 @@ const CF_PR=40,CF_PREST=3,CF_PREST_COLD=1,CF_PLOY=2;
 function cfPilot(h){const f=G&&G.cf;return!!(f&&h&&h.alive&&landedOK(h)&&Math.hypot(h.x-f.x,h.z-f.z)<CF_PR)}
 {const cr=cfRest;cfRest=function(out){const n=cr(out);const f=G&&G.cf;if(!f||!cfPilot(HL))return n;fatAdd(-(f.cold?CF_PREST_COLD:CF_PREST));
   if(!f.pl&&out.length){f.pl=1;CAR.cfPl=(CAR.cfPl||0)+1;for(const e of out){e.m.mood=clamp(e.m.mood+2,0,100);e.m.loy=clamp((e.m.loy===undefined?40:e.m.loy)+CF_PLOY,0,100)}radio('m:'+mercName(out[0].m),'crew.cf_pilot')}return n}}
+// where they camp matters: a ridge lets even a pair see trouble coming, a hollow hides the fire's light but holds the cold, and running water by the camp lifts everyone a little
+const CF_SITE_D=150,CF_SITE_H=15,CF_RIVER=40,CF_HOLLOW_T=4;
+function cfSite(c){if(typeof riverX==='function'){const rx=riverX(c.z);if(rx!==null&&rx!==undefined&&Math.abs(rx-c.x)<CF_RIVER)return'river'}
+  const h0=terrH(c.x,c.z);let a=0;for(let i=0;i<4;i++){const q=i*Math.PI/2;a+=terrH(c.x+Math.cos(q)*CF_SITE_D,c.z+Math.sin(q)*CF_SITE_D)}a/=4;
+  return h0-a>CF_SITE_H?'ridge':a-h0>CF_SITE_H?'hollow':''}
+{const cl=cfLight;cfLight=function(out){const f=cl(out);if(f){f.site=cfSite(f);if(f.site)CAR.cfSites=Object.assign(CAR.cfSites||{},{[f.site]:((CAR.cfSites||{})[f.site]||0)+1})}return f}}
+{const fz=cfFreezing;cfFreezing=function(f){return fz(f)||!!f&&f.site==='hollow'&&tempAt(terrH(f.x,f.z))<CF_FREEZE+CF_HOLLOW_T}}
+{const cw=cfWatch;cfWatch=function(){const f=G&&G.cf;if(!f||f.w||f.site!=='ridge')return cw();const o=cfOut();if(!o.length)return 0;f.w=o[0].m.id;const n=cw();f.w=null;return n}}
+{const cr=cfRest;cfRest=function(out){const n=cr(out);const f=G&&G.cf;if(f&&f.site==='river')for(const e of out)e.m.mood=clamp(e.m.mood+1,0,100);return n}}
+{const hf=hudFo;hudFo=function(){const r=hf();const f=G&&G.cf;if(!f||!f.site)return r;const d=t('hud.cf_'+f.site);return r?r+' · '+d:d}}

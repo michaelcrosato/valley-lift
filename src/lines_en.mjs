@@ -5824,9 +5824,12 @@ export const L={
   "cf.visits":P("{count} visitor","{count} visitors"),
   "cf.watches":P("the watch saw them first {count} time","the watch saw them first {count} times"),
   "cf.seen":P("a fire gave you away {count} time","a fire gave you away {count} times"),
-  "cf.how":"Land a team of two or more somewhere quiet after dark and have them hold still. They make camp: a fire lifts spirits and gets them talking, but its light carries. Under hold-fire orders they keep a cold camp.",
+  "cf.how":"Land a team of two or more somewhere quiet after dark and have them hold still. They make camp: a fire lifts spirits and gets them talking, but its light carries. Under hold-fire orders they keep a cold camp. A ridge lets even two see trouble coming, a hollow hides the fire but holds the cold, and a river lifts spirits.",
   "crew.cf_wet":"Rain's put the fire out. Cold camp tonight, whether we like it or not.",
   "crew.cf_freeze":"It's freezing out here with no fire. Nobody's really sleeping.",
   "hud.cf_freeze":"Freezing",
-  "crew.cf_pilot":"The boss set down to sit with us. Pull up a rock, there's room by the fire."
+  "crew.cf_pilot":"The boss set down to sit with us. Pull up a rock, there's room by the fire.",
+  "hud.cf_ridge":"On a ridge",
+  "hud.cf_hollow":"In a hollow",
+  "hud.cf_river":"By the river"
 };
