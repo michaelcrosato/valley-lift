@@ -5831,5 +5831,11 @@ export const L={
   "crew.cf_pilot":"The boss set down to sit with us. Pull up a rock, there's room by the fire.",
   "hud.cf_ridge":"On a ridge",
   "hud.cf_hollow":"In a hollow",
-  "hud.cf_river":"By the river"
+  "hud.cf_river":"By the river",
+  "crew.am_low":"Getting low on rounds out here.",
+  "crew.am_out":"I'm dry. Keeping my head down until someone brings more.",
+  "crew.am_full":"Pouches full again. Thanks for the drop.",
+  "ops.am_none":"No arms left in the store to send out to the team.",
+  "hud.am_low":"Ammo low",
+  "hud.am_out":"Out of ammo"
 };
