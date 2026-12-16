@@ -38,3 +38,7 @@ function sxPulled(e){if(!G||!e||!e.m||e.down)return null;let b=null,bd=SX_OWE_R;
 {const um=updMerc;updMerc=function(e,dt){const was=!!(e&&e.down);const r=um(e,dt);if(was&&e&&!e.down&&!e.gone)sxPulled(e);return r}}
 {const sh=sxHTML;sxHTML=function(){const c=(CAR&&CAR.crew||[]).filter(m=>m&&m.sxOwe&&m.st!=='dead');let s=sh();const nm=id=>{const o=(CAR.crew||[]).find(x=>x&&x.id===id);return o?mercName(o):null};
   const rows=c.map(m=>{const n=nm(m.sxOwe);return n?chip(th('sx.owes',{name:mercName(m),other:n}),'#7fa8c9'):''}).filter(Boolean);if(rows.length)s=(s||'<div class="stat">'+th('sx.tab_h')+'</div>')+'<div class="stat">'+rows.join(' ')+'</div>';return s}}
+// even: when the one who owed a life is the one who stays with their rescuer while they're down, the debt is paid and the two of them are closer than ever
+const SX_EVEN_BOND=10,SX_EVEN_MOOD=4;
+{const sp=sxPulled;sxPulled=function(e){const m=e&&e.m;const r=sp(e);if(r&&m&&r.sxOwe===m.id){r.sxOwe=null;m.sxOwe=null;if(m.rel&&r.rel)bond([m,r],SX_EVEN_BOND);
+  [m,r].forEach(x=>x.mood=clamp((x.mood||0)+SX_EVEN_MOOD,0,100));CAR.sxE=(CAR.sxE||0)+1;radio('m:'+mercName(r),'crew.sx_even',{name:mercName(m)})}return r}}

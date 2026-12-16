@@ -5902,5 +5902,6 @@ export const L={
   "sx.hard":"{name}: hard to kill",
   "sx.shaken":"{name}: still shaken",
   "crew.sx_owe":"{name} stayed with me the whole time. I owe them one. A big one.",
-  "sx.owes":"{name} owes {other} one"
+  "sx.owes":"{name} owes {other} one",
+  "crew.sx_even":"There you go, {name}. Now we're even. Don't make me do that again."
 };

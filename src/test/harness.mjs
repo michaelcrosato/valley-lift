@@ -3522,6 +3522,9 @@ try{const G=TT.G;const a=TT.genMerc(),b=TT.genMerc();a.rel=a.rel||{};b.rel=b.rel
   const none=TT.sxPulled(ea)===null;G.ents.push(eb);const r=TT.sxPulled(ea);const ok=r===b&&a.sxOwe===b.id&&(a.rel[b.id]||0)>=6;G.ents.splice(G.ents.indexOf(eb),1);
   TT.CAR.crew.push(a,b);const html=TT.sxHTML().includes('#7fa8c9');TT.CAR.crew.splice(-2,2);
   console.log('life owed',none&&ok&&html,none,ok,html)}catch(e){errors.push('life owed: '+e.stack.split('\n').slice(0,4).join(' | '))}
+try{const G=TT.G;const a=TT.genMerc(),b=TT.genMerc();a.rel=a.rel||{};b.rel=b.rel||{};a.mood=50;b.mood=50;b.sxOwe=a.id;const ea={k:'merc',m:a,down:0,hp:30,x:5000,z:5000},eb={k:'merc',m:b,down:0,hp:30,x:5010,z:5000};
+  G.ents.push(eb);const r=TT.sxPulled(ea);G.ents.splice(G.ents.indexOf(eb),1);const ok=r===b&&!a.sxOwe&&!b.sxOwe&&a.mood===54&&b.mood===54&&(a.rel[b.id]||0)>=16;
+  console.log('debt repaid',ok,!a.sxOwe,!b.sxOwe,a.mood,b.mood)}catch(e){errors.push('debt repaid: '+e.stack.split('\n').slice(0,4).join(' | '))}
 runRaf(3000,33);log('wind hud',TT.G.wHud,TT.G.wHudErr||'');log('temp hud',TT.G.tHud,TT.G.tHudErr||'');
 log('radio/toast sample:',(els.radio.children.map(c=>c.innerHTML).join(' ')||'').replace(/<[^>]*>/g,' ').replace(/\s+/g,' ').slice(0,300));leak('radio',els.radio.children.map(c=>c.innerHTML).join(' '));leak('toasts',els.toasts.children.map(c=>c.innerHTML+c.textContent).join(' '));leak('prompt',els.prompt.innerHTML);
 const miss=win.__vlMissing?[...win.__vlMissing]:[];
