@@ -86,3 +86,9 @@ function nxBan(on){if(!CAR)return'none';on=!!on;if(!!CAR.nxNoCards===on)return's
 {const c=nxCards;nxCards=function(a,b){if(CAR&&CAR.nxNoCards)return null;return c(a,b)}}
 {const nh=nxHTML;nxHTML=function(){const h=nh();if(!CAR||!(CAR.crew||[]).some(m=>m&&m.st!=='dead'&&m.quirk==='gambler'))return h;
   return h+'<div class="stat">'+B(th(CAR.nxNoCards?'nx.allow_cards':'nx.ban_cards'),()=>{nxBan(!CAR.nxNoCards);renderUI()},{k:'nxban'})+'</div>'}}
+// a ban doesn't stop a real gambler for long: now and then they play anyway, and sometimes word gets back to you
+const NX_SECRET_P=.15,NX_CAUGHT_P=.4;
+function nxSecret(roll,caught){if(!CAR||!CAR.nxNoCards)return null;const g=(CAR.crew||[]).find(m=>m&&m.st!=='dead'&&m.quirk==='gambler'&&(m.nxSave||0)>0);if(!g)return null;
+  if((roll===undefined?Math.random():roll)>NX_SECRET_P)return null;CAR.nxNoCards=false;const r=nxCards(0,undefined);CAR.nxNoCards=true;if(!r)return null;
+  if((caught===undefined?Math.random():caught)<NX_CAUGHT_P){g.loy=clamp((g.loy||0)-2,0,100);radio('ops','ops.nx_caught',{name:mercName(g)});r.caught=1}return r}
+{const nd=nxDaily;nxDaily=function(){const r=nd();nxSecret();return r}}
