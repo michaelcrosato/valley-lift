@@ -12,3 +12,9 @@ const NK_HAWK=1.05,NK_MAG=.5;
 {const la=lifeAcc;lifeAcc=function(m){return la(m)*(m&&m.nk==='hawk'?NK_HAWK:1)}}
 {const tr=ptTrap;ptTrap=function(e,b){const m=e&&e.m;if(!m||m.nk!=='wire'||m.role==='engineer')return tr(e,b);const r0=m.role;m.role='engineer';try{return tr(e,b)}finally{m.role=r0}}}
 {const tk=ptTake;ptTake=function(e,b){const r=tk(e,b);if(r>0&&e&&e.m&&e.m.nk==='magpie'){const x=Math.round(r*NK_MAG/5)*5;if(x)money(x);return r+x}return r}}
+// the crew names you too, once you've earned it: for how you treat the beaten, for the letters you carry, for how low you'll hover to keep them fed
+const PNK_RULES=[['shepherd',()=>typeof cdName==='function'&&cdName()==='merciful'],['reaper',()=>typeof cdName==='function'&&cdName()==='ruthless'],['courier',()=>(CAR.ptDel||0)>=5],['treetop',()=>(CAR.fdKN||0)>=10]];
+function pnkCheck(){if(!CAR||!CAR.pilot||CAR.pilot.nk)return'';for(const[k,f]of PNK_RULES)if(f()){CAR.pilot.nk=k;radio('ops','ops.pnk',{nick:t('pnk.'+k)});logE('log.pnk',{nick:t('pnk.'+k)});return k}return''}
+{const fk=fdKick;fdKick=function(h,dt){const r=fk(h,dt);if(r&&CAR)CAR.fdKN=(CAR.fdKN||0)+1;return r}}
+{const ur=updRout;updRout=function(dt){ur(dt);if(G&&CAR&&state==='play'&&G.nkT===5)pnkCheck()}}
+{const pl=TAB.pilot;TAB.pilot=()=>{const nk=CAR&&CAR.pilot&&CAR.pilot.nk;return(nk?`<div class="item"><div class="stat"><span>${th('pnk.label')}</span><b>${th('pnk.'+nk)}</b></div></div>`:'')+pl()}}

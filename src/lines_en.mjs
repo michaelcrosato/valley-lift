@@ -5787,5 +5787,12 @@ export const L={
   "ops.nk": "The crew has a new name for {name}: {nick}. It's sticking.",
   "nk.stitch": "Stitches",
   "nk.hawk": "Longsight",
-  "nk.iron": "Patchwork"
+  "nk.iron": "Patchwork",
+  "pnk.label": "What the crew calls you",
+  "pnk.shepherd": "Shepherd",
+  "pnk.reaper": "Reaper",
+  "pnk.courier": "Courier",
+  "pnk.treetop": "Treetop",
+  "ops.pnk": "Word is the crew has a name for you now: {nick}.",
+  "log.pnk": "The crew started calling you {nick}."
 };
