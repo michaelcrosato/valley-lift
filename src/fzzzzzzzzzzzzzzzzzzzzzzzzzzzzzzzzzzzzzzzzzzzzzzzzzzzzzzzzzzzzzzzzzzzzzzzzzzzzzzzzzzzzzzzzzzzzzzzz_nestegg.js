@@ -33,3 +33,13 @@ function nxVisitAt(s){if(!CAR||!s)return null;const g=(CAR.nxGone||[]).find(g=>g
   g.seen=CAR.day||0;moodAll(NX_VISIT_MOOD);const o=(CAR.crew||[]).find(m=>m&&m.st!=='dead');radio(o?'m:'+mercName(o):'pilot','crew.nx_visit',{name:g.n1+' '+g.n2});return g}
 {const ur=updRout;updRout=function(dt){ur(dt);if(!G||!CAR||state!=='play'||!HL||!HL.onGround||!(CAR.nxGone||[]).length)return;G.nxT=(G.nxT||0)-dt;if(G.nxT>0)return;G.nxT=1;
   if(!landedOK(HL))return;const s=towns().find(s=>dist2(s,HL)<320);if(s)nxVisitAt(s)}}
+// a retired hand will come back once, if you really need them: it costs a proper fee, and they come back on their own terms
+const NX_BACK_FEE=4;
+{const lg=nxLetGo;nxLetGo=function(){const m=CAR&&(CAR.crew||[]).find(x=>x&&x.id===CAR.nxAsk);const keep=m&&{lvl:m.lvl,role:m.role,trait:m.trait,quirk:m.quirk,age:m.age,wage:m.wage};
+  const r=lg();if(r===''&&keep){const g=CAR.nxGone[CAR.nxGone.length-1];if(g)Object.assign(g,keep)}return r}}
+const nxFee=g=>Math.round((g.wage||150)*NX_BACK_FEE/10)*10;
+function nxBack(i){const g=CAR&&(CAR.nxGone||[])[i];if(!g||g.back||g.lvl===undefined)return'none';if(CAR.crew.length>=crewCap())return'full';const fee=nxFee(g);if(!canPay(fee))return'cr';
+  money(-fee);const m=genMerc();Object.assign(m,{n1:g.n1,n2:g.n2,lvl:g.lvl,role:g.role,trait:g.trait,quirk:g.quirk,age:(g.age||40)+1,wage:Math.round((g.wage||m.wage)*1.2/5)*5,mood:60,loy:60,nxAsked:1,nxSave:0,nxGoal:0});
+  m.hist.push({d:CAR.day,k:'hist.nx_back'});g.back=1;CAR.crew.push(m);radio('m:'+mercName(m),'crew.nx_back',{});saveCareer&&saveCareer();return''}
+{const nh=nxHTML;nxHTML=function(){const h=nh();const g=(CAR&&CAR.nxGone||[]);const can=g.map((x,i)=>[x,i]).filter(([x])=>!x.back&&x.lvl!==undefined);if(!can.length)return h;
+  return h+'<div class="stat">'+can.map(([x,i])=>B(th('nx.back',{name:x.n1+' '+x.n2,cr:nf(nxFee(x))}),()=>{const r=nxBack(i);if(r)toast(t(r==='full'?'nx.full':r==='cr'?'nx.poor':'nx.title'),'bad');renderUI()},{k:'nxb'+i})).join(' ')+'</div>'}}

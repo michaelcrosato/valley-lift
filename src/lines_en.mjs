@@ -5962,5 +5962,10 @@ export const L={
   "ops.nx_gift":"Word from {name}, retired out at {place}. They sent {cr} credits with a note: for the next round of drinks.",
   "ops.nx_refer":"Word from {name}. They say {who} is looking for work and is worth a look. {who} is on the hiring list.",
   "ops.nx_news":"Word from {name}, settled at {place}. Sounds like the quiet life suits them. The crew were glad to hear it.",
-  "crew.nx_visit":"Look who's come out to meet us. {name}, looking ten years younger. Good to see."
+  "crew.nx_visit":"Look who's come out to meet us. {name}, looking ten years younger. Good to see.",
+  "nx.back":"Ask {name} back ({cr} credits)",
+  "nx.full":"There's no bunk free for them.",
+  "nx.poor":"You can't afford their fee.",
+  "hist.nx_back":"Came out of retirement",
+  "crew.nx_back":"One more stint. The quiet life was getting too quiet anyway."
 };
