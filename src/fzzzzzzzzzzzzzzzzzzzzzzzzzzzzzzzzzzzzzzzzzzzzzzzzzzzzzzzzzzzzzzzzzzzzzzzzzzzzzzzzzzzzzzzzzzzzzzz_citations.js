@@ -21,3 +21,9 @@ const CT_GRIEF_MAX=3;
 {const md=mercDies;mercDies=function(m,why){md(m,why);if(!m||!m.ctN||!CAR)return;const live=(CAR.crew||[]).filter(o=>o&&o!==m&&o.st!=='dead');
   moodAll(-Math.min(CT_GRIEF_MAX,m.ctN),live);const d=CAR.dead&&CAR.dead[CAR.dead.length-1];if(d&&d.n1===m.n1&&d.n2===m.n2)d.ct=m.ctN;
   if(live.length)radio('m:'+mercName(live[0]),'crew.ct_lost',{name:mercName(m),count:m.ctN})}}
+// cite the same person three times running and the rest of the crew start calling them your favourite
+const CT_FAV_RUN=3,CT_FAV=2;
+function ctFav(id){CAR.ctLast=(CAR.ctLast||[]).concat(id).slice(-CT_FAV_RUN);if(CAR.ctLast.length<CT_FAV_RUN||CAR.ctLast.some(x=>x!==id))return 0;
+  const m=(CAR.crew||[]).find(x=>x&&x.id===id);let n=0;for(const o of CAR.crew||[]){if(!o||o.id===id||o.st==='dead')continue;o.mood=clamp((o.mood||0)-CT_FAV,0,100);n++}
+  if(n){const o=(CAR.crew||[]).find(x=>x&&x.id!==id&&x.st!=='dead');radio('m:'+mercName(o),'crew.ct_fav',{name:m?mercName(m):''})}return n}
+{const g=ctGive;ctGive=function(id){const r=g(id);if(r==='')ctFav(id);return r}}
