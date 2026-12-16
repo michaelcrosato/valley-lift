@@ -26,3 +26,12 @@ function amKick(h,dt){if(!G||!h||!h.alive||h.onGround||h.kind!=='heli'){if(G)G.a
 {const ur=updRout;updRout=function(dt){ur(dt);if(G&&CAR&&state==='play')amKick(HL,dt)}}
 function amTag(e){if(!e||e.k!=='merc'||e.down||e.am===undefined||!e.amC)return'';return e.am===0?'out':e.am/e.amC<=AM_LOW?'low':''}
 {const d2=drawEnt2;drawEnt2=function(e,sh){const r=d2(e,sh);if(sh||e.k!=='merc')return r;const k=amTag(e);if(k)drawMesh(MESH.crate,model(e.x,e.y+2.25,e.z,e.ry,0,0,.12,.12,.12),AM_TAG[k]);return r}}
+// a quartermaster keeps the team even: every so often they move magazines from whoever has plenty to whoever's short, and they carry one spare box that can bring the whole team back to half
+const AM_SHARE_T=20,AM_GIVE=10,AM_RICH=.6,AM_BOX=.5;
+function amShare(out){out=out||fdOut();const q=out.find(e=>e.m&&e.m.role==='qm'&&!e.down);if(!q)return 0;for(const e of out)amInit(e);
+  const low=out.filter(e=>!e.down&&e.am/e.amC<=AM_LOW);if(!low.length)return 0;let n=0;
+  for(const r of low){const d=out.filter(e=>e!==r&&!e.down&&e.am/e.amC>AM_RICH).sort((a,b)=>b.am/b.amC-a.am/a.amC)[0];if(!d)continue;
+    const g=Math.min(AM_GIVE,d.am-Math.ceil(d.amC*AM_RICH)+1,r.amC-r.am);if(g<=0)continue;d.am-=g;r.am+=g;if(r.am/r.amC>AM_LOW)r.amL=0;n++}
+  if(!n&&!q.amBox){q.amBox=1;for(const r of low){r.am=Math.max(r.am,Math.ceil(r.amC*AM_BOX));r.amL=0;n++}if(n)radio('m:'+mercName(q.m),'crew.am_box')}
+  else if(n)radio('m:'+mercName(q.m),'crew.am_share');if(n)CAR.amSh=(CAR.amSh||0)+n;return n}
+{const ur=updRout;updRout=function(dt){ur(dt);if(!G||!CAR||state!=='play')return;if((G.amShT=(G.amShT||AM_SHARE_T)-dt)>0)return;G.amShT=AM_SHARE_T;amShare()}}
