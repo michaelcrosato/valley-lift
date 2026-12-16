@@ -19,3 +19,6 @@ const FO_AMB=4,FO_AMB_K=1.5,FO_AMB_R=320;
 function foAmb(m){if(!G||!CAR||CAR.focus!=='hold'||!G.foW||!m)return false;const e=G.ents.find(o=>o.k==='merc'&&o.m===m&&!o.down);if(!e)return false;
   for(const id in G.foW){const s=SITE[id];if(G.t-G.foW[id]<FO_AMB&&s&&Math.hypot(s.x-e.x,s.z-e.z)<FO_AMB_R)return true}return false}
 {const la=lifeAcc;lifeAcc=function(m){const k=la(m);return foAmb(m)?k*FO_AMB_K:k}}
+// the standing order shows in the cabin panel while any of your people are on the ground, so you always know whether they'll shoot
+function foOut(){return!!(G&&G.ents.some(o=>o.k==='merc'&&!o.gone&&o.hp>0))}
+{const hf=hudFo;hudFo=function(){const r=hf();if(r||!CAR||!foOut())return r;const m=foMode();return m==='near'?'':t('hud.fo_'+m)}}

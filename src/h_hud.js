@@ -1,3 +1,5 @@
+// a short tag in the cabin panel for the crew's standing order; modules fill it in
+function hudFo(){return''}
 // ---------------------------------------------------------------- the flight display (2D canvas), sized for a TV across the room and for a phone
 const HG='rgba(150,255,170,.95)',HGD='rgba(170,255,190,.55)',HR='#ff5a4e',HY='#ffd35a',FONT='"SF Mono","Consolas","Menlo",monospace',SANS='system-ui,"Segoe UI",sans-serif';
 let U=1,PORT=false;
@@ -79,7 +81,7 @@ function drawHUD(dt){hx.setTransform(DPR,0,0,DPR,0,0);hx.clearRect(0,0,CW,CHh);i
   for(const r of qr){if(r[3]){const hv=h.gh||0,hot=h.ghL>0||hv>.8;bar(qx+12*U,q,qw-18*U,t('hud.heat'),hv,hot?HR:HG,h.ghL>0?t('hud.hot'):Math.round(hv*100)+'%');q+=19*U;continue}txt(fitTxt(r[0],qw*.6,11),qx+12*U,q,11,HGD);txt(nf(r[1]),qx+qw-12*U,q,14,r[2]?HR:HG,'right',700);q+=19*U}
   if(!qr.length){txt(t('hud.unarmed'),qx+12*U,q,11,HGD);q+=19*U}
   const pax=paxN(h);txt(fitTxt(t('hud.cabin',{n:pax,cap:h.S.seats})+(h.S.crates?'  '+t('hud.crates',{n:h.crates,cap:h.S.crates}):''),qw-24*U,11),qx+12*U,q+2*U,11,pax||h.crates?HY:HGD);
-  if(h.mercs.length)txt(fitTxt(t('hud.squad_aboard',{count:h.mercs.length}),qw-24*U,10),qx+12*U,q+18*U,10,HG);
+  if(h.mercs.length)txt(fitTxt(t('hud.squad_aboard',{count:h.mercs.length}),qw-24*U,10),qx+12*U,q+18*U,10,HG);{const fo=hudFo();if(fo)txt(fo,qx+qw-12*U,q+18*U,10,HY,'right',700)}
   // the job, top left
   const m=G.mission,mw=PORT?cw-24*U:Math.min(380*U,cw*.4),my=(PORT?14:14)*U;panel(12*U,my,mw,56*U);
   const ttl=m?offerTitle(m):t('hud.no_job'),sub=m?plain(objText(m)):plain(tc('hud.no_job_sub',{}));
