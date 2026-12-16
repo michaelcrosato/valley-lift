@@ -5953,5 +5953,10 @@ export const L={
   "hist.nx_retired":"Retired with money put by",
   "crew.nx_ask":"I've got enough put by now. I keep thinking about a quiet place somewhere. Just so you know.",
   "crew.nx_bye":"Look after this lot. I'll stand you a drink if you're ever passing.",
-  "nx.gone":P("{count} of the crew has retired with money put by.","{count} of the crew have retired with money put by.")
+  "nx.gone":P("{count} of the crew has retired with money put by.","{count} of the crew have retired with money put by."),
+  "nx.stay":"Ask them to stay",
+  "nx.left_anyway":"{name} wasn't loyal enough to stay and left anyway.",
+  "hist.nx_stayed":"Agreed to stay on a while longer",
+  "crew.nx_stay":"All right. A while longer. Don't make me regret it.",
+  "crew.nx_go_anyway":"Sorry. I've made up my mind. Good luck out there."
 };

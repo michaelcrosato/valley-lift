@@ -12,3 +12,10 @@ function nxHTML(){if(!CAR)return'';const m=(CAR.crew||[]).find(x=>x&&x.id===CAR.
   const g=CAR.nxGone||[];if(g.length)h+='<p class="small dim">'+th('nx.gone',{count:g.length})+'</p>';return h}
 {const ur=updRout;updRout=function(dt){ur(dt);if(!CAR||state!=='play')return;if(CAR.nxDay===CAR.day)return;if(CAR.nxDay!==undefined)nxDaily();CAR.nxDay=CAR.day}}
 {const cr=TAB.crew;TAB.crew=()=>cr()+nxHTML()}
+// or ask them to stay: a loyal hand will, for a while, though it costs them; one who isn't loyal goes anyway, and the crew sees how you handled it
+const NX_STAY_LOY=50,NX_STAY_MOOD=3,NX_STAY_GOAL=1.5,NX_SOUR=3;
+function nxStay(){const m=CAR&&(CAR.crew||[]).find(x=>x&&x.id===CAR.nxAsk&&x.st!=='dead');if(!m)return'none';CAR.nxAsk=null;
+  if((m.loy||0)>=NX_STAY_LOY){m.mood=clamp((m.mood||0)-NX_STAY_MOOD,0,100);m.nxGoal=Math.round(nxGoal(m)*NX_STAY_GOAL);m.nxAsked=0;m.hist=m.hist||[];m.hist.push({d:CAR.day,k:'hist.nx_stayed'});radio('m:'+mercName(m),'crew.nx_stay',{});return'stayed'}
+  m.hist=m.hist||[];m.hist.push({d:CAR.day,k:'hist.nx_retired'});CAR.nxGone=(CAR.nxGone||[]).concat({n1:m.n1,n2:m.n2,d:CAR.day});radio('m:'+mercName(m),'crew.nx_go_anyway',{});dismiss(m.id);moodAll(-NX_SOUR);return'left'}
+{const nh=nxHTML;nxHTML=function(){const h=nh();const m=CAR&&(CAR.crew||[]).find(x=>x&&x.id===CAR.nxAsk&&x.st!=='dead');if(!m)return h;
+  return h+'<div class="stat">'+B(th('nx.stay'),()=>{const r=nxStay();if(r==='left')toast(t('nx.left_anyway',{name:mercName(m)}),'bad');renderUI()},{k:'nxstay'})+'</div>'}}
