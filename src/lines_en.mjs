@@ -5983,5 +5983,11 @@ export const L={
   "pilot.nx_ban":"No more cards for money. I don't want anyone broke and bitter on my crew.",
   "pilot.nx_unban":"All right, the cards can come back out. Keep the stakes sensible.",
   "ops.nx_caught":"Word is {name} has been running card games behind the hangar, ban or no ban.",
-  "crew.nx_round":"Three hands in a row! Next round's on me, everyone."
+  "crew.nx_round":"Three hands in a row! Next round's on me, everyone.",
+  "crew.nx_broke":"{name} cleaned me out. Every last coin.",
+  "crew.nx_gift":"You didn't have to do that. Thank you.",
+  "nx.broke":"{name} is broke after cards",
+  "nx.gift":"Slip them {cr}",
+  "nx.gift_poor":"Not enough cash for that.",
+  "nx.gift_none":"Nobody here needs that now."
 };

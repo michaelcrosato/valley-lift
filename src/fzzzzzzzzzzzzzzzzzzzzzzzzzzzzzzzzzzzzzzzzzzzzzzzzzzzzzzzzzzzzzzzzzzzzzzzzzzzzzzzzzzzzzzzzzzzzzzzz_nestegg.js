@@ -97,3 +97,13 @@ const NX_ROUND=15;
 function nxRound(r){if(!r||!r.w||!r.l)return false;const w=r.w;r.l.nxWin=0;w.nxWin=(w.nxWin||0)+1;if(w.nxWin<3)return false;w.nxWin=0;if((w.nxSave||0)<NX_ROUND)return false;
   w.nxSave-=NX_ROUND;for(const m of CAR.crew||[])if(m&&m!==w&&m.st!=='dead')m.mood=clamp((m.mood||0)+1,0,100);radio('m:'+mercName(w),'crew.nx_round',{});return true}
 {const c=nxCards;nxCards=function(a,b){const r=c(a,b);if(r)nxRound(r);return r}}
+// lose your last coin at cards and you sulk for days, unless the pilot quietly puts something back in your pocket
+const NX_BROKE_D=5,NX_GIFT=25;
+function nxBrokeChk(r){if(!r||!r.l||!CAR)return false;const l=r.l;if((l.nxSave||0)>0)return false;l.nxBroke=CAR.day+NX_BROKE_D;radio('m:'+mercName(l),'crew.nx_broke',{name:mercName(r.w)});return true}
+{const c=nxCards;nxCards=function(a,b){const r=c(a,b);if(r)nxBrokeChk(r);return r}}
+function nxBrokeDay(){if(!CAR)return 0;let n=0;for(const m of CAR.crew||[]){if(!m||m.st==='dead'||!m.nxBroke)continue;if(CAR.day>=m.nxBroke){delete m.nxBroke;continue}m.mood=clamp((m.mood||0)-1,0,100);n++}return n}
+{const nd=nxDaily;nxDaily=function(){const r=nd();nxBrokeDay();return r}}
+function nxGift(id){if(!CAR)return'none';const m=(CAR.crew||[]).find(x=>x&&x.id===id&&x.st!=='dead'&&x.nxBroke);if(!m)return'none';if((CAR.cr||0)<NX_GIFT)return'cash';
+  CAR.cr-=NX_GIFT;m.nxSave=(m.nxSave||0)+NX_GIFT;delete m.nxBroke;m.mood=clamp((m.mood||0)+3,0,100);m.loy=clamp((m.loy||0)+1,0,100);radio('m:'+mercName(m),'crew.nx_gift',{});saveCareer&&saveCareer();return''}
+{const nh=nxHTML;nxHTML=function(){const h=nh();if(!CAR)return h;const b=(CAR.crew||[]).filter(m=>m&&m.st!=='dead'&&m.nxBroke);if(!b.length)return h;
+  return h+b.map(m=>'<div class="stat">'+chip(t('nx.broke',{name:mercName(m)}),'#c96')+' '+B(th('nx.gift',{cr:nf(NX_GIFT)+' '+t('ui.cr')}),()=>{const e=nxGift(m.id);if(e)toast(t(e==='cash'?'nx.gift_poor':'nx.gift_none'),'bad');renderUI()},{k:'nxgift'+m.id})+'</div>').join('')}}
