@@ -6056,5 +6056,10 @@ export const L={
   "pic.err_cash":"You can't afford a roll of film.",
   "pic.err_none":"No crew to photograph.",
   "pic.wall":P("{count} photo on the wall","{count} photos on the wall"),
-  "pic.next":P("Next photo in {count} day","Next photo in {count} days")
+  "pic.next":P("Next photo in {count} day","Next photo in {count} days"),
+  "ops.pic_look":"The crew passed the photos round tonight. Lots of laughing at the haircuts.",
+  "pic.look":"Pass the old photos round",
+  "pic.looked":"Photos looked at this week",
+  "pic.err_look":"The crew looked at the photos only days ago.",
+  "ops.pic_look_gone":P("The crew passed the photos round tonight. The old hands told stories about the {count} face that is gone.","The crew passed the photos round tonight. The old hands told stories about the {count} faces that are gone.")
 };

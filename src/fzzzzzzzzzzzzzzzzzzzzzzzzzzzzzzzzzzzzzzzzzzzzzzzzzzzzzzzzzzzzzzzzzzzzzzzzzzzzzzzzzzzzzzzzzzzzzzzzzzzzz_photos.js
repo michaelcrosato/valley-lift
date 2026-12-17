@@ -15,3 +15,11 @@ function picHTML(){if(!CAR)return'';const r=picReady();if(r==='few'&&!picPhotos(
   else if(r!=='few')h+=' '+B(th('pic.take',{cost:nf(PIC_COST)+' '+t('ui.cr')}),()=>{const e=picTake();if(e)toast(t('pic.err_'+e),'bad');renderUI()},{k:'pict'});
   return h+'</div>'}
 {const cr=TAB.crew;TAB.crew=()=>cr()+picHTML()}
+// an evening with the old photos: once a week the crew can pass them round. Anyone who is in one smiles at it, and veterans tell the stories behind the faces that are gone
+const PIC_LOOK=7;
+function picRemember(){if(!CAR)return'none';if(!picPhotos().length)return'none';if(CAR.picLook!==undefined&&CAR.day-CAR.picLook<PIC_LOOK)return'soon';CAR.picLook=CAR.day;
+  const P=picPhotos(),live=picLive(),gone=new Set();for(const p of P)for(const id of p.ids)if(!live.some(m=>m.id===id))gone.add(id);let n=0;
+  for(const m of live){const inIt=P.some(p=>p.ids.includes(m.id));let d=inIt?1:0;if(m.quirk==='veteran'&&gone.size)d+=2;if(d){m.mood=clamp((m.mood||0)+d,0,100);n++}}
+  radio('ops',gone.size?'ops.pic_look_gone':'ops.pic_look',{count:gone.size});saveCareer&&saveCareer();return''}
+{const ph=picHTML;picHTML=function(){const h=ph();if(!CAR||!picPhotos().length)return h;const ok=CAR.picLook===undefined||CAR.day-CAR.picLook>=PIC_LOOK;
+  return h+'<div class="stat">'+(ok?B(th('pic.look'),()=>{if(picRemember())toast(t('pic.err_look'),'bad');renderUI()},{k:'picl'}):chip(t('pic.looked'),'#aaa'))+'</div>'}}
