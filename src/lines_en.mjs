@@ -6721,5 +6721,11 @@ export const L={
   "trh.fell":"I'm fine! I'm fine. The ground broke my fall.",
   "trh.done":"Ladder's up. Last one to the top makes the coffee.",
   "pilot.trh_fox":"Whoever was up in the treehouse spotted a fox heading for the coop and chased it off.",
-  "trh.fox":P("The lookout has saved the hens from a fox {count} time.","The lookout has saved the hens from a fox {count} times.")
+  "trh.fox":P("The lookout has saved the hens from a fox {count} time.","The lookout has saved the hens from a fox {count} times."),
+  "fpo.line":"Peace offerings for {a} and {b}:",
+  "fpo.meal":"Pay for a shared meal",
+  "fpo.ask":"Ask {name} to step in",
+  "fpo.broke":"Not enough credits for the meal.",
+  "log.feud_meal":"Over a shared meal, {a} and {b} buried the hatchet.",
+  "log.feud_mediated":"{name} got {a} and {b} talking again. The feud is over."
 };
