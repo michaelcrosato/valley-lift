@@ -6208,5 +6208,10 @@ export const L={
   "dia.give":"Notebook for {name} ({cost})",
   "dia.err_cash":"Not enough credits for a notebook.",
   "crew.dia_start":"Day one. The coffee is terrible and so is the pilot's singing. Keep that between us, notebook.",
-  "crew.dia_snoop":"Listen to this, everyone. {name} wrote: 'Today I felt like a cloud.' A cloud!"
+  "crew.dia_snoop":"Listen to this, everyone. {name} wrote: 'Today I felt like a cloud.' A cloud!",
+  "dia.left":"{name} left a notebook behind.",
+  "dia.read":"Read it aloud",
+  "dia.bury":"Bury it unread",
+  "crew.dia_read":"{name} wrote about all of us. Even the bit about the soup. Especially the bit about the soup.",
+  "pilot.dia_bury":"{name}'s notebook went in the ground unopened. Some things are nobody else's business."
 };

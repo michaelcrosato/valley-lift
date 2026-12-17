@@ -14,3 +14,11 @@ function diaHTML(){if(!CAR)return'';const L=diaLive();if(!L.length)return'';cons
   let h='<div class="stat">'+th('dia.title')+' ';if(W.length)h+=W.map(m=>chip(mercName(m),'#a9c')).join(' ')+' ';
   h+=N.slice(0,4).map(m=>B(th('dia.give',{name:mercName(m),cost:nf(DIA_COST)+' '+t('ui.cr')}),()=>{const e=diaGive(m.id);if(e==='cash')toast(t('dia.err_cash'),'bad');renderUI()},{k:'dia'+m.id})).join(' ');return h+'</div>'}
 {const cr=TAB.crew;TAB.crew=()=>cr()+diaHTML()}
+{const md=mercDies;mercDies=function(m,why){md(m,why);if(!CAR||!diaHas(m))return;CAR.diaLeft={id:m.id,name:mercName(m),day:CAR.day||0,partner:m.partner||null}}}
+const DIA_KEEP=14;
+function diaOpen(){return!!(CAR&&CAR.diaLeft&&(CAR.day||0)-CAR.diaLeft.day<DIA_KEEP)}
+function diaRead(){if(!diaOpen())return'none';const D=CAR.diaLeft,L=diaLive();for(const m of L)m.mood=clamp((m.mood||0)+2+(D.partner&&m.id===D.partner?1:0),0,100);
+  const r=L.find(m=>m.quirk==='storyteller')||L[0];if(r)radio('m:'+mercName(r),'crew.dia_read',{name:D.name});delete CAR.diaLeft;saveCareer&&saveCareer();return''}
+function diaBury(){if(!diaOpen())return'none';for(const m of diaLive())if(m.quirk==='pious')m.mood=clamp((m.mood||0)+1,0,100);radio('pilot','pilot.dia_bury',{name:CAR.diaLeft.name});delete CAR.diaLeft;saveCareer&&saveCareer();return''}
+function diaLeftHTML(){if(!diaOpen())return'';return'<div class="stat">'+th('dia.left',{name:CAR.diaLeft.name})+' '+B(th('dia.read'),()=>{diaRead();renderUI()},{k:'diar'})+' '+B(th('dia.bury'),()=>{diaBury();renderUI()},{k:'diab'})+'</div>'}
+{const cr=TAB.crew;TAB.crew=()=>cr()+diaLeftHTML()}
