@@ -6309,5 +6309,21 @@ export const L={
   "pilot.nwt_theft":"Nobody on the door last night, and {cr} walked out of the cash tin. No footprints. Very polite thieves.",
   "crew.nwt_caught":"Caught someone with a hand in the cash tin. Got {cr} back off them and a promise they won't come round again.",
   "crew.nwt_chase":"Somebody tried the latch. I chased them halfway to the river and lost them in the reeds. Lost a boot, too.",
-  "crew.nwt_doze":"I might have closed my eyes for one second. The tin's a bit lighter than it was."
+  "crew.nwt_doze":"I might have closed my eyes for one second. The tin's a bit lighter than it was.",
+  "nse.title":"Two pitches for the nose of the helicopter:",
+  "nse.pick":"{name}: {art}",
+  "nse.now":"On the nose: {art}, painted by {name}.",
+  "pilot.nse_offer":"Two of the crew have been sketching on the back of fuel slips. They each want the nose of the helicopter.",
+  "crew.nse_paint":"Done. {art}. Don't touch it for a day, it's still tacky.",
+  "nse.art_joker":"a grinning crocodile in a hard hat",
+  "nse.art_romantic":"two swallows carrying one letter",
+  "nse.art_homesick":"a map of somewhere far away with a red pin in it",
+  "nse.art_storyteller":"a dragon reading the morning paper",
+  "nse.art_pious":"a lamb with rotor blades for ears",
+  "nse.art_veteran":"a neat row of tally marks",
+  "nse.art_hothead":"a boar with its tail on fire",
+  "nse.art_gambler":"a pair of dice showing seven",
+  "nse.art_cook":"a steaming pot with wings",
+  "nse.art_loner":"a single black feather",
+  "nse.art_any":"a cartoon of the helicopter itself, grinning"
 };
