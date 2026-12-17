@@ -6241,5 +6241,6 @@ export const L={
   "wsh.item_storyteller":"a fat notebook",
   "wsh.item_veteran":"proper boot polish",
   "wsh.item_hothead":"a punching bag",
-  "wsh.item_any":"a bar of real chocolate"
+  "wsh.item_any":"a bar of real chocolate",
+  "crew.wsh_split":"We went halves on it? You two are impossible. Thank you."
 };

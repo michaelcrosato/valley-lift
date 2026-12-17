@@ -3981,12 +3981,18 @@ try{const C=TT.CAR;const sv={crew:C.crew,day:C.day,gym:C.gym,gymCup:C.gymCup};co
  Object.assign(C,sv);if(sv.gym===undefined)delete C.gym;if(sv.gymCup===undefined)delete C.gymCup;console.log('pull-up lapse',kept&&lapse&&cup,kept,lapse,cup)}catch(e){errors.push('pull-up lapse: '+e.stack.split('\n').slice(0,4).join(' | '))}
 
 try{const C=TT.CAR;const sv={crew:C.crew,day:C.day,cr:C.cr,wsh:C.wsh,wshLast:C.wshLast};const mk=(id,q)=>{const m=TT.genMerc();m.id=id;m.quirk=q;m.mood=50;m.loy=50;m.st='ok';return m};
- const a=mk('wa','cook'),b=mk('wb','joker');C.crew=[a,b];delete C.wsh;delete C.wshLast;C.day=7100;const first=TT.wshDaily(.1)===null&&C.wshLast===7100;C.day=7110;const early=TT.wshDaily(.1)===null;
+ const a=mk('wa','cook'),b=mk('wb','joker');for(const m of [a,b]){m.trait='cheap';delete m.partner;delete m.wshGot}C.crew=[a,b];delete C.wsh;delete C.wshLast;C.day=7100;const first=TT.wshDaily(.1)===null&&C.wshLast===7100;C.day=7110;const early=TT.wshDaily(.1)===null;
  C.day=7120;const ask=TT.wshDaily(.1)==='wa'&&C.wsh.id==='wa'&&TT.wshHTML().length>0;C.cr=2;const cash=TT.wshAnswer(true)==='cash';C.cr=10;
  const yes=TT.wshAnswer(true)===''&&a.mood===54&&a.loy===51&&C.cr===5&&!C.wsh;
  C.day=7140;const ask2=TT.wshDaily(.9)==='wb';C.day=7147;const forgot=TT.wshDaily(.9)==='forgot'&&b.mood===48&&!C.wsh;
  C.day=7167;TT.wshDaily(.9);const no=TT.wshAnswer(false)===''&&b.mood===47;
  Object.assign(C,sv);for(const k of ['wsh','wshLast'])if(sv[k]===undefined)delete C[k];console.log('small wishes',first&&early&&ask&&cash&&yes&&ask2&&forgot&&no,first,early,ask,cash,yes,ask2,forgot,no)}catch(e){errors.push('small wishes: '+e.stack.split('\n').slice(0,4).join(' | '))}
+
+try{const C=TT.CAR;const sv={crew:C.crew,day:C.day,cr:C.cr,wsh:C.wsh,wshLast:C.wshLast};const mk=(id,tr)=>{const m=TT.genMerc();m.id=id;m.quirk='loner';m.trait=tr;m.mood=50;m.loy=50;m.st='ok';delete m.partner;delete m.wshGot;return m};
+ const a=mk('xa','greedy'),b=mk('xb','cheap'),c=mk('xc','cheap');a.partner='xb';b.partner='xa';C.crew=[a,b,c];C.day=7300;C.cr=10;C.wsh={id:'xa',day:7300};
+ const half=TT.wshAnswer(true)===''&&C.cr===7&&a.mood===54&&b.mood===51&&c.mood===49;
+ a.wshGot=1;C.wsh={id:'xa',day:7300};TT.wshAnswer(true);const loy0=a.loy;C.wsh={id:'xa',day:7300};TT.wshAnswer(true);const third=a.wshGot===3&&a.loy===loy0+3;
+ Object.assign(C,sv);for(const k of ['wsh','wshLast'])if(sv[k]===undefined)delete C[k];console.log('wish favours',half&&third,half,third,C.cr)}catch(e){errors.push('wish favours: '+e.stack.split('\n').slice(0,4).join(' | '))}
 
 runRaf(3000,33);log('wind hud',TT.G.wHud,TT.G.wHudErr||'');log('temp hud',TT.G.tHud,TT.G.tHudErr||'');
 log('radio/toast sample:',(els.radio.children.map(c=>c.innerHTML).join(' ')||'').replace(/<[^>]*>/g,' ').replace(/\s+/g,' ').slice(0,300));leak('radio',els.radio.children.map(c=>c.innerHTML).join(' '));leak('toasts',els.toasts.children.map(c=>c.innerHTML+c.textContent).join(' '));leak('prompt',els.prompt.innerHTML);
