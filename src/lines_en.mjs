@@ -6552,5 +6552,9 @@ export const L={
   "bwd.sp_woodpecker":"woodpecker",
   "bwd.sp_owl":"owl",
   "bwd.sp_eagle":"eagle",
-  "bwd.sp_sparrow":"sparrow"
+  "bwd.sp_sparrow":"sparrow",
+  "bwd.need_seed":"It's winter, and the bird feeder needs seed.",
+  "bwd.seed":"Buy seed",
+  "bwd.rare_seen":"I saw it too. A white heron, right on the fence post. Never thought I'd see one.",
+  "bwd.rare_doubt":"It was a white heron, I swear it. Why does nobody ever believe me?"
 };
