@@ -6595,5 +6595,13 @@ export const L={
   "hsh.pair_win":"Nobody beats us two. Nobody.",
   "pilot.hsh_ringer":"Ringer! Did you see that?",
   "hsh.rings":P("{count} ringer so far.","{count} ringers so far."),
-  "hsh.pr":P("You have pitched {count} ringer.","You have pitched {count} ringers.")
+  "hsh.pr":P("You have pitched {count} ringer.","You have pitched {count} ringers."),
+  "mdl.title":"A model kit of the camp helicopter would give someone a project for the evenings.",
+  "mdl.buy":"Buy the model kit",
+  "mdl.broke":"Not enough credits for the model kit.",
+  "mdl.shelf":"The finished model helicopter sits on a shelf in the mess.",
+  "mdl.help":"Help with the model",
+  "mdl.knocked":"Who knocked the model off the table? Two evenings of work, gone!",
+  "mdl.done":"It's finished. Every rivet, every decal. Come and look.",
+  "mdl.prog":P("{name} is building the model helicopter: {count} of {total} part done.","{name} is building the model helicopter: {count} of {total} parts done.")
 };
