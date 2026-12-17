@@ -6399,5 +6399,7 @@ export const L={
   "fgr.berries":"Basket of berries! Stained fingers all round tonight.",
   "fgr.feast":"Mushrooms, the good kind. I checked every gill. Pan's on.",
   "fgr.sick":"Those mushrooms... I'm so sorry. Somebody fetch a bucket.",
-  "fgr.walk":"Found nothing worth carrying. Best walk I've had in weeks, though."
+  "fgr.walk":"Found nothing worth carrying. Best walk I've had in weeks, though.",
+  "fgr.jars":P("One jar of berry jam on the shelf","{count} jars of berry jam on the shelf"),
+  "pilot.fgr_jar":"Rough week. Somebody opened a jar of berry jam and passed the spoon round."
 };
