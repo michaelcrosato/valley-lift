@@ -1,0 +1,16 @@
+// Chores: someone has to sweep the hangar and scrub the pots. How the work is shared changes the mood.
+const DUT_MODES=['fair','new','hire'],DUT_HIRE=4;
+function dutLive(){return(CAR&&CAR.crew||[]).filter(m=>m&&m.st!=='dead')}
+function dutMode(){return(CAR&&DUT_MODES.includes(CAR.dutMode))?CAR.dutMode:'fair'}
+function dutWho(){const live=dutLive();if(!live.length)return null;if(dutMode()==='new')return live[live.length-1];return live[(CAR.day||0)%live.length]}
+function dutSet(k){if(!CAR||!DUT_MODES.includes(k))return'none';if(dutMode()===k)return'same';CAR.dutMode=k;if(k==='new'){const n=dutWho();if(n&&n.quirk==='hothead')radio('m:'+mercName(n),'crew.dut_new',{})}saveCareer&&saveCareer();return''}
+function dutDaily(){if(!CAR)return null;const live=dutLive();if(!live.length)return null;let mode=dutMode();
+  if(mode==='hire'){if((CAR.cr||0)>=DUT_HIRE){CAR.cr-=DUT_HIRE;return{mode,who:null}}mode='fair'}
+  const w=dutWho();if(!w)return null;let d=0;if(w.quirk!=='cook')d=(mode==='new'?(w.quirk==='hothead'?2:1):1);
+  if(mode==='new'&&live.length>2&&(CAR.day||0)%5===0)for(const m of live)if(m!==w&&m.quirk==='pious')m.mood=clamp((m.mood||0)-1,0,100);
+  w.mood=clamp((w.mood||0)-d,0,100);return{mode,who:w.id,d}}
+{const ur=updRout;updRout=function(dt){ur(dt);if(!CAR||state!=='play')return;if(CAR.dutD===CAR.day)return;if(CAR.dutD!==undefined)dutDaily();CAR.dutD=CAR.day}}
+function dutHTML(){if(!CAR)return'';const live=dutLive();if(live.length<2)return'';const m=dutMode(),w=dutWho();
+  let h='<div class="stat">'+th('dut.title')+' '+chip(t('dut.m.'+m),'#bb9')+' '+(m==='hire'?chip(t('dut.hired',{cost:nf(DUT_HIRE)+' '+t('ui.cr')}),'#9b9'):chip(t('dut.today',{name:mercName(w)}),'#aac'));
+  for(const k of DUT_MODES)if(k!==m)h+=' '+B(th('dut.set.'+k,{cost:nf(DUT_HIRE)+' '+t('ui.cr')}),()=>{dutSet(k);renderUI()},{k:'dut_'+k});return h+'</div>'}
+{const cr=TAB.crew;TAB.crew=()=>cr()+dutHTML()}

@@ -6120,5 +6120,15 @@ export const L={
   "hby.k.knit":"knitting",
   "ops.hby_make":"Busy week off the clock: carvings sold, a new sketch on the wall, fish on the grill.",
   "crew.hby_teach":"I'm teaching {name} {what}. Patience, they said. I have patience. Mostly.",
-  "hby.teach":"Have {who} teach chess to {name}"
+  "hby.teach":"Have {who} teach chess to {name}",
+  "dut.title":"Chores",
+  "dut.m.fair":"Taking turns",
+  "dut.m.new":"Newest hand does them",
+  "dut.m.hire":"Local help hired",
+  "dut.today":"On duty today: {name}",
+  "dut.hired":"{cost} a day",
+  "dut.set.fair":"Take turns",
+  "dut.set.new":"Give them to the newest hand",
+  "dut.set.hire":"Hire local help ({cost} a day)",
+  "crew.dut_new":"Every pot in this camp? Every single day? Noted. Very noted."
 };
