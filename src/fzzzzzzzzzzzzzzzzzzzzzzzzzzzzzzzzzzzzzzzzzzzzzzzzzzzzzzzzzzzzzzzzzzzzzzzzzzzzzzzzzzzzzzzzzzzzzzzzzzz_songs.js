@@ -22,3 +22,10 @@ function snBallad(){if(!CAR||!CAR.st)return null;const j=CAR.st.jobs||0;if(CAR.s
 function snTired(){if(!CAR)return 0;CAR.snRun=(CAR.snPrev===CAR.day-1?(CAR.snRun||0):0)+1;CAR.snPrev=CAR.day;if(CAR.snRun<3)return 0;let n=0,who=null;
   for(const m of CAR.crew||[])if(m&&m.st!=='dead'&&m.quirk==='loner'){m.mood=clamp((m.mood||0)-2,0,100);n++;who=who||m}if(who)radio('m:'+mercName(who),'crew.sn_tired',{});return n}
 {const sd=snDaily;snDaily=function(roll){const r=sd(roll);if(r)snTired();return r}}
+// you can call quiet hours: no singing. Loners are grateful; the ones who lead the songs are not
+function snQuiet(on){if(!CAR)return'none';on=!!on;if(!!CAR.snQuiet===on)return'same';CAR.snQuiet=on;
+  for(const m of CAR.crew||[]){if(!m||m.st==='dead')continue;const d=m.quirk==='loner'?(on?2:-1):(m.quirk==='storyteller'||m.quirk==='joker')?(on?-3:2):0;if(d)m.mood=clamp((m.mood||0)+d,0,100)}
+  radio('pilot',on?'pilot.sn_quiet':'pilot.sn_loud',{});saveCareer&&saveCareer();return''}
+{const sd=snDaily;snDaily=function(roll){if(CAR&&CAR.snQuiet)return null;return sd(roll)}}
+{const sh=snHTML;snHTML=function(){const h=sh();if(!CAR||(CAR.crew||[]).filter(m=>m&&m.st!=='dead').length<3)return h;
+  return h+'<div class="stat">'+B(th(CAR.snQuiet?'sn.loud':'sn.quiet'),()=>{snQuiet(!CAR.snQuiet);renderUI()},{k:'snq'})+'</div>'}}

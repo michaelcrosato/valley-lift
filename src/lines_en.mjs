@@ -6028,5 +6028,9 @@ export const L={
   "sn.k.lament":"{name}'s lament",
   "sn.k.ballad":"The ballad of {name}",
   "ops.sn_ballad":P("{count} job done. The crew have added a verse about you to their song.","{count} jobs done. The crew have added a verse about you to their song."),
-  "crew.sn_tired":"Again? Three nights running. I'm going to sleep in the hangar."
+  "crew.sn_tired":"Again? Three nights running. I'm going to sleep in the hangar.",
+  "pilot.sn_quiet":"Quiet hours from now on. People are trying to sleep.",
+  "pilot.sn_loud":"All right, sing if you want. Just not the river one again.",
+  "sn.quiet":"Call quiet hours",
+  "sn.loud":"Let them sing again"
 };
