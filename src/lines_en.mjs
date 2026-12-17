@@ -6194,5 +6194,6 @@ export const L={
   "sau.built":"Stove lit every fourth night",
   "sau.err_cash":"Not enough credits for planks and a stove.",
   "pilot.sau_build":"Sauna's up behind the hangar. Planks, a stove, a bucket. Towels are your own problem.",
-  "crew.sau_soak":"Who keeps pouring water on the stones? It's like breathing soup in here."
+  "crew.sau_soak":"Who keeps pouring water on the stones? It's like breathing soup in here.",
+  "crew.sau_row":"Two of them are fighting over the water ladle again. Nobody else can breathe in there."
 };
