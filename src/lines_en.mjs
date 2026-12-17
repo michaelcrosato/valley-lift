@@ -6061,5 +6061,7 @@ export const L={
   "pic.look":"Pass the old photos round",
   "pic.looked":"Photos looked at this week",
   "pic.err_look":"The crew looked at the photos only days ago.",
-  "ops.pic_look_gone":P("The crew passed the photos round tonight. The old hands told stories about the {count} face that is gone.","The crew passed the photos round tonight. The old hands told stories about the {count} faces that are gone.")
+  "ops.pic_look_gone":P("The crew passed the photos round tonight. The old hands told stories about the {count} face that is gone.","The crew passed the photos round tonight. The old hands told stories about the {count} faces that are gone."),
+  "crew.pic_print":"They'll have it on the kitchen wall by next week. Thank you, boss.",
+  "pic.print":P("Post a print home for {count} crew ({cost})","Post prints home for {count} crew ({cost})")
 };

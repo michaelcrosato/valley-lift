@@ -23,3 +23,10 @@ function picRemember(){if(!CAR)return'none';if(!picPhotos().length)return'none';
   radio('ops',gone.size?'ops.pic_look_gone':'ops.pic_look',{count:gone.size});saveCareer&&saveCareer();return''}
 {const ph=picHTML;picHTML=function(){const h=ph();if(!CAR||!picPhotos().length)return h;const ok=CAR.picLook===undefined||CAR.day-CAR.picLook>=PIC_LOOK;
   return h+'<div class="stat">'+(ok?B(th('pic.look'),()=>{if(picRemember())toast(t('pic.err_look'),'bad');renderUI()},{k:'picl'}):chip(t('pic.looked'),'#aaa'))+'</div>'}}
+// prints for home: for a few days after a photo, the crew who miss someone can have a copy posted home. A few credits each, and it means a lot to them
+const PIC_PRINT=3,PIC_PRINT_D=3;
+function picWant(){const P=picPhotos(),p=P[P.length-1];if(!CAR||!p||CAR.day-p.d>PIC_PRINT_D||p.sent)return[];return picLive().filter(m=>p.ids.includes(m.id)&&(m.quirk==='homesick'||m.quirk==='romantic'))}
+function picPrints(){const W=picWant();if(!W.length)return'none';const cost=PIC_PRINT*W.length;if((CAR.cr||0)<cost)return'cash';CAR.cr-=cost;const P=picPhotos();P[P.length-1].sent=true;
+  for(const m of W){m.mood=clamp((m.mood||0)+3,0,100);m.loy=clamp((m.loy||0)+1,0,100)}radio('m:'+mercName(W[0]),'crew.pic_print',{});saveCareer&&saveCareer();return''}
+{const ph=picHTML;picHTML=function(){const h=ph(),W=picWant();if(!W.length)return h;
+  return h+'<div class="stat">'+B(th('pic.print',{count:W.length,cost:nf(PIC_PRINT*W.length)+' '+t('ui.cr')}),()=>{const e=picPrints();if(e)toast(t('pic.err_'+(e==='cash'?'cash':'none')),'bad');renderUI()},{k:'picp'})+'</div>'}}
