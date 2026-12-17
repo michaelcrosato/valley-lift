@@ -6076,5 +6076,10 @@ export const L={
   "pilot.cl_together":"Everyone back in the bunks.",
   "cl.apart":"Move the sick to the hangar",
   "cl.together":"Bring the sick back to the bunks",
-  "crew.cl_nursed":"Someone brought me tea and a blanket and wouldn't leave. I'm not complaining."
+  "crew.cl_nursed":"Someone brought me tea and a blanket and wouldn't leave. I'm not complaining.",
+  "ops.jar_treat":"The swear jar is full. The crew emptied it on cake and good coffee for everyone.",
+  "ops.jar_raid":"Someone emptied the swear jar into the company cash box. The crew noticed.",
+  "jar.title":"Swear jar",
+  "jar.raid":"Borrow from the swear jar",
+  "jar.err_few":"There's hardly anything in the jar."
 };
