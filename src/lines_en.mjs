@@ -6106,5 +6106,16 @@ export const L={
   "pilot.mtg_rich":"Good news on the books. We're doing well, and you all earned it.",
   "pilot.mtg_poor":"I'll be straight with you. Money is tight. I'm telling you because you deserve to know.",
   "pilot.mtg_okay":"The books are fine. Not great, not bad. Keep it up.",
-  "mtg.money":"Talk about the money"
+  "mtg.money":"Talk about the money",
+  "pilot.hby_kit":"New wood, paper, yarn and a fresh set of hooks. Go on, enjoy yourselves.",
+  "hby.title":"Hobbies",
+  "hby.who":"{name}: {what}",
+  "hby.kit":"Buy hobby supplies ({cost})",
+  "hby.err_cash":"You can't afford supplies right now.",
+  "hby.k.carve":"carving",
+  "hby.k.sketch":"sketching",
+  "hby.k.chess":"chess",
+  "hby.k.fish":"fishing",
+  "hby.k.run":"running",
+  "hby.k.knit":"knitting"
 };
