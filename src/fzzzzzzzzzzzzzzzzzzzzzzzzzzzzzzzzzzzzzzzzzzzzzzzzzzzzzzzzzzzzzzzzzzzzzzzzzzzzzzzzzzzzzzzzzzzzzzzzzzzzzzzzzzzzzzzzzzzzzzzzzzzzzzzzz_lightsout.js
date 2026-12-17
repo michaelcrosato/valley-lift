@@ -11,3 +11,9 @@ function ltoDaily(){if(!CAR)return'';const d=CAR.day||0,mode=ltoMode();if(mode==
 {const ur=updRout;updRout=function(dt){ur(dt);if(!CAR||state!=='play')return;if(CAR.ltoD===CAR.day)return;if(CAR.ltoD!==undefined)ltoDaily();CAR.ltoD=CAR.day}}
 function ltoHTML(){if(!CAR||!ltoLive().length)return'';const cur=ltoMode();return'<div class="stat">'+th('lto.title')+' '+LTO_MODES.map(k=>B(th('lto.'+k)+(k===cur?' ✓':''),()=>{ltoSet(k);renderUI()},{k:'lto'+k,cls:k===cur?'primary':''})).join(' ')+'</div>'}
 {const cr=TAB.crew;TAB.crew=()=>cr()+ltoHTML()}
+// Round 533: early nights mean a rested night watch, and now and then the gamblers sneak a card game under a blanket after lights-out. The old hands hear every shuffle.
+const LTO_SNEAK=.2;
+{const on=nwtNight;nwtNight=function(roll,roll2){const w=CAR?nwtWho():null;const r=on(roll,roll2);if(r==='watched'&&w&&ltoMode()==='early'&&w.quirk!=='loner'&&w.quirk!=='veteran'){w.mood=clamp((w.mood||0)+1,0,100);CAR.ltoRested=(CAR.ltoRested||0)+1}return r}}
+function ltoSneak(roll){const L=ltoLive();if(!L.some(m=>m.quirk==='gambler'))return'';if((roll===undefined?Math.random():roll)>=LTO_SNEAK)return'';
+  for(const m of L){if(m.quirk==='gambler')m.mood=clamp((m.mood||0)+2,0,100);else if(m.quirk==='veteran')m.mood=clamp((m.mood||0)-1,0,100)}CAR.ltoSneak=(CAR.ltoSneak||0)+1;radio('pilot','pilot.lto_sneak',{});return'sneak'}
+{const od=ltoDaily;ltoDaily=function(roll){const r=od();if(r==='early')CAR.ltoLastSneak=ltoSneak(roll);return r}}

@@ -6356,5 +6356,6 @@ export const L={
   "lto.early":"Early nights",
   "lto.normal":"Usual time",
   "lto.late":"Late nights (lamp oil)",
-  "pilot.lto_dark":"Out of lamp oil, so it's lights out at the usual time whether the card table likes it or not."
+  "pilot.lto_dark":"Out of lamp oil, so it's lights out at the usual time whether the card table likes it or not.",
+  "pilot.lto_sneak":"Lights were out at nine. The card game under the far bunk's blanket was not. Somebody won a week of washing-up."
 };
