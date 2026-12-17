@@ -6025,5 +6025,7 @@ export const L={
   "ops.sn_sing":"The crew are singing in the hangar again tonight.",
   "ops.sn_lament":"The crew sang {name}'s song tonight.",
   "sn.title":"Crew songs:",
-  "sn.k.lament":"{name}'s lament"
+  "sn.k.lament":"{name}'s lament",
+  "sn.k.ballad":"The ballad of {name}",
+  "ops.sn_ballad":P("{count} job done. The crew have added a verse about you to their song.","{count} jobs done. The crew have added a verse about you to their song.")
 };

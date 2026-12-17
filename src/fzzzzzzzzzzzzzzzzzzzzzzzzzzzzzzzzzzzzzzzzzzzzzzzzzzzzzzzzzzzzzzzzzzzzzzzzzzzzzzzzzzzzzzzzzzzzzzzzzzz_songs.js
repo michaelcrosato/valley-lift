@@ -13,3 +13,8 @@ function snLament(m){if(!m||!CAR)return null;const s={k:'lament',who:mercName(m)
 {const md=mercDies;mercDies=function(m,...a){const r=md(m,...a);try{snLament(m)}catch(e){}return r}}
 function snHTML(){if(!CAR)return'';const S=snSongs();if(!S.length)return'';return'<div class="stat">'+th('sn.title')+' '+S.map(s=>chip(t('sn.k.'+s.k,{name:s.who}),'#9ac')).join(' ')+'</div>'}
 {const cr=TAB.crew;TAB.crew=()=>cr()+snHTML()}
+// every ten jobs the crew make up a new verse about the pilot's exploits. A ballad lifts them more than a plain singalong
+const SN_VERSE=10;
+function snBallad(){if(!CAR||!CAR.st)return null;const j=CAR.st.jobs||0;if(CAR.snJobs===undefined){CAR.snJobs=j;return null}if(j-CAR.snJobs<SN_VERSE)return null;CAR.snJobs=j;
+  const s={k:'ballad',who:(CAR.pilot&&CAR.pilot.name)||'',n:j,day:CAR.day};snSongs().push(s);if(snSongs().length>12)snSongs().shift();radio('ops','ops.sn_ballad',{count:j});return s}
+{const sd=snDaily;snDaily=function(roll){snBallad();const r=sd(roll);if(r){const b=snSongs().filter(s=>s.k==='ballad');if(b.length&&!r.song){r.song=b[b.length-1];for(const m of CAR.crew||[])if(m&&m.st!=='dead')m.mood=clamp((m.mood||0)+1,0,100)}}return r}}
