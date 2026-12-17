@@ -6504,5 +6504,11 @@ export const L={
   "ghs.who":"{name} tells the ghost stories around the stove.",
   "ghs.tale":"So the pilot turns around, and the back seat is empty. But the harness is still buckled.",
   "ghs.prank":"That is NOT funny. Who was behind the door? I almost hit you with a wrench!",
-  "ghs.scared":P("{count} sleepless night so far.","{count} sleepless nights so far.")
+  "ghs.scared":P("{count} sleepless night so far.","{count} sleepless nights so far."),
+  "ghs.light":"There's a light on the ridge again tonight.",
+  "ghs.check":"Fly out and look",
+  "pilot.ghs_light":"The night watch swears there's a light moving on the ridge. After all those stories, nobody wants to go and look.",
+  "pilot.ghs_hiker":"The light on the ridge was a lost hiker with a lantern. We flew them down, and they paid us in thanks and a few credits.",
+  "pilot.ghs_gas":"The light on the ridge was marsh gas over the bog. Nothing to be scared of, and the crew sleep easier.",
+  "pilot.ghs_nothing":"I flew the ridge twice and found nothing at all. Our storyteller hasn't stopped grinning."
 };
