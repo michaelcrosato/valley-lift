@@ -6102,5 +6102,9 @@ export const L={
   "mtg.gripe":"Let them air grievances",
   "mtg.praise":"Hand out praise",
   "mtg.next":P("Next meeting in {count} day","Next meeting in {count} days"),
-  "ops.mtg_late":P("No crew meeting for {count} day. People feel nobody is listening.","No crew meeting for {count} days. People feel nobody is listening.")
+  "ops.mtg_late":P("No crew meeting for {count} day. People feel nobody is listening.","No crew meeting for {count} days. People feel nobody is listening."),
+  "pilot.mtg_rich":"Good news on the books. We're doing well, and you all earned it.",
+  "pilot.mtg_poor":"I'll be straight with you. Money is tight. I'm telling you because you deserve to know.",
+  "pilot.mtg_okay":"The books are fine. Not great, not bad. Keep it up.",
+  "mtg.money":"Talk about the money"
 };

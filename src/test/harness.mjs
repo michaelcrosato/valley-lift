@@ -3780,6 +3780,10 @@ try{const C=TT.CAR;const a=TT.genMerc(),h=TT.genMerc(),b=TT.genMerc();a.quirk='c
 try{const C=TT.CAR;const x=[TT.genMerc(),TT.genMerc(),TT.genMerc()];for(const m of x)m.mood=50;const was=C.crew,md=C.mtgDay,d0=C.day;C.crew=x;C.mtgDay=1400;
   C.day=1420;const early=TT.mtgDaily()===0;C.day=1421;const late=TT.mtgDaily()===3&&x[0].mood===49;C.day=1424;const quiet=TT.mtgDaily()===0;C.day=1428;const again=TT.mtgDaily()===3&&x[2].mood===48;
   C.crew=x.slice(0,2);const few=TT.mtgDaily()===0;C.crew=was;C.mtgDay=md;C.day=d0;console.log('meeting overdue',early&&late&&quiet&&again&&few,early,late,quiet,again,few)}catch(e){errors.push('meeting overdue: '+e.stack.split('\n').slice(0,4).join(' | '))}
+try{const C=TT.CAR;const g=TT.genMerc(),c=TT.genMerc();g.trait='greedy';c.trait='sharp';g.mood=c.mood=50;g.loy=c.loy=50;const was=C.crew,md=C.mtgDay,cr0=C.cr,d0=C.day;C.crew=[g,c];
+  C.mtgDay=undefined;C.day=1500;C.cr=600;const rich=TT.mtgHold('money')===''&&g.mood===52&&c.mood===51;C.day=1507;C.cr=50;const poor=TT.mtgHold('money')===''&&g.mood===50&&c.mood===50&&g.loy===51;
+  C.day=1514;C.cr=300;const ok=TT.mtgHold('money')===''&&g.mood===50;const bad=(C.day=1521,TT.mtgHold('nonsense')==='none');
+  C.crew=was;C.mtgDay=md;C.cr=cr0;C.day=d0;console.log('money meeting',rich&&poor&&ok&&bad,rich,poor,ok,bad)}catch(e){errors.push('money meeting: '+e.stack.split('\n').slice(0,4).join(' | '))}
 runRaf(3000,33);log('wind hud',TT.G.wHud,TT.G.wHudErr||'');log('temp hud',TT.G.tHud,TT.G.tHudErr||'');
 log('radio/toast sample:',(els.radio.children.map(c=>c.innerHTML).join(' ')||'').replace(/<[^>]*>/g,' ').replace(/\s+/g,' ').slice(0,300));leak('radio',els.radio.children.map(c=>c.innerHTML).join(' '));leak('toasts',els.toasts.children.map(c=>c.innerHTML+c.textContent).join(' '));leak('prompt',els.prompt.innerHTML);
 const miss=win.__vlMissing?[...win.__vlMissing]:[];
