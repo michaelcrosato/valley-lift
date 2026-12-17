@@ -6440,5 +6440,8 @@ export const L={
   "whl.shelf":"Put it on the shelf",
   "whl.cut":"Ow! Who keeps these knives so sharp?",
   "whl.done":"There. A little helicopter, rotor and all. Took me all week.",
-  "whl.count":P("One carving on the shelf by the door","{count} carvings on the shelf by the door")
+  "whl.count":P("One carving on the shelf by the door","{count} carvings on the shelf by the door"),
+  "whl.learned":"Look at that. A pine owl, and it looks like an owl. I think I've got the knack.",
+  "whl.memorial":"I carved {name}. Got the grin about right. It goes on the shelf, front and centre.",
+  "whl.mems":"Carved likenesses of the fallen: {names}"
 };

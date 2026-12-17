@@ -4335,9 +4335,9 @@ try{const C=TT.CAR;const K=['day','crew','qznLast','qznLastRes','qznCheat','qznS
  for(const k of K){if(sv[k]===undefined)delete C[k];else C[k]=sv[k]}
  console.log('quiz cheats',all,r1,cheat,r3,streak,reset)}catch(e){errors.push('quiz cheats: '+e.stack.split('\n').slice(0,4).join(' | '))}
 
-try{const C=TT.CAR;const K=['day','cr','crew','whlP','whlReady','whlShelf'];const sv={};for(const k of K)sv[k]=C[k];
+try{const C=TT.CAR;const K=['day','cr','crew','whlP','whlReady','whlShelf','whlMem','whlMemDone'];const sv={};for(const k of K)sv[k]=C[k];
  const a=TT.genMerc(),b=TT.genMerc(),c=TT.genMerc();a.quirk='veteran';b.quirk='hothead';c.quirk='cook';a.mood=60;b.mood=40;c.mood=50;delete a.whlN;
- C.crew=[a,b,c];C.cr=0;C.whlP=0;delete C.whlReady;C.whlShelf=0;
+ C.crew=[a,b,c];C.cr=0;C.whlP=0;delete C.whlReady;C.whlShelf=0;C.whlMem=[];
  const car=TT.whlCarver()===a;const cut=TT.whlDaily(.05)==='cut'&&b.mood===39&&C.whlP===0;
  for(let i=0;i<3;i++)TT.whlDaily(.9);const r=TT.whlDaily(.9);const done=r==='done'&&C.whlReady&&a.whlN===1&&a.mood===61;
  const h=TT.whlHTML().length>0;const g=TT.whlUse('give')==='given'&&b.mood===42&&a.mood===62&&!C.whlReady;
@@ -4347,6 +4347,18 @@ try{const C=TT.CAR;const K=['day','cr','crew','whlP','whlReady','whlShelf'];cons
  const all=car&&cut&&done&&h&&g&&so&&sh&&full&&none;
  for(const k of K){if(sv[k]===undefined)delete C[k];else C[k]=sv[k]}
  console.log('whittling',all,car,cut,r,done,g,so,sh,full,none)}catch(e){errors.push('whittling: '+e.stack.split('\n').slice(0,4).join(' | '))}
+
+try{const C=TT.CAR;const K=['day','cr','crew','whlP','whlReady','whlShelf','whlMem','whlMemDone'];const sv={};for(const k of K)sv[k]=C[k];
+ const a=TT.genMerc(),b=TT.genMerc(),c=TT.genMerc();a.quirk='loner';b.quirk='cook';c.quirk='joker';a.mood=50;b.mood=60;c.mood=40;for(const m of [a,b,c]){delete m.whlApp;delete m.whlSkill}
+ C.crew=[a,b,c];C.whlP=0;delete C.whlReady;C.whlShelf=0;C.whlMem=[];delete C.whlMemDone;const md=[a,b,c].map(m=>m.mood);
+ for(let k=0;k<3;k++){for(let i=0;i<4;i++)TT.whlDaily(.9);delete C.whlReady}
+ const app=b.whlApp===3&&b.whlSkill===1&&!c.whlApp;
+ TT.mercDies(c,'test');const q=C.whlMem.length===1;const sh0=C.whlShelf;
+ for(let i=0;i<3;i++)TT.whlDaily(.9);const r=TT.whlDaily(.9);const mem=r==='memorial'&&C.whlShelf===sh0+1&&!C.whlReady&&C.whlMemDone.length===1&&C.whlMem.length===0;
+ const h=TT.whlHTML().length>0;
+ const all=app&&q&&mem&&h;
+ c.st='ok';for(const k of K){if(sv[k]===undefined)delete C[k];else C[k]=sv[k]}for(const m of C.crew)if(m.st!=='dead')m.mood=50;
+ console.log('carving memorials',all,app,q,r,mem,h)}catch(e){errors.push('carving memorials: '+e.stack.split('\n').slice(0,4).join(' | '))}
 
 runRaf(3000,33);log('wind hud',TT.G.wHud,TT.G.wHudErr||'');log('temp hud',TT.G.tHud,TT.G.tHudErr||'');
 log('radio/toast sample:',(els.radio.children.map(c=>c.innerHTML).join(' ')||'').replace(/<[^>]*>/g,' ').replace(/\s+/g,' ').slice(0,300));leak('radio',els.radio.children.map(c=>c.innerHTML).join(' '));leak('toasts',els.toasts.children.map(c=>c.innerHTML+c.textContent).join(' '));leak('prompt',els.prompt.innerHTML);
