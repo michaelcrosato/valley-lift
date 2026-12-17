@@ -6443,5 +6443,10 @@ export const L={
   "whl.count":P("One carving on the shelf by the door","{count} carvings on the shelf by the door"),
   "whl.learned":"Look at that. A pine owl, and it looks like an owl. I think I've got the knack.",
   "whl.memorial":"I carved {name}. Got the grin about right. It goes on the shelf, front and centre.",
-  "whl.mems":"Carved likenesses of the fallen: {names}"
+  "whl.mems":"Carved likenesses of the fallen: {names}",
+  "snb.title":"Fresh snow in the yard, and somebody is already packing a snowball.",
+  "snb.go":"Let them have at it",
+  "snb.join":"Join the fight yourself",
+  "snb.fun":"Got you! Right in the ear! Truce? No? Then duck!",
+  "pilot.snb_pilot":"Every snowball in the valley came my way. They were laughing too hard to aim, mostly."
 };
