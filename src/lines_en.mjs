@@ -6216,5 +6216,11 @@ export const L={
   "pilot.dia_bury":"{name}'s notebook went in the ground unopened. Some things are nobody else's business.",
   "dia.lock":"Lockbox for the notebooks ({cost})",
   "pilot.dia_lock":"Bought a tin lockbox for the diaries. The key lives on a string round my neck.",
-  "crew.dia_locked":"Who locked the notebooks away? That was the best entertainment in this whole valley."
+  "crew.dia_locked":"Who locked the notebooks away? That was the best entertainment in this whole valley.",
+  "gym.title":"Pull-up bar",
+  "gym.build":"Bolt up a pull-up bar ({cost})",
+  "gym.err_cash":"Not enough credits for the pipe and bolts.",
+  "gym.fit":P("{count} fit for the kickabout","{count} fit for the kickabout"),
+  "pilot.gym_build":"Pull-up bar's up between the hangar posts. Mind your head on the way to the latrine.",
+  "crew.gym_fit":"Ten pull-ups without a wobble. Somebody tell the village team they're in trouble."
 };
