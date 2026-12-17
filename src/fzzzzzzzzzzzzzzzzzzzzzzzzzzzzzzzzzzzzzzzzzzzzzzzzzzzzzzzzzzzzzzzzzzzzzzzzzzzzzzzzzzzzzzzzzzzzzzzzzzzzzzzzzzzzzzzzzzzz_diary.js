@@ -1,0 +1,16 @@
+// Diaries: a cheap notebook and a pencil stub. Writing it down helps. Having a joker find it does not.
+const DIA_COST=2,DIA_EVERY=5,DIA_SNOOP=.3;
+function diaLive(){return(CAR&&CAR.crew||[]).filter(m=>m&&m.st!=='dead')}
+function diaHas(m){return!!m&&m.dia!==undefined&&m.dia!==false}
+function diaGive(id){if(!CAR)return'none';const m=diaLive().find(x=>x.id===id);if(!m)return'none';if(diaHas(m))return'have';if((CAR.cr||0)<DIA_COST)return'cash';
+  CAR.cr-=DIA_COST;m.dia=CAR.day||0;radio('m:'+mercName(m),'crew.dia_start',{});saveCareer&&saveCareer();return''}
+function diaDaily(roll){if(!CAR)return null;const d=CAR.day||0,L=diaLive(),W=L.filter(diaHas);if(!W.length)return null;let wrote=0,snoop=null;
+  if(d%DIA_EVERY===0)for(const m of W){m.mood=clamp((m.mood||0)+(m.quirk==='homesick'?2:1),0,100);wrote++}
+  if(d%11===0){const j=L.find(m=>m.quirk==='joker'&&!diaHas(m)),v=W.find(m=>m!==j);if(j&&v&&(roll===undefined?Math.random():roll)<DIA_SNOOP){
+    v.mood=clamp((v.mood||0)-3,0,100);j.mood=clamp((j.mood||0)+1,0,100);snoop=v.id;radio('m:'+mercName(j),'crew.dia_snoop',{name:mercName(v)})}}
+  return{wrote,snoop}}
+{const ur=updRout;updRout=function(dt){ur(dt);if(!CAR||state!=='play')return;if(CAR.diaD===CAR.day)return;if(CAR.diaD!==undefined)diaDaily();CAR.diaD=CAR.day}}
+function diaHTML(){if(!CAR)return'';const L=diaLive();if(!L.length)return'';const W=L.filter(diaHas),N=L.filter(m=>!diaHas(m));
+  let h='<div class="stat">'+th('dia.title')+' ';if(W.length)h+=W.map(m=>chip(mercName(m),'#a9c')).join(' ')+' ';
+  h+=N.slice(0,4).map(m=>B(th('dia.give',{name:mercName(m),cost:nf(DIA_COST)+' '+t('ui.cr')}),()=>{const e=diaGive(m.id);if(e==='cash')toast(t('dia.err_cash'),'bad');renderUI()},{k:'dia'+m.id})).join(' ');return h+'</div>'}
+{const cr=TAB.crew;TAB.crew=()=>cr()+diaHTML()}

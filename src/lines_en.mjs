@@ -6203,5 +6203,10 @@ export const L={
   "pilot.tln_none":"Talent night is off. Nobody would get up on the crate.",
   "crew.tln_win":"Thank you, thank you. I'll be here all week. Mostly because the rotor's in pieces.",
   "crew.tln_heckle":"Get off the crate, {name}! My grandmother juggles better, and she's been dead ten years.",
-  "crew.tln_champ":"Three crowns. Somebody find me a cape and a bigger crate."
+  "crew.tln_champ":"Three crowns. Somebody find me a cape and a bigger crate.",
+  "dia.title":"Diaries",
+  "dia.give":"Notebook for {name} ({cost})",
+  "dia.err_cash":"Not enough credits for a notebook.",
+  "crew.dia_start":"Day one. The coffee is terrible and so is the pilot's singing. Keep that between us, notebook.",
+  "crew.dia_snoop":"Listen to this, everyone. {name} wrote: 'Today I felt like a cloud.' A cloud!"
 };
