@@ -18,3 +18,10 @@ function hbyMake(){if(!CAR)return null;const live=hbyLive().filter(m=>!(typeof c
 {const hd=hbyDaily;hbyDaily=function(){const n=hd();if(!CAR)return n;if((CAR.day||0)%HBY_MAKE===0)hbyMake();
   if(typeof clSick==='function'){const live=hbyLive();if(live.some(m=>hbyOf(m)==='knit'&&!clSick(m)))for(const m of live)if(clSick(m))m.mood=clamp((m.mood||0)+1,0,100)}return n}}
 {const la=lifeAcc;lifeAcc=function(m){return la(m)*(m&&m.hby==='run'?1.02:1)}}
+// teaching: a chess player with nobody to play can teach someone. The pupil gives up their old hobby, and both enjoy the lessons
+function hbyTeach(fromId,toId){if(!CAR)return'none';const live=hbyLive(),a=live.find(m=>m.id===fromId),b=live.find(m=>m.id===toId);if(!a||!b||a===b)return'none';
+  if(hbyOf(a)===hbyOf(b))return'same';if(b.hbyTaught)return'taught';b.hby=a.hby;b.hbyTaught=true;a.mood=clamp((a.mood||0)+2,0,100);b.mood=clamp((b.mood||0)+2,0,100);
+  radio('m:'+mercName(a),'crew.hby_teach',{name:mercName(b),what:t('hby.k.'+a.hby)});saveCareer&&saveCareer();return''}
+{const hh=hbyHTML;hbyHTML=function(){const h=hh();if(!CAR)return h;const live=hbyLive(),C=live.filter(m=>hbyOf(m)==='chess');if(C.length!==1)return h;
+  const p=live.find(m=>m!==C[0]&&!m.hbyTaught);if(!p)return h;
+  return h+'<div class="stat">'+B(th('hby.teach',{name:mercName(p),who:mercName(C[0])}),()=>{hbyTeach(C[0].id,p.id);renderUI()},{k:'hbyt'})+'</div>'}}

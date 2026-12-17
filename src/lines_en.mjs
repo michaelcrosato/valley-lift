@@ -6118,5 +6118,7 @@ export const L={
   "hby.k.fish":"fishing",
   "hby.k.run":"running",
   "hby.k.knit":"knitting",
-  "ops.hby_make":"Busy week off the clock: carvings sold, a new sketch on the wall, fish on the grill."
+  "ops.hby_make":"Busy week off the clock: carvings sold, a new sketch on the wall, fish on the grill.",
+  "crew.hby_teach":"I'm teaching {name} {what}. Patience, they said. I have patience. Mostly.",
+  "hby.teach":"Have {who} teach chess to {name}"
 };
