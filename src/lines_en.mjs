@@ -6087,5 +6087,12 @@ export const L={
   "jar.err_cash":"You can't spare the coins.",
   "jar.err_soon":"You put coins in only the other day.",
   "crew.jar_caught":"Caught {name} with a fist full of swear jar coins! Put it back, you thief!",
-  "ops.jar_light":"The swear jar feels a lot lighter this morning. Nobody knows anything."
+  "ops.jar_light":"The swear jar feels a lot lighter this morning. Nobody knows anything.",
+  "crew.zz_awake":"Another night listening to {name} saw logs. I'm going to lose my mind.",
+  "crew.zz_cot":"The hangar? Because of a little breathing? Fine. FINE.",
+  "pilot.zz_plugs":"Earplugs for every bunk. Sleep well, everyone.",
+  "zz.title":"Snorers",
+  "zz.cot":"Cot in the hangar",
+  "zz.plugs":"Earplugs for everyone ({cost})",
+  "zz.err_cash":"You can't afford earplugs."
 };
