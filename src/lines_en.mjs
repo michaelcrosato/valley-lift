@@ -6188,5 +6188,11 @@ export const L={
   "crew.lib_aloud":"Gather round. Chapter nine, where the beekeeper finally confronts the bees.",
   "lib.lend":"Lend a crate to the village school",
   "pilot.lib_lend":"Dropped a crate of paperbacks at the schoolhouse. They promised to bring them back dog-eared.",
-  "pilot.lib_lend_lost":"The school sent the crate back empty. Someone in the valley is very into westerns now."
+  "pilot.lib_lend_lost":"The school sent the crate back empty. Someone in the valley is very into westerns now.",
+  "sau.title":"Camp sauna",
+  "sau.build":"Build a sauna shed ({cost})",
+  "sau.built":"Stove lit every fourth night",
+  "sau.err_cash":"Not enough credits for planks and a stove.",
+  "pilot.sau_build":"Sauna's up behind the hangar. Planks, a stove, a bucket. Towels are your own problem.",
+  "crew.sau_soak":"Who keeps pouring water on the stones? It's like breathing soup in here."
 };

@@ -1,0 +1,14 @@
+// Camp sauna: a shed of planks, a stove and a bucket. Builds nothing but goodwill, and sweats a cold out a day early.
+const SAU_COST=30,SAU_EVERY=4;
+function sauLive(){return(CAR&&CAR.crew||[]).filter(m=>m&&m.st!=='dead')}
+function sauBuild(){if(!CAR)return'none';if(CAR.sau)return'have';if((CAR.cr||0)<SAU_COST)return'cash';CAR.cr-=SAU_COST;CAR.sau=CAR.day||0;radio('pilot','pilot.sau_build',{});saveCareer&&saveCareer();return''}
+function sauDaily(){if(!CAR||CAR.sau===undefined||CAR.sau===false)return 0;const d=CAR.day||0;if(d%SAU_EVERY!==0)return 0;let n=0,first=null;
+  for(const m of sauLive()){const sick=typeof clSick==='function'&&clSick(m);if(sick){if(m.clSick>1)m.clSick--;continue}
+    m.mood=clamp((m.mood||0)+1+(m.trait==='tough'?1:0)+(m.quirk==='veteran'?1:0),0,100);n++;if(!first)first=m}
+  if(first)radio('m:'+mercName(first),'crew.sau_soak',{});return n}
+{const ur=updRout;updRout=function(dt){ur(dt);if(!CAR||state!=='play')return;if(CAR.sauD===CAR.day)return;if(CAR.sauD!==undefined)sauDaily();CAR.sauD=CAR.day}}
+function sauHTML(){if(!CAR||!sauLive().length)return'';let h='<div class="stat">'+th('sau.title')+' ';
+  if(CAR.sau!==undefined&&CAR.sau!==false)h+=chip(t('sau.built'),'#c97');
+  else h+=B(th('sau.build',{cost:nf(SAU_COST)+' '+t('ui.cr')}),()=>{const e=sauBuild();if(e==='cash')toast(t('sau.err_cash'),'bad');renderUI()},{k:'saub'});
+  return h+'</div>'}
+{const cr=TAB.crew;TAB.crew=()=>cr()+sauHTML()}
