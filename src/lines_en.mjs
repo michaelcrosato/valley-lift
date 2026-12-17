@@ -6196,5 +6196,10 @@ export const L={
   "pilot.sau_build":"Sauna's up behind the hangar. Planks, a stove, a bucket. Towels are your own problem.",
   "crew.sau_soak":"Who keeps pouring water on the stones? It's like breathing soup in here.",
   "crew.sau_row":"Two of them are fighting over the water ladle again. Nobody else can breathe in there.",
-  "pilot.sau_cold":"No credits for firewood, so the sauna stays cold tonight."
+  "pilot.sau_cold":"No credits for firewood, so the sauna stays cold tonight.",
+  "tln.title":"Talent night",
+  "tln.vol":"Volunteers only",
+  "tln.all":"Everyone does an act",
+  "pilot.tln_none":"Talent night is off. Nobody would get up on the crate.",
+  "crew.tln_win":"Thank you, thank you. I'll be here all week. Mostly because the rotor's in pieces."
 };
