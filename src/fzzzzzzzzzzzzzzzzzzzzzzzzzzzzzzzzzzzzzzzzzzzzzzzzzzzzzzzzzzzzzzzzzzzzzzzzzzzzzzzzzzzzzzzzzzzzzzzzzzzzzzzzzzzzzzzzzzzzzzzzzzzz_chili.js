@@ -13,3 +13,11 @@ function chlJudge(id){if(!CAR||!CAR.chl)return'none';const L=chlLive(),E=L.filte
 function chlHTML(){if(!CAR||!CAR.chl)return'';const E=chlLive().filter(m=>CAR.chl.ids.includes(m.id));if(!E.length)return'';
   return'<div class="stat">'+th('chl.title',{cost:nf(CHL_COST)+' '+t('ui.cr')})+' '+E.map((m,i)=>B(th('chl.pick',{name:mercName(m)}),()=>{const e=chlJudge(m.id);if(e==='cash')toast(t('chl.err_cash'),'bad');renderUI()},{k:'chl'+i})).join(' ')+'</div>'}
 {const cr=TAB.crew;TAB.crew=()=>cr()+chlHTML()}
+// Round 522: picking the same pot twice running looks like favouritism, and a three-time winner's chili goes on the menu for good.
+function chlFav(id,E){if(CAR.chlPrev!==id)return 0;let n=0;for(const m of E)if(m.id!==id){m.mood=clamp((m.mood||0)-1,0,100);n++}return n}
+{const oj=chlJudge;chlJudge=function(id){const E=CAR&&CAR.chl?chlLive().filter(m=>CAR.chl.ids.includes(m.id)):[];const r=oj(id);if(r!=='')return r;
+  CAR.chlFavN=chlFav(id,E);CAR.chlPrev=id;const w=chlLive().find(m=>m.id===id);if(w&&w.chlWins===3&&!(CAR.chlHouse&&CAR.chlHouse.id===id)){CAR.chlHouse={id,nm:mercName(w)};radio('pilot','pilot.chl_house',{name:mercName(w)})}return r}}
+function chlHouseDaily(){if(!CAR||!CAR.chlHouse)return'';const d=CAR.day||0;if(d%5)return'';const L=chlLive();if(!L.some(m=>m.id===CAR.chlHouse.id))return'';for(const m of L)m.mood=clamp((m.mood||0)+1,0,100);return'menu'}
+{const ur=updRout;updRout=function(dt){ur(dt);if(!CAR||state!=='play')return;if(CAR.chlHD===CAR.day)return;if(CAR.chlHD!==undefined)chlHouseDaily();CAR.chlHD=CAR.day}}
+function chlHouseHTML(){return CAR&&CAR.chlHouse?'<div class="stat">'+th('chl.house',{name:CAR.chlHouse.nm})+'</div>':''}
+{const cr=TAB.crew;TAB.crew=()=>cr()+chlHouseHTML()}

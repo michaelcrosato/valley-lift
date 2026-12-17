@@ -6296,5 +6296,7 @@ export const L={
   "chl.pick":"{name}'s pot",
   "chl.err_cash":"Not enough for beans and peppers.",
   "pilot.chl_open":P("One pot on the stove and a lot of opinions. Cook-off is tonight.","{count} pots on the stove and a lot of opinions. Cook-off is tonight."),
-  "crew.chl_win":"Secret is you burn the onions on purpose. That's all you're getting."
+  "crew.chl_win":"Secret is you burn the onions on purpose. That's all you're getting.",
+  "chl.house":"House chili: {name}'s recipe, every fifth night.",
+  "pilot.chl_house":"Three wins. {name}'s chili is on the menu now, chalked on the board where nobody can rub it off."
 };
