@@ -6338,5 +6338,14 @@ export const L={
   "pilot.lek_patch":"Tar on the hole. It'll hold for a while. Probably.",
   "pilot.lek_fix":"New sheeting on the roof. Dry bunks, and the rain sounds almost nice now.",
   "lek.worn":"The last three patches are just tar on tar. It needs new sheeting.",
-  "pilot.lek_books":"The leak found the bookshelf. One crate of paperbacks is now one crate of papier-mache."
+  "pilot.lek_books":"The leak found the bookshelf. One crate of paperbacks is now one crate of papier-mache.",
+  "gaz.title":"Camp Gazette no. {n}, edited by {ed}:",
+  "gaz.h_quiet":"QUIET WEEK IN THE VALLEY. Editor blames weather.",
+  "gaz.h_sky":"NEW STAR OVER THE RIDGE: the {name}. We remember.",
+  "gaz.h_theft":"CASH TIN LIGHTER BY {cr}. Night watch rota under review.",
+  "gaz.h_chili":"{name} TAKES THE CHILI CROWN. Rivals demand a recount.",
+  "gaz.h_flag":"BUNKROOM PASSES INSPECTION AGAIN. Pennant count rises.",
+  "gaz.h_roof":"ROOF FIXED. Buckets retire with honours.",
+  "gaz.gossip":"Gossip column: a certain {name} was seen humming at the fuel pump. Make of that what you will.",
+  "crew.gaz_out":"New issue's on the mess door. Read it before someone uses it to light the stove."
 };
