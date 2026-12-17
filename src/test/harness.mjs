@@ -3844,8 +3844,8 @@ try{const C=TT.CAR;const a=TT.genMerc(),b=TT.genMerc();a.quirk='hothead';b.quirk
   C.crew=was;C.gdn=g0;C.gdnFence=f0;C.gdnBy=by0;C.cr=cr0;console.log('garden goats',ate&&chase&&lost&&cash&&fence&&safe,ate,chase,lost,cash,fence,safe)}catch(e){errors.push('garden goats: '+e.stack.split('\n').slice(0,4).join(' | '))}
 try{const C=TT.CAR;const a=TT.genMerc(),b=TT.genMerc(),c=TT.genMerc(),d=TT.genMerc();a.quirk='hothead';b.quirk='loner';c.quirk='loner';d.quirk='pious';
   for(const m of [a,b,c,d]){m.mood=50;m.loy=50;delete m.ink}const was=C.crew,cr0=C.cr,s0=C.inkSet;C.crew=[a,b,c,d];delete C.inkSet;C.cr=100;
-  const html=TT.inkHTML().length>0;const g1=TT.inkGet(a.id)===''&&a.mood===52&&C.cr===94&&TT.inkGet(a.id)==='have';const pious=TT.inkGet(d.id)==='pious';
-  TT.inkGet(b.id);const pre=b.mood===51&&a.loy===50&&!C.inkSet;TT.inkGet(c.id);const set=C.inkSet&&a.loy===51&&c.loy===51&&d.loy===50;
+  const html=TT.inkHTML().length>0;const g1=TT.inkGet(a.id,.9)===''&&a.mood===52&&C.cr===94&&TT.inkGet(a.id)==='have';const pious=TT.inkGet(d.id)==='pious';
+  TT.inkGet(b.id,.9);const pre=b.mood===51&&a.loy===50&&!C.inkSet;TT.inkGet(c.id,.9);const set=C.inkSet&&a.loy===51&&c.loy===51&&d.loy===50;
   C.cr=2;delete b.ink;const cash=TT.inkGet(b.id)==='cash';
   C.crew=was;C.cr=cr0;C.inkSet=s0;console.log('tattoos',html&&g1&&pious&&pre&&set&&cash,html,g1,pious,pre,set,cash)}catch(e){errors.push('tattoos: '+e.stack.split('\n').slice(0,4).join(' | '))}
 try{const C=TT.CAR;const a=TT.genMerc(),b=TT.genMerc(),c=TT.genMerc();a.quirk='veteran';b.quirk='loner';c.quirk='loner';
@@ -3857,8 +3857,12 @@ try{const C=TT.CAR;const a=TT.genMerc(),b=TT.genMerc(),c=TT.genMerc();a.quirk='v
 try{const C=TT.CAR;const a=TT.genMerc(),b=TT.genMerc();a.quirk='loner';b.quirk='pious';for(const m of [a,b]){m.mood=50;delete m.ink;delete m.inkOut;delete m.inkLeft}
   const was=C.crew,s0=C.inkSet,cr0=C.cr;C.crew=[a,b];C.inkSet=false;TT.inkDaily();const off=!a.inkOut;C.inkSet=true;for(let i=0;i<9;i++)TT.inkDaily();const wait=a.mood===50&&!a.inkLeft;
   TT.inkDaily();const left=a.inkLeft===true&&a.mood===49&&b.mood===50;for(let i=0;i<5;i++)TT.inkDaily();const once=a.mood===49;
-  C.cr=20;const join=TT.inkGet(a.id)===''&&a.mood===52&&a.inkLeft===false;TT.inkDaily();const done=a.mood===52;
+  C.cr=20;const join=TT.inkGet(a.id,.9)===''&&a.mood===52&&a.inkLeft===false;TT.inkDaily();const done=a.mood===52;
   C.crew=was;C.inkSet=s0;C.cr=cr0;console.log('ink newcomer',off&&wait&&left&&once&&join&&done,off,wait,left,once,join,done)}catch(e){errors.push('ink newcomer: '+e.stack.split('\n').slice(0,4).join(' | '))}
+try{const C=TT.CAR;const a=TT.genMerc(),b=TT.genMerc(),c=TT.genMerc();for(const m of [a,b,c]){m.quirk='loner';m.mood=50;delete m.ink;delete m.inkSore;delete m.inkOut;delete m.inkLeft}
+  const was=C.crew,cr0=C.cr,s0=C.inkSet;C.crew=[a,b,c];C.cr=100;C.inkSet=true;const sore=TT.inkGet(a.id,.05)===''&&a.inkSore===3&&C.cr===94;const fine=TT.inkGet(b.id,.5)===''&&!b.inkSore;
+  const clean=TT.inkGet(c.id,.01,true)===''&&!c.inkSore&&C.cr===76;a.mood=50;for(let i=0;i<5;i++)TT.inkDaily();const heal=a.mood===47&&a.inkSore===0;
+  C.crew=was;C.cr=cr0;C.inkSet=s0;console.log('ink care',sore&&fine&&clean&&heal,sore,fine,clean,heal)}catch(e){errors.push('ink care: '+e.stack.split('\n').slice(0,4).join(' | '))}
 runRaf(3000,33);log('wind hud',TT.G.wHud,TT.G.wHudErr||'');log('temp hud',TT.G.tHud,TT.G.tHudErr||'');
 log('radio/toast sample:',(els.radio.children.map(c=>c.innerHTML).join(' ')||'').replace(/<[^>]*>/g,' ').replace(/\s+/g,' ').slice(0,300));leak('radio',els.radio.children.map(c=>c.innerHTML).join(' '));leak('toasts',els.toasts.children.map(c=>c.innerHTML+c.textContent).join(' '));leak('prompt',els.prompt.innerHTML);
 const miss=win.__vlMissing?[...win.__vlMissing]:[];

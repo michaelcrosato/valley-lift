@@ -6158,5 +6158,7 @@ export const L={
   "ops.ink_set":P("{count} of the crew wear the emblem now. They stand a little closer.","{count} of the crew wear the emblem now. They stand a little closer."),
   "ink.mem":"Have {who} ink {name}'s name under the emblem ({cost})",
   "crew.ink_mem":"{name}. Right under the emblem, where it belongs.",
-  "ops.ink_join":"{name} finally has the emblem. The crew bought the first round."
+  "ops.ink_join":"{name} finally has the emblem. The crew bought the first round.",
+  "ink.clean":"Use the clean shop in town ({cost})",
+  "crew.ink_sore":"It's gone red and angry. That back room was not clean. Ow."
 };
