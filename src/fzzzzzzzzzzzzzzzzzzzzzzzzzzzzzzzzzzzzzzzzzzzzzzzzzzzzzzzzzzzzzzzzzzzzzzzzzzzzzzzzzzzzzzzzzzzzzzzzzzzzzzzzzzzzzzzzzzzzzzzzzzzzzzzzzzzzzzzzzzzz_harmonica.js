@@ -14,3 +14,14 @@ function hrmHTML(){if(!CAR)return'';if(!CAR.hrmHave)return'<div class="stat">'+t
   const p=hrmPlayer();if(!p){const c=hrmPick();return'<div class="stat">'+th('hrm.idle')+(c?' '+B(th('hrm.give',{name:mercName(c)}),()=>{hrmTake(c);renderUI()},{k:'hrmgive'}):'')+'</div>'}
   return'<div class="stat">'+th((CAR.hrmSkill||0)>=5?'hrm.plays':'hrm.learning',{name:mercName(p)})+'</div>'}
 {const cr=TAB.crew;TAB.crew=()=>cr()+hrmHTML()}
+// Round 554: song requests. Once the player is good, the pilot can ask for a song every few days. A jig lifts swift crew and jokers, a hymn lifts the pious, a homesick song lifts the homesick but makes a hothead restless. A death in camp brings a lament the next evening, which everyone needs.
+function hrmCanAsk(){return!!hrmPlayer()&&(CAR.hrmSkill||0)>=5&&(CAR.hrmAsk===undefined||(CAR.day||0)-CAR.hrmAsk>=3)}
+function hrmRequest(kind){if(!hrmCanAsk())return'none';const p=hrmPlayer();CAR.hrmAsk=CAR.day||0;const up=(m,n)=>{m.mood=clamp((m.mood||0)+n,0,100)};const L=hrmLive();
+  for(const m of L){let n=0;if(kind==='jig')n=(m.trait==='swift'||m.quirk==='joker')?3:1;else if(kind==='hymn')n=m.quirk==='pious'?3:(m.quirk==='hothead'?0:1);
+    else n=m.quirk==='homesick'?3:(m.quirk==='hothead'?-1:1);up(m,n)}
+  p.loy=(p.loy||0)+1;radio('m:'+mercName(p),'hrm.req_'+kind,{});return kind}
+{const md=mercDies;mercDies=function(m,why){const r=md.apply(this,arguments);if(CAR&&CAR.hrmId&&m&&m.id!==CAR.hrmId&&(CAR.hrmSkill||0)>=5)CAR.hrmLament=true;return r}}
+function hrmLamentPlay(){if(!CAR||!CAR.hrmLament)return'';const p=hrmPlayer();delete CAR.hrmLament;if(!p)return'';for(const m of hrmLive())m.mood=clamp((m.mood||0)+2,0,100);radio('pilot','pilot.hrm_lament',{name:mercName(p)});return'lament'}
+{const ur=updRout;updRout=function(dt){ur(dt);if(!CAR||state!=='play')return;if(CAR.hrmLD===CAR.day)return;CAR.hrmLD=CAR.day;hrmLamentPlay()}}
+{const oh=hrmHTML;hrmHTML=function(){let s=oh();if(!hrmCanAsk())return s;
+  return s+'<div class="stat">'+th('hrm.ask')+' '+['jig','hymn','home'].map(k=>B(th('hrm.k_'+k),()=>{hrmRequest(k);renderUI()},{k:'hrmk'+k})).join(' ')+'</div>'}}

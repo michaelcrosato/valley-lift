@@ -6473,5 +6473,13 @@ export const L={
   "hrm.plays":"{name} plays the harmonica after supper.",
   "hrm.take":"Never played one of these. How hard can it be?",
   "hrm.good":"Hey, that one actually sounded like a song!",
-  "pilot.hrm_tune":"{name} played a slow tune after supper. Nobody said much. Nobody had to."
+  "pilot.hrm_tune":"{name} played a slow tune after supper. Nobody said much. Nobody had to.",
+  "hrm.ask":"Ask for a song:",
+  "hrm.k_jig":"A quick jig",
+  "hrm.k_hymn":"An old hymn",
+  "hrm.k_home":"A song from home",
+  "hrm.req_jig":"Feet up, everyone. This one's fast.",
+  "hrm.req_hymn":"My grandmother sang this one. Quiet now.",
+  "hrm.req_home":"This one's about a river none of us will see again for a while.",
+  "pilot.hrm_lament":"{name} played a lament for the one we lost. The whole camp stood outside to listen."
 };
