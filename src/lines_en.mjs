@@ -6357,5 +6357,13 @@ export const L={
   "lto.normal":"Usual time",
   "lto.late":"Late nights (lamp oil)",
   "pilot.lto_dark":"Out of lamp oil, so it's lights out at the usual time whether the card table likes it or not.",
-  "pilot.lto_sneak":"Lights were out at nine. The card game under the far bunk's blanket was not. Somebody won a week of washing-up."
+  "pilot.lto_sneak":"Lights were out at nine. The card game under the far bunk's blanket was not. Somebody won a week of washing-up.",
+  "anv.title":"Service anniversaries",
+  "anv.line":P("{name} has served one season with you","{name} has served {count} seasons with you"),
+  "anv.bonus":"Give a bonus ({cost})",
+  "anv.toast":"Raise a toast",
+  "anv.forgot":"Nobody remembered. Fine. It's just a day.",
+  "anv.thanks_bonus":"A bonus? You remembered. I won't forget it either.",
+  "anv.thanks_toast":"To the valley, and to the ones still flying it. Thanks, all of you.",
+  "pilot.anv_due":P("{name} marks one season with the outfit this week.","{name} marks {count} seasons with the outfit this week.")
 };
