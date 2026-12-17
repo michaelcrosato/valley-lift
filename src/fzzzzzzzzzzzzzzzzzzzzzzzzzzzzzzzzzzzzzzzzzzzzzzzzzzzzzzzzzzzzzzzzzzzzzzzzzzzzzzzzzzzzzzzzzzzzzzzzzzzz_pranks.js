@@ -16,3 +16,13 @@ function pqEven(){if(!CAR)return 0;let n=0;const live=(CAR.crew||[]).filter(m=>m
     j.mood=clamp((j.mood||0)-2,0,100);m.mood=clamp((m.mood||0)+3,0,100);for(const o of live)if(o!==m&&o!==j)o.mood=clamp((o.mood||0)+1,0,100);
     CAR.pqLast={j:mercName(m),tg:mercName(j),ok:true,day:CAR.day};radio('m:'+mercName(j),'crew.pq_even',{name:mercName(m)});n++}return n}
 {const pd=pqDaily;pqDaily=function(a,b){pqEven();return pd(a,b)}}
+// the pilot can ask the joker to ease off. Five quiet days; the joker sulks a little, the touchy ones are grateful
+const PQ_HUSH=5;
+function pqHush(){if(!CAR)return'none';const live=(CAR.crew||[]).filter(m=>m&&m.st!=='dead');const j=live.find(m=>m.quirk==='joker');if(!j)return'none';
+  if(CAR.pqHush&&CAR.day<CAR.pqHush)return'same';CAR.pqHush=CAR.day+PQ_HUSH;j.mood=clamp((j.mood||0)-3,0,100);
+  for(const m of live)if(m.quirk==='hothead'||m.quirk==='loner')m.mood=clamp((m.mood||0)+1,0,100);
+  radio('m:'+mercName(j),'crew.pq_hush',{});saveCareer&&saveCareer();return''}
+{const pd=pqDaily;pqDaily=function(a,b){if(CAR&&CAR.pqHush&&CAR.day<CAR.pqHush){pqEven();return null}return pd(a,b)}}
+{const ph=pqHTML;pqHTML=function(){const h=ph();if(!CAR)return h;const j=(CAR.crew||[]).find(m=>m&&m.st!=='dead'&&m.quirk==='joker');if(!j)return h;
+  if(CAR.pqHush&&CAR.day<CAR.pqHush)return h+'<div class="stat">'+chip(t('pq.hushed',{count:CAR.pqHush-CAR.day}),'#aaa')+'</div>';
+  return h+'<div class="stat">'+B(th('pq.hush'),()=>{if(pqHush())toast(t('pq.hush_none'),'bad');renderUI()},{k:'pqh'})+'</div>'}}

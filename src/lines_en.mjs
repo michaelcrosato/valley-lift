@@ -6038,5 +6038,9 @@ export const L={
   "crew.pq_sulk":"Very funny, {name}. Leave my things alone.",
   "pq.last_ok":"{j} pranked {tg}, and it went down well",
   "pq.last_bad":"{j} pranked {tg}, and it did not go down well",
-  "crew.pq_even":"Who glued my boots to the deck? {name}? Fair. I had that coming."
+  "crew.pq_even":"Who glued my boots to the deck? {name}? Fair. I had that coming.",
+  "crew.pq_hush":"Fine, fine. No more jokes. This crew has no sense of fun.",
+  "pq.hush":"Ask the joker to ease off",
+  "pq.hush_none":"No joker aboard to talk to.",
+  "pq.hushed":P("Pranks on hold for {count} day","Pranks on hold for {count} days")
 };
