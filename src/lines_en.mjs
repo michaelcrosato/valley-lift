@@ -6213,5 +6213,8 @@ export const L={
   "dia.read":"Read it aloud",
   "dia.bury":"Bury it unread",
   "crew.dia_read":"{name} wrote about all of us. Even the bit about the soup. Especially the bit about the soup.",
-  "pilot.dia_bury":"{name}'s notebook went in the ground unopened. Some things are nobody else's business."
+  "pilot.dia_bury":"{name}'s notebook went in the ground unopened. Some things are nobody else's business.",
+  "dia.lock":"Lockbox for the notebooks ({cost})",
+  "pilot.dia_lock":"Bought a tin lockbox for the diaries. The key lives on a string round my neck.",
+  "crew.dia_locked":"Who locked the notebooks away? That was the best entertainment in this whole valley."
 };
