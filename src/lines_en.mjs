@@ -6184,5 +6184,6 @@ export const L={
   "lib.err_cash":"Not enough credits for books.",
   "pilot.lib_buy":"Crate of paperbacks from the market. Westerns, romances, one on beekeeping. Help yourselves.",
   "lib.shelf":P("{count} crate on the shelf","{count} crates on the shelf"),
-  "lib.stale":P("{count} crate, all read twice","{count} crates, all read twice")
+  "lib.stale":P("{count} crate, all read twice","{count} crates, all read twice"),
+  "crew.lib_aloud":"Gather round. Chapter nine, where the beekeeper finally confronts the bees."
 };

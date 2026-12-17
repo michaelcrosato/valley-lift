@@ -6,7 +6,8 @@ function libStale(){return!!(CAR&&CAR.libN>0&&CAR.libFresh!==undefined&&(CAR.day
 function libBuy(){if(!CAR)return'none';const full=(CAR.libN||0)>=LIB_MAX;if(full&&!libStale())return'full';if((CAR.cr||0)<LIB_CRATE)return'cash';CAR.cr-=LIB_CRATE;if(!full)CAR.libN=(CAR.libN||0)+1;CAR.libFresh=CAR.day||0;
   for(const m of libLive())if(libReader(m))m.mood=clamp((m.mood||0)+1,0,100);radio('pilot','pilot.lib_buy',{});saveCareer&&saveCareer();return''}
 function libDaily(){if(!CAR||!(CAR.libN>0))return 0;const d=CAR.day||0;let n=0;
-  if(d%3===0){const stale=CAR.libFresh!==undefined&&d-CAR.libFresh>=LIB_STALE;if(!stale)for(const m of libLive())if(libReader(m)&&!(typeof clSick==='function'&&clSick(m))){m.mood=clamp((m.mood||0)+1,0,100);n++}}
+  if(d%3===0){const stale=CAR.libFresh!==undefined&&d-CAR.libFresh>=LIB_STALE;if(!stale)for(const m of libLive())if((libReader(m)||m.quirk==='homesick')&&!(typeof clSick==='function'&&clSick(m))){m.mood=clamp((m.mood||0)+1,0,100);n++}}
+  if(d%7===0&&!libStale()){const st=libLive().find(m=>m.quirk==='storyteller');if(st){for(const m of libLive())if(!libReader(m)&&m.quirk!=='homesick')m.mood=clamp((m.mood||0)+1,0,100);radio('m:'+mercName(st),'crew.lib_aloud',{})}}
   return n}
 {const ur=updRout;updRout=function(dt){ur(dt);if(!CAR||state!=='play')return;if(CAR.libD===CAR.day)return;if(CAR.libD!==undefined)libDaily();CAR.libD=CAR.day}}
 function libHTML(){if(!CAR||!libLive().length)return'';const n=CAR.libN||0;const stale=n&&CAR.libFresh!==undefined&&(CAR.day||0)-CAR.libFresh>=LIB_STALE;

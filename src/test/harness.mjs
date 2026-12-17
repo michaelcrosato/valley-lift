@@ -3906,6 +3906,10 @@ try{const C=TT.CAR;const a=TT.genMerc(),b=TT.genMerc();a.quirk='loner';a.trait='
   C.cr=100;const buy=TT.libBuy()===''&&C.libN===1&&a.mood===51&&b.mood===50&&C.cr===90;C.day=3204;const read=TT.libDaily()===1&&a.mood===52;C.day=3205;const odd=TT.libDaily()===0;
   C.libN=4;const full=TT.libBuy()==='full';C.day=3222;const stale=TT.libStale()&&TT.libDaily()===0&&TT.libHTML().length>0;const swap=TT.libBuy()===''&&C.libN===4&&!TT.libStale();
   C.crew=was;C.cr=cr0;C.libN=n0;C.libFresh=f0;C.day=d0;console.log('library',none&&cash&&buy&&read&&odd&&full&&stale&&swap,none,cash,buy,read,odd,full,stale,swap)}catch(e){errors.push('library: '+e.stack.split('\n').slice(0,4).join(' | '))}
+try{const C=TT.CAR;const a=TT.genMerc(),b=TT.genMerc(),c=TT.genMerc();a.quirk='storyteller';b.quirk='homesick';c.quirk='hothead';for(const m of [a,b,c]){m.trait='tough';m.mood=50;delete m.clSick}
+  const was=C.crew,n0=C.libN,f0=C.libFresh,d0=C.day;C.crew=[a,b,c];C.libN=1;C.libFresh=3290;C.day=3304;TT.libDaily();const aloud=c.mood===51&&a.mood===50&&b.mood===50;
+  C.day=3306;TT.libDaily();const lend=b.mood===51&&a.mood===51&&c.mood===51;C.day=3311;TT.libDaily();const stale=c.mood===51;
+  C.crew=was;C.libN=n0;C.libFresh=f0;C.day=d0;console.log('library extras',aloud&&lend&&stale,aloud,lend,stale)}catch(e){errors.push('library extras: '+e.stack.split('\n').slice(0,4).join(' | '))}
 runRaf(3000,33);log('wind hud',TT.G.wHud,TT.G.wHudErr||'');log('temp hud',TT.G.tHud,TT.G.tHudErr||'');
 log('radio/toast sample:',(els.radio.children.map(c=>c.innerHTML).join(' ')||'').replace(/<[^>]*>/g,' ').replace(/\s+/g,' ').slice(0,300));leak('radio',els.radio.children.map(c=>c.innerHTML).join(' '));leak('toasts',els.toasts.children.map(c=>c.innerHTML+c.textContent).join(' '));leak('prompt',els.prompt.innerHTML);
 const miss=win.__vlMissing?[...win.__vlMissing]:[];
