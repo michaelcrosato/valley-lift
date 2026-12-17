@@ -6433,5 +6433,12 @@ export const L={
   "pilot.qzn_tie":"A dead heat. Both teams claim the tiebreaker was rigged. Everyone had a great time.",
   "qzn.won":"Ha! Told you the capital of the Salt Flats was a trick question!",
   "qzn.caught":"What, this? It's a laundry list. That happens to include every answer. Fine.",
-  "qzn.streak":"Two in a row! Somebody start engraving our names on the trophy."
+  "qzn.streak":"Two in a row! Somebody start engraving our names on the trophy.",
+  "whl.ready":"{name} has finished a little pine carving.",
+  "whl.give":"Give it to {name}",
+  "whl.sell":"Sell it in the village (+{cr})",
+  "whl.shelf":"Put it on the shelf",
+  "whl.cut":"Ow! Who keeps these knives so sharp?",
+  "whl.done":"There. A little helicopter, rotor and all. Took me all week.",
+  "whl.count":P("One carving on the shelf by the door","{count} carvings on the shelf by the door")
 };
