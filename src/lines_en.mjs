@@ -6727,5 +6727,17 @@ export const L={
   "fpo.ask":"Ask {name} to step in",
   "fpo.broke":"Not enough credits for the meal.",
   "log.feud_meal":"Over a shared meal, {a} and {b} buried the hatchet.",
-  "log.feud_mediated":"{name} got {a} and {b} talking again. The feud is over."
+  "log.feud_mediated":"{name} got {a} and {b} talking again. The feud is over.",
+  "hist.first_aid":"Trained in first aid",
+  "fak.title":"Nobody here knows how to dress a wound properly.",
+  "fak.buy":"Buy a first-aid kit",
+  "fak.broke":"Not enough credits for that.",
+  "fak.stock":"Restock the dressings",
+  "fak.train":"Send {name} on a first-aid course",
+  "fak.learned":"Turns out you're not meant to pour whisky in it. Who knew.",
+  "fak.empty":"The kit's out of dressings. I can't do anything for them like this.",
+  "fak.rough":"Ow! Easy, {name}! I'm not a fence post!",
+  "fak.have":P("The first-aid kit has {count} dressing left.","The first-aid kit has {count} dressings left."),
+  "fak.trained":P("{count} crew member knows first aid.","{count} crew members know first aid."),
+  "fak.count":P("They have patched up a crewmate {count} time.","They have patched up crewmates {count} times.")
 };
