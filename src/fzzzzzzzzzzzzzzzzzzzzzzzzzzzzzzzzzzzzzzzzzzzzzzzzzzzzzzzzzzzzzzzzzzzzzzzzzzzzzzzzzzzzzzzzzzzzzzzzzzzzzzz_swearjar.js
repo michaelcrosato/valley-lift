@@ -10,3 +10,11 @@ function jarRaid(){if(!CAR)return'none';const c=CAR.jar||0;if(c<JAR_RAID)return'
 function jarHTML(){if(!CAR||!jarLive().length)return'';const c=CAR.jar||0;let h='<div class="stat">'+th('jar.title')+' '+chip(nf(c)+' / '+nf(JAR_FULL)+' '+t('ui.cr'),'#ca7');
   if(c>=JAR_RAID)h+=' '+B(th('jar.raid'),()=>{if(jarRaid())toast(t('jar.err_few'),'bad');renderUI()},{k:'jarr'});return h+'</div>'}
 {const cr=TAB.crew;TAB.crew=()=>cr()+jarHTML()}
+// the pious don't like the language; a loud day bothers them. And the pilot can drop a few coins in, which the crew takes as a good sign
+const JAR_LOUD=3,JAR_GIFT=5,JAR_GIFT_D=10;
+{const jd=jarDaily;jarDaily=function(R){const n=jd(R);if(CAR&&n>=JAR_LOUD)for(const m of jarLive())if(m.quirk==='pious')m.mood=clamp((m.mood||0)-1,0,100);return n}}
+function jarGive(){if(!CAR)return'none';if(CAR.jarGift!==undefined&&CAR.day-CAR.jarGift<JAR_GIFT_D)return'soon';if((CAR.cr||0)<JAR_GIFT)return'cash';CAR.cr-=JAR_GIFT;CAR.jarGift=CAR.day;
+  for(const m of jarLive())m.mood=clamp((m.mood||0)+1,0,100);radio('pilot','pilot.jar_give',{});CAR.jar=(CAR.jar||0)+JAR_GIFT;
+  if(CAR.jar>=JAR_FULL){CAR.jar-=JAR_FULL;for(const m of jarLive())m.mood=clamp((m.mood||0)+2,0,100);radio('ops','ops.jar_treat',{})}saveCareer&&saveCareer();return''}
+{const jh=jarHTML;jarHTML=function(){const h=jh();if(!h)return h;const ok=CAR.jarGift===undefined||CAR.day-CAR.jarGift>=JAR_GIFT_D;if(!ok)return h;
+  return h+'<div class="stat">'+B(th('jar.give',{cost:nf(JAR_GIFT)+' '+t('ui.cr')}),()=>{const e=jarGive();if(e)toast(t(e==='cash'?'jar.err_cash':'jar.err_soon'),'bad');renderUI()},{k:'jarg'})+'</div>'}}

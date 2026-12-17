@@ -6081,5 +6081,9 @@ export const L={
   "ops.jar_raid":"Someone emptied the swear jar into the company cash box. The crew noticed.",
   "jar.title":"Swear jar",
   "jar.raid":"Borrow from the swear jar",
-  "jar.err_few":"There's hardly anything in the jar."
+  "jar.err_few":"There's hardly anything in the jar.",
+  "pilot.jar_give":"That's for every word I said over the radio this month.",
+  "jar.give":"Put a few coins in ({cost})",
+  "jar.err_cash":"You can't spare the coins.",
+  "jar.err_soon":"You put coins in only the other day."
 };
