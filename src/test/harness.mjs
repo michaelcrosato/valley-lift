@@ -4101,7 +4101,7 @@ try{const C=TT.CAR;const K=['crew','cr','nwt','nwtAuto','nwtLost','nwtLastProwl'
 try{const C=TT.CAR;const K=['crew','day','nose','nseOffer','nseLast','nseJobs'];const sv={};for(const k of K)sv[k]=C[k];const mk=(q,md)=>{const m=TT.genMerc();m.trait='cheap';m.quirk=q;m.mood=md;m.loy=50;m.st='ok';return m};
  const j=mk('joker',60),h=mk('hothead',55),c=mk('cook',40);C.crew=[j,h,c];for(const k of ['nose','nseOffer','nseLast','nseJobs'])delete C[k];C.day=8700;
  const first=TT.nseDaily()===''&&C.nseLast===8700;C.day=8739;const early=TT.nseDaily()==='';C.day=8740;const offer=TT.nseDaily()==='offer'&&C.nseOffer.ids[0]===j.id&&C.nseOffer.ids[1]===h.id&&TT.nseHTML().length>0;
- const bad=TT.nsePick(c.id)==='none';const pick=TT.nsePick(j.id)===''&&j.mood===63&&j.loy===51&&h.mood===53&&c.mood===40&&C.nose.key==='nse.art_joker'&&!C.nseOffer;
+ const bad=TT.nsePick(c.id)==='none';const pick=TT.nsePick(j.id)===''&&j.mood===63&&j.loy===51&&h.mood===53&&c.mood===40&&C.nose.art==='nse.art_joker'&&!C.nseOffer;
  const job=TT.nseJob()==='proud'&&j.mood===64&&C.nseJobs===1;
  C.day=8780;TT.nseDaily();const excl=C.nseOffer&&!C.nseOffer.ids.includes(j.id);C.day=8785;const h0=h.mood;const lapse=TT.nseDaily()==='lapsed'&&h.mood===h0-1&&!C.nseOffer;
  TT.mercDies(j,'test');const gone=TT.nseJob()===''&&C.nseJobs===2;
