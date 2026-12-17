@@ -6384,5 +6384,10 @@ export const L={
   "tkr.broken":"Broken: {list}",
   "tkr.fix":"Fix the {thing} ({cost})",
   "tkr.fixed":"Good as new. Well, good as it ever was.",
-  "pilot.tkr_broke":"The {thing} gave out. It needs a bit of time at the bench."
+  "pilot.tkr_broke":"The {thing} gave out. It needs a bit of time at the bench.",
+  "dnc.title":"The crew want a barn dance in the hangar.",
+  "dnc.go":"Light the lamps ({cost})",
+  "pilot.dnc_ask":"Someone has swept the hangar floor and hung lamps from the rotor hoist. I think they want a dance.",
+  "pilot.dnc_on":"No caller, so the steps are a guess. Nobody minds.",
+  "dnc.call":"Grab a partner! Two steps left, two steps right, and mind the tail rotor!"
 };
