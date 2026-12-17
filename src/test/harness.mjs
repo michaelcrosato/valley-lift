@@ -3748,6 +3748,9 @@ try{const C=TT.CAR;const a=TT.genMerc(),b=TT.genMerc();a.trait=b.trait='sharp';a
   const none=TT.clApart(true)==='none';TT.clCatch(a);const on=TT.clApart(true)===''&&C.clApart;const r=TT.clDaily(1,[.99,.1]);const held=r.caught.length===0&&a.mood===48;
   const r2=TT.clDaily(1,[.99,.03]);const leak=r2.caught[0]===b;a.clSick=1;b.clSick=1;TT.clDaily(1,[.99]);const off=!C.clApart;
   for(const m of [a,b]){delete m.clSick;delete m.clImm;delete m.clSoup}C.crew=was;C.clApart=ap;C.day=d0;console.log('cold hangar',none&&on&&held&&leak&&off,none,on,held,leak,off)}catch(e){errors.push('cold hangar: '+e.stack.split('\n').slice(0,4).join(' | '))}
+try{const C=TT.CAR;const a=TT.genMerc(),b=TT.genMerc(),c=TT.genMerc();for(const m of [a,b,c]){m.trait='sharp';m.age=30;m.quirk='loner';m.mood=50}a.partner=b.id;b.partner=a.id;c.partner=null;
+  const was=C.crew,ap=C.clApart,d0=C.day;C.crew=[a,b,c];C.clApart=false;C.day=970;TT.clCatch(a);const r=TT.clDaily(1,[.99,.2,.2]);const nursed=a.mood===50&&r.caught.length===1&&r.caught[0]===b;
+  for(const m of [a,b,c]){delete m.clSick;delete m.clImm;delete m.clSoup;m.partner=null}C.crew=was;C.clApart=ap;C.day=d0;console.log('cold nursing',nursed,a.mood,r.caught.length)}catch(e){errors.push('cold nursing: '+e.stack.split('\n').slice(0,4).join(' | '))}
 runRaf(3000,33);log('wind hud',TT.G.wHud,TT.G.wHudErr||'');log('temp hud',TT.G.tHud,TT.G.tHudErr||'');
 log('radio/toast sample:',(els.radio.children.map(c=>c.innerHTML).join(' ')||'').replace(/<[^>]*>/g,' ').replace(/\s+/g,' ').slice(0,300));leak('radio',els.radio.children.map(c=>c.innerHTML).join(' '));leak('toasts',els.toasts.children.map(c=>c.innerHTML+c.textContent).join(' '));leak('prompt',els.prompt.innerHTML);
 const miss=win.__vlMissing?[...win.__vlMissing]:[];

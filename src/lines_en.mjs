@@ -6075,5 +6075,6 @@ export const L={
   "pilot.cl_apart":"Anyone sniffling sleeps in the hangar tonight. Take a blanket.",
   "pilot.cl_together":"Everyone back in the bunks.",
   "cl.apart":"Move the sick to the hangar",
-  "cl.together":"Bring the sick back to the bunks"
+  "cl.together":"Bring the sick back to the bunks",
+  "crew.cl_nursed":"Someone brought me tea and a blanket and wouldn't leave. I'm not complaining."
 };
