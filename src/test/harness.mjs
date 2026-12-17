@@ -3896,6 +3896,11 @@ try{const C=TT.CAR;const M=[0,1,2,3].map(()=>TT.genMerc());M.forEach(m=>{m.trait
   const odds=Math.abs(TT.kckOdds(M)-.65)<1e-9;const html=TT.kckHTML().length>0;const r=TT.kckMatch(.5,.9);const win=r.win&&M[0].mood===52&&M[3].mood===52&&C.kckW===1;
   const soon=TT.kckMatch(.5,.9)==='soon';C.day=3010;M.forEach(m=>m.mood=50);const r2=TT.kckMatch(.7,.01,0);const loss=!r2.win&&M[1].mood===51&&M[3].mood===49&&M[0].mood===49&&r2.hurt===M[0].id&&C.kckL===1;
   C.crew=was;C.day=d0;C.kckDay=k0;C.kckW=w0;C.kckL=l0;console.log('kickabout',few&&odds&&html&&win&&soon&&loss,few,odds,html,win,soon,loss)}catch(e){errors.push('kickabout: '+e.stack.split('\n').slice(0,4).join(' | '))}
+try{const C=TT.CAR;const M=[0,1,2,3].map(()=>TT.genMerc());M.forEach(m=>{m.trait='swift';m.age=35;m.quirk='loner';m.mood=50});M[2].quirk='pious';M[3].quirk='hothead';
+  const was=C.crew,d0=C.day,k0=C.kckDay,w0=C.kckW,l0=C.kckL;C.crew=M;delete C.kckDay;C.kckW=1;C.kckL=2;C.day=3100;
+  const r=TT.kckMatch(.01,.9,0,true);const soft=!r.win&&!r.feast&&M[0].mood===51&&M[2].mood>=52&&M[3].mood===48&&C.kckL===3;
+  C.day=3110;M.forEach(m=>m.mood=50);const r2=TT.kckMatch(.01,.9);const feast=r2.win&&r2.feast&&M[0].mood===54;
+  C.crew=was;C.day=d0;C.kckDay=k0;C.kckW=w0;C.kckL=l0;console.log('kickabout friends',soft&&feast,soft,feast)}catch(e){errors.push('kickabout friends: '+e.stack.split('\n').slice(0,4).join(' | '))}
 runRaf(3000,33);log('wind hud',TT.G.wHud,TT.G.wHudErr||'');log('temp hud',TT.G.tHud,TT.G.tHudErr||'');
 log('radio/toast sample:',(els.radio.children.map(c=>c.innerHTML).join(' ')||'').replace(/<[^>]*>/g,' ').replace(/\s+/g,' ').slice(0,300));leak('radio',els.radio.children.map(c=>c.innerHTML).join(' '));leak('toasts',els.toasts.children.map(c=>c.innerHTML+c.textContent).join(' '));leak('prompt',els.prompt.innerHTML);
 const miss=win.__vlMissing?[...win.__vlMissing]:[];

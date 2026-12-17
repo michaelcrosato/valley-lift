@@ -6176,5 +6176,7 @@ export const L={
   "kck.play":"Challenge the village to a game",
   "ops.kck_win":"The crew beat the village side by the well. The kids want a rematch already.",
   "ops.kck_loss":"The village side ran rings round the crew. Good game, though.",
-  "crew.kck_hurt":"Turned my ankle on a rock. The rock was not offside. I checked."
+  "crew.kck_hurt":"Turned my ankle on a rock. The rock was not offside. I checked.",
+  "kck.soft":"Play, and let the kids win",
+  "ops.kck_feast":"After the match the village laid out bread and stew for both sides. Nobody talked about the score."
 };
