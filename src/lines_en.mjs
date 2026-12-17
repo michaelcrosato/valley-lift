@@ -6562,5 +6562,10 @@ export const L={
   "stk.rec":P("Camp record: {count} hop, by {name}.","Camp record: {count} hops, by {name}."),
   "stk.rec_pilot":P("Camp record: {count} hop, and it's yours.","Camp record: {count} hops, and it's yours."),
   "stk.record":P("{count} hop! Did everyone see that? New camp record!","{count} hops! Did everyone see that? New camp record!"),
-  "pilot.stk_record":P("I skipped a stone {count} time and somehow set the camp record.","I skipped a stone {count} times and took the camp record. The crew are demanding a recount.")
+  "pilot.stk_record":P("I skipped a stone {count} time and somehow set the camp record.","I skipped a stone {count} times and took the camp record. The crew are demanding a recount."),
+  "skt.title":"The pond is frozen, and the crew go skating every few days.",
+  "skt.thin":"Late winter: the ice on the pond is getting thin.",
+  "skt.fall":"I meant to do that. It's a move. It's called sitting down.",
+  "skt.rescue":"Got you, {name}! Grab my arm. Don't let go. You're out, you're out.",
+  "pilot.skt_through":"{name} went through the ice on the pond. They got themselves out, but they're shivering by the stove."
 };
