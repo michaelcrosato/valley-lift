@@ -6707,5 +6707,19 @@ export const L={
   "rbr.broke":"Not enough credits for the rain barrel.",
   "pilot.rbr_shower":"Cold shower out back, barrel's full. Form a line.",
   "rbr.have":P("The rain barrel holds {count} of {total} bucket.","The rain barrel holds {count} of {total} buckets."),
-  "rbr.saved":P("It has saved the garden on {count} dry day.","It has saved the garden on {count} dry days.")
+  "rbr.saved":P("It has saved the garden on {count} dry day.","It has saved the garden on {count} dry days."),
+  "trh.title":"The big oak behind the hangar would hold a treehouse lookout.",
+  "trh.prog_1":"The treehouse platform is up.",
+  "trh.prog_2":"The treehouse has a platform and walls.",
+  "trh.prog_3":"The treehouse has walls and a roof, but no ladder yet.",
+  "trh.build_1":"Build the platform",
+  "trh.build_2":"Build the walls",
+  "trh.build_3":"Build the roof",
+  "trh.build_4":"Hang the rope ladder",
+  "trh.broke":"Not enough credits for timber.",
+  "trh.have":"The treehouse lookout is finished, and someone is usually up there.",
+  "trh.fell":"I'm fine! I'm fine. The ground broke my fall.",
+  "trh.done":"Ladder's up. Last one to the top makes the coffee.",
+  "pilot.trh_fox":"Whoever was up in the treehouse spotted a fox heading for the coop and chased it off.",
+  "trh.fox":P("The lookout has saved the hens from a fox {count} time.","The lookout has saved the hens from a fox {count} times.")
 };
