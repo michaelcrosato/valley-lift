@@ -3816,6 +3816,11 @@ try{const C=TT.CAR;const a=TT.genMerc(),b=TT.genMerc(),c=TT.genMerc();for(const 
   C.crew=[a,b,c];C.day=2006;TT.dutDaily(.9);const free=b.mood===48&&b.dutN===0&&c.mood===49&&C.dutLast===c.id;
   C.dutMode='fair';C.day=2007;TT.dutDaily(.9);const off=C.dutLast===undefined;
   C.crew=was;C.day=d0;C.dutMode=m0;C.dutLast=l0;console.log('chore relief',worn&&free&&off,worn,free,off)}catch(e){errors.push('chore relief: '+e.stack.split('\n').slice(0,4).join(' | '))}
+try{const C=TT.CAR;const a=TT.genMerc(),b=TT.genMerc();for(const m of [a,b]){m.quirk='loner';m.mood=50}
+  const was=C.crew,d0=C.day,m0=C.dutMode,cr0=C.cr,h0=C.dutHired;C.crew=[a,b];C.dutMode='hire';C.dutHired=0;C.cr=100;let tidy=0;
+  for(let d=0;d<7;d++){C.day=2100+d;const r=TT.dutDaily(.9);if(r.tidy)tidy++}const week=tidy===1&&a.mood===51&&b.mood===51&&C.cr===72;
+  C.dutHired=5;C.cr=1;TT.dutDaily(.9);const reset=C.dutHired===0;
+  C.crew=was;C.day=d0;C.dutMode=m0;C.cr=cr0;C.dutHired=h0;console.log('chore help',week&&reset,week,reset)}catch(e){errors.push('chore help: '+e.stack.split('\n').slice(0,4).join(' | '))}
 runRaf(3000,33);log('wind hud',TT.G.wHud,TT.G.wHudErr||'');log('temp hud',TT.G.tHud,TT.G.tHudErr||'');
 log('radio/toast sample:',(els.radio.children.map(c=>c.innerHTML).join(' ')||'').replace(/<[^>]*>/g,' ').replace(/\s+/g,' ').slice(0,300));leak('radio',els.radio.children.map(c=>c.innerHTML).join(' '));leak('toasts',els.toasts.children.map(c=>c.innerHTML+c.textContent).join(' '));leak('prompt',els.prompt.innerHTML);
 const miss=win.__vlMissing?[...win.__vlMissing]:[];

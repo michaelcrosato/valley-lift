@@ -5,7 +5,8 @@ function dutMode(){return(CAR&&DUT_MODES.includes(CAR.dutMode))?CAR.dutMode:'fai
 function dutWho(){const live=dutLive();if(!live.length)return null;if(dutMode()==='new')return live[live.length-1];return live[(CAR.day||0)%live.length]}
 function dutSet(k){if(!CAR||!DUT_MODES.includes(k))return'none';if(dutMode()===k)return'same';CAR.dutMode=k;if(k==='new'){const n=dutWho();if(n&&n.quirk==='hothead')radio('m:'+mercName(n),'crew.dut_new',{})}saveCareer&&saveCareer();return''}
 function dutDaily(rG,pick){if(!CAR)return null;const live=dutLive();if(!live.length)return null;let mode=dutMode();
-  if(mode==='hire'){if((CAR.cr||0)>=DUT_HIRE){CAR.cr-=DUT_HIRE;return{mode,who:null}}mode='fair'}
+  if(mode==='hire'){if((CAR.cr||0)>=DUT_HIRE){CAR.cr-=DUT_HIRE;CAR.dutHired=(CAR.dutHired||0)+1;let tidy=false;
+      if(CAR.dutHired%7===0){tidy=true;for(const m of live)m.mood=clamp((m.mood||0)+1,0,100);radio('ops','ops.dut_tidy',{})}return{mode,who:null,tidy}}mode='fair';CAR.dutHired=0}
   let w=dutWho();if(!w)return null;let d=0,bet=null;
   if(w.quirk==='gambler'&&live.length>1&&(rG===undefined?Math.random():rG)<.3){const o=live.filter(m=>m!==w);const x=o[(pick===undefined?Math.random()*o.length:pick)|0]||o[0];bet=w.id;radio('m:'+mercName(x),'crew.dut_bet',{name:mercName(w)});w=x}
   if(w.quirk==='cook'&&mode==='fair'&&!bet){for(const m of live)if(m!==w)m.mood=clamp((m.mood||0)+1,0,100)}if(w.quirk!=='cook')d=(mode==='new'?(w.quirk==='hothead'?2:1):1);
