@@ -6572,5 +6572,17 @@ export const L={
   "rcb.done":"The camp recipe book is full: six dishes from six homes.",
   "rcb.sell":"Sell copies in town for 10 credits",
   "rcb.dish":"That's exactly how my family made it. Exactly. I need a minute.",
-  "pilot.rcb_done":"{name} finished the camp recipe book. Six dishes from six homes, and every page has a gravy stain."
+  "pilot.rcb_done":"{name} finished the camp recipe book. Six dishes from six homes, and every page has a gravy stain.",
+  "dmn.title":"A set of dominoes would give the crew something to do in the evenings.",
+  "dmn.buy":"Buy a domino set",
+  "dmn.broke":"Not enough credits for the dominoes.",
+  "dmn.have":"The crew play dominoes every few nights.",
+  "dmn.play":"Sit in for a game",
+  "dmn.win":"Domino! That's game.",
+  "dmn.flip":"That's it, I'm done with this game!",
+  "dmn.beat_pilot":"Domino! Better luck tomorrow.",
+  "pilot.dmn_win":"Domino. Pay attention next time.",
+  "dmn.lead":P("Leading this season: {name}, {count} win.","Leading this season: {name}, {count} wins."),
+  "dmn.pw":P("You have won {count} game.","You have won {count} games."),
+  "dmn.champ":P("Season champion! {count} win, and every one of them earned.","Season champion! {count} wins, and every one of them earned.")
 };
