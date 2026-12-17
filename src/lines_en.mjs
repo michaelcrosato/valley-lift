@@ -6222,5 +6222,7 @@ export const L={
   "gym.err_cash":"Not enough credits for the pipe and bolts.",
   "gym.fit":P("{count} fit for the kickabout","{count} fit for the kickabout"),
   "pilot.gym_build":"Pull-up bar's up between the hangar posts. Mind your head on the way to the latrine.",
-  "crew.gym_fit":"Ten pull-ups without a wobble. Somebody tell the village team they're in trouble."
+  "crew.gym_fit":"Ten pull-ups without a wobble. Somebody tell the village team they're in trouble.",
+  "gym.cup":"Hold a pull-up contest",
+  "crew.gym_cup":"Twenty-two! Write it on the hangar wall, and spell my name right this time."
 };
