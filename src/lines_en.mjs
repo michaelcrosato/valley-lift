@@ -6455,5 +6455,13 @@ export const L={
   "pilot.snb_man_me":"There's a snowman by the hangar wearing my spare cap. The crew salute it every morning.",
   "snb.man_proud":"That's me! Look at the jaw on it. Somebody take a picture.",
   "snb.man_cross":"My nose is NOT that big. Who did the nose? I'm asking who did the nose.",
-  "pilot.snb_thaw":"The thaw took the snowman. Somebody hung its cap on the hangar door, and nobody moved it."
+  "pilot.snb_thaw":"The thaw took the snowman. Somebody hung its cap on the hangar door, and nobody moved it.",
+  "sld.title":"The hill behind the hangar is perfect for sledding.",
+  "sld.buy":"Build a toboggan",
+  "sld.broke":"Not enough credits for toboggan wood.",
+  "pilot.sld_built":"New toboggan, waxed runners. The crew are already arguing about who steers.",
+  "pilot.sld_run":"Sledding on the back hill today. The shouting carried all the way to the pad.",
+  "sld.crash":"I had it! I had it right up until the drift.",
+  "sld.broke_it":"So the toboggan is firewood now. In my defense, that tree moved.",
+  "sld.have":P("Toboggan: {count} crash left before it breaks.","Toboggan: {count} crashes left before it breaks.")
 };
