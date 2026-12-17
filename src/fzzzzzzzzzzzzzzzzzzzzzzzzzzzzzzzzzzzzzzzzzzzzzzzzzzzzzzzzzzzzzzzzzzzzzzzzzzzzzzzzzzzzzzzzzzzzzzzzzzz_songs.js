@@ -18,3 +18,7 @@ const SN_VERSE=10;
 function snBallad(){if(!CAR||!CAR.st)return null;const j=CAR.st.jobs||0;if(CAR.snJobs===undefined){CAR.snJobs=j;return null}if(j-CAR.snJobs<SN_VERSE)return null;CAR.snJobs=j;
   const s={k:'ballad',who:(CAR.pilot&&CAR.pilot.name)||'',n:j,day:CAR.day};snSongs().push(s);if(snSongs().length>12)snSongs().shift();radio('ops','ops.sn_ballad',{count:j});return s}
 {const sd=snDaily;snDaily=function(roll){snBallad();const r=sd(roll);if(r){const b=snSongs().filter(s=>s.k==='ballad');if(b.length&&!r.song){r.song=b[b.length-1];for(const m of CAR.crew||[])if(m&&m.st!=='dead')m.mood=clamp((m.mood||0)+1,0,100)}}return r}}
+// three nights of singing in a row is too much for the loners
+function snTired(){if(!CAR)return 0;CAR.snRun=(CAR.snPrev===CAR.day-1?(CAR.snRun||0):0)+1;CAR.snPrev=CAR.day;if(CAR.snRun<3)return 0;let n=0,who=null;
+  for(const m of CAR.crew||[])if(m&&m.st!=='dead'&&m.quirk==='loner'){m.mood=clamp((m.mood||0)-2,0,100);n++;who=who||m}if(who)radio('m:'+mercName(who),'crew.sn_tired',{});return n}
+{const sd=snDaily;snDaily=function(roll){const r=sd(roll);if(r)snTired();return r}}
