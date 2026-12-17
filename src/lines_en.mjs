@@ -6146,5 +6146,8 @@ export const L={
   "crew.gdn_tend":"The patch is mine now. Quiet work. I could get used to this.",
   "gdn.give":"Fly a crate to the relief kitchens",
   "pilot.gdn_give":"Dropped a crate of greens at the relief kitchens. They didn't ask where it came from.",
-  "gdn.spare":P("{count} spare crate","{count} spare crates")
+  "gdn.spare":P("{count} spare crate","{count} spare crates"),
+  "gdn.fence":"Fence the patch ({cost})",
+  "crew.gdn_chase":"Goat in the greens! Not on my watch. Get out of here!",
+  "ops.gdn_goat":"A village goat got into the patch. It set the crop back a few days."
 };
