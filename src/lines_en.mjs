@@ -6273,5 +6273,10 @@ export const L={
   "pilot.bon_even":"Envelopes on every bunk. Same for everyone. Don't spend it all on the goat.",
   "crew.bon_star":"For me? Well. I'll try to look humble about it. Tomorrow.",
   "pilot.bon_fair":"Three months of even envelopes. Word is going round that this outfit pays fair.",
-  "crew.bon_skip":"Month's long over and my envelope's still empty. Just saying."
+  "crew.bon_skip":"Month's long over and my envelope's still empty. Just saying.",
+  "isp.title":"Bunk inspection",
+  "isp.strict":"Strict: corners square, floors swept",
+  "isp.easy":"Easy: a quick look and a nod",
+  "pilot.isp_strict":"Inspection passed, barely. Whoever keeps socks in the tool locker, I know it's you.",
+  "pilot.isp_easy":"Inspection was a wave from the doorway. The kitchen is going to pay for that."
 };
