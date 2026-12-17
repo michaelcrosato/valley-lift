@@ -2,7 +2,7 @@
 const INK_COST=6,INK_SET=3;
 function inkLive(){return(CAR&&CAR.crew||[]).filter(m=>m&&m.st!=='dead')}
 function inkGet(id){if(!CAR)return'none';const m=inkLive().find(x=>x.id===id);if(!m)return'none';if(m.ink!==undefined&&m.ink!==false)return'have';if(m.quirk==='pious')return'pious';if((CAR.cr||0)<INK_COST)return'cash';
-  CAR.cr-=INK_COST;m.ink=CAR.day||0;m.mood=clamp((m.mood||0)+((m.quirk==='hothead'||m.quirk==='joker')?2:1),0,100);radio('m:'+mercName(m),'crew.ink_get',{});
+  CAR.cr-=INK_COST;m.ink=CAR.day||0;m.mood=clamp((m.mood||0)+((m.quirk==='hothead'||m.quirk==='joker')?2:1)+(m.inkLeft?2:0),0,100);if(m.inkLeft){m.inkLeft=false;radio('ops','ops.ink_join',{name:mercName(m)})}radio('m:'+mercName(m),'crew.ink_get',{});
   const inked=inkLive().filter(x=>x.ink!==undefined&&x.ink!==false);if(!CAR.inkSet&&inked.length>=INK_SET){CAR.inkSet=true;for(const x of inked)x.loy=clamp((x.loy||0)+1,0,100);radio('ops','ops.ink_set',{count:inked.length})}
   saveCareer&&saveCareer();return''}
 function inkHTML(){if(!CAR)return'';const live=inkLive();if(!live.length)return'';const inked=live.filter(m=>m.ink!==undefined&&m.ink!==false);const next=live.find(m=>(m.ink===undefined||m.ink===false)&&m.quirk!=='pious');
@@ -19,3 +19,7 @@ function inkMemorial(id){if(!CAR)return'none';const m=inkLive().find(x=>x.id===i
 function inkMemHTML(){if(!CAR)return'';const m=inkLive().find(inkMemOk);if(!m)return'';
   return'<div class="stat">'+B(th('ink.mem',{who:mercName(m),name:CAR.inkLost.name,cost:nf(INK_MEM)+' '+t('ui.cr')}),()=>{if(inkMemorial(m.id)==='cash')toast(t('ink.err_cash'),'bad');renderUI()},{k:'inkm'})+'</div>'}
 {const cr=TAB.crew;TAB.crew=()=>cr()+inkMemHTML()}
+// once the emblem is the crew's mark, the ones without it start to notice
+function inkDaily(){if(!CAR||!CAR.inkSet)return 0;let n=0;for(const m of inkLive()){if((m.ink!==undefined&&m.ink!==false)||m.quirk==='pious'||m.inkLeft===false&&m.inkOut>=10)continue;
+  m.inkOut=(m.inkOut||0)+1;if(m.inkOut===10&&!m.inkLeft){m.inkLeft=true;m.mood=clamp((m.mood||0)-1,0,100);n++}}return n}
+{const ur=updRout;updRout=function(dt){ur(dt);if(!CAR||state!=='play')return;if(CAR.inkD===CAR.day)return;if(CAR.inkD!==undefined)inkDaily();CAR.inkD=CAR.day}}
