@@ -6347,5 +6347,9 @@ export const L={
   "gaz.h_flag":"BUNKROOM PASSES INSPECTION AGAIN. Pennant count rises.",
   "gaz.h_roof":"ROOF FIXED. Buckets retire with honours.",
   "gaz.gossip":"Gossip column: a certain {name} was seen humming at the fuel pump. Make of that what you will.",
-  "crew.gaz_out":"New issue's on the mess door. Read it before someone uses it to light the stove."
+  "crew.gaz_out":"New issue's on the mess door. Read it before someone uses it to light the stove.",
+  "gaz.tear":"Tear off the gossip column",
+  "gaz.torn":"(The gossip column has been torn off. Everyone read it anyway, but it's the thought.)",
+  "gaz.letters":P("Letters page: {count} letter home, printed in full.","Letters page: {count} letters home, printed in full."),
+  "pilot.gaz_torn":"I tore the gossip column off the door. The jokers are calling it censorship. The jokers can write to the editor."
 };
