@@ -6162,5 +6162,6 @@ export const L={
   "ink.clean":"Use the clean shop in town ({cost})",
   "crew.ink_sore":"It's gone red and angry. That back room was not clean. Ow.",
   "crd.night":"Hold a card night for matchsticks, no money",
-  "crew.crd_win":"Read 'em and weep. That's a whole box of matchsticks, and every one of them is mine."
+  "crew.crd_win":"Read 'em and weep. That's a whole box of matchsticks, and every one of them is mine.",
+  "crew.crd_cheat":"Three nights running, {name}? Turn out your sleeves. Nobody is that lucky."
 };

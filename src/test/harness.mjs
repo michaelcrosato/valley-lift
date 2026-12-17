@@ -3868,6 +3868,12 @@ try{const C=TT.CAR;const a=TT.genMerc(),b=TT.genMerc(),c=TT.genMerc();a.quirk='g
   const r=TT.crdNight(.5);const g=r.win===a.id&&a.mood===53&&b.mood===49&&c.mood===51&&a.crdWins===1;const soon=TT.crdNight(.5)==='soon';
   C.day=2307;const r2=TT.crdNight(.95);const last=r2.win===c.id&&c.mood===54;
   C.crew=was;C.day=d0;C.crdDay=k0;console.log('card night',few&&html&&g&&soon&&last,few,html,g,soon,last)}catch(e){errors.push('card night: '+e.stack.split('\n').slice(0,4).join(' | '))}
+try{const C=TT.CAR;const a=TT.genMerc(),b=TT.genMerc(),c=TT.genMerc();a.quirk='gambler';b.quirk='hothead';c.quirk='loner';a.trait=b.trait=c.trait='tough';for(const m of [a,b,c])m.mood=50;
+  const was=C.crew,d0=C.day,k0=C.crdDay,l0=C.crdLast,s0=C.crdStreak;C.crew=[a,b,c];delete C.crdDay;delete C.crdLast;delete C.crdStreak;
+  C.day=2400;const r1=TT.crdNight(.1);C.day=2407;const r2=TT.crdNight(.1);const two=!r1.cheat&&!r2.cheat&&C.crdStreak===2&&a.mood===56;
+  C.day=2414;const r3=TT.crdNight(.1);const cheat=r3.cheat&&a.mood===55&&c.mood===52&&C.crdStreak===0;
+  C.day=2421;const r4=TT.crdNight(.95);const reset=!r4.cheat&&C.crdStreak===1&&C.crdLast===c.id;
+  C.crew=was;C.day=d0;C.crdDay=k0;C.crdLast=l0;C.crdStreak=s0;console.log('card streak',two&&cheat&&reset,two,cheat,reset)}catch(e){errors.push('card streak: '+e.stack.split('\n').slice(0,4).join(' | '))}
 runRaf(3000,33);log('wind hud',TT.G.wHud,TT.G.wHudErr||'');log('temp hud',TT.G.tHud,TT.G.tHudErr||'');
 log('radio/toast sample:',(els.radio.children.map(c=>c.innerHTML).join(' ')||'').replace(/<[^>]*>/g,' ').replace(/\s+/g,' ').slice(0,300));leak('radio',els.radio.children.map(c=>c.innerHTML).join(' '));leak('toasts',els.toasts.children.map(c=>c.innerHTML+c.textContent).join(' '));leak('prompt',els.prompt.innerHTML);
 const miss=win.__vlMissing?[...win.__vlMissing]:[];
