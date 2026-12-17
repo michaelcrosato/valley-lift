@@ -3810,6 +3810,12 @@ try{const C=TT.CAR;const a=TT.genMerc(),b=TT.genMerc(),c=TT.genMerc();a.quirk='c
   for(const m of [a,b,c])m.mood=50;const r2=TT.dutDaily(.9);const lose=!r2.bet&&b.mood===49;
   for(const m of [a,b,c])m.mood=50;const r3=TT.dutDaily(.1,0);const tocook=r3.who===a.id&&a.mood===50&&c.mood===50;
   C.crew=was;C.day=d0;C.dutMode=m0;console.log('chore deals',meal&&bet&&lose&&tocook,meal,bet,lose,tocook)}catch(e){errors.push('chore deals: '+e.stack.split('\n').slice(0,4).join(' | '))}
+try{const C=TT.CAR;const a=TT.genMerc(),b=TT.genMerc(),c=TT.genMerc();for(const m of [a,b,c]){m.quirk='loner';m.mood=50;m.loy=50;delete m.dutN}
+  const was=C.crew,d0=C.day,m0=C.dutMode,l0=C.dutLast;C.crew=[a,b];C.dutMode='new';delete C.dutLast;
+  for(let d=2001;d<=2005;d++){C.day=d;TT.dutDaily(.9)}const worn=b.dutN===5&&b.loy===49&&b.mood===45&&a.mood===50;
+  C.crew=[a,b,c];C.day=2006;TT.dutDaily(.9);const free=b.mood===48&&b.dutN===0&&c.mood===49&&C.dutLast===c.id;
+  C.dutMode='fair';C.day=2007;TT.dutDaily(.9);const off=C.dutLast===undefined;
+  C.crew=was;C.day=d0;C.dutMode=m0;C.dutLast=l0;console.log('chore relief',worn&&free&&off,worn,free,off)}catch(e){errors.push('chore relief: '+e.stack.split('\n').slice(0,4).join(' | '))}
 runRaf(3000,33);log('wind hud',TT.G.wHud,TT.G.wHudErr||'');log('temp hud',TT.G.tHud,TT.G.tHudErr||'');
 log('radio/toast sample:',(els.radio.children.map(c=>c.innerHTML).join(' ')||'').replace(/<[^>]*>/g,' ').replace(/\s+/g,' ').slice(0,300));leak('radio',els.radio.children.map(c=>c.innerHTML).join(' '));leak('toasts',els.toasts.children.map(c=>c.innerHTML+c.textContent).join(' '));leak('prompt',els.prompt.innerHTML);
 const miss=win.__vlMissing?[...win.__vlMissing]:[];
