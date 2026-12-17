@@ -6278,5 +6278,8 @@ export const L={
   "isp.strict":"Strict: corners square, floors swept",
   "isp.easy":"Easy: a quick look and a nod",
   "pilot.isp_strict":"Inspection passed, barely. Whoever keeps socks in the tool locker, I know it's you.",
-  "pilot.isp_easy":"Inspection was a wave from the doorway. The kitchen is going to pay for that."
+  "pilot.isp_easy":"Inspection was a wave from the doorway. The kitchen is going to pay for that.",
+  "pilot.isp_pennant":"Third clean inspection running. Someone stitched a pennant out of a flour sack and hung it over the door.",
+  "pilot.isp_mess":"Two weeks since anyone looked at the bunkroom. Something in there has started to smell like a decision.",
+  "isp.flags":P("{count} clean-bunk pennant over the door","{count} clean-bunk pennants over the door")
 };
