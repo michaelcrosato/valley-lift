@@ -6265,5 +6265,11 @@ export const L={
   "crew.ini_ignored":"Been here a week and nobody's said so much as hello. Good to know where I stand.",
   "ini.buddy":"Pair with {name}",
   "crew.ini_buddy":"Stick with me for a week, {name}. I'll show you which stairs creak and which cook to avoid.",
-  "crew.ini_dunk_hot":"Who pushed me? WHO? Nobody sleeps until somebody owns up."
+  "crew.ini_dunk_hot":"Who pushed me? WHO? Nobody sleeps until somebody owns up.",
+  "bon.title":"Month-end bonus",
+  "bon.even":"Share it evenly ({cost})",
+  "bon.star":"All to {name} ({cost})",
+  "bon.err_cash":"Not enough credits for the envelopes.",
+  "pilot.bon_even":"Envelopes on every bunk. Same for everyone. Don't spend it all on the goat.",
+  "crew.bon_star":"For me? Well. I'll try to look humble about it. Tomorrow."
 };
