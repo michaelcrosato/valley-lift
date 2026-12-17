@@ -6046,5 +6046,15 @@ export const L={
   "ops.pq_pilot":"Pilot, someone swapped your coffee for engine grease. Everyone suspects {name}.",
   "crew.pq_back":"My bunk is full of sand. Well played, boss. Well played.",
   "pq.back":"Get the joker back",
-  "pq.back_none":"Too late to get them back now."
+  "pq.back_none":"Too late to get them back now.",
+  "pilot.pic_take":"Everyone squeeze in by the skid. Nobody blink.",
+  "ops.pic_grief":"Someone pinned the old crew photo above {name}'s bunk. People stop and look at it.",
+  "pic.title":"Crew photos",
+  "pic.take":"Take a crew photo ({cost})",
+  "pic.err_few":"You need at least two crew for a photo.",
+  "pic.err_soon":"The last roll of film is barely used. Wait a while.",
+  "pic.err_cash":"You can't afford a roll of film.",
+  "pic.err_none":"No crew to photograph.",
+  "pic.wall":P("{count} photo on the wall","{count} photos on the wall"),
+  "pic.next":P("Next photo in {count} day","Next photo in {count} days")
 };
