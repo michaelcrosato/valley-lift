@@ -6556,5 +6556,11 @@ export const L={
   "bwd.need_seed":"It's winter, and the bird feeder needs seed.",
   "bwd.seed":"Buy seed",
   "bwd.rare_seen":"I saw it too. A white heron, right on the fence post. Never thought I'd see one.",
-  "bwd.rare_doubt":"It was a white heron, I swear it. Why does nobody ever believe me?"
+  "bwd.rare_doubt":"It was a white heron, I swear it. Why does nobody ever believe me?",
+  "stk.title":"The crew skip stones at the river outside winter.",
+  "stk.throw":"Skip a stone yourself",
+  "stk.rec":P("Camp record: {count} hop, by {name}.","Camp record: {count} hops, by {name}."),
+  "stk.rec_pilot":P("Camp record: {count} hop, and it's yours.","Camp record: {count} hops, and it's yours."),
+  "stk.record":P("{count} hop! Did everyone see that? New camp record!","{count} hops! Did everyone see that? New camp record!"),
+  "pilot.stk_record":P("I skipped a stone {count} time and somehow set the camp record.","I skipped a stone {count} times and took the camp record. The crew are demanding a recount.")
 };
