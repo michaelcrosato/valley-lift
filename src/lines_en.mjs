@@ -6117,5 +6117,6 @@ export const L={
   "hby.k.chess":"chess",
   "hby.k.fish":"fishing",
   "hby.k.run":"running",
-  "hby.k.knit":"knitting"
+  "hby.k.knit":"knitting",
+  "ops.hby_make":"Busy week off the clock: carvings sold, a new sketch on the wall, fish on the grill."
 };
