@@ -6291,5 +6291,10 @@ export const L={
   "pilot.stg_named":"We found a bright one low over the ridge and gave it a name: {name}. It's theirs now.",
   "crew.stg_teach":"See the bright one off the tail of the bent line? Keep it off your right shoulder and you'll walk home from anywhere in this valley, {name}.",
   "crew.stg_wish":"Shooting star. I used it on the thing I asked you about. Now you have to say yes.",
-  "pilot.stg_shoot":"A shooting star went right over the ridge. The card players took it personally, in a good way."
+  "pilot.stg_shoot":"A shooting star went right over the ridge. The card players took it personally, in a good way.",
+  "chl.title":"Chili cook-off tonight. Ingredients run {cost}. Taste them all and pick a winner:",
+  "chl.pick":"{name}'s pot",
+  "chl.err_cash":"Not enough for beans and peppers.",
+  "pilot.chl_open":P("One pot on the stove and a lot of opinions. Cook-off is tonight.","{count} pots on the stove and a lot of opinions. Cook-off is tonight."),
+  "crew.chl_win":"Secret is you burn the onions on purpose. That's all you're getting."
 };
