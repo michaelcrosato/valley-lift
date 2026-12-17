@@ -6494,5 +6494,11 @@ export const L={
   "pzl.framed":P("{count} puzzle framed on the wall.","{count} puzzles framed on the wall."),
   "pzl.buy_hard":"Buy a hard 60-section puzzle",
   "pzl.prog_n":"Jigsaw on the mess table: {n} of {max} sections done.",
-  "pilot.pzl_hard":"The big puzzle is done. Sixty sections of night sky, and the crew want it on the wall."
+  "pilot.pzl_hard":"The big puzzle is done. Sixty sections of night sky, and the crew want it on the wall.",
+  "arw.try":"Arm-wrestle the champion",
+  "arw.new_champ":"New champion of the crate! Somebody write it on the wall.",
+  "arw.holds":"Still undefeated. Who's next? Anybody?",
+  "arw.beat_pilot":"Sorry, boss. You'll get there. Probably not, but maybe.",
+  "pilot.arw_win":"I beat {name} at arm wrestling. The crew will be talking about it for a week.",
+  "arw.champ":P("Arm-wrestling champion: {name}, with {count} win.","Arm-wrestling champion: {name}, with {count} wins.")
 };
