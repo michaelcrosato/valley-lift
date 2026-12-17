@@ -1,0 +1,15 @@
+// songs: a crew in fair spirits sings in the evenings, led by whoever likes an audience. The fallen get a lament, and the crew sings them back
+const SN_P=.4,SN_MOOD=50;
+function snSongs(){return CAR.snSongs||(CAR.snSongs=[])}
+function snLead(live){return live.find(m=>m.quirk==='storyteller')||live.find(m=>m.quirk==='joker')||live.find(m=>m.quirk==='romantic')||null}
+function snDaily(roll){if(!CAR)return null;const live=(CAR.crew||[]).filter(m=>m&&m.st!=='dead');if(live.length<3)return null;
+  if(live.reduce((a,m)=>a+(m.mood||0),0)/live.length<SN_MOOD)return null;if((roll===undefined?Math.random():roll)>SN_P)return null;
+  const L=snLead(live),S=snSongs(),la=S.filter(s=>s.k==='lament'),song=la.length&&(roll===undefined?Math.random():roll)<.5?la[(Math.random()*la.length)|0]:null;
+  for(const m of live)m.mood=clamp((m.mood||0)+1,0,100);
+  if(L)radio('m:'+mercName(L),song?'crew.sn_lament':'crew.sn_sing',{name:song?song.who:''});else radio('ops',song?'ops.sn_lament':'ops.sn_sing',{name:song?song.who:''});
+  CAR.snLast=CAR.day;return{lead:L,song}}
+{const ur=updRout;updRout=function(dt){ur(dt);if(!CAR||state!=='play')return;if(CAR.snD===CAR.day)return;if(CAR.snD!==undefined)snDaily();CAR.snD=CAR.day}}
+function snLament(m){if(!m||!CAR)return null;const s={k:'lament',who:mercName(m),day:CAR.day};snSongs().push(s);if(snSongs().length>12)snSongs().shift();return s}
+{const md=mercDies;mercDies=function(m,...a){const r=md(m,...a);try{snLament(m)}catch(e){}return r}}
+function snHTML(){if(!CAR)return'';const S=snSongs();if(!S.length)return'';return'<div class="stat">'+th('sn.title')+' '+S.map(s=>chip(t('sn.k.'+s.k,{name:s.who}),'#9ac')).join(' ')+'</div>'}
+{const cr=TAB.crew;TAB.crew=()=>cr()+snHTML()}
