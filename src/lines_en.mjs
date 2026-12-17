@@ -6500,5 +6500,9 @@ export const L={
   "arw.holds":"Still undefeated. Who's next? Anybody?",
   "arw.beat_pilot":"Sorry, boss. You'll get there. Probably not, but maybe.",
   "pilot.arw_win":"I beat {name} at arm wrestling. The crew will be talking about it for a week.",
-  "arw.champ":P("Arm-wrestling champion: {name}, with {count} win.","Arm-wrestling champion: {name}, with {count} wins.")
+  "arw.champ":P("Arm-wrestling champion: {name}, with {count} win.","Arm-wrestling champion: {name}, with {count} wins."),
+  "ghs.who":"{name} tells the ghost stories around the stove.",
+  "ghs.tale":"So the pilot turns around, and the back seat is empty. But the harness is still buckled.",
+  "ghs.prank":"That is NOT funny. Who was behind the door? I almost hit you with a wrench!",
+  "ghs.scared":P("{count} sleepless night so far.","{count} sleepless nights so far.")
 };
