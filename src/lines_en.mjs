@@ -6170,5 +6170,11 @@ export const L={
   "brb.err_cash":"Not enough credits for the barber.",
   "crew.brb_good":"Not a single ear nicked. I should charge for this.",
   "crew.brb_bad":"It'll grow back. Probably. Stop laughing.",
-  "ops.brb_shaggy":"The crew is getting shaggy. The tidy ones keep glancing at the mirror."
+  "ops.brb_shaggy":"The crew is getting shaggy. The tidy ones keep glancing at the mirror.",
+  "kck.title":"Kickabout with the village",
+  "kck.record":"Won {w}, lost {l}",
+  "kck.play":"Challenge the village to a game",
+  "ops.kck_win":"The crew beat the village side by the well. The kids want a rematch already.",
+  "ops.kck_loss":"The village side ran rings round the crew. Good game, though.",
+  "crew.kck_hurt":"Turned my ankle on a rock. The rock was not offside. I checked."
 };
