@@ -6325,5 +6325,9 @@ export const L={
   "nse.art_gambler":"a pair of dice showing seven",
   "nse.art_cook":"a steaming pot with wings",
   "nse.art_loner":"a single black feather",
-  "nse.art_any":"a cartoon of the helicopter itself, grinning"
+  "nse.art_any":"a cartoon of the helicopter itself, grinning",
+  "nse.faded":"The nose art has gone chalky in the sun.",
+  "nse.touch":"Touch it up ({cost})",
+  "nse.err_cash":"Not enough for a tin of paint.",
+  "pilot.nse_mem":"Nobody is painting over {name}'s nose art. Not now, not ever."
 };

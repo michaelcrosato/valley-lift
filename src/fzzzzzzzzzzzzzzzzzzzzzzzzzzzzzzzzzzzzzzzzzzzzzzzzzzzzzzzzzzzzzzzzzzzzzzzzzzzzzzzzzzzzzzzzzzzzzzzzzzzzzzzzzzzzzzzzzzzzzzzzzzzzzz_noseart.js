@@ -17,3 +17,12 @@ function nseJob(){if(!CAR||!CAR.nose)return'';const w=nseLive().find(m=>m.id===C
 function nseHTML(){if(!CAR)return'';let h='';if(CAR.nose)h+='<div class="stat">'+th('nse.now',{art:t(CAR.nose.art),name:CAR.nose.nm})+'</div>';
   if(CAR.nseOffer){const P=nseLive().filter(m=>CAR.nseOffer.ids.includes(m.id));if(P.length)h+='<div class="stat">'+th('nse.title')+' '+P.map((m,i)=>B(th('nse.pick',{name:mercName(m),art:t(nseKey(m))}),()=>{nsePick(m.id);renderUI()},{k:'nse'+i})).join(' ')+'</div>'}return h}
 {const cr=TAB.crew;TAB.crew=()=>cr()+nseHTML()}
+// Round 526: paint fades in sun and rotor wash, and a touch-up keeps it bright. If the painter dies, the nose becomes theirs for good, and after a hard job the lowest spirit aboard looks up at it.
+const NSE_FADE=60,NSE_TOUCH=2;
+{const op=nsePick;nsePick=function(id){const r=op(id);if(r===''&&CAR.nose)CAR.nose.day=CAR.day||0;return r}}
+function nseFaded(){return!!(CAR&&CAR.nose&&!CAR.nose.mem&&(CAR.day||0)-(CAR.nose.day||0)>=NSE_FADE)}
+function nseTouch(){if(!CAR||!CAR.nose)return'none';if(!nseFaded())return'fresh';if((CAR.cr||0)<NSE_TOUCH)return'cash';CAR.cr-=NSE_TOUCH;CAR.nose.day=CAR.day||0;const w=nseLive().find(m=>m.id===CAR.nose.id);if(w)w.mood=clamp((w.mood||0)+1,0,100);saveCareer&&saveCareer();return''}
+{const md=mercDies;mercDies=function(m,why){const r=md(m,why);if(CAR&&CAR.nose&&m&&m.id===CAR.nose.id){CAR.nose.mem=true;radio('pilot','pilot.nse_mem',{name:CAR.nose.nm})}return r}}
+{const oj=nseJob;nseJob=function(){if(!CAR||!CAR.nose)return'';if(nseFaded()){CAR.nseJobs=(CAR.nseJobs||0)+1;return'faded'}if(CAR.nose.mem){CAR.nseJobs=(CAR.nseJobs||0)+1;const L=nseLive();if(!L.length)return'';const m=L.slice().sort((a,b)=>(a.mood||0)-(b.mood||0))[0];m.mood=clamp((m.mood||0)+1,0,100);return'memorial'}return oj()}}
+function nseTouchHTML(){if(!nseFaded())return'';return'<div class="stat">'+th('nse.faded')+' '+B(th('nse.touch',{cost:nf(NSE_TOUCH)+' '+t('ui.cr')}),()=>{const e=nseTouch();if(e==='cash')toast(t('nse.err_cash'),'bad');renderUI()},{k:'nset'})+'</div>'}
+{const cr=TAB.crew;TAB.crew=()=>cr()+nseTouchHTML()}
