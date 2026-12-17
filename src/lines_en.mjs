@@ -6094,5 +6094,6 @@ export const L={
   "zz.title":"Snorers",
   "zz.cot":"Cot in the hangar",
   "zz.plugs":"Earplugs for everyone ({cost})",
-  "zz.err_cash":"You can't afford earplugs."
+  "zz.err_cash":"You can't afford earplugs.",
+  "crew.zz_tape":"Morning, everyone! Breakfast comes with a recording of {name} snoring. Volume up!"
 };
