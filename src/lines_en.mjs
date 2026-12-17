@@ -6510,5 +6510,9 @@ export const L={
   "pilot.ghs_light":"The night watch swears there's a light moving on the ridge. After all those stories, nobody wants to go and look.",
   "pilot.ghs_hiker":"The light on the ridge was a lost hiker with a lantern. We flew them down, and they paid us in thanks and a few credits.",
   "pilot.ghs_gas":"The light on the ridge was marsh gas over the bog. Nothing to be scared of, and the crew sleep easier.",
-  "pilot.ghs_nothing":"I flew the ridge twice and found nothing at all. Our storyteller hasn't stopped grinning."
+  "pilot.ghs_nothing":"I flew the ridge twice and found nothing at all. Our storyteller hasn't stopped grinning.",
+  "tow.title":"Tug of war: old hands against new hires, outside winter.",
+  "tow.last":"Last pull was {days} days ago.",
+  "pilot.tow_old":"The old hands won the tug of war again. The new hires are covered in mud and demanding a rematch.",
+  "pilot.tow_new":"The new hires dragged the old hands through the mud. The veterans shook every hand afterwards."
 };
