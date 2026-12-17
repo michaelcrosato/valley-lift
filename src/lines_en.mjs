@@ -6143,5 +6143,8 @@ export const L={
   "ops.gdn_dry":"Dry day. The patch wilted a little and lost ground.",
   "gdn.by":"Tended by {name}",
   "gdn.tend":"Ask {name} to tend it",
-  "crew.gdn_tend":"The patch is mine now. Quiet work. I could get used to this."
+  "crew.gdn_tend":"The patch is mine now. Quiet work. I could get used to this.",
+  "gdn.give":"Fly a crate to the relief kitchens",
+  "pilot.gdn_give":"Dropped a crate of greens at the relief kitchens. They didn't ask where it came from.",
+  "gdn.spare":P("{count} spare crate","{count} spare crates")
 };
