@@ -6133,5 +6133,12 @@ export const L={
   "crew.dut_new":"Every pot in this camp? Every single day? Noted. Very noted.",
   "crew.dut_bet":"{name} bet me double or nothing on the chores. I am now holding a mop.",
   "crew.dut_free":"{name} is the new hand now. I am retiring from pots. Effective immediately.",
-  "ops.dut_tidy":"A week of hired help and the camp is spotless. Nobody can find anything, but it is spotless."
+  "ops.dut_tidy":"A week of hired help and the camp is spotless. Nobody can find anything, but it is spotless.",
+  "gdn.title":"Garden",
+  "gdn.grow":"Growing: day {d} of {n}",
+  "gdn.plant":"Plant a vegetable patch ({cost})",
+  "gdn.err_cash":"Not enough credits for seed.",
+  "pilot.gdn_plant":"Seed's in the ground behind the hangar. Nobody step on it.",
+  "ops.gdn_crop":"First crop from the patch. Fresh greens on every plate tonight.",
+  "ops.gdn_dry":"Dry day. The patch wilted a little and lost ground."
 };
