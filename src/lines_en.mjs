@@ -6288,5 +6288,8 @@ export const L={
   "stg.star":"The {name}",
   "pilot.stg_clear":"No cloud tonight. You can see every star from here to the border.",
   "pilot.stg_go":"We lay on the roof till the tin went cold. Nobody talked much. Nobody needed to.",
-  "pilot.stg_named":"We found a bright one low over the ridge and gave it a name: {name}. It's theirs now."
+  "pilot.stg_named":"We found a bright one low over the ridge and gave it a name: {name}. It's theirs now.",
+  "crew.stg_teach":"See the bright one off the tail of the bent line? Keep it off your right shoulder and you'll walk home from anywhere in this valley, {name}.",
+  "crew.stg_wish":"Shooting star. I used it on the thing I asked you about. Now you have to say yes.",
+  "pilot.stg_shoot":"A shooting star went right over the ridge. The card players took it personally, in a good way."
 };
