@@ -6518,5 +6518,12 @@ export const L={
   "tow.anchor":"Anchor a side in the next tug of war:",
   "tow.a_old":"Pull with the old hands",
   "tow.a_new":"Pull with the new hires",
-  "pilot.tow_snap":"The rope snapped halfway through the pull. Everyone landed in the mud, and nobody could stand up for laughing."
+  "pilot.tow_snap":"The rope snapped halfway through the pull. Everyone landed in the mud, and nobody could stand up for laughing.",
+  "tcp.title":"The crew could bury a time capsule to dig up in a year.",
+  "tcp.bury":"Bury a time capsule",
+  "tcp.broke":"Not enough credits for a tin box.",
+  "tcp.wait":"The time capsule comes up in {days} days.",
+  "pilot.tcp_bury":"We buried a tin box behind the hangar. Nobody will say what they put in it.",
+  "pilot.tcp_open":P("We dug up the time capsule. {count} crew member found their own note and laughed all evening.","We dug up the time capsule. {count} of the crew found their own notes and laughed all evening."),
+  "pilot.tcp_open_lost":P("We dug up the time capsule. {count} crew member read their own note, and we passed round what the fallen left in it.","We dug up the time capsule. {count} of the crew read their own notes, and we passed round what the fallen left in it.")
 };
