@@ -6032,5 +6032,10 @@ export const L={
   "pilot.sn_quiet":"Quiet hours from now on. People are trying to sleep.",
   "pilot.sn_loud":"All right, sing if you want. Just not the river one again.",
   "sn.quiet":"Call quiet hours",
-  "sn.loud":"Let them sing again"
+  "sn.loud":"Let them sing again",
+  "crew.pq_laugh":"Who filled my helmet with feathers? {name}! Oh, that's good.",
+  "crew.pq_swing":"{name}, I swear, one more trick and you're walking home.",
+  "crew.pq_sulk":"Very funny, {name}. Leave my things alone.",
+  "pq.last_ok":"{j} pranked {tg}, and it went down well",
+  "pq.last_bad":"{j} pranked {tg}, and it did not go down well"
 };
