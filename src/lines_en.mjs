@@ -6750,5 +6750,13 @@ export const L={
   "ovn.warm":"Bread's out, and the hut's finally warm. Close the door!",
   "ovn.sold":"Baked too much again. Sold the spare loaves in town for {cr} credits.",
   "ovn.have":P("The bread oven has flour for {count} more bake.","The bread oven has flour for {count} more bakes."),
-  "ovn.count":P("{count} good batch of bread so far.","{count} good batches of bread so far.")
+  "ovn.count":P("{count} good batch of bread so far.","{count} good batches of bread so far."),
+  "wdp.title":"The hut's stove will want feeding come winter, and there's no axe on the base.",
+  "wdp.axe":"Buy an axe",
+  "wdp.broke":"Not enough credits for that.",
+  "wdp.buy":"Buy five logs in town",
+  "wdp.cold":"Woodpile's empty and the hut's freezing. Everyone's sleeping in their jackets.",
+  "wdp.slip":"Axe glanced off a knot. I'm fine. Mostly. Somebody find a bandage.",
+  "wdp.empty":"The stove is cold.",
+  "wdp.have":P("The woodpile holds {count} log.","The woodpile holds {count} logs.")
 };
