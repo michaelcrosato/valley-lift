@@ -6009,5 +6009,10 @@ export const L={
   "om.rite":"Humour them with a ritual",
   "om.done":"Ritual done",
   "ops.om_day":P("Unlucky day by the crew's count. {count} of them are jumpy.","Unlucky day by the crew's count. {count} of them are jumpy."),
-  "om.day":P("Unlucky day: {count} superstitious","Unlucky day: {count} superstitious")
+  "om.day":P("Unlucky day: {count} superstitious","Unlucky day: {count} superstitious"),
+  "crew.om_charm":"A charm! I'll keep it in my breast pocket. Can't hurt.",
+  "om.charm":"Buy {name} a charm ({cr})",
+  "om.has_charm":"{name} carries a charm",
+  "om.poor":"Not enough cash for a charm.",
+  "om.none":"They don't need one."
 };

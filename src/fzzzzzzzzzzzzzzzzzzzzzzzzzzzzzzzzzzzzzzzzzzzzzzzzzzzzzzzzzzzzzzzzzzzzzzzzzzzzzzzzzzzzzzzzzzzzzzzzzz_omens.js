@@ -2,8 +2,8 @@
 const OM_P=.35,OM_EVERY=13;
 function omIs(m){if(m.omSup===undefined)m.omSup=Math.random()<OM_P;return!!m.omSup}
 function omBad(){return!!CAR&&CAR.day%OM_EVERY===0}
-function omUneasy(m){return omBad()&&m&&m.st!=='dead'&&omIs(m)&&CAR.omRite!==CAR.day}
-function omDaily(){if(!omBad())return 0;let n=0;for(const m of CAR.crew||[]){if(!m||m.st==='dead'||!omIs(m))continue;m.mood=clamp((m.mood||0)-2,0,100);n++}
+function omUneasy(m){return omBad()&&m&&m.st!=='dead'&&omIs(m)&&!m.omCharm&&CAR.omRite!==CAR.day}
+function omDaily(){if(!omBad())return 0;let n=0;for(const m of CAR.crew||[]){if(!m||m.st==='dead'||!omIs(m))continue;m.mood=clamp((m.mood||0)-(m.omCharm?1:2),0,100);n++}
   if(n)radio('ops','ops.om_day',{count:n});return n}
 {const ur=updRout;updRout=function(dt){ur(dt);if(!CAR||state!=='play')return;if(CAR.omD===CAR.day)return;if(CAR.omD!==undefined)omDaily();CAR.omD=CAR.day}}
 {const la=lifeAcc;lifeAcc=function(m){const a=la(m);return omUneasy(m)?a*.95:a}}
@@ -12,3 +12,10 @@ function omRite(){if(!omBad())return'none';if(CAR.omRite===CAR.day)return'done';
 function omHTML(){if(!CAR||!omBad())return'';const n=(CAR.crew||[]).filter(m=>m&&m.st!=='dead'&&omIs(m)).length;if(!n)return'';
   return'<div class="stat">'+chip(t('om.day',{count:n}),'#a8c')+' '+(CAR.omRite===CAR.day?chip(t('om.done'),'#8c8'):B(th('om.rite'),()=>{omRite();renderUI()},{k:'omrite'}))+'</div>'}
 {const cr=TAB.crew;TAB.crew=()=>cr()+omHTML()}
+// a lucky charm steadies a superstitious merc: no shaky aim on unlucky days, and only half the worry
+const OM_CHARM=15;
+function omCharm(id){if(!CAR)return'none';const m=(CAR.crew||[]).find(x=>x&&x.id===id&&x.st!=='dead');if(!m||!omIs(m))return'none';if(m.omCharm)return'done';if((CAR.cr||0)<OM_CHARM)return'cash';
+  CAR.cr-=OM_CHARM;m.omCharm=true;m.mood=clamp((m.mood||0)+2,0,100);radio('m:'+mercName(m),'crew.om_charm',{});saveCareer&&saveCareer();return''}
+function omCharmHTML(){if(!CAR)return'';const l=(CAR.crew||[]).filter(m=>m&&m.st!=='dead'&&omIs(m));if(!l.length)return'';
+  return'<div class="stat">'+l.map(m=>m.omCharm?chip(t('om.has_charm',{name:mercName(m)}),'#a8c'):B(th('om.charm',{name:mercName(m),cr:nf(OM_CHARM)+' '+t('ui.cr')}),()=>{const e=omCharm(m.id);if(e)toast(t(e==='cash'?'om.poor':'om.none'),'bad');renderUI()},{k:'omc'+m.id})).join(' ')+'</div>'}
+{const cr=TAB.crew;TAB.crew=()=>cr()+omCharmHTML()}
