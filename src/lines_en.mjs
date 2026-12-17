@@ -6701,5 +6701,11 @@ export const L={
   "slw.broke":"Not enough credits for the bell.",
   "slw.kitchen":"Why is there jam on my pillow? I don't remember a thing.",
   "slw.outside":"I woke up by the fuel shed. In my socks. How did I get there?",
-  "slw.cured":"Slept right through the night. First time in weeks."
+  "slw.cured":"Slept right through the night. First time in weeks.",
+  "rbr.title":"A barrel under the hangar gutter would catch the rain.",
+  "rbr.buy":"Set up a rain barrel",
+  "rbr.broke":"Not enough credits for the rain barrel.",
+  "pilot.rbr_shower":"Cold shower out back, barrel's full. Form a line.",
+  "rbr.have":P("The rain barrel holds {count} of {total} bucket.","The rain barrel holds {count} of {total} buckets."),
+  "rbr.saved":P("It has saved the garden on {count} dry day.","It has saved the garden on {count} dry days.")
 };
