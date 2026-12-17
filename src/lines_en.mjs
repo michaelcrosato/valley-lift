@@ -6163,5 +6163,11 @@ export const L={
   "crew.ink_sore":"It's gone red and angry. That back room was not clean. Ow.",
   "crd.night":"Hold a card night for matchsticks, no money",
   "crew.crd_win":"Read 'em and weep. That's a whole box of matchsticks, and every one of them is mine.",
-  "crew.crd_cheat":"Three nights running, {name}? Turn out your sleeves. Nobody is that lucky."
+  "crew.crd_cheat":"Three nights running, {name}? Turn out your sleeves. Nobody is that lucky.",
+  "brb.title":"Haircuts are due.",
+  "brb.home":"{name} cuts everyone's hair",
+  "brb.town":"Pay the town barber ({cost})",
+  "brb.err_cash":"Not enough credits for the barber.",
+  "crew.brb_good":"Not a single ear nicked. I should charge for this.",
+  "crew.brb_bad":"It'll grow back. Probably. Stop laughing."
 };
