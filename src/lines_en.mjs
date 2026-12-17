@@ -6085,5 +6085,7 @@ export const L={
   "pilot.jar_give":"That's for every word I said over the radio this month.",
   "jar.give":"Put a few coins in ({cost})",
   "jar.err_cash":"You can't spare the coins.",
-  "jar.err_soon":"You put coins in only the other day."
+  "jar.err_soon":"You put coins in only the other day.",
+  "crew.jar_caught":"Caught {name} with a fist full of swear jar coins! Put it back, you thief!",
+  "ops.jar_light":"The swear jar feels a lot lighter this morning. Nobody knows anything."
 };

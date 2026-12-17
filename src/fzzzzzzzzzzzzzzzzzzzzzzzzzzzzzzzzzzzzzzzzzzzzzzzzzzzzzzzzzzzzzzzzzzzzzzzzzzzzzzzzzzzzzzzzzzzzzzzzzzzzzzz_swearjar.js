@@ -18,3 +18,11 @@ function jarGive(){if(!CAR)return'none';if(CAR.jarGift!==undefined&&CAR.day-CAR.
   if(CAR.jar>=JAR_FULL){CAR.jar-=JAR_FULL;for(const m of jarLive())m.mood=clamp((m.mood||0)+2,0,100);radio('ops','ops.jar_treat',{})}saveCareer&&saveCareer();return''}
 {const jh=jarHTML;jarHTML=function(){const h=jh();if(!h)return h;const ok=CAR.jarGift===undefined||CAR.day-CAR.jarGift>=JAR_GIFT_D;if(!ok)return h;
   return h+'<div class="stat">'+B(th('jar.give',{cost:nf(JAR_GIFT)+' '+t('ui.cr')}),()=>{const e=jarGive();if(e)toast(t(e==='cash'?'jar.err_cash':'jar.err_soon'),'bad');renderUI()},{k:'jarg'})+'</div>'}}
+// light fingers: a gambler sometimes helps themselves to half the jar. If a hothead notices, there is a shouting match
+const JAR_PINCH=.05,JAR_PINCH_MIN=10;
+function jarPinch(r1,r2){if(!CAR||(CAR.jar||0)<JAR_PINCH_MIN)return null;const live=jarLive(),g=live.find(m=>m.quirk==='gambler');if(!g)return null;
+  if((r1===undefined?Math.random():r1)>=JAR_PINCH)return null;const took=Math.floor(CAR.jar/2);CAR.jar-=took;g.mood=clamp((g.mood||0)+2,0,100);
+  const h=live.find(m=>m.quirk==='hothead');const caught=!!h&&(r2===undefined?Math.random():r2)<.5;
+  if(caught){g.mood=clamp((g.mood||0)-3,0,100);h.mood=clamp((h.mood||0)-2,0,100);radio('m:'+mercName(h),'crew.jar_caught',{name:mercName(g)})}
+  else radio('ops','ops.jar_light',{});return{g,took,caught}}
+{const jd=jarDaily;jarDaily=function(R){const n=jd(R);if(R===undefined)jarPinch();return n}}
