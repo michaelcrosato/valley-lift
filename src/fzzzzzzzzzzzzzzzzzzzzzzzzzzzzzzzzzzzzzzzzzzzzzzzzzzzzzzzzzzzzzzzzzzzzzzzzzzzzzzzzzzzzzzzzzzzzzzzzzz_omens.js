@@ -33,3 +33,8 @@ function omGoodDay(){if(!omGood())return 0;let n=0;for(const m of CAR.crew||[]){
 {const od=omDaily;omDaily=function(){const r=od();omGoodDay();return r}}
 {const la=lifeAcc;lifeAcc=function(m){const a=la(m);return omGood()&&m&&m.st!=='dead'&&omIs(m)?a*1.03:a}}
 {const oh=omHTML;omHTML=function(){const h=oh();if(!omGood())return h;const n=(CAR.crew||[]).filter(m=>m&&m.st!=='dead'&&omIs(m)).length;return n?h+'<div class="stat">'+chip(t('om.lucky'),'#8c8')+'</div>':h}}
+// a death on an unlucky day makes believers: some of the sceptics start counting days too
+const OM_SPREAD=.25;
+function omSpread(roll){if(!omBad())return 0;let n=0;for(const m of CAR.crew||[]){if(!m||m.st==='dead'||omIs(m))continue;if((roll===undefined?Math.random():roll)<OM_SPREAD){m.omSup=true;n++}}
+  if(n)radio('ops','ops.om_spread',{count:n});return n}
+{const md=mercDies;mercDies=function(...a){const r=md(...a);try{omSpread()}catch(e){}return r}}
