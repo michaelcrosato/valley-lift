@@ -6418,5 +6418,13 @@ export const L={
   "kte.gusty":"The wind is wild today. Kites might not come back.",
   "kte.go":"Fly kites",
   "kte.win":"Highest kite in the valley! I could see it from the far side of the ridge.",
-  "kte.tree":"There goes my kite. Straight into the tallest pine. Of course."
+  "kte.tree":"There goes my kite. Straight into the tallest pine. Of course.",
+  "kte.stuck":"{name}'s kite is stuck up a pine.",
+  "kte.climb":"Send {name} up after it",
+  "kte.got":"Got it! Barely a tear in it.",
+  "kte.fell":"Branch snapped. I'm fine. My pride isn't.",
+  "kte.duel":"The outfit across the ridge wants to fly against {name}, with a small wager.",
+  "kte.accept":"Accept the challenge ({cr})",
+  "kte.duel_win":"Their kite came down in the river and ours was still climbing. Pay up, ridge rats!",
+  "kte.duel_lose":"Their flier was better today. I'll want a rematch."
 };
