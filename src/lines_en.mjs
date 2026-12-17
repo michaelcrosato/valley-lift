@@ -6306,5 +6306,8 @@ export const L={
   "nwt.auto_on":"Rota: on",
   "nwt.auto_off":"Rota: off",
   "nwt.off":"Let everyone sleep",
-  "pilot.nwt_theft":"Nobody on the door last night, and {cr} walked out of the cash tin. No footprints. Very polite thieves."
+  "pilot.nwt_theft":"Nobody on the door last night, and {cr} walked out of the cash tin. No footprints. Very polite thieves.",
+  "crew.nwt_caught":"Caught someone with a hand in the cash tin. Got {cr} back off them and a promise they won't come round again.",
+  "crew.nwt_chase":"Somebody tried the latch. I chased them halfway to the river and lost them in the reeds. Lost a boot, too.",
+  "crew.nwt_doze":"I might have closed my eyes for one second. The tin's a bit lighter than it was."
 };
