@@ -6255,5 +6255,12 @@ export const L={
   "gte.name_admiral":"The Admiral",
   "gte.name_rotor":"Rotor",
   "crew.gte_named":"From today the goat answers to {name}. Well, it ignores {name}. Same thing.",
-  "crew.gte_diary":"The goat ate my diary. Three months of my innermost thoughts, gone in four bites."
+  "crew.gte_diary":"The goat ate my diary. Three months of my innermost thoughts, gone in four bites.",
+  "ini.title":"Welcome {name} aboard",
+  "ini.dinner":"Welcome dinner ({cost})",
+  "ini.dunk":"Dunk in the water trough",
+  "ini.err_cash":"Not enough credits for a proper dinner.",
+  "crew.ini_dinner":"A whole dinner, just for turning up? I think I'm going to like it here.",
+  "crew.ini_dunk":"Very funny. Very wet. Fine, I'm one of you now. Somebody pass me a towel.",
+  "crew.ini_ignored":"Been here a week and nobody's said so much as hello. Good to know where I stand."
 };
