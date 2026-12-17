@@ -6042,5 +6042,9 @@ export const L={
   "crew.pq_hush":"Fine, fine. No more jokes. This crew has no sense of fun.",
   "pq.hush":"Ask the joker to ease off",
   "pq.hush_none":"No joker aboard to talk to.",
-  "pq.hushed":P("Pranks on hold for {count} day","Pranks on hold for {count} days")
+  "pq.hushed":P("Pranks on hold for {count} day","Pranks on hold for {count} days"),
+  "ops.pq_pilot":"Pilot, someone swapped your coffee for engine grease. Everyone suspects {name}.",
+  "crew.pq_back":"My bunk is full of sand. Well played, boss. Well played.",
+  "pq.back":"Get the joker back",
+  "pq.back_none":"Too late to get them back now."
 };
