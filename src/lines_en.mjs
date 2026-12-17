@@ -6514,5 +6514,9 @@ export const L={
   "tow.title":"Tug of war: old hands against new hires, outside winter.",
   "tow.last":"Last pull was {days} days ago.",
   "pilot.tow_old":"The old hands won the tug of war again. The new hires are covered in mud and demanding a rematch.",
-  "pilot.tow_new":"The new hires dragged the old hands through the mud. The veterans shook every hand afterwards."
+  "pilot.tow_new":"The new hires dragged the old hands through the mud. The veterans shook every hand afterwards.",
+  "tow.anchor":"Anchor a side in the next tug of war:",
+  "tow.a_old":"Pull with the old hands",
+  "tow.a_new":"Pull with the new hires",
+  "pilot.tow_snap":"The rope snapped halfway through the pull. Everyone landed in the mud, and nobody could stand up for laughing."
 };
