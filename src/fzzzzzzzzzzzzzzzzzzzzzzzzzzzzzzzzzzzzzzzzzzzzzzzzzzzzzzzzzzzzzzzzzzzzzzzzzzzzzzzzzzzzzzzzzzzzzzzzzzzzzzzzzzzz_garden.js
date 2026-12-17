@@ -15,10 +15,10 @@ function gdnDaily(rDry,rGoat,rChase){if(!CAR||!CAR.gdn)return null;const r=rDry=
     CAR.gdn.g=Math.max(0,CAR.gdn.g-3);radio('ops','ops.gdn_goat',{});return{g:CAR.gdn.g,goat:'ate'}}if(CAR.gdn.g>=GDN_GROW)return{crop:gdnHarvest()};return{g:CAR.gdn.g}}
 {const ur=updRout;updRout=function(dt){ur(dt);if(!CAR||state!=='play')return;if(CAR.gdnD===CAR.day)return;if(CAR.gdnD!==undefined)gdnDaily();CAR.gdnD=CAR.day}}
 function gdnHTML(){if(!CAR||!gdnLive().length)return'';let h='<div class="stat">'+th('gdn.title')+' ';
-  if(!CAR.gdnFence)h+=B(th('gdn.fence',{cost:nf(GDN_FENCE)+' '+t('ui.cr')}),()=>{if(gdnFence())toast(t('gdn.err_cash'),'bad');renderUI()},{k:'gdnf'})+' ';
+  if(!CAR.gdnFence)h+=B(th('gdn.fence',{cost:t('ui.cr',{cr:nf(GDN_FENCE)})}),()=>{if(gdnFence())toast(t('gdn.err_cash'),'bad');renderUI()},{k:'gdnf'})+' ';
   if(CAR.gdn){h+=chip(t('gdn.grow',{d:CAR.gdn.g,n:GDN_GROW}),'#9c8');const tn=gdnTender();if(tn)h+=' '+chip(t('gdn.by',{name:mercName(tn)}),'#9c8');
     else{const c=gdnLive().slice().sort((a,b)=>(a.mood||0)-(b.mood||0))[0];if(c)h+=' '+B(th('gdn.tend',{name:mercName(c)}),()=>{gdnTend(c.id);renderUI()},{k:'gdnt'})}}
-  else h+=B(th('gdn.plant',{cost:nf(GDN_SEED)+' '+t('ui.cr')}),()=>{if(gdnPlant())toast(t('gdn.err_cash'),'bad');renderUI()},{k:'gdnp'});return h+'</div>'}
+  else h+=B(th('gdn.plant',{cost:t('ui.cr',{cr:nf(GDN_SEED)})}),()=>{if(gdnPlant())toast(t('gdn.err_cash'),'bad');renderUI()},{k:'gdnp'});return h+'</div>'}
 {const cr=TAB.crew;TAB.crew=()=>cr()+gdnHTML()}
 // a spare crate from the patch can go to the relief kitchens: goodwill, and the devout feel it most
 function gdnGive(){if(!CAR)return'none';if(!(CAR.gdnSpare>0))return'none';CAR.gdnSpare--;if(typeof FAC!=='undefined'&&FAC.relief&&typeof addRep==='function')addRep('relief',2,true);if(typeof deed==='function')deed('mercy',1);

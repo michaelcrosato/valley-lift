@@ -11,7 +11,7 @@ function gymDaily(){if(!CAR||!CAR.gym)return 0;const d=CAR.day||0;for(const m of
 {const ko=kckOdds;kckOdds=function(live){const f=(live||[]).filter(m=>m&&m.fit).length;return clamp(ko(live)+.025*f,.1,.85)}}
 function gymHTML(){if(!CAR||!gymLive().length)return'';let h='<div class="stat">'+th('gym.title')+' ';
   if(CAR.gym){const F=gymLive().filter(m=>m.fit);h+=chip(t('gym.fit',{count:F.length}),'#8b9')}
-  else h+=B(th('gym.build',{cost:nf(GYM_COST)+' '+t('ui.cr')}),()=>{const e=gymBuild();if(e==='cash')toast(t('gym.err_cash'),'bad');renderUI()},{k:'gymb'});return h+'</div>'}
+  else h+=B(th('gym.build',{cost:t('ui.cr',{cr:nf(GYM_COST)})}),()=>{const e=gymBuild();if(e==='cash')toast(t('gym.err_cash'),'bad');renderUI()},{k:'gymb'});return h+'</div>'}
 {const cr=TAB.crew;TAB.crew=()=>cr()+gymHTML()}
 function gymCupReady(){return!!(CAR&&CAR.gym&&gymLive().filter(gymKeen).length>=2&&(CAR.gymCup===undefined||(CAR.day||0)-CAR.gymCup>=GYM_CUP))}
 function gymContest(){if(!gymCupReady())return'none';const K=gymLive().filter(gymKeen);let win=K[0];for(const m of K)if((m.gymN||0)>(win.gymN||0))win=m;

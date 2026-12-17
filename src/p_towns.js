@@ -17,7 +17,7 @@ function townsDay(){if(!CAR)return;for(const s of heldTowns()){const T=tw(s);
     if(T.law==='conscript'&&(CAR.day-T.day)%5===4&&CAR.cands){const m=genMerc();m.fee=0;m.lvl=Math.max(1,m.lvl-1);m.hist.push({d:CAR.day,k:'hist.conscript',v:{site:siteName(s.id)}});CAR.cands.push(m);logE('log.tw_conscript',{site:siteName(s.id),name:mercName(m)})}
     if(T.unrest>=85&&!(CAR.dec||[]).some(d=>d.k==='twrise'&&d.data.s===s.id)){addDecision('twrise',{site:siteName(s.id)},{s:s.id},['crush','give','leave']);radio('ops','ops.tw_rise',{site:siteName(s.id)});continue}
     if(Math.random()<.14){const k=pick(['well','feast','doctor','school']);const cost={well:1500,feast:0,doctor:1000,school:2200}[k];
-      addDecision('twreq',{site:siteName(s.id),what:t('twr.'+k),cost:k==='feast'?t('twr.food',{n:10}):nf(cost)+' '+t('ui.cr')},{s:s.id,k,cost},['yes','no'])}}}
+      addDecision('twreq',{site:siteName(s.id),what:t('twr.'+k),cost:k==='feast'?t('twr.food',{n:10}):t('ui.cr',{cr:nf(cost)})},{s:s.id,k,cost},['yes','no'])}}}
 EVR.twrise=(o,d)=>{const s=SITE[d.s],T=s&&tw(s);if(!T||s.own!=='you')return;
   if(o==='crush'){T.unrest=30;T.loy=clamp(T.loy-25,0,100);deed('ruth',3);addRep('relief',-8);moodAll(-3);logE('log.tw_crushed',{site:siteName(s.id)})}
   else if(o==='give'){T.tax='low';T.law='none';T.unrest=40;T.loy=clamp(T.loy+10,0,100);deed('mercy',1);logE('log.tw_gave',{site:siteName(s.id)})}

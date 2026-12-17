@@ -15,6 +15,6 @@ function gteName(i){if(!CAR||!CAR.gte)return'none';if(CAR.gte.name)return'have';
   if(top){top.mood=clamp((top.mood||0)+2,0,100);CAR.gte.by=top.id;radio('m:'+mercName(top),'crew.gte_named',{name:t(k)})}saveCareer&&saveCareer();return''}
 {const ur=updRout;updRout=function(dt){ur(dt);if(!CAR||state!=='play')return;if(CAR.gteD===CAR.day)return;if(CAR.gteD!==undefined)gteDaily();CAR.gteD=CAR.day}}
 function gteHTML(){if(!CAR||!gteLive().length)return'';if(!CAR.gte&&!CAR.gdn&&CAR.gteGone===undefined)return'';let h='<div class="stat">'+th('gte.title')+' ';
-  if(CAR.gte){h+=chip((CAR.gte.name?t(CAR.gte.name)+': ':'')+t('gte.have',{cost:nf(GTE_FEED)+' '+t('ui.cr')}),'#bb9');if(!CAR.gte.name)h+=' '+GTE_NAMES.map((k,i)=>B(th(k),()=>{gteName(i);renderUI()},{k:'gten'+i})).join(' ')}
-  else h+=B(th('gte.adopt',{cost:nf(GTE_COST)+' '+t('ui.cr')}),()=>{const e=gteAdopt();if(e==='cash')toast(t('gte.err_cash'),'bad');renderUI()},{k:'gtea'});return h+'</div>'}
+  if(CAR.gte){h+=chip((CAR.gte.name?t(CAR.gte.name)+': ':'')+t('gte.have',{cost:t('ui.cr',{cr:nf(GTE_FEED)})}),'#bb9');if(!CAR.gte.name)h+=' '+GTE_NAMES.map((k,i)=>B(th(k),()=>{gteName(i);renderUI()},{k:'gten'+i})).join(' ')}
+  else h+=B(th('gte.adopt',{cost:t('ui.cr',{cr:nf(GTE_COST)})}),()=>{const e=gteAdopt();if(e==='cash')toast(t('gte.err_cash'),'bad');renderUI()},{k:'gtea'});return h+'</div>'}
 {const cr=TAB.crew;TAB.crew=()=>cr()+gteHTML()}

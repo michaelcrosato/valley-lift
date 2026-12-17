@@ -12,7 +12,7 @@ function picTake(){const r=picReady();if(r)return r;const live=picLive();CAR.cr-
   if(n)radio('ops','ops.pic_grief',{name:mercName(m)})}}
 function picHTML(){if(!CAR)return'';const r=picReady();if(r==='few'&&!picPhotos().length)return'';let h='<div class="stat">'+th('pic.title')+' '+chip(t('pic.wall',{count:picPhotos().length}),'#cb9');
   if(r==='soon')h+=' '+chip(t('pic.next',{count:PIC_EVERY-(CAR.day-CAR.picDay)}),'#aaa');
-  else if(r!=='few')h+=' '+B(th('pic.take',{cost:nf(PIC_COST)+' '+t('ui.cr')}),()=>{const e=picTake();if(e)toast(t('pic.err_'+e),'bad');renderUI()},{k:'pict'});
+  else if(r!=='few')h+=' '+B(th('pic.take',{cost:t('ui.cr',{cr:nf(PIC_COST)})}),()=>{const e=picTake();if(e)toast(t('pic.err_'+e),'bad');renderUI()},{k:'pict'});
   return h+'</div>'}
 {const cr=TAB.crew;TAB.crew=()=>cr()+picHTML()}
 // an evening with the old photos: once a week the crew can pass them round. Anyone who is in one smiles at it, and veterans tell the stories behind the faces that are gone
@@ -29,7 +29,7 @@ function picWant(){const P=picPhotos(),p=P[P.length-1];if(!CAR||!p||CAR.day-p.d>
 function picPrints(){const W=picWant();if(!W.length)return'none';const cost=PIC_PRINT*W.length;if((CAR.cr||0)<cost)return'cash';CAR.cr-=cost;const P=picPhotos();P[P.length-1].sent=true;
   for(const m of W){m.mood=clamp((m.mood||0)+3,0,100);m.loy=clamp((m.loy||0)+1,0,100)}radio('m:'+mercName(W[0]),'crew.pic_print',{});saveCareer&&saveCareer();return''}
 {const ph=picHTML;picHTML=function(){const h=ph(),W=picWant();if(!W.length)return h;
-  return h+'<div class="stat">'+B(th('pic.print',{count:W.length,cost:nf(PIC_PRINT*W.length)+' '+t('ui.cr')}),()=>{const e=picPrints();if(e)toast(t('pic.err_'+(e==='cash'?'cash':'none')),'bad');renderUI()},{k:'picp'})+'</div>'}}
+  return h+'<div class="stat">'+B(th('pic.print',{count:W.length,cost:t('ui.cr',{cr:nf(PIC_PRINT*W.length)})}),()=>{const e=picPrints();if(e)toast(t('pic.err_'+(e==='cash'?'cash':'none')),'bad');renderUI()},{k:'picp'})+'</div>'}}
 // not on the wall yet: a newcomer who has been aboard three weeks and still isn't in any photo feels it. The next photo makes up for it
 const PIC_NEW=20;
 function picDaily(){if(!CAR||!picPhotos().length)return 0;let n=0;

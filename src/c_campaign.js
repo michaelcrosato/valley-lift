@@ -13,7 +13,7 @@ function saveCareer(){if(!CAR)return;try{localStorage.setItem(SAVEKEY,JSON.strin
 function loadCareer(){try{const j=JSON.parse(localStorage.getItem(SAVEKEY)||'null');if(j&&j.v===1&&j.pilot){CAR=j;applyCareer();return true}}catch(e){}return false}
 function applyCareer(){for(const s of SITES)if(s.type!=='base'){s.own=CAR.own[s.id]||s.own0;if(s.flag)s.flag.tint=FAC[s.own].rgb}buildBase()}
 const logE=(k,v)=>{CAR.log.push({d:CAR.day,k,v:v||{}});if(CAR.log.length>240)CAR.log.shift();if(CHRON.has(k))chron(k,v)};
-function money(n,why){CAR.cr=Math.round(CAR.cr+n);if(n>0)CAR.st.earned+=n;if(n&&G)toast((n>0?'+':'')+nf(n)+' '+t('ui.cr'),n>0?'good':'bad')}
+function money(n,why){CAR.cr=Math.round(CAR.cr+n);if(n>0)CAR.st.earned+=n;if(n&&G)toast((n>0?'+':'')+t('ui.cr',{cr:nf(n)}),n>0?'good':'bad')}
 const canPay=n=>CAR.cr>=n;
 // ---------------------------------------------------------------- items
 const rarName=r=>t('rar.'+r);

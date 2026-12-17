@@ -15,5 +15,5 @@ function wshAnswer(yes){if(!CAR||!CAR.wsh)return'none';const m=wshLive().find(x=
   else m.mood=clamp((m.mood||0)-1,0,100);delete CAR.wsh;CAR.wshLast=CAR.day||0;saveCareer&&saveCareer();return''}
 function wshCost(){if(!CAR||!CAR.wsh)return WSH_COST;const m=wshLive().find(x=>x.id===CAR.wsh.id);return m&&m.partner&&wshLive().some(x=>x.id===m.partner)?Math.ceil(WSH_COST/2):WSH_COST}
 function wshHTML(){if(!CAR||!CAR.wsh)return'';const m=wshLive().find(x=>x.id===CAR.wsh.id);if(!m)return'';
-  return'<div class="stat">'+th('wsh.title',{name:mercName(m),thing:t(wshItem(m))})+' '+B(th('wsh.yes',{cost:nf(wshCost())+' '+t('ui.cr')}),()=>{const e=wshAnswer(true);if(e==='cash')toast(t('wsh.err_cash'),'bad');renderUI()},{k:'wshy'})+' '+B(th('wsh.no'),()=>{wshAnswer(false);renderUI()},{k:'wshn'})+'</div>'}
+  return'<div class="stat">'+th('wsh.title',{name:mercName(m),thing:t(wshItem(m))})+' '+B(th('wsh.yes',{cost:t('ui.cr',{cr:nf(wshCost())})}),()=>{const e=wshAnswer(true);if(e==='cash')toast(t('wsh.err_cash'),'bad');renderUI()},{k:'wshy'})+' '+B(th('wsh.no'),()=>{wshAnswer(false);renderUI()},{k:'wshn'})+'</div>'}
 {const cr=TAB.crew;TAB.crew=()=>cr()+wshHTML()}

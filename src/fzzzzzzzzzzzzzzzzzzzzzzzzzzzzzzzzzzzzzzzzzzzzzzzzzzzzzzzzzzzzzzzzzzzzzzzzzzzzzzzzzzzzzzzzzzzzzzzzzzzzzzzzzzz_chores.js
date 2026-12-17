@@ -16,6 +16,6 @@ function dutDaily(rG,pick){if(!CAR)return null;const live=dutLive();if(!live.len
   w.mood=clamp((w.mood||0)-d,0,100);return{mode,who:w.id,d,bet}}
 {const ur=updRout;updRout=function(dt){ur(dt);if(!CAR||state!=='play')return;if(CAR.dutD===CAR.day)return;if(CAR.dutD!==undefined)dutDaily();CAR.dutD=CAR.day}}
 function dutHTML(){if(!CAR)return'';const live=dutLive();if(live.length<2)return'';const m=dutMode(),w=dutWho();
-  let h='<div class="stat">'+th('dut.title')+' '+chip(t('dut.m.'+m),'#bb9')+' '+(m==='hire'?chip(t('dut.hired',{cost:nf(DUT_HIRE)+' '+t('ui.cr')}),'#9b9'):chip(t('dut.today',{name:mercName(w)}),'#aac'));
-  for(const k of DUT_MODES)if(k!==m)h+=' '+B(th('dut.set.'+k,{cost:nf(DUT_HIRE)+' '+t('ui.cr')}),()=>{dutSet(k);renderUI()},{k:'dut_'+k});return h+'</div>'}
+  let h='<div class="stat">'+th('dut.title')+' '+chip(t('dut.m.'+m),'#bb9')+' '+(m==='hire'?chip(t('dut.hired',{cost:t('ui.cr',{cr:nf(DUT_HIRE)})}),'#9b9'):chip(t('dut.today',{name:mercName(w)}),'#aac'));
+  for(const k of DUT_MODES)if(k!==m)h+=' '+B(th('dut.set.'+k,{cost:t('ui.cr',{cr:nf(DUT_HIRE)})}),()=>{dutSet(k);renderUI()},{k:'dut_'+k});return h+'</div>'}
 {const cr=TAB.crew;TAB.crew=()=>cr()+dutHTML()}

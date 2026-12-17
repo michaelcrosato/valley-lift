@@ -13,6 +13,6 @@ function iniWelcome(id,how){if(!CAR)return'none';const m=iniScan().find(x=>x.id=
   else return'none';m.ini=true;saveCareer&&saveCareer();return''}
 function iniBuddy(m){return iniLive().find(x=>x!==m&&x.quirk==='veteran'&&x.ini===true)||null}
 function iniHTML(){if(!CAR)return'';const P=iniScan();if(!P.length)return'';return P.slice(0,3).map(m=>'<div class="stat">'+th('ini.title',{name:mercName(m)})+' '+
-  B(th('ini.dinner',{cost:nf(INI_DINNER)+' '+t('ui.cr')}),()=>{const e=iniWelcome(m.id,'dinner');if(e==='cash')toast(t('ini.err_cash'),'bad');renderUI()},{k:'inid'+m.id})+' '+
+  B(th('ini.dinner',{cost:t('ui.cr',{cr:nf(INI_DINNER)})}),()=>{const e=iniWelcome(m.id,'dinner');if(e==='cash')toast(t('ini.err_cash'),'bad');renderUI()},{k:'inid'+m.id})+' '+
   B(th('ini.dunk'),()=>{iniWelcome(m.id,'dunk');renderUI()},{k:'iniu'+m.id})+(iniBuddy(m)?' '+B(th('ini.buddy',{name:mercName(iniBuddy(m))}),()=>{iniWelcome(m.id,'buddy');renderUI()},{k:'inib'+m.id}):'')+'</div>').join('')}
 {const cr=TAB.crew;TAB.crew=()=>cr()+iniHTML()}

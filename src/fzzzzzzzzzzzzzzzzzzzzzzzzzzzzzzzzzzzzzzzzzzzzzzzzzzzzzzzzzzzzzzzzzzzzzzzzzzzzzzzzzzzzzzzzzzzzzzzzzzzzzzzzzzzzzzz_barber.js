@@ -11,7 +11,7 @@ function brbDay(how,rolls){if(!CAR)return'none';const live=brbLive();if(!live.le
   CAR.brbDay=CAR.day||0;saveCareer&&saveCareer();return out}
 function brbHTML(){if(!CAR)return'';const live=brbLive();if(live.length<2)return'';if(CAR.brbDay!==undefined&&(CAR.day||0)-CAR.brbDay<BRB_GAP)return'';const c=brbCutter();
   return'<div class="stat">'+th('brb.title')+' '+B(th('brb.home',{name:mercName(c)}),()=>{brbDay('home');renderUI()},{k:'brbh'})+' '+
-    B(th('brb.town',{cost:nf(BRB_TOWN*live.length)+' '+t('ui.cr')}),()=>{if(brbDay('town')==='cash')toast(t('brb.err_cash'),'bad');renderUI()},{k:'brbt'})+'</div>'}
+    B(th('brb.town',{cost:t('ui.cr',{cr:nf(BRB_TOWN*live.length)})}),()=>{if(brbDay('town')==='cash')toast(t('brb.err_cash'),'bad');renderUI()},{k:'brbt'})+'</div>'}
 {const cr=TAB.crew;TAB.crew=()=>cr()+brbHTML()}
 // left too long, the crew starts to look like a pack of strays, and the tidy ones mind
 function brbDaily(){if(!CAR)return 0;const since=(CAR.day||0)-(CAR.brbDay!==undefined?CAR.brbDay:0);if(since<45||(since-45)%7)return 0;let n=0;

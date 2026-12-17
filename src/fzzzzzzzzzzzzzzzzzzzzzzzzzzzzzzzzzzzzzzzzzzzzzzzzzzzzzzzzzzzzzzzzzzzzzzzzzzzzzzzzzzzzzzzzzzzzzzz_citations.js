@@ -29,7 +29,7 @@ function ctFav(id){CAR.ctLast=(CAR.ctLast||[]).concat(id).slice(-CT_FAV_RUN);if(
 {const g=ctGive;ctGive=function(id){const r=g(id);if(r==='')ctFav(id);return r}}
 // a citation can come with a cash bonus: it costs you, it means more to them, and nobody resents a bonus that came with a reason
 const CT_BONUS=60,CT_BONUS_MOOD=4;
-const ctCr=n=>nf(n)+' '+t('ui.cr');
+const ctCr=n=>t('ui.cr',{cr:nf(n)});
 function ctBonus(id){if(!CAR)return'none';if((CAR.cr||0)<CT_BONUS)return'cash';const m=(CAR.crew||[]).find(x=>x&&x.id===id&&x.st!=='dead');if(!m)return'none';
   const hot=(CAR.crew||[]).filter(o=>o&&o!==m&&o.st!=='dead'&&o.quirk==='hothead').map(o=>[o,o.mood]);const r=ctGive(id);if(r!=='')return r;
   for(const [o,v] of hot)o.mood=Math.max(o.mood,v);money(-CT_BONUS);m.mood=clamp((m.mood||0)+CT_BONUS_MOOD,0,100);m.ctCash=(m.ctCash||0)+CT_BONUS;return''}

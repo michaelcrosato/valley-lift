@@ -106,4 +106,4 @@ function nxBrokeDay(){if(!CAR)return 0;let n=0;for(const m of CAR.crew||[]){if(!
 function nxGift(id){if(!CAR)return'none';const m=(CAR.crew||[]).find(x=>x&&x.id===id&&x.st!=='dead'&&x.nxBroke);if(!m)return'none';if((CAR.cr||0)<NX_GIFT)return'cash';
   CAR.cr-=NX_GIFT;m.nxSave=(m.nxSave||0)+NX_GIFT;delete m.nxBroke;m.mood=clamp((m.mood||0)+3,0,100);m.loy=clamp((m.loy||0)+1,0,100);radio('m:'+mercName(m),'crew.nx_gift',{});saveCareer&&saveCareer();return''}
 {const nh=nxHTML;nxHTML=function(){const h=nh();if(!CAR)return h;const b=(CAR.crew||[]).filter(m=>m&&m.st!=='dead'&&m.nxBroke);if(!b.length)return h;
-  return h+b.map(m=>'<div class="stat">'+chip(t('nx.broke',{name:mercName(m)}),'#c96')+' '+B(th('nx.gift',{cr:nf(NX_GIFT)+' '+t('ui.cr')}),()=>{const e=nxGift(m.id);if(e)toast(t(e==='cash'?'nx.gift_poor':'nx.gift_none'),'bad');renderUI()},{k:'nxgift'+m.id})+'</div>').join('')}}
+  return h+b.map(m=>'<div class="stat">'+chip(t('nx.broke',{name:mercName(m)}),'#c96')+' '+B(th('nx.gift',{cr:t('ui.cr',{cr:nf(NX_GIFT)})}),()=>{const e=nxGift(m.id);if(e)toast(t(e==='cash'?'nx.gift_poor':'nx.gift_none'),'bad');renderUI()},{k:'nxgift'+m.id})+'</div>').join('')}}

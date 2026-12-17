@@ -12,7 +12,7 @@ function sauDaily(){if(!CAR||CAR.sau===undefined||CAR.sau===false)return 0;const
   if(first)radio('m:'+mercName(first),hot?'crew.sau_row':'crew.sau_soak',{});return n}
 {const ur=updRout;updRout=function(dt){ur(dt);if(!CAR||state!=='play')return;if(CAR.sauD===CAR.day)return;if(CAR.sauD!==undefined)sauDaily();CAR.sauD=CAR.day}}
 function sauHTML(){if(!CAR||!sauLive().length)return'';let h='<div class="stat">'+th('sau.title')+' ';
-  if(CAR.sau!==undefined&&CAR.sau!==false)h+=chip(t('sau.built',{cost:nf(SAU_WOOD)+' '+t('ui.cr')}),'#c97');
-  else h+=B(th('sau.build',{cost:nf(SAU_COST)+' '+t('ui.cr')}),()=>{const e=sauBuild();if(e==='cash')toast(t('sau.err_cash'),'bad');renderUI()},{k:'saub'});
+  if(CAR.sau!==undefined&&CAR.sau!==false)h+=chip(t('sau.built',{cost:t('ui.cr',{cr:nf(SAU_WOOD)})}),'#c97');
+  else h+=B(th('sau.build',{cost:t('ui.cr',{cr:nf(SAU_COST)})}),()=>{const e=sauBuild();if(e==='cash')toast(t('sau.err_cash'),'bad');renderUI()},{k:'saub'});
   return h+'</div>'}
 {const cr=TAB.crew;TAB.crew=()=>cr()+sauHTML()}

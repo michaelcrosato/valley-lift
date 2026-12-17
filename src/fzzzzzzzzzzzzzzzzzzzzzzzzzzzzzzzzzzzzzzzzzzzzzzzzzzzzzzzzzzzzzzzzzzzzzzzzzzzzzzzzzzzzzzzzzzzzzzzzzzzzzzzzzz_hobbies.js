@@ -8,7 +8,7 @@ function hbyDaily(){if(!CAR||(CAR.day||0)%2)return 0;const live=hbyLive();let n=
 function hbyKit(){if(!CAR)return'none';if(!hbyLive().length)return'none';if(CAR.hbyKit!==undefined&&CAR.day-CAR.hbyKit<HBY_KIT_D)return'soon';if((CAR.cr||0)<HBY_KIT)return'cash';
   CAR.cr-=HBY_KIT;CAR.hbyKit=CAR.day;for(const m of hbyLive())m.mood=clamp((m.mood||0)+3,0,100);radio('pilot','pilot.hby_kit',{});saveCareer&&saveCareer();return''}
 function hbyHTML(){if(!CAR)return'';const live=hbyLive();if(!live.length)return'';let h='<div class="stat">'+th('hby.title')+' '+live.map(m=>chip(t('hby.who',{name:mercName(m),what:t('hby.k.'+hbyOf(m))}),'#9b9')).join(' ');
-  const ok=CAR.hbyKit===undefined||CAR.day-CAR.hbyKit>=HBY_KIT_D;if(ok)h+=' '+B(th('hby.kit',{cost:nf(HBY_KIT)+' '+t('ui.cr')}),()=>{const e=hbyKit();if(e)toast(t('hby.err_cash'),'bad');renderUI()},{k:'hbyk'});return h+'</div>'}
+  const ok=CAR.hbyKit===undefined||CAR.day-CAR.hbyKit>=HBY_KIT_D;if(ok)h+=' '+B(th('hby.kit',{cost:t('ui.cr',{cr:nf(HBY_KIT)})}),()=>{const e=hbyKit();if(e)toast(t('hby.err_cash'),'bad');renderUI()},{k:'hbyk'});return h+'</div>'}
 {const cr=TAB.crew;TAB.crew=()=>cr()+hbyHTML()}
 // what comes of it: every ten days the carvers sell a few figures in town, a sketch goes on the wall, and the fish get cooked if there's a cook. Runners stay sharp, and knitters wrap the sick in something warm
 const HBY_MAKE=10,HBY_CARVE=8;

@@ -8,7 +8,7 @@ function inkGet(id,roll,clean){const cost=clean?INK_CLEAN:INK_COST;if(!CAR)retur
   saveCareer&&saveCareer();return''}
 function inkHTML(){if(!CAR)return'';const live=inkLive();if(!live.length)return'';const inked=live.filter(m=>m.ink!==undefined&&m.ink!==false);const next=live.find(m=>(m.ink===undefined||m.ink===false)&&m.quirk!=='pious');
   if(!inked.length&&!next)return'';let h='<div class="stat">'+th('ink.title')+' '+chip(t('ink.count',{count:inked.length}),'#a9c');
-  if(next)h+=' '+B(th('ink.get',{name:mercName(next),cost:nf(INK_COST)+' '+t('ui.cr')}),()=>{if(inkGet(next.id)==='cash')toast(t('ink.err_cash'),'bad');renderUI()},{k:'inkg'})+' '+B(th('ink.clean',{cost:nf(INK_CLEAN)+' '+t('ui.cr')}),()=>{if(inkGet(next.id,0,true)==='cash')toast(t('ink.err_cash'),'bad');renderUI()},{k:'inkc'});return h+'</div>'}
+  if(next)h+=' '+B(th('ink.get',{name:mercName(next),cost:t('ui.cr',{cr:nf(INK_COST)})}),()=>{if(inkGet(next.id)==='cash')toast(t('ink.err_cash'),'bad');renderUI()},{k:'inkg'})+' '+B(th('ink.clean',{cost:t('ui.cr',{cr:nf(INK_CLEAN)})}),()=>{if(inkGet(next.id,0,true)==='cash')toast(t('ink.err_cash'),'bad');renderUI()},{k:'inkc'});return h+'</div>'}
 {const cr=TAB.crew;TAB.crew=()=>cr()+inkHTML()}
 // when someone who wore the emblem falls, the others can have the name inked beneath it
 const INK_MEM=4,INK_MEM_D=14;
@@ -18,7 +18,7 @@ function inkMemorial(id){if(!CAR)return'none';const m=inkLive().find(x=>x.id===i
   CAR.cr-=INK_MEM;m.inkMem=CAR.inkLost.id;m.mood=clamp((m.mood||0)+3,0,100);if(m.quirk==='veteran')m.loy=clamp((m.loy||0)+1,0,100);
   radio('m:'+mercName(m),'crew.ink_mem',{name:CAR.inkLost.name});saveCareer&&saveCareer();return''}
 function inkMemHTML(){if(!CAR)return'';const m=inkLive().find(inkMemOk);if(!m)return'';
-  return'<div class="stat">'+B(th('ink.mem',{who:mercName(m),name:CAR.inkLost.name,cost:nf(INK_MEM)+' '+t('ui.cr')}),()=>{if(inkMemorial(m.id)==='cash')toast(t('ink.err_cash'),'bad');renderUI()},{k:'inkm'})+'</div>'}
+  return'<div class="stat">'+B(th('ink.mem',{who:mercName(m),name:CAR.inkLost.name,cost:t('ui.cr',{cr:nf(INK_MEM)})}),()=>{if(inkMemorial(m.id)==='cash')toast(t('ink.err_cash'),'bad');renderUI()},{k:'inkm'})+'</div>'}
 {const cr=TAB.crew;TAB.crew=()=>cr()+inkMemHTML()}
 // once the emblem is the crew's mark, the ones without it start to notice
 function inkDaily(){if(!CAR)return 0;for(const m of inkLive())if(m.inkSore>0){m.inkSore--;m.mood=clamp((m.mood||0)-1,0,100)}if(!CAR.inkSet)return 0;let n=0;for(const m of inkLive()){if((m.ink!==undefined&&m.ink!==false)||m.quirk==='pious'||m.inkLeft===false&&m.inkOut>=10)continue;

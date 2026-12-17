@@ -55,7 +55,7 @@ function ncDrop(){const s=ncOf();if(!s)return'none';if(CAR.ncD!==undefined&&(CAR
   return h+'<div class="stat">'+B(th('nc.drop',{name:mercName(s)}),()=>{if(ncDrop()==='soon')toast(t('nc.soon'),'bad');renderUI()},{k:'ncdrop',off:soon})+'</div>'}}
 // after ten days running the squad, the sergeant asks to be paid for it. Pay, and they're proud; refuse, and they remember
 const NC_ASK_DAYS=10,NC_RAISE=.15;
-const ncCr=n=>nf(n)+' '+t('ui.cr');
+const ncCr=n=>t('ui.cr',{cr:nf(n)});
 const ncRaise=m=>Math.max(5,Math.round((m.wage||0)*NC_RAISE/5)*5);
 function ncAsk(){const s=ncOf();if(!s||s.ncAsked||(s.ncDays||0)<NC_ASK_DAYS)return false;s.ncAsked=1;CAR.ncAsk=s.id;radio('m:'+mercName(s),'crew.nc_ask',{amount:ncCr(ncRaise(s))});return true}
 function ncAnswer(yes){const s=ncOf();if(!s||CAR.ncAsk!==s.id)return'none';CAR.ncAsk=null;

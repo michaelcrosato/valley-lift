@@ -17,7 +17,7 @@ const OM_CHARM=15;
 function omCharm(id){if(!CAR)return'none';const m=(CAR.crew||[]).find(x=>x&&x.id===id&&x.st!=='dead');if(!m||!omIs(m))return'none';if(m.omCharm)return'done';if((CAR.cr||0)<OM_CHARM)return'cash';
   CAR.cr-=OM_CHARM;m.omCharm=true;m.mood=clamp((m.mood||0)+2,0,100);radio('m:'+mercName(m),'crew.om_charm',{});saveCareer&&saveCareer();return''}
 function omCharmHTML(){if(!CAR)return'';const l=(CAR.crew||[]).filter(m=>m&&m.st!=='dead'&&omIs(m));if(!l.length)return'';
-  return'<div class="stat">'+l.map(m=>m.omCharm?chip(t('om.has_charm',{name:mercName(m)}),'#a8c'):B(th('om.charm',{name:mercName(m),cr:nf(OM_CHARM)+' '+t('ui.cr')}),()=>{const e=omCharm(m.id);if(e)toast(t(e==='cash'?'om.poor':'om.none'),'bad');renderUI()},{k:'omc'+m.id})).join(' ')+'</div>'}
+  return'<div class="stat">'+l.map(m=>m.omCharm?chip(t('om.has_charm',{name:mercName(m)}),'#a8c'):B(th('om.charm',{name:mercName(m),cr:t('ui.cr',{cr:nf(OM_CHARM)})}),()=>{const e=omCharm(m.id);if(e)toast(t(e==='cash'?'om.poor':'om.none'),'bad');renderUI()},{k:'omc'+m.id})).join(' ')+'</div>'}
 {const cr=TAB.crew;TAB.crew=()=>cr()+omCharmHTML()}
 // the rest of the crew have views: the pious frown on rituals, and a joker aboard teases the jumpy ones on unlucky days
 function omViews(rite){if(!CAR)return 0;const live=(CAR.crew||[]).filter(m=>m&&m.st!=='dead');let n=0;

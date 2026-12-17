@@ -7,7 +7,7 @@ function jarDaily(R){if(!CAR)return 0;const live=jarLive();let n=0;live.forEach(
 {const ur=updRout;updRout=function(dt){ur(dt);if(!CAR||state!=='play')return;if(CAR.jarD===CAR.day)return;if(CAR.jarD!==undefined)jarDaily();CAR.jarD=CAR.day}}
 function jarRaid(){if(!CAR)return'none';const c=CAR.jar||0;if(c<JAR_RAID)return'few';CAR.jar=0;money(c,'jar');for(const m of jarLive()){m.mood=clamp((m.mood||0)-1,0,100);m.loy=clamp((m.loy||0)-1,0,100)}
   radio('ops','ops.jar_raid',{});saveCareer&&saveCareer();return''}
-function jarHTML(){if(!CAR||!jarLive().length)return'';const c=CAR.jar||0;let h='<div class="stat">'+th('jar.title')+' '+chip(nf(c)+' / '+nf(JAR_FULL)+' '+t('ui.cr'),'#ca7');
+function jarHTML(){if(!CAR||!jarLive().length)return'';const c=CAR.jar||0;let h='<div class="stat">'+th('jar.title')+' '+chip(nf(c)+' / '+t('ui.cr',{cr:nf(JAR_FULL)}),'#ca7');
   if(c>=JAR_RAID)h+=' '+B(th('jar.raid'),()=>{if(jarRaid())toast(t('jar.err_few'),'bad');renderUI()},{k:'jarr'});return h+'</div>'}
 {const cr=TAB.crew;TAB.crew=()=>cr()+jarHTML()}
 // the pious don't like the language; a loud day bothers them. And the pilot can drop a few coins in, which the crew takes as a good sign
@@ -17,7 +17,7 @@ function jarGive(){if(!CAR)return'none';if(CAR.jarGift!==undefined&&CAR.day-CAR.
   for(const m of jarLive())m.mood=clamp((m.mood||0)+1,0,100);radio('pilot','pilot.jar_give',{});CAR.jar=(CAR.jar||0)+JAR_GIFT;
   if(CAR.jar>=JAR_FULL){CAR.jar-=JAR_FULL;for(const m of jarLive())m.mood=clamp((m.mood||0)+2,0,100);radio('ops','ops.jar_treat',{})}saveCareer&&saveCareer();return''}
 {const jh=jarHTML;jarHTML=function(){const h=jh();if(!h)return h;const ok=CAR.jarGift===undefined||CAR.day-CAR.jarGift>=JAR_GIFT_D;if(!ok)return h;
-  return h+'<div class="stat">'+B(th('jar.give',{cost:nf(JAR_GIFT)+' '+t('ui.cr')}),()=>{const e=jarGive();if(e)toast(t(e==='cash'?'jar.err_cash':'jar.err_soon'),'bad');renderUI()},{k:'jarg'})+'</div>'}}
+  return h+'<div class="stat">'+B(th('jar.give',{cost:t('ui.cr',{cr:nf(JAR_GIFT)})}),()=>{const e=jarGive();if(e)toast(t(e==='cash'?'jar.err_cash':'jar.err_soon'),'bad');renderUI()},{k:'jarg'})+'</div>'}}
 // light fingers: a gambler sometimes helps themselves to half the jar. If a hothead notices, there is a shouting match
 const JAR_PINCH=.05,JAR_PINCH_MIN=10;
 function jarPinch(r1,r2){if(!CAR||(CAR.jar||0)<JAR_PINCH_MIN)return null;const live=jarLive(),g=live.find(m=>m.quirk==='gambler');if(!g)return null;

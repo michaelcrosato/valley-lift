@@ -11,7 +11,7 @@ function zzCot(id){if(!CAR)return'none';const m=zzLive().find(x=>x.id===id);if(!
   radio('m:'+mercName(m),'crew.zz_cot',{});saveCareer&&saveCareer();return''}
 function zzHTML(){if(!CAR||CAR.zzPlugs)return'';const S=zzLive().filter(m=>zzIs(m)&&!m.zzCot);if(!S.length)return'';
   return'<div class="stat">'+th('zz.title')+' '+S.map(m=>chip(mercName(m),'#99b')+' '+B(th('zz.cot'),()=>{zzCot(m.id);renderUI()},{k:'zzc'+m.id})).join(' ')+' '+
-    B(th('zz.plugs',{cost:nf(ZZ_PLUGS)+' '+t('ui.cr')}),()=>{const e=zzPlugs();if(e)toast(t('zz.err_cash'),'bad');renderUI()},{k:'zzp'})+'</div>'}
+    B(th('zz.plugs',{cost:t('ui.cr',{cr:nf(ZZ_PLUGS)})}),()=>{const e=zzPlugs();if(e)toast(t('zz.err_cash'),'bad');renderUI()},{k:'zzp'})+'</div>'}
 {const cr=TAB.crew;TAB.crew=()=>cr()+zzHTML()}
 // love is deaf: a snorer's partner sleeps through it. And a joker who hears it may record it and play it back at breakfast
 function zzTape(r){if(!CAR||CAR.zzPlugs)return null;const live=zzLive(),j=live.find(m=>m.quirk==='joker'),S=live.filter(m=>zzIs(m)&&!m.zzCot&&m!==j);if(!j||!S.length)return null;

@@ -16,7 +16,7 @@ function clSoup(){if(!CAR)return'none';const S=clLive().filter(m=>clSick(m)&&!m.
   for(const m of S){m.clSoup=true;m.clSick=Math.max(1,m.clSick-1);m.mood=clamp((m.mood||0)+2,0,100)}radio('m:'+mercName(S[0]),'crew.cl_soup',{});saveCareer&&saveCareer();return''}
 {const cd=clDaily;clDaily=function(a,b){const r=cd(a,b);if(CAR)for(const m of clLive())if(!clSick(m))delete m.clSoup;return r}}
 function clHTML(){if(!CAR)return'';const S=clLive().filter(clSick);if(!S.length)return'';let h='<div class="stat">'+th('cl.title')+' '+S.map(m=>chip(t('cl.sick',{name:mercName(m),count:m.clSick}),'#bb8')).join(' ');
-  if(S.some(m=>!m.clSoup))h+=' '+B(th('cl.soup',{cost:nf(CL_SOUP)+' '+t('ui.cr')}),()=>{const e=clSoup();if(e)toast(t(e==='cash'?'cl.err_cash':'cl.err_none'),'bad');renderUI()},{k:'cls'});return h+'</div>'}
+  if(S.some(m=>!m.clSoup))h+=' '+B(th('cl.soup',{cost:t('ui.cr',{cr:nf(CL_SOUP)})}),()=>{const e=clSoup();if(e)toast(t(e==='cash'?'cl.err_cash':'cl.err_none'),'bad');renderUI()},{k:'cls'});return h+'</div>'}
 {const cr=TAB.crew;TAB.crew=()=>cr()+clHTML()}
 // who it hits hardest: the tough ones often shrug it off, older bodies take a day longer, and a hothead with a cold is miserable company for themselves
 {const cc=clCatch;clCatch=function(m,roll){if(m&&m.trait==='tough'&&!clSick(m)&&(roll===undefined?Math.random():roll)<.5)return false;const r=cc(m);if(r&&(m.age||0)>=50)m.clSick++;return r}}

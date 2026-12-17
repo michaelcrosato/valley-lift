@@ -14,6 +14,6 @@ function bonDaily(){if(!CAR||CAR.bonDay===undefined||bonLive().length<2)return 0
   for(const m of bonLive())if(m.trait==='greedy'){m.mood=clamp((m.mood||0)-1,0,100);n++}CAR.bonEven=0;CAR.bonLast=null;CAR.bonDay=d-BON_EVERY;if(n)radio('m:'+mercName(bonLive().find(m=>m.trait==='greedy')),'crew.bon_skip',{});return n}
 {const ur=updRout;updRout=function(dt){ur(dt);if(!CAR||state!=='play')return;if(CAR.bonD===CAR.day)return;if(CAR.bonD!==undefined)bonDaily();CAR.bonD=CAR.day}}
 function bonHTML(){if(!bonReady())return'';const s=bonStar();
-  return'<div class="stat">'+th('bon.title')+' '+B(th('bon.even',{cost:nf(bonCost('even'))+' '+t('ui.cr')}),()=>{if(bonPay('even')==='cash')toast(t('bon.err_cash'),'bad');renderUI()},{k:'bone'})+' '+
-    B(th('bon.star',{name:mercName(s),cost:nf(BON_STAR)+' '+t('ui.cr')}),()=>{if(bonPay('star')==='cash')toast(t('bon.err_cash'),'bad');renderUI()},{k:'bons'})+'</div>'}
+  return'<div class="stat">'+th('bon.title')+' '+B(th('bon.even',{cost:t('ui.cr',{cr:nf(bonCost('even'))})}),()=>{if(bonPay('even')==='cash')toast(t('bon.err_cash'),'bad');renderUI()},{k:'bone'})+' '+
+    B(th('bon.star',{name:mercName(s),cost:t('ui.cr',{cr:nf(BON_STAR)})}),()=>{if(bonPay('star')==='cash')toast(t('bon.err_cash'),'bad');renderUI()},{k:'bons'})+'</div>'}
 {const cr=TAB.crew;TAB.crew=()=>cr()+bonHTML()}

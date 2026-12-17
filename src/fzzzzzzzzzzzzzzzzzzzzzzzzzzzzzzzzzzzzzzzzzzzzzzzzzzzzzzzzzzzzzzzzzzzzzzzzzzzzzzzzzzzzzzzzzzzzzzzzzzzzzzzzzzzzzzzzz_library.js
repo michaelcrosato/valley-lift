@@ -17,5 +17,5 @@ function libLend(roll){if(!CAR)return'none';if((CAR.libN||0)<2)return'few';if(li
 {const ur=updRout;updRout=function(dt){ur(dt);if(!CAR||state!=='play')return;if(CAR.libD===CAR.day)return;if(CAR.libD!==undefined)libDaily();CAR.libD=CAR.day}}
 function libHTML(){if(!CAR||!libLive().length)return'';const n=CAR.libN||0;const stale=n&&CAR.libFresh!==undefined&&(CAR.day||0)-CAR.libFresh>=LIB_STALE;
   let h='<div class="stat">'+th('lib.title')+' '+chip(t(stale?'lib.stale':'lib.shelf',{count:n}),stale?'#a98':'#9ab');
-  if(n<LIB_MAX||stale)h+=' '+B(th('lib.buy',{cost:nf(LIB_CRATE)+' '+t('ui.cr')}),()=>{const e=libBuy();if(e==='cash')toast(t('lib.err_cash'),'bad');renderUI()},{k:'libb'});if(n>=2&&!stale&&(CAR.libLent===undefined||(CAR.day||0)-CAR.libLent>=LIB_LEND))h+=' '+B(th('lib.lend'),()=>{libLend();renderUI()},{k:'libl'});return h+'</div>'}
+  if(n<LIB_MAX||stale)h+=' '+B(th('lib.buy',{cost:t('ui.cr',{cr:nf(LIB_CRATE)})}),()=>{const e=libBuy();if(e==='cash')toast(t('lib.err_cash'),'bad');renderUI()},{k:'libb'});if(n>=2&&!stale&&(CAR.libLent===undefined||(CAR.day||0)-CAR.libLent>=LIB_LEND))h+=' '+B(th('lib.lend'),()=>{libLend();renderUI()},{k:'libl'});return h+'</div>'}
 {const cr=TAB.crew;TAB.crew=()=>cr()+libHTML()}

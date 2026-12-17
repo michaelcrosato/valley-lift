@@ -14,7 +14,7 @@ function diaDaily(roll){if(!CAR)return null;const d=CAR.day||0,L=diaLive(),W=L.f
 {const ur=updRout;updRout=function(dt){ur(dt);if(!CAR||state!=='play')return;if(CAR.diaD===CAR.day)return;if(CAR.diaD!==undefined)diaDaily();CAR.diaD=CAR.day}}
 function diaHTML(){if(!CAR)return'';const L=diaLive();if(!L.length)return'';const W=L.filter(diaHas),N=L.filter(m=>!diaHas(m));
   let h='<div class="stat">'+th('dia.title')+' ';if(W.length)h+=W.map(m=>chip(mercName(m),'#a9c')).join(' ')+' ';
-  h+=N.slice(0,4).map(m=>B(th('dia.give',{name:mercName(m),cost:nf(DIA_COST)+' '+t('ui.cr')}),()=>{const e=diaGive(m.id);if(e==='cash')toast(t('dia.err_cash'),'bad');renderUI()},{k:'dia'+m.id})).join(' ');if(W.length&&!CAR.diaLock)h+=' '+B(th('dia.lock',{cost:nf(DIA_LOCK)+' '+t('ui.cr')}),()=>{const e=diaBuyLock();if(e==='cash')toast(t('dia.err_cash'),'bad');renderUI()},{k:'dial'});return h+'</div>'}
+  h+=N.slice(0,4).map(m=>B(th('dia.give',{name:mercName(m),cost:t('ui.cr',{cr:nf(DIA_COST)})}),()=>{const e=diaGive(m.id);if(e==='cash')toast(t('dia.err_cash'),'bad');renderUI()},{k:'dia'+m.id})).join(' ');if(W.length&&!CAR.diaLock)h+=' '+B(th('dia.lock',{cost:t('ui.cr',{cr:nf(DIA_LOCK)})}),()=>{const e=diaBuyLock();if(e==='cash')toast(t('dia.err_cash'),'bad');renderUI()},{k:'dial'});return h+'</div>'}
 {const cr=TAB.crew;TAB.crew=()=>cr()+diaHTML()}
 {const md=mercDies;mercDies=function(m,why){md(m,why);if(!CAR||!diaHas(m))return;CAR.diaLeft={id:m.id,name:mercName(m),day:CAR.day||0,partner:m.partner||null}}}
 const DIA_KEEP=14;

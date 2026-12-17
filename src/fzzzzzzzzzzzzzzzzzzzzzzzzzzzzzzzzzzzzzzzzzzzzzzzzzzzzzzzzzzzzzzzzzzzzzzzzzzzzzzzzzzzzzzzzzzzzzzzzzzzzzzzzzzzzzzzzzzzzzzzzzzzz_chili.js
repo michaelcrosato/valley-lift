@@ -11,7 +11,7 @@ function chlJudge(id){if(!CAR||!CAR.chl)return'none';const L=chlLive(),E=L.filte
   for(const m of L){let v=0;if(m===w)v=3;else if(E.includes(m))v=m.quirk==='cook'?-2:(m.quirk==='hothead'?-1:0);else v=1;if(v)m.mood=clamp((m.mood||0)+v,0,100)}
   w.loy=clamp((w.loy||0)+1,0,100);w.chlWins=(w.chlWins||0)+1;radio('m:'+mercName(w),'crew.chl_win',{});delete CAR.chl;CAR.chlLast=CAR.day||0;saveCareer&&saveCareer();return''}
 function chlHTML(){if(!CAR||!CAR.chl)return'';const E=chlLive().filter(m=>CAR.chl.ids.includes(m.id));if(!E.length)return'';
-  return'<div class="stat">'+th('chl.title',{cost:nf(CHL_COST)+' '+t('ui.cr')})+' '+E.map((m,i)=>B(th('chl.pick',{name:mercName(m)}),()=>{const e=chlJudge(m.id);if(e==='cash')toast(t('chl.err_cash'),'bad');renderUI()},{k:'chl'+i})).join(' ')+'</div>'}
+  return'<div class="stat">'+th('chl.title',{cost:t('ui.cr',{cr:nf(CHL_COST)})})+' '+E.map((m,i)=>B(th('chl.pick',{name:mercName(m)}),()=>{const e=chlJudge(m.id);if(e==='cash')toast(t('chl.err_cash'),'bad');renderUI()},{k:'chl'+i})).join(' ')+'</div>'}
 {const cr=TAB.crew;TAB.crew=()=>cr()+chlHTML()}
 // Round 522: picking the same pot twice running looks like favouritism, and a three-time winner's chili goes on the menu for good.
 function chlFav(id,E){if(CAR.chlPrev!==id)return 0;let n=0;for(const m of E)if(m.id!==id){m.mood=clamp((m.mood||0)-1,0,100);n++}return n}

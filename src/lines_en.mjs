@@ -6336,5 +6336,7 @@ export const L={
   "lek.err_cash":"Not enough for the materials.",
   "pilot.lek_start":"The bunkroom roof has sprung a leak. Somebody's bunk is now a pond.",
   "pilot.lek_patch":"Tar on the hole. It'll hold for a while. Probably.",
-  "pilot.lek_fix":"New sheeting on the roof. Dry bunks, and the rain sounds almost nice now."
+  "pilot.lek_fix":"New sheeting on the roof. Dry bunks, and the rain sounds almost nice now.",
+  "lek.worn":"The last three patches are just tar on tar. It needs new sheeting.",
+  "pilot.lek_books":"The leak found the bookshelf. One crate of paperbacks is now one crate of papier-mache."
 };
