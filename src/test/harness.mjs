@@ -3887,6 +3887,10 @@ try{const C=TT.CAR;const a=TT.genMerc(),b=TT.genMerc();a.trait='tough';a.quirk='
   C.day=2746;const gap=TT.brbDaily()===0;C.day=2752;const again=TT.brbDaily()===1;
   C.brbDay=undefined;C.day=2800;b.brbXp=0;const cut1=TT.brbDay('home',[.52]).bad===1;C.brbDay=undefined;b.brbXp=4;a.mood=50;const cut2=TT.brbDay('home',[.52]).good===1&&b.brbXp===5;
   C.crew=was;C.day=d0;C.brbDay=k0;console.log('haircut practice',early&&shag&&gap&&again&&cut1&&cut2,early,shag,gap,again,cut1,cut2)}catch(e){errors.push('haircut practice: '+e.stack.split('\n').slice(0,4).join(' | '))}
+try{const C=TT.CAR;const a=TT.genMerc(),b=TT.genMerc(),c=TT.genMerc();a.trait='sharp';a.quirk='loner';b.trait=c.trait='tough';b.quirk='romantic';c.quirk='loner';for(const m of [a,b,c]){m.mood=50;m.loy=50;delete m.brbXp}
+  const was=C.crew,d0=C.day,k0=C.brbDay;C.crew=[a,b,c];delete C.brbDay;C.day=2900;const r=TT.brbDay('home',[.1,.2]);const sharp=r.sharp&&a.loy===51&&b.loy===51&&c.loy===51;
+  C.day=2930;const r2=TT.brbDay('home',[.99,.1]);const rom=!r2.sharp&&b.mood===49&&b.loy===51;
+  C.crew=was;C.day=d0;C.brbDay=k0;console.log('haircut moods',sharp&&rom,sharp,rom)}catch(e){errors.push('haircut moods: '+e.stack.split('\n').slice(0,4).join(' | '))}
 runRaf(3000,33);log('wind hud',TT.G.wHud,TT.G.wHudErr||'');log('temp hud',TT.G.tHud,TT.G.tHudErr||'');
 log('radio/toast sample:',(els.radio.children.map(c=>c.innerHTML).join(' ')||'').replace(/<[^>]*>/g,' ').replace(/\s+/g,' ').slice(0,300));leak('radio',els.radio.children.map(c=>c.innerHTML).join(' '));leak('toasts',els.toasts.children.map(c=>c.innerHTML+c.textContent).join(' '));leak('prompt',els.prompt.innerHTML);
 const miss=win.__vlMissing?[...win.__vlMissing]:[];
