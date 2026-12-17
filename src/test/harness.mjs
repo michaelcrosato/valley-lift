@@ -3733,13 +3733,17 @@ try{const C=TT.CAR;const o=TT.genMerc(),n=TT.genMerc();o.quirk=n.quirk='cook';o.
   C.day=820;const left=TT.picDaily()===1&&n.mood===49&&n.picLeft&&o.mood===50;const once=TT.picDaily()===0;C.picDay=undefined;C.cr=50;
   const fix=TT.picTake()===''&&n.mood===53&&!n.picLeft&&o.mood===52;
   C.crew=was;C.cr=cr0;C.picPhotos=pp;C.picDay=pd;C.day=d0;console.log('photo newcomer',first&&early&&left&&once&&fix,first,early,left,once,fix)}catch(e){errors.push('photo newcomer: '+e.stack.split('\n').slice(0,4).join(' | '))}
-try{const C=TT.CAR;const a=TT.genMerc(),b=TT.genMerc(),c=TT.genMerc();a.quirk=b.quirk=c.quirk='loner';a.mood=b.mood=c.mood=50;const was=C.crew,cr0=C.cr,d0=C.day;C.crew=[a,b,c];C.day=900;
+try{const C=TT.CAR;const a=TT.genMerc(),b=TT.genMerc(),c=TT.genMerc();a.quirk=b.quirk=c.quirk='loner';a.trait=b.trait=c.trait='sharp';a.age=b.age=c.age=30;a.mood=b.mood=c.mood=50;const was=C.crew,cr0=C.cr,d0=C.day;C.crew=[a,b,c];C.day=900;
   const none=TT.clDaily(.5,[0])===null||TT.clDaily(.5,[0]).caught.length===0;const start=TT.clDaily(0,[0]).caught[0]===a&&a.clSick===4;
   const r=TT.clDaily(1,[0,.99,.99]);const spread=r.caught.length===0&&a.mood===49&&a.clSick===3;const accS=TT.lifeAcc(a);a.clSick=0;const accW=TT.lifeAcc(a);a.clSick=3;const acc=Math.abs(accS-accW*.97)<1e-9;
   const r2=TT.clDaily(1,[.99,0,.99]);const go=r2.caught[0]===b&&!TT.clCatch(b);C.cr=50;const soup=TT.clSoup()===''&&C.cr===45&&a.clSick===1&&b.clSick===3&&a.mood===50;
   const twice=TT.clSoup()==='none';TT.clDaily(1,[.99]);const well=!a.clSick&&a.clImm===920&&!TT.clCatch(a)&&!a.clSoup;const html=TT.clHTML().length>0;
   for(const m of [a,b,c]){delete m.clSick;delete m.clImm;delete m.clSoup}C.crew=was;C.cr=cr0;C.day=d0;
   console.log('crew colds',none&&start&&spread&&acc&&go&&soup&&twice&&well&&html,none,start,spread,acc,go,soup,twice,well,html)}catch(e){errors.push('crew colds: '+e.stack.split('\n').slice(0,4).join(' | '))}
+try{const C=TT.CAR;const t=TT.genMerc(),o=TT.genMerc(),h=TT.genMerc();t.trait='tough';o.trait=h.trait='sharp';t.age=h.age=30;o.age=55;t.quirk=o.quirk='loner';h.quirk='hothead';t.mood=o.mood=h.mood=50;
+  const was=C.crew,d0=C.day;C.crew=[t,o,h];C.day=950;const shrug=TT.clCatch(t,.2)===false&&!t.clSick;const tougher=TT.clCatch(t,.7)===true&&t.clSick===4;const old=TT.clCatch(o)&&o.clSick===5;
+  TT.clCatch(h);TT.clDaily(1,[.99]);const hot=h.mood===48&&o.mood===49;
+  for(const m of [t,o,h]){delete m.clSick;delete m.clImm;delete m.clSoup}C.crew=was;C.day=d0;console.log('cold hardiness',shrug&&tougher&&old&&hot,shrug,tougher,old,hot)}catch(e){errors.push('cold hardiness: '+e.stack.split('\n').slice(0,4).join(' | '))}
 runRaf(3000,33);log('wind hud',TT.G.wHud,TT.G.wHudErr||'');log('temp hud',TT.G.tHud,TT.G.tHudErr||'');
 log('radio/toast sample:',(els.radio.children.map(c=>c.innerHTML).join(' ')||'').replace(/<[^>]*>/g,' ').replace(/\s+/g,' ').slice(0,300));leak('radio',els.radio.children.map(c=>c.innerHTML).join(' '));leak('toasts',els.toasts.children.map(c=>c.innerHTML+c.textContent).join(' '));leak('prompt',els.prompt.innerHTML);
 const miss=win.__vlMissing?[...win.__vlMissing]:[];
