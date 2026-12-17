@@ -1,0 +1,13 @@
+// Lights-out: a camp rule you set. Early nights please the old hands and the devout; late nights please the card players and the talkers, and burn lamp oil. Every few days the rule is felt.
+const LTO_EVERY=3,LTO_OIL=1,LTO_MODES=['early','normal','late'];
+function ltoLive(){return(CAR&&CAR.crew||[]).filter(m=>m&&m.st!=='dead')}
+function ltoMode(){return CAR&&LTO_MODES.includes(CAR.lto)?CAR.lto:'normal'}
+function ltoSet(mode){if(!CAR||!LTO_MODES.includes(mode))return'none';if(ltoMode()===mode)return'same';CAR.lto=mode;CAR.ltoSince=CAR.day||0;return''}
+function ltoFeel(m,mode){const q=m.quirk;if(mode==='early')return(q==='veteran'||q==='pious'||m.trait==='sharp')?1:((q==='joker'||q==='gambler')?-1:0);
+  if(mode==='late')return(q==='joker'||q==='gambler'||q==='storyteller')?1:((q==='veteran'||q==='pious')?-1:0);return 0}
+function ltoDaily(){if(!CAR)return'';const d=CAR.day||0,mode=ltoMode();if(mode==='normal'||d%LTO_EVERY)return'';const L=ltoLive();if(!L.length)return'';
+  if(mode==='late'){if((CAR.cr||0)<LTO_OIL){CAR.lto='normal';radio('pilot','pilot.lto_dark',{});return'dark'}CAR.cr-=LTO_OIL}
+  for(const m of L){const v=ltoFeel(m,mode);if(v)m.mood=clamp((m.mood||0)+v,0,100)}return mode}
+{const ur=updRout;updRout=function(dt){ur(dt);if(!CAR||state!=='play')return;if(CAR.ltoD===CAR.day)return;if(CAR.ltoD!==undefined)ltoDaily();CAR.ltoD=CAR.day}}
+function ltoHTML(){if(!CAR||!ltoLive().length)return'';const cur=ltoMode();return'<div class="stat">'+th('lto.title')+' '+LTO_MODES.map(k=>B(th('lto.'+k)+(k===cur?' ✓':''),()=>{ltoSet(k);renderUI()},{k:'lto'+k,cls:k===cur?'primary':''})).join(' ')+'</div>'}
+{const cr=TAB.crew;TAB.crew=()=>cr()+ltoHTML()}

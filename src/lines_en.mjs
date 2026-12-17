@@ -6351,5 +6351,10 @@ export const L={
   "gaz.tear":"Tear off the gossip column",
   "gaz.torn":"(The gossip column has been torn off. Everyone read it anyway, but it's the thought.)",
   "gaz.letters":P("Letters page: {count} letter home, printed in full.","Letters page: {count} letters home, printed in full."),
-  "pilot.gaz_torn":"I tore the gossip column off the door. The jokers are calling it censorship. The jokers can write to the editor."
+  "pilot.gaz_torn":"I tore the gossip column off the door. The jokers are calling it censorship. The jokers can write to the editor.",
+  "lto.title":"Lights out:",
+  "lto.early":"Early nights",
+  "lto.normal":"Usual time",
+  "lto.late":"Late nights (lamp oil)",
+  "pilot.lto_dark":"Out of lamp oil, so it's lights out at the usual time whether the card table likes it or not."
 };
