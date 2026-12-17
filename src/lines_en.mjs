@@ -6018,5 +6018,6 @@ export const L={
   "ops.om_tease":"Someone's been whistling in the cabin all morning just to wind up the jumpy ones.",
   "ops.om_lucky":"Lucky day by the crew's count. The jumpy ones are grinning.",
   "om.lucky":"Lucky day for the superstitious",
-  "ops.om_spread":P("A death on the unlucky day. {count} more of the crew are counting days now.","A death on the unlucky day. {count} more of the crew are counting days now.")
+  "ops.om_spread":P("A death on the unlucky day. {count} more of the crew are counting days now.","A death on the unlucky day. {count} more of the crew are counting days now."),
+  "crew.om_heir":"I'm keeping {name}'s charm. Someone should carry it."
 };

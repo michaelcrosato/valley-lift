@@ -38,3 +38,8 @@ const OM_SPREAD=.25;
 function omSpread(roll){if(!omBad())return 0;let n=0;for(const m of CAR.crew||[]){if(!m||m.st==='dead'||omIs(m))continue;if((roll===undefined?Math.random():roll)<OM_SPREAD){m.omSup=true;n++}}
   if(n)radio('ops','ops.om_spread',{count:n});return n}
 {const md=mercDies;mercDies=function(...a){const r=md(...a);try{omSpread()}catch(e){}return r}}
+// a charm outlives its owner: it goes to their partner, or else to another believer who has none
+function omHeir(m){if(!m||!m.omCharm||!CAR)return null;const live=(CAR.crew||[]).filter(o=>o&&o!==m&&o.st!=='dead');
+  const h=live.find(o=>o.id===m.partner&&!o.omCharm)||live.find(o=>omIs(o)&&!o.omCharm);if(!h)return null;h.omCharm=true;if(!omIs(h))h.omSup=true;m.omCharm=false;
+  radio('m:'+mercName(h),'crew.om_heir',{name:mercName(m)});return h}
+{const md=mercDies;mercDies=function(m,...a){const c=m&&m.omCharm;const r=md(m,...a);if(c)try{omHeir(m)}catch(e){}return r}}
