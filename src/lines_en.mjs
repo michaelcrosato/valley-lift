@@ -6169,5 +6169,6 @@ export const L={
   "brb.town":"Pay the town barber ({cost})",
   "brb.err_cash":"Not enough credits for the barber.",
   "crew.brb_good":"Not a single ear nicked. I should charge for this.",
-  "crew.brb_bad":"It'll grow back. Probably. Stop laughing."
+  "crew.brb_bad":"It'll grow back. Probably. Stop laughing.",
+  "ops.brb_shaggy":"The crew is getting shaggy. The tidy ones keep glancing at the mirror."
 };
