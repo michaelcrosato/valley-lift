@@ -6329,5 +6329,12 @@ export const L={
   "nse.faded":"The nose art has gone chalky in the sun.",
   "nse.touch":"Touch it up ({cost})",
   "nse.err_cash":"Not enough for a tin of paint.",
-  "pilot.nse_mem":"Nobody is painting over {name}'s nose art. Not now, not ever."
+  "pilot.nse_mem":"Nobody is painting over {name}'s nose art. Not now, not ever.",
+  "lek.title":P("The bunkroom roof is leaking, {count} day of buckets so far.","The bunkroom roof is leaking, {count} days of buckets so far."),
+  "lek.patch":"Tar patch ({cost})",
+  "lek.fix":"New sheeting ({cost})",
+  "lek.err_cash":"Not enough for the materials.",
+  "pilot.lek_start":"The bunkroom roof has sprung a leak. Somebody's bunk is now a pond.",
+  "pilot.lek_patch":"Tar on the hole. It'll hold for a while. Probably.",
+  "pilot.lek_fix":"New sheeting on the roof. Dry bunks, and the rain sounds almost nice now."
 };
