@@ -6369,5 +6369,16 @@ export const L={
   "anv.elder":P("Camp elder: {name}, one season served","Camp elder: {name}, {count} seasons served"),
   "anv.sour":"Still sore about a forgotten anniversary: {names}",
   "anv.made_up":"All right. That makes up for the ones you missed.",
-  "anv.grumble":"Don't get comfortable, new blood. They forget your day here."
+  "anv.grumble":"Don't get comfortable, new blood. They forget your day here.",
+  "tkr.title":"Tinker's bench",
+  "tkr.busy":"{name} is building a {thing} ({pct}% done)",
+  "tkr.have":"Built: {list}",
+  "tkr.build":"Build a {thing} ({cost})",
+  "tkr.g_kettle":"camp kettle",
+  "tkr.g_radio":"shortwave radio",
+  "tkr.g_bell":"tripwire bell",
+  "tkr.done_kettle":"Kettle's done. First cup goes to whoever's up earliest.",
+  "tkr.done_radio":"Radio works. You can hear a station from back home if you hold the wire just right.",
+  "tkr.done_bell":"Tripwire bell is strung round the stores. Anyone sneaking in will wake the whole valley.",
+  "pilot.tkr_bell":"The tripwire bell rang in the night. Whoever it was ran off empty-handed."
 };
