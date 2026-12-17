@@ -6101,5 +6101,6 @@ export const L={
   "mtg.title":"Crew meeting",
   "mtg.gripe":"Let them air grievances",
   "mtg.praise":"Hand out praise",
-  "mtg.next":P("Next meeting in {count} day","Next meeting in {count} days")
+  "mtg.next":P("Next meeting in {count} day","Next meeting in {count} days"),
+  "ops.mtg_late":P("No crew meeting for {count} day. People feel nobody is listening.","No crew meeting for {count} days. People feel nobody is listening.")
 };

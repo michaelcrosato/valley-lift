@@ -12,3 +12,8 @@ function mtgHTML(){if(!CAR)return'';const r=mtgReady();if(r==='few'||r==='none')
   if(r==='soon')return h+chip(t('mtg.next',{count:MTG_EVERY-(CAR.day-CAR.mtgDay)}),'#aaa')+'</div>';
   return h+B(th('mtg.gripe'),()=>{mtgHold('gripe');renderUI()},{k:'mtgg'})+' '+B(th('mtg.praise'),()=>{mtgHold('praise');renderUI()},{k:'mtgp'})+'</div>'}
 {const cr=TAB.crew;TAB.crew=()=>cr()+mtgHTML()}
+// too long without a meeting: with three or more aboard, three weeks of silence makes people feel unheard. They grumble once a week until the pilot calls everyone in
+const MTG_LATE=21;
+function mtgDaily(){if(!CAR)return 0;const live=mtgLive();if(live.length<3)return 0;if(CAR.mtgSince===undefined)CAR.mtgSince=CAR.day;const gap=CAR.day-(CAR.mtgDay!==undefined?CAR.mtgDay:CAR.mtgSince);
+  if(gap<MTG_LATE||(gap-MTG_LATE)%7)return 0;for(const m of live)m.mood=clamp((m.mood||0)-1,0,100);radio('ops','ops.mtg_late',{count:gap});return live.length}
+{const ur=updRout;updRout=function(dt){ur(dt);if(!CAR||state!=='play')return;if(CAR.mtgD===CAR.day)return;if(CAR.mtgD!==undefined)mtgDaily();CAR.mtgD=CAR.day}}
