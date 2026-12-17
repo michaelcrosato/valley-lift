@@ -3797,13 +3797,19 @@ try{const C=TT.CAR;const a=TT.genMerc(),b=TT.genMerc();a.hby='chess';b.hby='fish
   const btn=TT.hbyHTML().includes('hbyt')||TT.hbyHTML().length>0;const ok=TT.hbyTeach(a.id,b.id)===''&&b.hby==='chess'&&a.mood===52&&b.mood===52&&b.hbyTaught;const same=TT.hbyTeach(a.id,b.id)==='same';
   b.hby='run';const once=TT.hbyTeach(a.id,b.id)==='taught';const none=TT.hbyTeach(a.id,a.id)==='none';
   C.crew=was;console.log('hobby lessons',btn&&ok&&same&&once&&none,btn,ok,same,once,none)}catch(e){errors.push('hobby lessons: '+e.stack.split('\n').slice(0,4).join(' | '))}
-try{const C=TT.CAR;const a=TT.genMerc(),b=TT.genMerc(),c=TT.genMerc();a.quirk='loner';b.quirk='cook';c.quirk='hothead';for(const m of [a,b,c])m.mood=50;
+try{const C=TT.CAR;const a=TT.genMerc(),b=TT.genMerc(),c=TT.genMerc();a.quirk='loner';b.quirk='pious';c.quirk='hothead';for(const m of [a,b,c])m.mood=50;
   const was=C.crew,cr0=C.cr,d0=C.day,m0=C.dutMode;C.crew=[a,b,c];delete C.dutMode;C.day=1800;const w=TT.dutWho();const r=TT.dutDaily();const fair=w===a&&r.mode==='fair'&&a.mood===49;
-  C.day=1801;TT.dutDaily();C.day=1802;TT.dutDaily();const turn=b.mood===50&&c.mood===49;const html=TT.dutHTML().length>0;
+  C.day=1801;TT.dutDaily();C.day=1802;TT.dutDaily();const turn=b.mood===49&&c.mood===49;const html=TT.dutHTML().length>0;
   const set=TT.dutSet('new')===''&&TT.dutSet('new')==='same'&&TT.dutWho()===c;c.mood=50;C.day=1803;TT.dutDaily();const newh=c.mood===48;
   TT.dutSet('hire');C.cr=10;a.mood=b.mood=c.mood=50;const r2=TT.dutDaily();const hire=r2.who===null&&C.cr===6&&a.mood+b.mood+c.mood===150;
   C.cr=2;const r3=TT.dutDaily();const broke=r3.mode==='fair'&&C.cr===2;const bad=TT.dutSet('x')==='none';
   C.crew=was;C.cr=cr0;C.day=d0;C.dutMode=m0;console.log('chores',fair&&turn&&html&&set&&newh&&hire&&broke&&bad,fair,turn,html,set,newh,hire,broke,bad)}catch(e){errors.push('chores: '+e.stack.split('\n').slice(0,4).join(' | '))}
+try{const C=TT.CAR;const a=TT.genMerc(),b=TT.genMerc(),c=TT.genMerc();a.quirk='cook';b.quirk='gambler';c.quirk='loner';for(const m of [a,b,c])m.mood=50;
+  const was=C.crew,d0=C.day,m0=C.dutMode;C.crew=[a,b,c];C.dutMode='fair';C.day=1902;TT.dutDaily(.9);const meal=a.mood===50&&b.mood===51&&c.mood===51;
+  for(const m of [a,b,c])m.mood=50;C.day=1903;const r=TT.dutDaily(.1,1);const bet=r.bet===b.id&&r.who===c.id&&b.mood===50&&c.mood===49;
+  for(const m of [a,b,c])m.mood=50;const r2=TT.dutDaily(.9);const lose=!r2.bet&&b.mood===49;
+  for(const m of [a,b,c])m.mood=50;const r3=TT.dutDaily(.1,0);const tocook=r3.who===a.id&&a.mood===50&&c.mood===50;
+  C.crew=was;C.day=d0;C.dutMode=m0;console.log('chore deals',meal&&bet&&lose&&tocook,meal,bet,lose,tocook)}catch(e){errors.push('chore deals: '+e.stack.split('\n').slice(0,4).join(' | '))}
 runRaf(3000,33);log('wind hud',TT.G.wHud,TT.G.wHudErr||'');log('temp hud',TT.G.tHud,TT.G.tHudErr||'');
 log('radio/toast sample:',(els.radio.children.map(c=>c.innerHTML).join(' ')||'').replace(/<[^>]*>/g,' ').replace(/\s+/g,' ').slice(0,300));leak('radio',els.radio.children.map(c=>c.innerHTML).join(' '));leak('toasts',els.toasts.children.map(c=>c.innerHTML+c.textContent).join(' '));leak('prompt',els.prompt.innerHTML);
 const miss=win.__vlMissing?[...win.__vlMissing]:[];

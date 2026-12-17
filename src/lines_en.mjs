@@ -6130,5 +6130,6 @@ export const L={
   "dut.set.fair":"Take turns",
   "dut.set.new":"Give them to the newest hand",
   "dut.set.hire":"Hire local help ({cost} a day)",
-  "crew.dut_new":"Every pot in this camp? Every single day? Noted. Very noted."
+  "crew.dut_new":"Every pot in this camp? Every single day? Noted. Very noted.",
+  "crew.dut_bet":"{name} bet me double or nothing on the chores. I am now holding a mop."
 };
