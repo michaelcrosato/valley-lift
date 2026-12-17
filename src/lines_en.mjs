@@ -6491,5 +6491,8 @@ export const L={
   "pzl.again":"Break it up and start again",
   "pzl.spill":"Who put the puzzle on the edge of the table? Who does that?",
   "pilot.pzl_done":"Somebody found the last piece under the stove. The crew cheered louder than they do for payday.",
-  "pzl.framed":P("{count} puzzle framed on the wall.","{count} puzzles framed on the wall.")
+  "pzl.framed":P("{count} puzzle framed on the wall.","{count} puzzles framed on the wall."),
+  "pzl.buy_hard":"Buy a hard 60-section puzzle",
+  "pzl.prog_n":"Jigsaw on the mess table: {n} of {max} sections done.",
+  "pilot.pzl_hard":"The big puzzle is done. Sixty sections of night sky, and the crew want it on the wall."
 };
