@@ -28,7 +28,7 @@ function lendAction(h){if(!CAR||!CAR.lend||!landedOK(h))return null;for(const a 
 function lendHTML(){const L=CAR.lend;if(!L||!L.asks.length&&!L.out.length)return'';const re=()=>renderUI();let h=`<h3>${th('lend.title')}</h3>`;
   for(const a of L.asks)h+=`<div class="item"><b>${th('lend.ask.'+a.k,{who:lendWho(a),place:a.site?siteName(a.site):''})}</b><p class="small">${th('lend.terms',{cr:nf(a.amt),owe:nf(Math.round(a.amt*a.rate/10)*10),count:a.days})}</p>`+
     B(th('lend.give',{cr:nf(a.amt)}),()=>{const r=lendGive(a.id);if(r==='cr')toast(t('ui.need_cr',{cr:nf(a.amt)}),'bad');re()},{k:'lnd'+a.id,off:!canPay(a.amt)})+'</div>';
-  for(const a of L.out){h+=`<div class="item"><b>${esc(lendWho(a))}</b><p class="small">${a.st==='late'?th('lend.late',{cr:nf(a.owe)}):th('lend.out',{cr:nf(a.owe),count:Math.max(0,a.due-CAR.day)})}</p>`;
+  for(const a of L.out){h+=`<div class="item"><b>${esc(lendWho(a))}</b><p class="small">${a.st==='late'?th('lend.late',{cr:nf(a.owe)}):th('lend.out',{owe:nf(a.owe),cr:nf(a.owe),count:Math.max(0,a.due-CAR.day)})}</p>`;
     if(a.st==='late'){h+=B(th('lend.forgive'),()=>{lendForgive(a.id);re()},{k:'lfg'+a.id})+B(th('lend.sell',{cr:nf(Math.round(a.owe*.45/10)*10)}),()=>{lendSell(a.id);re()},{k:'lsl'+a.id});
       if(a.m)h+=B(th('lend.wages'),()=>{lendCollect(a);re()},{k:'lcl'+a.id});else h+=`<p class="small dim">${th('lend.go',{place:a.site?siteName(a.site):facName(a.f)})}</p>`}
     h+='</div>'}return h}

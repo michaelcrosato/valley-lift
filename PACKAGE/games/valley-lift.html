@@ -250,7 +250,7 @@ function model(x,y,z,ry,rx,rz,sa,sb,sc){
   MM[8]=sy*cx*sc;MM[9]=-sx*sc;MM[10]=cy*cx*sc;MM[11]=0;MM[12]=x;MM[13]=y;MM[14]=z;MM[15]=1;return MM}
 
 // ---------------------------------------------------------------- build label: which round of the game this file is, shown on the title and pause screens
-const VL_BUILD={round:528,date:'2026-12-17'};
+const VL_BUILD={round:529,date:'2026-12-17'};
 
 // ---------------------------------------------------------------- campaign data: factions, vehicles, items, buildings, crew and perks (all original)
 const FACS=['auth','front','corv','relief','salt'];
@@ -2858,7 +2858,7 @@ TAB.base=()=>{const b=CAR.build;let h=`<h3>${th('m.base_title')}</h3><div class=
   h+=prisHTML();
   if(b)h+=`<div class="item cur"><b>${th('m.building',{b:bldName(b.id),lv:bldLv(b.id)+1})}</b>${barH(b.t/b.T,'#ffb347')}<span class="small dim">${th('m.build_left',{s:nf(Math.ceil((b.T-b.t)/(1+staffN('engineer')*.35)))})}</span></div>`;
   h+=`<div class="grid2">${BLD_ORDER.map(id=>{const l=bldLv(id),mx=BLD[id].max,why=canBuild(id),c=l<mx?BLD[id].cost[l+1]:0;
-    const reason={max:t('m.max'),busy:t('m.busy'),hq:t('m.need_hq'),cr:t('m.need_cr')}[why]||'';
+    const reason={max:t('m.max'),busy:t('m.busy'),hq:t('m.need_hq'),cr:t('m.need_cr',{cr:nf(c)})}[why]||'';
     return `<div class="item"><div class="tags"><b class="big">${th('bld.'+id)}</b><span class="pips">${'●'.repeat(l)}${'○'.repeat(mx-l)}</span></div><p>${th('bldd.'+id)}</p>
     ${l<mx?`<div class="row">${B(th('m.build_for',{cr:nf(c)}),()=>{startBuild(id);renderUI()},{cls:why?'':'primary',off:!!why,k:'b'+id})}${why?`<span class="small warn">${esc(reason)}</span>`:''}</div>`:`<span class="small good">${th('m.max')}</span>`}</div>`}).join('')}</div>`;return h};
 // crew
@@ -3577,7 +3577,7 @@ function moleGo(){const M=moleOf();const m=M&&crewById(M.m);if(!m)return;CAR.mol
 function moleHTML(){const M=moleOf();if(!M||!M.leaks&&!M.dbl)return'';const m=crewById(M.m);if(!m)return'';const re=()=>renderUI();
   let h=`<h3>${th('mole.title')}</h3><div class="item">`;
   if(M.dbl)return h+`<p>${th('mole.dbl',{name:mercName(m),fac:facName(M.f)})}</p>`+B(th('mole.end'),()=>{moleShot();re()},{k:'molend',cls:'danger'})+B(th('mole.go'),()=>{moleGo();re()},{k:'molgo2'})+'</div>';
-  if(M.caught)return h+`<p>${th('mole.caught',{name:mercName(m),fac:facName(M.f)})}</p>`+B(th('mole.shoot'),()=>{moleShot();re()},{k:'molshot',cls:'danger'})+B(th('mole.turn'),()=>{moleTurn();re()},{k:'molturn',cls:'primary'})+B(th('mole.go'),()=>{moleGo();re()},{k:'molgo'})+'</div>';
+  if(M.caught)return h+`<p>${th('mole.caught',{name:mercName(m),fac:facName(M.f)})}</p>`+B(th('mole.shoot'),()=>{moleShot();re()},{k:'molshot',cls:'danger'})+B(th('mole.turn',{fac:facName(M.f)}),()=>{moleTurn();re()},{k:'molturn',cls:'primary'})+B(th('mole.go'),()=>{moleGo();re()},{k:'molgo'})+'</div>';
   h+=`<p>${th('mole.text',{fac:facName(M.f),count:M.leaks})}</p>`+M.clues.map(c=>`<p class="small">• ${th('mole.clue.'+c.k,c.v)}</p>`).join('');
   const S=moleSuspects();h+=`<p class="small dim">${th('mole.suspects',{count:S.length})}</p>`;
   for(const s of S)h+=B(th('mole.accuse',{name:mercName(s)}),()=>{const r=moleAccuse(s.id);toast(t('mole.t_'+r,{name:mercName(s)}),r==='caught'?'good':'bad');re()},{k:'mol'+s.id});
@@ -3652,7 +3652,7 @@ function lendAction(h){if(!CAR||!CAR.lend||!landedOK(h))return null;for(const a 
 function lendHTML(){const L=CAR.lend;if(!L||!L.asks.length&&!L.out.length)return'';const re=()=>renderUI();let h=`<h3>${th('lend.title')}</h3>`;
   for(const a of L.asks)h+=`<div class="item"><b>${th('lend.ask.'+a.k,{who:lendWho(a),place:a.site?siteName(a.site):''})}</b><p class="small">${th('lend.terms',{cr:nf(a.amt),owe:nf(Math.round(a.amt*a.rate/10)*10),count:a.days})}</p>`+
     B(th('lend.give',{cr:nf(a.amt)}),()=>{const r=lendGive(a.id);if(r==='cr')toast(t('ui.need_cr',{cr:nf(a.amt)}),'bad');re()},{k:'lnd'+a.id,off:!canPay(a.amt)})+'</div>';
-  for(const a of L.out){h+=`<div class="item"><b>${esc(lendWho(a))}</b><p class="small">${a.st==='late'?th('lend.late',{cr:nf(a.owe)}):th('lend.out',{cr:nf(a.owe),count:Math.max(0,a.due-CAR.day)})}</p>`;
+  for(const a of L.out){h+=`<div class="item"><b>${esc(lendWho(a))}</b><p class="small">${a.st==='late'?th('lend.late',{cr:nf(a.owe)}):th('lend.out',{owe:nf(a.owe),cr:nf(a.owe),count:Math.max(0,a.due-CAR.day)})}</p>`;
     if(a.st==='late'){h+=B(th('lend.forgive'),()=>{lendForgive(a.id);re()},{k:'lfg'+a.id})+B(th('lend.sell',{cr:nf(Math.round(a.owe*.45/10)*10)}),()=>{lendSell(a.id);re()},{k:'lsl'+a.id});
       if(a.m)h+=B(th('lend.wages'),()=>{lendCollect(a);re()},{k:'lcl'+a.id});else h+=`<p class="small dim">${th('lend.go',{place:a.site?siteName(a.site):facName(a.f)})}</p>`}
     h+='</div>'}return h}
@@ -6102,7 +6102,7 @@ function updHgt(dt){const J=hgtOf();if(!J||!G||state!=='play'||J.st!=='fly')retu
 function hgtDay(){const J=hgtOf();if(J){if(CAR.day>J.due&&J.st==='wait'){CAR.hgt=null;radio('ops','ops.hgt_late')}return}if(CAR.hgtOff&&CAR.day>CAR.hgtOff.due)CAR.hgtOff=null;
   if(!CAR.hgtOff&&CAR.day>5&&Math.random()<.08)CAR.hgtOff=hgtMake()}
 function hgtHTML(){const J=hgtOf(),o=CAR.hgtOff;if(!J&&!o)return'';let s=`<div class="item"><b>${th('hgt.title')}</b> ${chip(th('hgt.rec',{n:Math.round(hgtRec())}),'#cfe0ff')}`;
-  if(J){s+=`<p>${th(J.st==='fly'?'hgt.flying':'hgt.wait',{n:Math.round(J.max)})}</p><p class="small">${th('hgt.how')}</p>`;if(J.st==='wait'&&!J.o2)s+=B(th('hgt.o2',{cr:nf(HGT_O2)}),()=>{const r=hgtO2();if(r==='cr')toast(t('ui.need_cr'),'bad');renderUI()},{k:'hgto',off:!canPay(HGT_O2)});else if(J.o2)s+=`<p class="small">${th('hgt.has_o2')}</p>`}
+  if(J){s+=`<p>${th(J.st==='fly'?'hgt.flying':'hgt.wait',{n:Math.round(J.max)})}</p><p class="small">${th('hgt.how')}</p>`;if(J.st==='wait'&&!J.o2)s+=B(th('hgt.o2',{cr:nf(HGT_O2)}),()=>{const r=hgtO2();if(r==='cr')toast(t('ui.need_cr',{cr:nf(HGT_O2)}),'bad');renderUI()},{k:'hgto',off:!canPay(HGT_O2)});else if(J.o2)s+=`<p class="small">${th('hgt.has_o2')}</p>`}
   else s+=`<p>${th('hgt.offer',{cr:nf(o.per),n:Math.round(hgtRec()+100)})}</p><p class="small">${th('hgt.how')}</p>`+B(th('hgt.take'),()=>{hgtTake();renderUI()},{k:'hgtt',cls:'primary'});return s+'</div>'}
 {const pj=TAB.jobs;TAB.jobs=()=>pj()+hgtHTML()}
 

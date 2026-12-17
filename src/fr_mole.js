@@ -35,7 +35,7 @@ function moleGo(){const M=moleOf();const m=M&&crewById(M.m);if(!m)return;CAR.mol
 function moleHTML(){const M=moleOf();if(!M||!M.leaks&&!M.dbl)return'';const m=crewById(M.m);if(!m)return'';const re=()=>renderUI();
   let h=`<h3>${th('mole.title')}</h3><div class="item">`;
   if(M.dbl)return h+`<p>${th('mole.dbl',{name:mercName(m),fac:facName(M.f)})}</p>`+B(th('mole.end'),()=>{moleShot();re()},{k:'molend',cls:'danger'})+B(th('mole.go'),()=>{moleGo();re()},{k:'molgo2'})+'</div>';
-  if(M.caught)return h+`<p>${th('mole.caught',{name:mercName(m),fac:facName(M.f)})}</p>`+B(th('mole.shoot'),()=>{moleShot();re()},{k:'molshot',cls:'danger'})+B(th('mole.turn'),()=>{moleTurn();re()},{k:'molturn',cls:'primary'})+B(th('mole.go'),()=>{moleGo();re()},{k:'molgo'})+'</div>';
+  if(M.caught)return h+`<p>${th('mole.caught',{name:mercName(m),fac:facName(M.f)})}</p>`+B(th('mole.shoot'),()=>{moleShot();re()},{k:'molshot',cls:'danger'})+B(th('mole.turn',{fac:facName(M.f)}),()=>{moleTurn();re()},{k:'molturn',cls:'primary'})+B(th('mole.go'),()=>{moleGo();re()},{k:'molgo'})+'</div>';
   h+=`<p>${th('mole.text',{fac:facName(M.f),count:M.leaks})}</p>`+M.clues.map(c=>`<p class="small">• ${th('mole.clue.'+c.k,c.v)}</p>`).join('');
   const S=moleSuspects();h+=`<p class="small dim">${th('mole.suspects',{count:S.length})}</p>`;
   for(const s of S)h+=B(th('mole.accuse',{name:mercName(s)}),()=>{const r=moleAccuse(s.id);toast(t('mole.t_'+r,{name:mercName(s)}),r==='caught'?'good':'bad');re()},{k:'mol'+s.id});

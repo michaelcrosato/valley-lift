@@ -19,6 +19,6 @@ function updHgt(dt){const J=hgtOf();if(!J||!G||state!=='play'||J.st!=='fly')retu
 function hgtDay(){const J=hgtOf();if(J){if(CAR.day>J.due&&J.st==='wait'){CAR.hgt=null;radio('ops','ops.hgt_late')}return}if(CAR.hgtOff&&CAR.day>CAR.hgtOff.due)CAR.hgtOff=null;
   if(!CAR.hgtOff&&CAR.day>5&&Math.random()<.08)CAR.hgtOff=hgtMake()}
 function hgtHTML(){const J=hgtOf(),o=CAR.hgtOff;if(!J&&!o)return'';let s=`<div class="item"><b>${th('hgt.title')}</b> ${chip(th('hgt.rec',{n:Math.round(hgtRec())}),'#cfe0ff')}`;
-  if(J){s+=`<p>${th(J.st==='fly'?'hgt.flying':'hgt.wait',{n:Math.round(J.max)})}</p><p class="small">${th('hgt.how')}</p>`;if(J.st==='wait'&&!J.o2)s+=B(th('hgt.o2',{cr:nf(HGT_O2)}),()=>{const r=hgtO2();if(r==='cr')toast(t('ui.need_cr'),'bad');renderUI()},{k:'hgto',off:!canPay(HGT_O2)});else if(J.o2)s+=`<p class="small">${th('hgt.has_o2')}</p>`}
+  if(J){s+=`<p>${th(J.st==='fly'?'hgt.flying':'hgt.wait',{n:Math.round(J.max)})}</p><p class="small">${th('hgt.how')}</p>`;if(J.st==='wait'&&!J.o2)s+=B(th('hgt.o2',{cr:nf(HGT_O2)}),()=>{const r=hgtO2();if(r==='cr')toast(t('ui.need_cr',{cr:nf(HGT_O2)}),'bad');renderUI()},{k:'hgto',off:!canPay(HGT_O2)});else if(J.o2)s+=`<p class="small">${th('hgt.has_o2')}</p>`}
   else s+=`<p>${th('hgt.offer',{cr:nf(o.per),n:Math.round(hgtRec()+100)})}</p><p class="small">${th('hgt.how')}</p>`+B(th('hgt.take'),()=>{hgtTake();renderUI()},{k:'hgtt',cls:'primary'});return s+'</div>'}
 {const pj=TAB.jobs;TAB.jobs=()=>pj()+hgtHTML()}

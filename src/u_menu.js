@@ -132,7 +132,7 @@ TAB.base=()=>{const b=CAR.build;let h=`<h3>${th('m.base_title')}</h3><div class=
   h+=prisHTML();
   if(b)h+=`<div class="item cur"><b>${th('m.building',{b:bldName(b.id),lv:bldLv(b.id)+1})}</b>${barH(b.t/b.T,'#ffb347')}<span class="small dim">${th('m.build_left',{s:nf(Math.ceil((b.T-b.t)/(1+staffN('engineer')*.35)))})}</span></div>`;
   h+=`<div class="grid2">${BLD_ORDER.map(id=>{const l=bldLv(id),mx=BLD[id].max,why=canBuild(id),c=l<mx?BLD[id].cost[l+1]:0;
-    const reason={max:t('m.max'),busy:t('m.busy'),hq:t('m.need_hq'),cr:t('m.need_cr')}[why]||'';
+    const reason={max:t('m.max'),busy:t('m.busy'),hq:t('m.need_hq'),cr:t('m.need_cr',{cr:nf(c)})}[why]||'';
     return `<div class="item"><div class="tags"><b class="big">${th('bld.'+id)}</b><span class="pips">${'●'.repeat(l)}${'○'.repeat(mx-l)}</span></div><p>${th('bldd.'+id)}</p>
     ${l<mx?`<div class="row">${B(th('m.build_for',{cr:nf(c)}),()=>{startBuild(id);renderUI()},{cls:why?'':'primary',off:!!why,k:'b'+id})}${why?`<span class="small warn">${esc(reason)}</span>`:''}</div>`:`<span class="small good">${th('m.max')}</span>`}</div>`}).join('')}</div>`;return h};
 // crew
