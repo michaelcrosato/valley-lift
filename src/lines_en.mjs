@@ -6064,5 +6064,12 @@ export const L={
   "ops.pic_look_gone":P("The crew passed the photos round tonight. The old hands told stories about the {count} face that is gone.","The crew passed the photos round tonight. The old hands told stories about the {count} faces that are gone."),
   "crew.pic_print":"They'll have it on the kitchen wall by next week. Thank you, boss.",
   "pic.print":P("Post a print home for {count} crew ({cost})","Post prints home for {count} crew ({cost})"),
-  "crew.pic_left":"Nice photos on the wall. Shame none of them have me in."
+  "crew.pic_left":"Nice photos on the wall. Shame none of them have me in.",
+  "crew.cl_caught":"Great. Streaming nose, and we fly at dawn. Who gave me this?",
+  "crew.cl_soup":"Hot soup. You're a saint, boss. I can almost taste it.",
+  "cl.title":"Colds going round",
+  "cl.soup":"Hot soup for the sick ({cost})",
+  "cl.err_cash":"You can't afford the soup.",
+  "cl.err_none":"Nobody needs soup right now.",
+  "cl.sick":P("{name}: {count} day left","{name}: {count} days left")
 };
