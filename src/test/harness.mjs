@@ -3874,6 +3874,9 @@ try{const C=TT.CAR;const a=TT.genMerc(),b=TT.genMerc(),c=TT.genMerc();a.quirk='g
   C.day=2414;const r3=TT.crdNight(.1);const cheat=r3.cheat&&a.mood===55&&c.mood===52&&C.crdStreak===0;
   C.day=2421;const r4=TT.crdNight(.95);const reset=!r4.cheat&&C.crdStreak===1&&C.crdLast===c.id;
   C.crew=was;C.day=d0;C.crdDay=k0;C.crdLast=l0;C.crdStreak=s0;console.log('card streak',two&&cheat&&reset,two,cheat,reset)}catch(e){errors.push('card streak: '+e.stack.split('\n').slice(0,4).join(' | '))}
+try{const C=TT.CAR;const a=TT.genMerc(),b=TT.genMerc(),c=TT.genMerc();a.quirk='gambler';b.quirk='loner';c.quirk='loner';a.trait=b.trait=c.trait='tough';for(const m of [a,b,c]){m.mood=50;delete m.partner}
+  a.partner=b.id;const was=C.crew,d0=C.day,k0=C.crdDay,l0=C.crdLast,s0=C.crdStreak;C.crew=[a,b,c];delete C.crdDay;delete C.crdLast;C.day=2500;TT.crdNight(.1);
+  const share=b.mood===52&&c.mood===51;C.crew=was;C.day=d0;C.crdDay=k0;C.crdLast=l0;C.crdStreak=s0;console.log('card company',share,b.mood,c.mood)}catch(e){errors.push('card company: '+e.stack.split('\n').slice(0,4).join(' | '))}
 runRaf(3000,33);log('wind hud',TT.G.wHud,TT.G.wHudErr||'');log('temp hud',TT.G.tHud,TT.G.tHudErr||'');
 log('radio/toast sample:',(els.radio.children.map(c=>c.innerHTML).join(' ')||'').replace(/<[^>]*>/g,' ').replace(/\s+/g,' ').slice(0,300));leak('radio',els.radio.children.map(c=>c.innerHTML).join(' '));leak('toasts',els.toasts.children.map(c=>c.innerHTML+c.textContent).join(' '));leak('prompt',els.prompt.innerHTML);
 const miss=win.__vlMissing?[...win.__vlMissing]:[];
