@@ -6155,5 +6155,7 @@ export const L={
   "ink.err_cash":"Not enough credits for the tattoo.",
   "crew.ink_get":"Still stings. Worth it. Nobody's getting this off me now.",
   "ink.count":P("{count} inked","{count} inked"),
-  "ops.ink_set":P("{count} of the crew wear the emblem now. They stand a little closer.","{count} of the crew wear the emblem now. They stand a little closer.")
+  "ops.ink_set":P("{count} of the crew wear the emblem now. They stand a little closer.","{count} of the crew wear the emblem now. They stand a little closer."),
+  "ink.mem":"Have {who} ink {name}'s name under the emblem ({cost})",
+  "crew.ink_mem":"{name}. Right under the emblem, where it belongs."
 };

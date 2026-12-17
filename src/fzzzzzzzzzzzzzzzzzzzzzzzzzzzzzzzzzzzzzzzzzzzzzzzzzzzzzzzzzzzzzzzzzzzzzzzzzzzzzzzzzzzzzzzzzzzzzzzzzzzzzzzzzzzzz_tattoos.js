@@ -9,3 +9,13 @@ function inkHTML(){if(!CAR)return'';const live=inkLive();if(!live.length)return'
   if(!inked.length&&!next)return'';let h='<div class="stat">'+th('ink.title')+' '+chip(t('ink.count',{count:inked.length}),'#a9c');
   if(next)h+=' '+B(th('ink.get',{name:mercName(next),cost:nf(INK_COST)+' '+t('ui.cr')}),()=>{if(inkGet(next.id)==='cash')toast(t('ink.err_cash'),'bad');renderUI()},{k:'inkg'});return h+'</div>'}
 {const cr=TAB.crew;TAB.crew=()=>cr()+inkHTML()}
+// when someone who wore the emblem falls, the others can have the name inked beneath it
+const INK_MEM=4,INK_MEM_D=14;
+{const md=mercDies;mercDies=function(m,why){md(m,why);if(!CAR||!m||m.ink===undefined||m.ink===false)return;CAR.inkLost={id:m.id,name:mercName(m),day:CAR.day||0}}}
+function inkMemOk(m){const L=CAR&&CAR.inkLost;return!!(L&&m&&m.id!==L.id&&m.ink!==undefined&&m.ink!==false&&m.inkMem!==L.id&&(CAR.day||0)-L.day<=INK_MEM_D)}
+function inkMemorial(id){if(!CAR)return'none';const m=inkLive().find(x=>x.id===id);if(!m||!inkMemOk(m))return'none';if((CAR.cr||0)<INK_MEM)return'cash';
+  CAR.cr-=INK_MEM;m.inkMem=CAR.inkLost.id;m.mood=clamp((m.mood||0)+3,0,100);if(m.quirk==='veteran')m.loy=clamp((m.loy||0)+1,0,100);
+  radio('m:'+mercName(m),'crew.ink_mem',{name:CAR.inkLost.name});saveCareer&&saveCareer();return''}
+function inkMemHTML(){if(!CAR)return'';const m=inkLive().find(inkMemOk);if(!m)return'';
+  return'<div class="stat">'+B(th('ink.mem',{who:mercName(m),name:CAR.inkLost.name,cost:nf(INK_MEM)+' '+t('ui.cr')}),()=>{if(inkMemorial(m.id)==='cash')toast(t('ink.err_cash'),'bad');renderUI()},{k:'inkm'})+'</div>'}
+{const cr=TAB.crew;TAB.crew=()=>cr()+inkMemHTML()}
