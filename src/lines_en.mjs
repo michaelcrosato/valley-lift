@@ -6401,5 +6401,15 @@ export const L={
   "fgr.sick":"Those mushrooms... I'm so sorry. Somebody fetch a bucket.",
   "fgr.walk":"Found nothing worth carrying. Best walk I've had in weeks, though.",
   "fgr.jars":P("One jar of berry jam on the shelf","{count} jars of berry jam on the shelf"),
-  "pilot.fgr_jar":"Rough week. Somebody opened a jar of berry jam and passed the spoon round."
+  "pilot.fgr_jar":"Rough week. Somebody opened a jar of berry jam and passed the spoon round.",
+  "hiv.title":"Beehive:",
+  "hiv.build":"Set up a hive ({cost})",
+  "hiv.keeper":"{name} keeps the bees.",
+  "hiv.nokeeper":"Nobody is keeping the bees.",
+  "hiv.set":"Make {name} the keeper",
+  "hiv.sell":"Sell a jar in the village (+{cr})",
+  "hiv.share":"Share a jar round camp",
+  "hiv.stung":"They went for my face! Every single one of them! Somebody else can have the bees.",
+  "hiv.honey":"Honey's in. Slow and quiet does it. They don't mind me.",
+  "hiv.jars":P("One jar of honey","{count} jars of honey")
 };
