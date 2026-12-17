@@ -6426,5 +6426,10 @@ export const L={
   "kte.duel":"The outfit across the ridge wants to fly against {name}, with a small wager.",
   "kte.accept":"Accept the challenge ({cr})",
   "kte.duel_win":"Their kite came down in the river and ours was still climbing. Pay up, ridge rats!",
-  "kte.duel_lose":"Their flier was better today. I'll want a rematch."
+  "kte.duel_lose":"Their flier was better today. I'll want a rematch.",
+  "qzn.title":"Quiz night? You've got a stack of old ration labels with questions on the back.",
+  "qzn.teams":"Team one: {a}. Team two: {b}.",
+  "qzn.go":"Run the quiz",
+  "pilot.qzn_tie":"A dead heat. Both teams claim the tiebreaker was rigged. Everyone had a great time.",
+  "qzn.won":"Ha! Told you the capital of the Salt Flats was a trick question!"
 };
