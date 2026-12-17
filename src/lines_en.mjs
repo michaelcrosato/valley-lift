@@ -6004,5 +6004,10 @@ export const L={
   "crew.bd_pilot":"Happy birthday, boss. We all chipped in.",
   "pilot.bd_alone":"Birthday today. Nobody seems to have noticed.",
   "bd.pilot_now":"Your birthday is today",
-  "bd.pilot_in":P("Your birthday is in {count} day","Your birthday is in {count} days")
+  "bd.pilot_in":P("Your birthday is in {count} day","Your birthday is in {count} days"),
+  "pilot.om_rite":"Fine. Salt over the shoulder, a knock on the rotor mast. Happy now?",
+  "om.rite":"Humour them with a ritual",
+  "om.done":"Ritual done",
+  "ops.om_day":P("Unlucky day by the crew's count. {count} of them are jumpy.","Unlucky day by the crew's count. {count} of them are jumpy."),
+  "om.day":P("Unlucky day: {count} superstitious","Unlucky day: {count} superstitious")
 };
