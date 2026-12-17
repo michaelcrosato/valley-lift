@@ -6160,5 +6160,7 @@ export const L={
   "crew.ink_mem":"{name}. Right under the emblem, where it belongs.",
   "ops.ink_join":"{name} finally has the emblem. The crew bought the first round.",
   "ink.clean":"Use the clean shop in town ({cost})",
-  "crew.ink_sore":"It's gone red and angry. That back room was not clean. Ow."
+  "crew.ink_sore":"It's gone red and angry. That back room was not clean. Ow.",
+  "crd.night":"Hold a card night for matchsticks, no money",
+  "crew.crd_win":"Read 'em and weep. That's a whole box of matchsticks, and every one of them is mine."
 };
