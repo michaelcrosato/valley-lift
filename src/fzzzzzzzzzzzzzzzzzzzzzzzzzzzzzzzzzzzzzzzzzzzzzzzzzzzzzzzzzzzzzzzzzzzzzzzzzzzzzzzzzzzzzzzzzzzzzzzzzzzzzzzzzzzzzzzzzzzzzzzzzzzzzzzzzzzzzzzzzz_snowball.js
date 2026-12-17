@@ -9,3 +9,15 @@ function snbGo(withPilot,roll){if(!snbReady())return'none';const L=snbLive();CAR
   CAR.snbN=(CAR.snbN||0)+1;radio(withPilot?'pilot':'m:'+mercName(L[0]),withPilot?'pilot.snb_pilot':'snb.fun',{});return out}
 function snbHTML(){if(!snbReady())return'';return'<div class="stat">'+th('snb.title')+' '+B(th('snb.go'),()=>{snbGo(false);renderUI()},{k:'snbgo'})+' '+B(th('snb.join'),()=>{snbGo(true);renderUI()},{k:'snbjoin'})+'</div>'}
 {const cr=TAB.crew;TAB.crew=()=>cr()+snbHTML()}
+// Round 551: once a winter the crew build a snowman in someone's likeness, with a flight cap and a pinecone nose. Most are flattered. A hothead is not. When the thaw comes, the snowman goes, and the camp says a few words.
+function snbYear(d){return Math.floor((d==null?(CAR.day||0):d)/(SLEN*4))}
+function snbManReady(){return!!CAR&&seasonOf()==='winter'&&snbLive().length>=2&&CAR.snbManYr!==snbYear()&&!CAR.snbMan}
+function snbMan(target){if(!snbManReady())return'none';const L=snbLive();const up=(m,n)=>{m.mood=clamp((m.mood||0)+n,0,100)};CAR.snbManYr=snbYear();
+  if(!target){for(const m of L)up(m,1);CAR.snbMan={id:'pilot',d:CAR.day||0};radio('pilot','pilot.snb_man_me',{});return'pilot'}
+  if(target.st==='dead')return'none';CAR.snbMan={id:target.id,d:CAR.day||0,nm:mercName(target)};
+  if(target.quirk==='hothead'){up(target,-1);for(const m of L)if(m!==target)up(m,1);radio('m:'+mercName(target),'snb.man_cross',{});return'cross'}
+  up(target,2);for(const m of L)up(m,1);radio('m:'+mercName(target),'snb.man_proud',{});return'proud'}
+function snbThaw(){if(!CAR||!CAR.snbMan||seasonOf()==='winter')return'';const s=CAR.snbMan;delete CAR.snbMan;for(const m of snbLive())if(m.quirk==='storyteller'||m.quirk==='romantic')m.mood=clamp((m.mood||0)+1,0,100);radio('pilot','pilot.snb_thaw',{});return'thaw'}
+{const ur=updRout;updRout=function(dt){ur(dt);if(!CAR||state!=='play')return;if(CAR.snbD===CAR.day)return;CAR.snbD=CAR.day;snbThaw()}}
+{const oh=snbHTML;snbHTML=function(){let s=oh();if(!snbManReady())return s;const L=snbLive();const pick=L.slice().sort((a,b)=>(b.mood||0)-(a.mood||0))[0];
+  return s+'<div class="stat">'+th('snb.man')+' '+B(th('snb.man_me'),()=>{snbMan(null);renderUI()},{k:'snbmme'})+(pick?' '+B(th('snb.man_of',{name:mercName(pick)}),()=>{snbMan(pick);renderUI()},{k:'snbmof'}):'')+'</div>'}}

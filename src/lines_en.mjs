@@ -6448,5 +6448,12 @@ export const L={
   "snb.go":"Let them have at it",
   "snb.join":"Join the fight yourself",
   "snb.fun":"Got you! Right in the ear! Truce? No? Then duck!",
-  "pilot.snb_pilot":"Every snowball in the valley came my way. They were laughing too hard to aim, mostly."
+  "pilot.snb_pilot":"Every snowball in the valley came my way. They were laughing too hard to aim, mostly.",
+  "snb.man":"The crew want to build a snowman. Whose likeness?",
+  "snb.man_me":"Yours, flight cap and all",
+  "snb.man_of":"{name}'s",
+  "pilot.snb_man_me":"There's a snowman by the hangar wearing my spare cap. The crew salute it every morning.",
+  "snb.man_proud":"That's me! Look at the jaw on it. Somebody take a picture.",
+  "snb.man_cross":"My nose is NOT that big. Who did the nose? I'm asking who did the nose.",
+  "pilot.snb_thaw":"The thaw took the snowman. Somebody hung its cap on the hangar door, and nobody moved it."
 };
