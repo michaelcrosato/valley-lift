@@ -2,12 +2,15 @@
 const GDN_SEED=12,GDN_GROW=12,GDN_SAVE=10;
 function gdnLive(){return(CAR&&CAR.crew||[]).filter(m=>m&&m.st!=='dead')}
 function gdnPlant(){if(!CAR)return'none';if(CAR.gdn)return'busy';if((CAR.cr||0)<GDN_SEED)return'cash';CAR.cr-=GDN_SEED;CAR.gdn={g:0};radio('pilot','pilot.gdn_plant',{});saveCareer&&saveCareer();return''}
-function gdnHarvest(){const live=gdnLive();const cook=live.some(m=>m.quirk==='cook');
+function gdnTender(){const id=CAR&&CAR.gdnBy;if(!id)return null;const m=gdnLive().find(x=>x.id===id);if(!m||(typeof clSick==='function'&&clSick(m)))return null;return m}
+function gdnTend(id){if(!CAR)return'none';const m=gdnLive().find(x=>x.id===id);if(!m)return'none';if(CAR.gdnBy===id)return'same';CAR.gdnBy=id;radio('m:'+mercName(m),'crew.gdn_tend',{});saveCareer&&saveCareer();return''}
+function gdnHarvest(){const live=gdnLive();const cook=live.some(m=>m.quirk==='cook');const tn=gdnTender();if(tn)tn.mood=clamp((tn.mood||0)+2,0,100);
   for(const m of live)m.mood=clamp((m.mood||0)+2+(cook?1:0)+(m.quirk==='homesick'?1:0),0,100);money(GDN_SAVE,'gdn');CAR.gdn=null;CAR.gdnN=(CAR.gdnN||0)+1;radio('ops','ops.gdn_crop',{});return{cook}}
 function gdnDaily(rDry){if(!CAR||!CAR.gdn)return null;const r=rDry===undefined?Math.random():rDry;
-  if(r<.1){radio('ops','ops.gdn_dry',{});return{dry:true}}CAR.gdn.g++;if(CAR.gdn.g>=GDN_GROW)return{crop:gdnHarvest()};return{g:CAR.gdn.g}}
+  const tn=gdnTender();if(r<(tn?.05:.1)){radio('ops','ops.gdn_dry',{});return{dry:true}}CAR.gdn.g++;if(tn)tn.mood=clamp((tn.mood||0)+1,0,100);if(CAR.gdn.g>=GDN_GROW)return{crop:gdnHarvest()};return{g:CAR.gdn.g}}
 {const ur=updRout;updRout=function(dt){ur(dt);if(!CAR||state!=='play')return;if(CAR.gdnD===CAR.day)return;if(CAR.gdnD!==undefined)gdnDaily();CAR.gdnD=CAR.day}}
 function gdnHTML(){if(!CAR||!gdnLive().length)return'';let h='<div class="stat">'+th('gdn.title')+' ';
-  if(CAR.gdn)h+=chip(t('gdn.grow',{d:CAR.gdn.g,n:GDN_GROW}),'#9c8');
+  if(CAR.gdn){h+=chip(t('gdn.grow',{d:CAR.gdn.g,n:GDN_GROW}),'#9c8');const tn=gdnTender();if(tn)h+=' '+chip(t('gdn.by',{name:mercName(tn)}),'#9c8');
+    else{const c=gdnLive().slice().sort((a,b)=>(a.mood||0)-(b.mood||0))[0];if(c)h+=' '+B(th('gdn.tend',{name:mercName(c)}),()=>{gdnTend(c.id);renderUI()},{k:'gdnt'})}}
   else h+=B(th('gdn.plant',{cost:nf(GDN_SEED)+' '+t('ui.cr')}),()=>{if(gdnPlant())toast(t('gdn.err_cash'),'bad');renderUI()},{k:'gdnp'});return h+'</div>'}
 {const cr=TAB.crew;TAB.crew=()=>cr()+gdnHTML()}

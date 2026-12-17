@@ -6140,5 +6140,8 @@ export const L={
   "gdn.err_cash":"Not enough credits for seed.",
   "pilot.gdn_plant":"Seed's in the ground behind the hangar. Nobody step on it.",
   "ops.gdn_crop":"First crop from the patch. Fresh greens on every plate tonight.",
-  "ops.gdn_dry":"Dry day. The patch wilted a little and lost ground."
+  "ops.gdn_dry":"Dry day. The patch wilted a little and lost ground.",
+  "gdn.by":"Tended by {name}",
+  "gdn.tend":"Ask {name} to tend it",
+  "crew.gdn_tend":"The patch is mine now. Quiet work. I could get used to this."
 };
