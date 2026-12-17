@@ -3922,14 +3922,19 @@ try{const sv={crew:TT.CAR.crew,day:TT.CAR.day,libN:TT.CAR.libN,libFresh:TT.CAR.l
 try{const C=TT.CAR;const sv={crew:C.crew,day:C.day,sau:C.sau,cr:C.cr};const mk=(q,tr)=>{const m=TT.genMerc();m.quirk=q;m.trait=tr;m.mood=50;m.st='ok';delete m.clSick;return m};
  const a=mk('joker','cheap'),b=mk('veteran','tough'),c=mk('loner','cheap');c.clSick=3;C.crew=[a,b,c];delete C.sau;C.day=6000;
  const none=TT.sauDaily()===0;C.cr=10;const cash=TT.sauBuild()==='cash';C.cr=50;const built=TT.sauBuild()===''&&C.cr===20&&TT.sauBuild()==='have'&&TT.sauHTML().length>0;
- C.day=6001;const odd=TT.sauDaily()===0;C.day=6004;const n=TT.sauDaily();const soak=n===2&&a.mood===51&&b.mood===53&&c.mood===50&&c.clSick===2;
+ C.day=6001;const odd=TT.sauDaily()===0;C.cr=50;C.day=6004;const n=TT.sauDaily();const soak=n===2&&a.mood===51&&b.mood===53&&c.mood===50&&c.clSick===2;
  Object.assign(C,sv);if(sv.sau===undefined)delete C.sau;console.log('sauna',none&&cash&&built&&odd&&soak,none,cash,built,odd,n,a.mood,b.mood,c.clSick)}catch(e){errors.push('sauna: '+e.stack.split('\n').slice(0,4).join(' | '))}
 
 try{const C=TT.CAR;const sv={crew:C.crew,day:C.day,sau:C.sau};const mk=(id,q)=>{const m=TT.genMerc();m.id=id;m.quirk=q;m.trait='cheap';m.mood=50;m.st='ok';delete m.clSick;delete m.partner;return m};
- const a=mk('sa','romantic'),b=mk('sb','joker'),c=mk('sc','hothead'),d=mk('sd','hothead');a.partner='sb';b.partner='sa';C.crew=[a,b,c,d];C.sau=1;C.day=6100;
+ const a=mk('sa','romantic'),b=mk('sb','joker'),c=mk('sc','hothead'),d=mk('sd','hothead');a.partner='sb';b.partner='sa';C.crew=[a,b,c,d];C.sau=1;C.day=6100;const cr0=C.cr;C.cr=50;
  TT.sauDaily();const row=a.mood===52&&b.mood===52&&c.mood===49&&d.mood===49;
  d.clSick=2;c.mood=50;C.day=6104;TT.sauDaily();const calm=c.mood===51&&d.clSick===1;
- Object.assign(C,sv);if(sv.sau===undefined)delete C.sau;console.log('sauna company',row&&calm,row,calm,a.mood,c.mood)}catch(e){errors.push('sauna company: '+e.stack.split('\n').slice(0,4).join(' | '))}
+ C.cr=cr0;Object.assign(C,sv);if(sv.sau===undefined)delete C.sau;console.log('sauna company',row&&calm,row,calm,a.mood,c.mood)}catch(e){errors.push('sauna company: '+e.stack.split('\n').slice(0,4).join(' | '))}
+
+try{const C=TT.CAR;const sv={crew:C.crew,day:C.day,sau:C.sau,cr:C.cr,sauCold:C.sauCold};const mk=(q)=>{const m=TT.genMerc();m.quirk=q;m.trait='cheap';m.mood=50;m.st='ok';delete m.clSick;delete m.partner;return m};
+ const a=mk('cook'),b=mk('joker');C.crew=[a,b];C.sau=1;C.sauCold=0;C.day=6200;C.cr=1;const cold=TT.sauDaily()===0&&a.mood===50&&C.sauCold===1&&C.cr===1;
+ C.cr=10;C.day=6204;const warm=TT.sauDaily()===2&&a.mood===52&&b.mood===52&&C.cr===8;
+ Object.assign(C,sv);if(sv.sau===undefined)delete C.sau;console.log('sauna wood',cold&&warm,cold,warm,a.mood,b.mood)}catch(e){errors.push('sauna wood: '+e.stack.split('\n').slice(0,4).join(' | '))}
 
 runRaf(3000,33);log('wind hud',TT.G.wHud,TT.G.wHudErr||'');log('temp hud',TT.G.tHud,TT.G.tHudErr||'');
 log('radio/toast sample:',(els.radio.children.map(c=>c.innerHTML).join(' ')||'').replace(/<[^>]*>/g,' ').replace(/\s+/g,' ').slice(0,300));leak('radio',els.radio.children.map(c=>c.innerHTML).join(' '));leak('toasts',els.toasts.children.map(c=>c.innerHTML+c.textContent).join(' '));leak('prompt',els.prompt.innerHTML);

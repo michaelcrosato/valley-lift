@@ -6191,9 +6191,10 @@ export const L={
   "pilot.lib_lend_lost":"The school sent the crate back empty. Someone in the valley is very into westerns now.",
   "sau.title":"Camp sauna",
   "sau.build":"Build a sauna shed ({cost})",
-  "sau.built":"Stove lit every fourth night",
+  "sau.built":"Stove lit every fourth night ({cost} of firewood)",
   "sau.err_cash":"Not enough credits for planks and a stove.",
   "pilot.sau_build":"Sauna's up behind the hangar. Planks, a stove, a bucket. Towels are your own problem.",
   "crew.sau_soak":"Who keeps pouring water on the stones? It's like breathing soup in here.",
-  "crew.sau_row":"Two of them are fighting over the water ladle again. Nobody else can breathe in there."
+  "crew.sau_row":"Two of them are fighting over the water ladle again. Nobody else can breathe in there.",
+  "pilot.sau_cold":"No credits for firewood, so the sauna stays cold tonight."
 };
