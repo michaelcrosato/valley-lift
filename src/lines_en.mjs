@@ -6281,5 +6281,12 @@ export const L={
   "pilot.isp_easy":"Inspection was a wave from the doorway. The kitchen is going to pay for that.",
   "pilot.isp_pennant":"Third clean inspection running. Someone stitched a pennant out of a flour sack and hung it over the door.",
   "pilot.isp_mess":"Two weeks since anyone looked at the bunkroom. Something in there has started to smell like a decision.",
-  "isp.flags":P("{count} clean-bunk pennant over the door","{count} clean-bunk pennants over the door")
+  "isp.flags":P("{count} clean-bunk pennant over the door","{count} clean-bunk pennants over the door"),
+  "stg.title":"Clear night over the valley",
+  "stg.go":"Blankets on the hangar roof",
+  "stg.sky":"Named in the sky:",
+  "stg.star":"The {name}",
+  "pilot.stg_clear":"No cloud tonight. You can see every star from here to the border.",
+  "pilot.stg_go":"We lay on the roof till the tin went cold. Nobody talked much. Nobody needed to.",
+  "pilot.stg_named":"We found a bright one low over the ridge and gave it a name: {name}. It's theirs now."
 };
