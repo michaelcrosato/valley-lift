@@ -6037,5 +6037,6 @@ export const L={
   "crew.pq_swing":"{name}, I swear, one more trick and you're walking home.",
   "crew.pq_sulk":"Very funny, {name}. Leave my things alone.",
   "pq.last_ok":"{j} pranked {tg}, and it went down well",
-  "pq.last_bad":"{j} pranked {tg}, and it did not go down well"
+  "pq.last_bad":"{j} pranked {tg}, and it did not go down well",
+  "crew.pq_even":"Who glued my boots to the deck? {name}? Fair. I had that coming."
 };

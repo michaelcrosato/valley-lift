@@ -8,3 +8,11 @@ function pqDaily(roll,pick){if(!CAR)return null;const live=(CAR.crew||[]).filter
 {const ur=updRout;updRout=function(dt){ur(dt);if(!CAR||state!=='play')return;if(CAR.pqD===CAR.day)return;if(CAR.pqD!==undefined)pqDaily();CAR.pqD=CAR.day}}
 function pqHTML(){if(!CAR||!CAR.pqLast||CAR.day-CAR.pqLast.day>3)return'';const p=CAR.pqLast;return'<div class="stat">'+chip(t(p.ok?'pq.last_ok':'pq.last_bad',{j:p.j,tg:p.tg}),p.ok?'#8c8':'#c96')+'</div>'}
 {const cr=TAB.crew;TAB.crew=()=>cr()+pqHTML()}
+// loners don't forget. A few days after a prank they get even, and it is the crew's favourite story for a week
+const PQ_EVEN_D=3;
+{const pd=pqDaily;pqDaily=function(a,b){const r=pd(a,b);if(r&&r.tg.quirk==='loner'){r.tg.pqEven=CAR.day+PQ_EVEN_D;r.tg.pqOn=r.j.id}return r}}
+function pqEven(){if(!CAR)return 0;let n=0;const live=(CAR.crew||[]).filter(m=>m&&m.st!=='dead');
+  for(const m of live){if(!m.pqEven||CAR.day<m.pqEven)continue;const j=live.find(o=>o.id===m.pqOn);delete m.pqEven;delete m.pqOn;if(!j)continue;
+    j.mood=clamp((j.mood||0)-2,0,100);m.mood=clamp((m.mood||0)+3,0,100);for(const o of live)if(o!==m&&o!==j)o.mood=clamp((o.mood||0)+1,0,100);
+    CAR.pqLast={j:mercName(m),tg:mercName(j),ok:true,day:CAR.day};radio('m:'+mercName(j),'crew.pq_even',{name:mercName(m)});n++}return n}
+{const pd=pqDaily;pqDaily=function(a,b){pqEven();return pd(a,b)}}
