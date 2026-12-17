@@ -6646,5 +6646,17 @@ export const L={
   "laf.gone_sock":"One sock. Who loses one sock?",
   "laf.gone_knife":"I'm going to miss that knife.",
   "laf.gone_watch":"That watch kept good time, too.",
-  "laf.back":P("{count} lost thing has found its way home.","{count} lost things have found their way home.")
+  "laf.back":P("{count} lost thing has found its way home.","{count} lost things have found their way home."),
+  "scr.title":"Birds peck at the garden seedlings. A scarecrow would keep them off.",
+  "scr.build":"Build a scarecrow",
+  "scr.broke":"Not enough credits for the scarecrow.",
+  "scr.worn":"The scarecrow has fallen apart in the weather.",
+  "scr.patch":"Patch up the scarecrow",
+  "scr.have":"{name} dressed the scarecrow that guards the garden.",
+  "scr.have_joke":"{name} dressed the scarecrow to look like you. The birds stay away all the same.",
+  "scr.joke":"Look at the garden. Who does that remind you of? Flight jacket and everything.",
+  "scr.built":"There. Let a bird try it now.",
+  "scr.patched":"New hat, fresh straw. Good as new.",
+  "ops.scr_birds":"Birds got at the garden seedlings. The crop is a day behind.",
+  "scr.saved":P("It has chased off the birds {count} time.","It has chased off the birds {count} times.")
 };
