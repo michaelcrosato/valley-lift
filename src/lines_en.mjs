@@ -6620,5 +6620,9 @@ export const L={
   "hen.breakfast":"Eggs for everyone this morning. Sit down, it's hot.",
   "pilot.hen_fox":"A fox got into the coop last night. One hen is gone.",
   "hen.have":P("The coop has {count} hen.","The coop has {count} hens."),
-  "hen.eggs":P("{count} egg in the basket.","{count} eggs in the basket.")
+  "hen.eggs":P("{count} egg in the basket.","{count} eggs in the basket."),
+  "hen.keeper":"{name} looks after the hens.",
+  "hen.roo":"Get a rooster",
+  "hen.roo_have":"A rooster crows at dawn.",
+  "hen.chased":"Not tonight, fox. Not my hens."
 };
