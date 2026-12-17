@@ -6242,5 +6242,13 @@ export const L={
   "wsh.item_veteran":"proper boot polish",
   "wsh.item_hothead":"a punching bag",
   "wsh.item_any":"a bar of real chocolate",
-  "crew.wsh_split":"We went halves on it? You two are impossible. Thank you."
+  "crew.wsh_split":"We went halves on it? You two are impossible. Thank you.",
+  "gte.title":"Camp goat",
+  "gte.adopt":"Tether the garden goat ({cost})",
+  "gte.have":"On a rope by the hangar, {cost} of feed every third day",
+  "gte.err_cash":"Not enough credits to feed a goat.",
+  "pilot.gte_adopt":"If you can't beat the goat, keep the goat. It's ours now. It has already eaten a glove.",
+  "pilot.gte_gone":"No feed money, so the goat chewed through its rope and went home to the hills.",
+  "crew.gte_cheese":"Goat's cheese on hot bread. Nobody talk to me for five minutes.",
+  "crew.gte_butt":"That animal came at me sideways! Stop laughing, all of you."
 };

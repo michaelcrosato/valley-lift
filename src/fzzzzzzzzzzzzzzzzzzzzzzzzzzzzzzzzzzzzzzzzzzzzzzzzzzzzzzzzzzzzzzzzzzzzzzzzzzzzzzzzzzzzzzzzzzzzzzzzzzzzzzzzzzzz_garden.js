@@ -10,7 +10,7 @@ const GDN_FENCE=20;
 function gdnFence(){if(!CAR)return'none';if(CAR.gdnFence)return'have';if((CAR.cr||0)<GDN_FENCE)return'cash';CAR.cr-=GDN_FENCE;CAR.gdnFence=true;saveCareer&&saveCareer();return''}
 function gdnDaily(rDry,rGoat,rChase){if(!CAR||!CAR.gdn)return null;const r=rDry===undefined?Math.random():rDry;
   const tn=gdnTender();if(r<(tn?.05:.1)){radio('ops','ops.gdn_dry',{});return{dry:true}}CAR.gdn.g++;if(tn)tn.mood=clamp((tn.mood||0)+1,0,100);
-  if(!CAR.gdnFence&&(rGoat===undefined?Math.random():rGoat)<.08){const h=gdnLive().find(m=>m.quirk==='hothead');
+  if(!CAR.gdnFence&&!CAR.gte&&(rGoat===undefined?Math.random():rGoat)<.08){const h=gdnLive().find(m=>m.quirk==='hothead');
     if(h&&(rChase===undefined?Math.random():rChase)<.5){h.mood=clamp((h.mood||0)+1,0,100);radio('m:'+mercName(h),'crew.gdn_chase',{});return{g:CAR.gdn.g,goat:'chased'}}
     CAR.gdn.g=Math.max(0,CAR.gdn.g-3);radio('ops','ops.gdn_goat',{});return{g:CAR.gdn.g,goat:'ate'}}if(CAR.gdn.g>=GDN_GROW)return{crop:gdnHarvest()};return{g:CAR.gdn.g}}
 {const ur=updRout;updRout=function(dt){ur(dt);if(!CAR||state!=='play')return;if(CAR.gdnD===CAR.day)return;if(CAR.gdnD!==undefined)gdnDaily();CAR.gdnD=CAR.day}}
