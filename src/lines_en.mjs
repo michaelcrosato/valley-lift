@@ -6603,5 +6603,12 @@ export const L={
   "mdl.help":"Help with the model",
   "mdl.knocked":"Who knocked the model off the table? Two evenings of work, gone!",
   "mdl.done":"It's finished. Every rivet, every decal. Come and look.",
-  "mdl.prog":P("{name} is building the model helicopter: {count} of {total} part done.","{name} is building the model helicopter: {count} of {total} parts done.")
+  "mdl.prog":P("{name} is building the model helicopter: {count} of {total} part done.","{name} is building the model helicopter: {count} of {total} parts done."),
+  "mdl.give":"Give the model to {name}",
+  "mdl.sell":"Sell the model to a collector",
+  "mdl.next":"Start another kit",
+  "mdl.gone":"The last model has left camp.",
+  "mdl.gift":"For me? I'll keep it by my bunk. Thank you.",
+  "mdl.sold":"Sold. It was the right call. Mostly.",
+  "mdl.shelfn":P("{count} older model is on the shelf.","{count} older models are on the shelf.")
 };
