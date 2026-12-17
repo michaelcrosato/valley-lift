@@ -6411,5 +6411,7 @@ export const L={
   "hiv.share":"Share a jar round camp",
   "hiv.stung":"They went for my face! Every single one of them! Somebody else can have the bees.",
   "hiv.honey":"Honey's in. Slow and quiet does it. They don't mind me.",
-  "hiv.jars":P("One jar of honey","{count} jars of honey")
+  "hiv.jars":P("One jar of honey","{count} jars of honey"),
+  "hiv.caught":"The bees swarmed, and I talked them into a crate. We've got two hives now.",
+  "pilot.hiv_swarm":"The bees swarmed and took off over the ridge. The honey stores went with them."
 };

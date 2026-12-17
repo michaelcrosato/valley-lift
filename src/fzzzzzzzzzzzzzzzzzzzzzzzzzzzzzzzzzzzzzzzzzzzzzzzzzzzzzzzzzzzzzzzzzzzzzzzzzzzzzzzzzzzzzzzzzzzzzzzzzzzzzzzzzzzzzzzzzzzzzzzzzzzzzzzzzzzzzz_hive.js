@@ -18,3 +18,10 @@ function hivHTML(){if(!CAR||!hivLive().length)return'';const h=CAR.hive;let s='<
   if(h.jars>0)s+='<br>'+th('hiv.jars',{count:h.jars})+' '+B(th('hiv.sell',{cr:t('ui.cr',{cr:nf(HIV_SELL)})}),()=>{hivUse('sell');renderUI()},{k:'hivs'})+' '+B(th('hiv.share'),()=>{hivUse('share');renderUI()},{k:'hivh'});
   return s+'</div>'}
 {const cr=TAB.crew;TAB.crew=()=>cr()+hivHTML()}
+// Round 543: now and then the bees swarm. A steady keeper catches the swarm in a box and the camp has two hives; anyone else watches the honey fly off. And a spoon of honey shared round camp soothes the worst cold in the bunks.
+const HIV_SWARM_EVERY=30,HIV_SWARM=.25;
+function hivSwarm(roll){const h=CAR&&CAR.hive;if(!h)return'';const age=(CAR.day||0)-h.d;if(!age||age%HIV_SWARM_EVERY)return'';if((roll===undefined?Math.random():roll)>=HIV_SWARM)return'';
+  const k=hivKeeper();if(k&&hivCalm(k)&&(k.trait==='sharp'||k.quirk==='veteran')&&(h.n||1)<2){h.n=2;k.mood=clamp((k.mood||0)+2,0,100);radio('m:'+mercName(k),'hiv.caught',{});return'caught'}
+  h.jars=0;if(k)k.mood=clamp((k.mood||0)-1,0,100);radio('pilot','pilot.hiv_swarm',{});return'swarm'}
+{const od=hivDaily;hivDaily=function(roll){const h=CAR&&CAR.hive;const before=h?(h.jars||0):0;const r=od();if(r==='honey'&&h.n>1)h.jars+=((h.jars||0)-before)*(h.n-1);const s=hivSwarm(roll);return s||r}}
+{const ou=hivUse;hivUse=function(how){const r=ou(how);if(r==='shared'){const sick=hivLive().filter(m=>clSick(m)).sort((a,b)=>(b.clSick||0)-(a.clSick||0))[0];if(sick){sick.clSick=0;CAR.hivCured=(CAR.hivCured||0)+1;return'cured'}}return r}}
