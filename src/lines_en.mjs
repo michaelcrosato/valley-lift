@@ -6463,5 +6463,15 @@ export const L={
   "pilot.sld_run":"Sledding on the back hill today. The shouting carried all the way to the pad.",
   "sld.crash":"I had it! I had it right up until the drift.",
   "sld.broke_it":"So the toboggan is firewood now. In my defense, that tree moved.",
-  "sld.have":P("Toboggan: {count} crash left before it breaks.","Toboggan: {count} crashes left before it breaks.")
+  "sld.have":P("Toboggan: {count} crash left before it breaks.","Toboggan: {count} crashes left before it breaks."),
+  "hrm.title":"A trader has a secondhand harmonica.",
+  "hrm.buy":"Buy the harmonica",
+  "hrm.broke":"Not enough credits for the harmonica.",
+  "hrm.idle":"The harmonica sits on the shelf. Nobody plays it yet.",
+  "hrm.give":"Give it to {name}",
+  "hrm.learning":"{name} is learning the harmonica. Some nights are rough.",
+  "hrm.plays":"{name} plays the harmonica after supper.",
+  "hrm.take":"Never played one of these. How hard can it be?",
+  "hrm.good":"Hey, that one actually sounded like a song!",
+  "pilot.hrm_tune":"{name} played a slow tune after supper. Nobody said much. Nobody had to."
 };
