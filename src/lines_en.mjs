@@ -6178,5 +6178,11 @@ export const L={
   "ops.kck_loss":"The village side ran rings round the crew. Good game, though.",
   "crew.kck_hurt":"Turned my ankle on a rock. The rock was not offside. I checked.",
   "kck.soft":"Play, and let the kids win",
-  "ops.kck_feast":"After the match the village laid out bread and stew for both sides. Nobody talked about the score."
+  "ops.kck_feast":"After the match the village laid out bread and stew for both sides. Nobody talked about the score.",
+  "lib.title":"Camp library",
+  "lib.buy":"Buy a crate of paperbacks ({cost})",
+  "lib.err_cash":"Not enough credits for books.",
+  "pilot.lib_buy":"Crate of paperbacks from the market. Westerns, romances, one on beekeeping. Help yourselves.",
+  "lib.shelf":P("{count} crate on the shelf","{count} crates on the shelf"),
+  "lib.stale":P("{count} crate, all read twice","{count} crates, all read twice")
 };
