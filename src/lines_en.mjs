@@ -6014,5 +6014,6 @@ export const L={
   "om.charm":"Buy {name} a charm ({cr})",
   "om.has_charm":"{name} carries a charm",
   "om.poor":"Not enough cash for a charm.",
-  "om.none":"They don't need one."
+  "om.none":"They don't need one.",
+  "ops.om_tease":"Someone's been whistling in the cabin all morning just to wind up the jumpy ones."
 };
