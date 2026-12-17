@@ -6389,5 +6389,8 @@ export const L={
   "dnc.go":"Light the lamps ({cost})",
   "pilot.dnc_ask":"Someone has swept the hangar floor and hung lamps from the rotor hoist. I think they want a dance.",
   "pilot.dnc_on":"No caller, so the steps are a guess. Nobody minds.",
-  "dnc.call":"Grab a partner! Two steps left, two steps right, and mind the tail rotor!"
+  "dnc.call":"Grab a partner! Two steps left, two steps right, and mind the tail rotor!",
+  "dnc.wall":"{name} has nobody to dance with.",
+  "dnc.with":"Dance with {name} yourself",
+  "dnc.pilot":"You actually dance? Who knew. Don't tell the others I let you lead."
 };

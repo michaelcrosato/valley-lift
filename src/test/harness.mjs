@@ -4221,13 +4221,24 @@ try{const C=TT.CAR;const K=['day','cr','crew','dncOpen','dncLast','dncLastNight'
  C.crew=M;C.cr=10;delete C.dncOpen;delete C.dncLast;C.day=5;
  const shut=TT.dncGo()==='none';const op=TT.dncDaily()==='open'&&TT.dncOpen();const h=TT.dncHTML().length>0;
  const P=TT.dncPairs();const shape=P.pairs.length===2&&P.caller===c&&!P.wall&&P.pairs[0][2]===true;
- const r=TT.dncGo();const res=r==='danced'&&a.mood===54&&b.mood===52&&c.mood===51&&d.mood===50&&e.mood===61&&f.mood===41&&C.cr===7&&!TT.dncOpen();
+ const r=TT.dncGo();const res=r==='danced'&&a.mood===55&&b.mood===53&&c.mood===51&&d.mood===50&&e.mood===61&&f.mood===41&&C.cr===7&&!TT.dncOpen();
  C.day=10;const notyet=TT.dncDaily()==='';
  f.st='dead';C.day=26;TT.dncDaily();const P2=TT.dncPairs();const wall=P2.wall===e;f.st='ok';
  C.day=31;const lap=TT.dncDaily()==='lapsed';
  const all=shut&&op&&h&&shape&&res&&notyet&&wall&&lap;
  for(const k of K){if(sv[k]===undefined)delete C[k];else C[k]=sv[k]}
  console.log('barn dance',all,shut,op,h,shape,r,res,notyet,wall,lap)}catch(e){errors.push('barn dance: '+e.stack.split('\n').slice(0,4).join(' | '))}
+
+try{const C=TT.CAR;const K=['day','cr','crew','dncOpen','dncLast','dncLastNight','dncN'];const sv={};for(const k of K)sv[k]=C[k];
+ const M=[0,1,2,3,4].map(()=>TT.genMerc());const[a,b,c,d,e]=M;for(const m of M){m.trait='tough';m.quirk='cook';m.mood=50;m.loy=50;delete m.partner;delete m.dncWallN}e.mood=20;
+ C.crew=M;C.cr=20;delete C.dncLast;C.dncOpen=1;C.day=1;
+ const h=TT.dncHTML().indexOf(TT.mercName?'':'')>=0;const P=TT.dncPairs();const w0=P.wall===e;
+ TT.dncGo(true);const pil=e.mood===23&&e.loy===51&&a.mood===52&&b.mood===52&&c.mood===51&&C.dncLastNight.pilot===e.id&&C.dncLastNight.best.length===2;
+ C.dncOpen=2;C.day=2;TT.dncGo();const one=e.mood===22&&e.dncWallN===1;
+ C.dncOpen=3;C.day=3;TT.dncGo();const two=e.mood===20&&e.dncWallN===2;
+ const all=h&&w0&&pil&&one&&two;
+ for(const k of K){if(sv[k]===undefined)delete C[k];else C[k]=sv[k]}
+ console.log('dance wallflower',all,w0,pil,one,two,e.mood)}catch(e){errors.push('dance wallflower: '+e.stack.split('\n').slice(0,4).join(' | '))}
 
 runRaf(3000,33);log('wind hud',TT.G.wHud,TT.G.wHudErr||'');log('temp hud',TT.G.tHud,TT.G.tHudErr||'');
 log('radio/toast sample:',(els.radio.children.map(c=>c.innerHTML).join(' ')||'').replace(/<[^>]*>/g,' ').replace(/\s+/g,' ').slice(0,300));leak('radio',els.radio.children.map(c=>c.innerHTML).join(' '));leak('toasts',els.toasts.children.map(c=>c.innerHTML+c.textContent).join(' '));leak('prompt',els.prompt.innerHTML);

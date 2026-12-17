@@ -17,3 +17,12 @@ function dncGo(){if(!dncOpen())return'none';if(!canPay(DNC_COST))return'cr';mone
   CAR.dncLastNight={n:pairs.length,caller:caller?caller.id:null,wall:wall?wall.id:null};radio(caller?'m:'+mercName(caller):'pilot',caller?'dnc.call':'pilot.dnc_on',{});saveCareer&&saveCareer();return'danced'}
 function dncHTML(){if(!CAR||!dncOpen())return'';return'<div class="stat">'+th('dnc.title')+' '+B(th('dnc.go',{cost:t('ui.cr',{cr:nf(DNC_COST)})}),()=>{if(dncGo()==='cr')toast(t('ui.need_cr',{cr:nf(DNC_COST)}),'bad');renderUI()},{k:'dncgo',cls:'primary'})+'</div>'}
 {const cr=TAB.crew;TAB.crew=()=>cr()+dncHTML()}
+// Round 539: you can take the floor yourself with whoever would be left by the wall. Leave the same merc without a partner twice in a row and it starts to sting more. The liveliest couple of the night gets a cheer.
+{const og=dncGo;dncGo=function(withPilot){const pre=dncOpen()?dncPairs():null;const r=og();if(r!=='danced'||!pre)return r;const w=pre.wall;
+  if(w){if(withPilot){w.mood=clamp((w.mood||0)+1+3,0,100);w.loy=clamp((w.loy||0)+1,0,100);w.dncWallN=0;CAR.dncLastNight.pilot=w.id;radio('m:'+mercName(w),'dnc.pilot',{})}
+    else{w.dncWallN=(w.dncWallN||0)+1;if(w.dncWallN>=2)w.mood=clamp((w.mood||0)-1,0,100)}}
+  for(const[a,b]of pre.pairs)for(const m of[a,b])m.dncWallN=0;
+  let best=null,bs=-1;for(const p of pre.pairs){const sc=(p[0].mood||0)+(p[1].mood||0);if(sc>bs){bs=sc;best=p}}
+  if(best){for(const m of[best[0],best[1]])m.mood=clamp((m.mood||0)+1,0,100);CAR.dncLastNight.best=[best[0].id,best[1].id]}return r}}
+{const oh=dncHTML;dncHTML=function(){const s=oh();if(!s)return s;const w=dncPairs().wall;if(!w)return s;
+  return s.slice(0,-6)+'<br>'+th('dnc.wall',{name:mercName(w)})+' '+B(th('dnc.with',{name:mercName(w)}),()=>{if(dncGo(true)==='cr')toast(t('ui.need_cr',{cr:nf(DNC_COST)}),'bad');renderUI()},{k:'dncpilot'})+'</div>'}}
