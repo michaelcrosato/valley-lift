@@ -6380,5 +6380,9 @@ export const L={
   "tkr.done_kettle":"Kettle's done. First cup goes to whoever's up earliest.",
   "tkr.done_radio":"Radio works. You can hear a station from back home if you hold the wire just right.",
   "tkr.done_bell":"Tripwire bell is strung round the stores. Anyone sneaking in will wake the whole valley.",
-  "pilot.tkr_bell":"The tripwire bell rang in the night. Whoever it was ran off empty-handed."
+  "pilot.tkr_bell":"The tripwire bell rang in the night. Whoever it was ran off empty-handed.",
+  "tkr.broken":"Broken: {list}",
+  "tkr.fix":"Fix the {thing} ({cost})",
+  "tkr.fixed":"Good as new. Well, good as it ever was.",
+  "pilot.tkr_broke":"The {thing} gave out. It needs a bit of time at the bench."
 };
