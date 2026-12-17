@@ -26,3 +26,10 @@ function omViews(rite){if(!CAR)return 0;const live=(CAR.crew||[]).filter(m=>m&&m
   if(n)radio('ops','ops.om_tease',{});return n}
 {const od=omDaily;omDaily=function(){const r=od();if(r)omViews(false);return r}}
 {const orr=omRite;omRite=function(){const r=orr();if(r==='')omViews(true);return r}}
+// and lucky days: every seventh day (unless it is also an unlucky one) the superstitious fly loose and confident
+const OM_LUCKY=7;
+function omGood(){return!!CAR&&CAR.day%OM_LUCKY===0&&!omBad()}
+function omGoodDay(){if(!omGood())return 0;let n=0;for(const m of CAR.crew||[]){if(!m||m.st==='dead'||!omIs(m))continue;m.mood=clamp((m.mood||0)+1,0,100);n++}if(n)radio('ops','ops.om_lucky',{});return n}
+{const od=omDaily;omDaily=function(){const r=od();omGoodDay();return r}}
+{const la=lifeAcc;lifeAcc=function(m){const a=la(m);return omGood()&&m&&m.st!=='dead'&&omIs(m)?a*1.03:a}}
+{const oh=omHTML;omHTML=function(){const h=oh();if(!omGood())return h;const n=(CAR.crew||[]).filter(m=>m&&m.st!=='dead'&&omIs(m)).length;return n?h+'<div class="stat">'+chip(t('om.lucky'),'#8c8')+'</div>':h}}
