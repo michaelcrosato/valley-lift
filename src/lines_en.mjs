@@ -6250,5 +6250,10 @@ export const L={
   "pilot.gte_adopt":"If you can't beat the goat, keep the goat. It's ours now. It has already eaten a glove.",
   "pilot.gte_gone":"No feed money, so the goat chewed through its rope and went home to the hills.",
   "crew.gte_cheese":"Goat's cheese on hot bread. Nobody talk to me for five minutes.",
-  "crew.gte_butt":"That animal came at me sideways! Stop laughing, all of you."
+  "crew.gte_butt":"That animal came at me sideways! Stop laughing, all of you.",
+  "gte.name_biscuit":"Biscuit",
+  "gte.name_admiral":"The Admiral",
+  "gte.name_rotor":"Rotor",
+  "crew.gte_named":"From today the goat answers to {name}. Well, it ignores {name}. Same thing.",
+  "crew.gte_diary":"The goat ate my diary. Three months of my innermost thoughts, gone in four bites."
 };
