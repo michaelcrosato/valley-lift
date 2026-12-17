@@ -6365,5 +6365,9 @@ export const L={
   "anv.forgot":"Nobody remembered. Fine. It's just a day.",
   "anv.thanks_bonus":"A bonus? You remembered. I won't forget it either.",
   "anv.thanks_toast":"To the valley, and to the ones still flying it. Thanks, all of you.",
-  "pilot.anv_due":P("{name} marks one season with the outfit this week.","{name} marks {count} seasons with the outfit this week.")
+  "pilot.anv_due":P("{name} marks one season with the outfit this week.","{name} marks {count} seasons with the outfit this week."),
+  "anv.elder":P("Camp elder: {name}, one season served","Camp elder: {name}, {count} seasons served"),
+  "anv.sour":"Still sore about a forgotten anniversary: {names}",
+  "anv.made_up":"All right. That makes up for the ones you missed.",
+  "anv.grumble":"Don't get comfortable, new blood. They forget your day here."
 };
