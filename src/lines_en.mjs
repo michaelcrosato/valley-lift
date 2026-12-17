@@ -6687,5 +6687,12 @@ export const L={
   "sbx.yes_bag":"Better the bag than somebody's face, right?",
   "sbx.yes_paint":"Much better. It feels like a home now.",
   "sbx.done":P("{count} idea from the box has come true.","{count} ideas from the box have come true."),
-  "sbx.perks":P("{count} idea from the box is in use around camp each week.","{count} ideas from the box are in use around camp each week.")
+  "sbx.perks":P("{count} idea from the box is in use around camp each week.","{count} ideas from the box are in use around camp each week."),
+  "hmk.title":"The trees behind the hangar are just the right distance apart for a hammock.",
+  "hmk.buy":"String up a hammock",
+  "hmk.more":"String up another hammock",
+  "hmk.broke":"Not enough credits for a hammock.",
+  "hmk.tipped":"Hey! I was in that! You did that on purpose.",
+  "hmk.have":P("{count} hammock hangs between the trees for afternoon naps.","{count} hammocks hang between the trees for afternoon naps."),
+  "hmk.winter":P("{count} hammock is packed away until spring.","{count} hammocks are packed away until spring.")
 };
