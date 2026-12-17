@@ -6298,5 +6298,13 @@ export const L={
   "pilot.chl_open":P("One pot on the stove and a lot of opinions. Cook-off is tonight.","{count} pots on the stove and a lot of opinions. Cook-off is tonight."),
   "crew.chl_win":"Secret is you burn the onions on purpose. That's all you're getting.",
   "chl.house":"House chili: {name}'s recipe, every fifth night.",
-  "pilot.chl_house":"Three wins. {name}'s chili is on the menu now, chalked on the board where nobody can rub it off."
+  "pilot.chl_house":"Three wins. {name}'s chili is on the menu now, chalked on the board where nobody can rub it off.",
+  "nwt.title":"Night watch:",
+  "nwt.on":"{name} has the door tonight.",
+  "nwt.none":"Nobody's on the door.",
+  "nwt.fair":"Next on the list",
+  "nwt.auto_on":"Rota: on",
+  "nwt.auto_off":"Rota: off",
+  "nwt.off":"Let everyone sleep",
+  "pilot.nwt_theft":"Nobody on the door last night, and {cr} walked out of the cash tin. No footprints. Very polite thieves."
 };
