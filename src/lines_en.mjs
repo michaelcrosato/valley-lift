@@ -6095,5 +6095,11 @@ export const L={
   "zz.cot":"Cot in the hangar",
   "zz.plugs":"Earplugs for everyone ({cost})",
   "zz.err_cash":"You can't afford earplugs.",
-  "crew.zz_tape":"Morning, everyone! Breakfast comes with a recording of {name} snoring. Volume up!"
+  "crew.zz_tape":"Morning, everyone! Breakfast comes with a recording of {name} snoring. Volume up!",
+  "pilot.mtg_gripe":"Floor's open. Say what's bothering you. {name}, you first.",
+  "pilot.mtg_praise":"I want everyone to know how well {name} has been doing.",
+  "mtg.title":"Crew meeting",
+  "mtg.gripe":"Let them air grievances",
+  "mtg.praise":"Hand out praise",
+  "mtg.next":P("Next meeting in {count} day","Next meeting in {count} days")
 };
