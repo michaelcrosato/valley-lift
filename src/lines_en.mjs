@@ -6686,5 +6686,6 @@ export const L={
   "sbx.yes_stories":"Gather round, I've saved a good one.",
   "sbx.yes_bag":"Better the bag than somebody's face, right?",
   "sbx.yes_paint":"Much better. It feels like a home now.",
-  "sbx.done":P("{count} idea from the box has come true.","{count} ideas from the box have come true.")
+  "sbx.done":P("{count} idea from the box has come true.","{count} ideas from the box have come true."),
+  "sbx.perks":P("{count} idea from the box is in use around camp each week.","{count} ideas from the box are in use around camp each week.")
 };

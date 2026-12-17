@@ -15,3 +15,9 @@ function sbxStale(){const s=CAR&&CAR.sbx;if(!s||(CAR.day||0)-s.d<7)return false;
 function sbxHTML(){if(!CAR||sbxLive().length<2)return'';const s=CAR.sbx,m=sbxWho();if(!s||!m)return'<div class="stat">'+th('sbx.title')+((CAR.sbxDone||[]).length?' '+th('sbx.done',{count:CAR.sbxDone.length}):'')+'</div>';
   const c=SBX[s.k].c;return'<div class="stat">'+th('sbx.ask_'+s.k,{name:mercName(m)})+' '+B(th('sbx.yes')+(c?' '+t('ui.cr',{cr:nf(c)}):''),()=>{sbxYes();renderUI()},{k:'sbxyes'})+' '+B(th('sbx.nobtn'),()=>{sbxNo();renderUI()},{k:'sbxno'})+'</div>'}
 {const cr=TAB.crew;TAB.crew=()=>cr()+sbxHTML()}
+// Round 580: ideas that keep giving. Every idea from the box that came true now pays off each week for the people it suits: the cook enjoys the stove, the pious use the prayer room, loners use the reading corner, gamblers play at the table, the homesick read their extra letters and hotheads work off steam on the bag. Prank day is a mixed blessing: jokers love it and loners dread it.
+const SBX_WEEK={stove:'cook',chapel:'pious',corner:'loner',music:'romantic',table:'gambler',drill:'veteran',mail:'homesick',stories:'storyteller',bag:'hothead'};
+function sbxWeekly(){if(!CAR||!(CAR.sbxDone||[]).length)return 0;if(CAR.sbxWk!==undefined&&(CAR.day||0)-CAR.sbxWk<7)return 0;CAR.sbxWk=CAR.day||0;let n=0;const up=(m,v)=>{m.mood=clamp((m.mood||0)+v,0,100);n++};
+  for(const k of CAR.sbxDone){const q=SBX_WEEK[k];for(const m of sbxLive()){if(q&&m.quirk===q)up(m,1);if(k==='pranks'){if(m.quirk==='joker')up(m,2);else if(m.quirk==='loner')up(m,-1)}}}return n}
+{const ur=updRout;updRout=function(dt){ur(dt);if(!CAR||state!=='play')return;if(CAR.sbxWD===CAR.day)return;if(CAR.sbxWD!==undefined)sbxWeekly();CAR.sbxWD=CAR.day}}
+{const base=sbxHTML;sbxHTML=function(){const h=base();const n=(CAR&&CAR.sbxDone||[]).filter(k=>SBX_WEEK[k]||k==='pranks').length;return n&&h?h.replace(/<\/div>$/,' '+th('sbx.perks',{count:n})+'</div>'):h}}
