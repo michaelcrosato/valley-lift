@@ -6584,5 +6584,16 @@ export const L={
   "pilot.dmn_win":"Domino. Pay attention next time.",
   "dmn.lead":P("Leading this season: {name}, {count} win.","Leading this season: {name}, {count} wins."),
   "dmn.pw":P("You have won {count} game.","You have won {count} games."),
-  "dmn.champ":P("Season champion! {count} win, and every one of them earned.","Season champion! {count} wins, and every one of them earned.")
+  "dmn.champ":P("Season champion! {count} win, and every one of them earned.","Season champion! {count} wins, and every one of them earned."),
+  "hsh.title":"A horseshoe pit behind the hangar would get the crew outside.",
+  "hsh.buy":"Dig a horseshoe pit",
+  "hsh.broke":"Not enough credits for the horseshoe pit.",
+  "hsh.have":"The crew pitch horseshoes in teams of two outside winter.",
+  "hsh.snow":"The horseshoe pit is under snow until spring.",
+  "hsh.pitch":"Pitch a horseshoe",
+  "hsh.win":"Game! Pay up, losers.",
+  "hsh.pair_win":"Nobody beats us two. Nobody.",
+  "pilot.hsh_ringer":"Ringer! Did you see that?",
+  "hsh.rings":P("{count} ringer so far.","{count} ringers so far."),
+  "hsh.pr":P("You have pitched {count} ringer.","You have pitched {count} ringers.")
 };
