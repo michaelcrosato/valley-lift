@@ -6481,5 +6481,15 @@ export const L={
   "hrm.req_jig":"Feet up, everyone. This one's fast.",
   "hrm.req_hymn":"My grandmother sang this one. Quiet now.",
   "hrm.req_home":"This one's about a river none of us will see again for a while.",
-  "pilot.hrm_lament":"{name} played a lament for the one we lost. The whole camp stood outside to listen."
+  "pilot.hrm_lament":"{name} played a lament for the one we lost. The whole camp stood outside to listen.",
+  "pzl.title":"The mess table could use a jigsaw puzzle.",
+  "pzl.buy":"Buy a jigsaw puzzle",
+  "pzl.broke":"Not enough credits for a puzzle.",
+  "pzl.prog":"Jigsaw on the mess table: {n} of 30 sections done.",
+  "pzl.finished":"The jigsaw is finished. Mountains, a lake and a lot of sky.",
+  "pzl.frame":"Frame it for the wall",
+  "pzl.again":"Break it up and start again",
+  "pzl.spill":"Who put the puzzle on the edge of the table? Who does that?",
+  "pilot.pzl_done":"Somebody found the last piece under the stove. The crew cheered louder than they do for payday.",
+  "pzl.framed":P("{count} puzzle framed on the wall.","{count} puzzles framed on the wall.")
 };
