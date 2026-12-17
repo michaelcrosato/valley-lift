@@ -13,3 +13,10 @@ function tcpHTML(){if(!CAR)return'';if(CAR.tcp)return'<div class="stat">'+th('tc
   if(tcpLive().length<3)return'';return'<div class="stat">'+th('tcp.title')+' '+B(th('tcp.bury')+' '+t('ui.cr',{cr:nf(1)}),()=>{tcpBury();renderUI()},{k:'tcpbury'})+'</div>'}
 {const cr=TAB.crew;TAB.crew=()=>cr()+tcpHTML()}
 {const md=mercDies;mercDies=function(m,why){const r=md.apply(this,arguments);if(CAR&&CAR.tcp&&m&&CAR.tcp.ids.includes(m.id)){CAR.tcp.lost=CAR.tcp.lost||[];if(!CAR.tcp.lost.includes(m.id))CAR.tcp.lost.push(m.id)}return r}}
+// Round 564: predictions. Everyone who puts something in the capsule also seals a guess about the year ahead. Gamblers bet the camp will be rich, sharp crew and veterans expect a promotion, homesick crew swear they'll be home by then, and the rest say they'll still be here. Each guess that comes true is worth an extra cheer when the box comes up.
+function tcpGuess(m){if(m.quirk==='gambler')return{k:'rich',v:Math.max(20,(CAR.cr||0)*2)};if(m.trait==='sharp'||m.quirk==='veteran')return{k:'lvl',v:(m.lvl||1)+2};if(m.quirk==='homesick')return{k:'home'};return{k:'here'}}
+{const ob=tcpBury;tcpBury=function(){const r=ob();if(r){CAR.tcp.g={};for(const m of tcpLive())CAR.tcp.g[m.id]=tcpGuess(m)}return r}}
+function tcpRight(m,g){if(!g)return false;if(g.k==='rich')return(CAR.cr||0)>=g.v;if(g.k==='lvl')return(m.lvl||1)>=g.v;if(g.k==='home')return false;return true}
+{const oo=tcpOpen;tcpOpen=function(){if(!tcpDue())return null;const g=CAR.tcp.g||{};const L=tcpLive();const r=oo();if(!r)return r;let right=0;
+  for(const m of L){const x=g[m.id];if(!x)continue;if(tcpRight(m,x)){right++;m.mood=clamp((m.mood||0)+1,0,100)}}
+  r.right=right;if(right)radio('pilot','pilot.tcp_right',{count:right});return r}}

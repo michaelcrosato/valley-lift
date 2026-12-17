@@ -6525,5 +6525,6 @@ export const L={
   "tcp.wait":"The time capsule comes up in {days} days.",
   "pilot.tcp_bury":"We buried a tin box behind the hangar. Nobody will say what they put in it.",
   "pilot.tcp_open":P("We dug up the time capsule. {count} crew member found their own note and laughed all evening.","We dug up the time capsule. {count} of the crew found their own notes and laughed all evening."),
-  "pilot.tcp_open_lost":P("We dug up the time capsule. {count} crew member read their own note, and we passed round what the fallen left in it.","We dug up the time capsule. {count} of the crew read their own notes, and we passed round what the fallen left in it.")
+  "pilot.tcp_open_lost":P("We dug up the time capsule. {count} crew member read their own note, and we passed round what the fallen left in it.","We dug up the time capsule. {count} of the crew read their own notes, and we passed round what the fallen left in it."),
+  "pilot.tcp_right":P("{count} of the sealed predictions came true, and its writer won't let anyone forget it.","{count} of the sealed predictions came true, and their writers won't let anyone forget it.")
 };

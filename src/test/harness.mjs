@@ -4530,6 +4530,17 @@ try{const C=TT.CAR;const K=['day','crew','cr','tcp','tcpN'];const sv={};for(cons
  for(const k of K){if(sv[k]===undefined)delete C[k];else C[k]=sv[k]}
  console.log('time capsule',all,bur,early,JSON.stringify(r),op)}catch(e){errors.push('time capsule: '+e.stack.split('\n').slice(0,4).join(' | '))}
 
+try{const C=TT.CAR;const K=['day','crew','cr','tcp','tcpN'];const sv={};for(const k of K)sv[k]=C[k];
+ const a=TT.genMerc(),b=TT.genMerc(),c=TT.genMerc(),d=TT.genMerc();a.quirk='gambler';a.trait='cheap';b.quirk='veteran';b.trait='cheap';b.lvl=2;c.quirk='homesick';c.trait='cheap';d.quirk='cook';d.trait='cheap';
+ for(const m of [a,b,c,d]){m.mood=50;m.loy=5}C.crew=[a,b,c,d];delete C.tcp;C.cr=11;C.day=600;
+ const bur=TT.tcpBury()&&C.tcp.g[a.id].k==='rich'&&C.tcp.g[a.id].v===20&&C.tcp.g[b.id].v===4&&C.tcp.g[c.id].k==='home'&&C.tcp.g[d.id].k==='here';
+ for(const m of [a,b,c,d])m.mood=50;C.cr=25;b.lvl=3;C.day=660;
+ const r=TT.tcpOpen();const ok=r&&r.right===2&&a.mood===54&&b.mood===53&&c.mood===53&&d.mood===54;
+ const all=bur&&ok;
+ for(const m of [a,b,c,d])m.mood=50;
+ for(const k of K){if(sv[k]===undefined)delete C[k];else C[k]=sv[k]}
+ console.log('capsule predictions',all,bur,JSON.stringify(r),ok)}catch(e){errors.push('capsule predictions: '+e.stack.split('\n').slice(0,4).join(' | '))}
+
 runRaf(3000,33);log('wind hud',TT.G.wHud,TT.G.wHudErr||'');log('temp hud',TT.G.tHud,TT.G.tHudErr||'');
 log('radio/toast sample:',(els.radio.children.map(c=>c.innerHTML).join(' ')||'').replace(/<[^>]*>/g,' ').replace(/\s+/g,' ').slice(0,300));leak('radio',els.radio.children.map(c=>c.innerHTML).join(' '));leak('toasts',els.toasts.children.map(c=>c.innerHTML+c.textContent).join(' '));leak('prompt',els.prompt.innerHTML);
 const miss=win.__vlMissing?[...win.__vlMissing]:[];
