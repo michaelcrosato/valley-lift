@@ -13,3 +13,12 @@ function arwPilot(roll){const ch=arwChamp();if(!ch||CAR.arwPD===CAR.day)return'n
 function arwHTML(){if(!CAR||arwLive().length<2)return'';const ch=arwChamp();if(!ch)return'';
   return'<div class="stat">'+th('arw.champ',{name:mercName(ch),count:ch.arwW||0})+(CAR.arwPD===CAR.day?'':' '+B(th('arw.try'),()=>{arwPilot();renderUI()},{k:'arwtry'}))+'</div>'}
 {const cr=TAB.crew;TAB.crew=()=>cr()+arwHTML()}
+// Round 558: grudges and side bets. A hothead who loses wants a rematch and goes next. Winning the rematch means more than any other win, and losing it again stings. A gambler in the crowd always bets on the champion, so an upset costs them and a held title pays the camp kitty.
+{const ob=arwBout;arwBout=function(roll){const L=arwLive();if(L.length<2)return'none';const ch0=arwChamp();
+  const g=L.find(m=>m.arwGrudge&&m!==ch0);if(g){const others=L.filter(m=>m!==ch0);CAR.arwI=others.indexOf(g)}
+  const others=L.filter(m=>m!==ch0);const cn=others[(CAR.arwI||0)%others.length];
+  const gb=L.filter(m=>m.quirk==='gambler'&&m!==ch0&&m!==cn);const r=ob(roll);if(r==='none')return r;
+  if(g){delete g.arwGrudge;g.mood=clamp((g.mood||0)+(r==='upset'?1:-1),0,100)}
+  const lo=r==='upset'?ch0:cn;if(lo.quirk==='hothead'&&lo!==g)lo.arwGrudge=true;
+  for(const m of gb){if(r==='holds'){CAR.cr=(CAR.cr||0)+2;m.mood=clamp((m.mood||0)+1,0,100)}else m.mood=clamp((m.mood||0)-2,0,100)}
+  return g?(r==='upset'?'revenge':'again'):r}}

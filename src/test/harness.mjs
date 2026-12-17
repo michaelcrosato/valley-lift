@@ -4449,7 +4449,7 @@ try{const C=TT.CAR;const K=['day','crew','arwChamp','arwI','arwPD'];const sv={};
  const a=TT.genMerc(),b=TT.genMerc(),c=TT.genMerc();a.trait='tough';a.quirk='cook';b.trait='cheap';b.quirk='hothead';c.trait='cheap';c.quirk='joker';
  for(const m of [a,b,c]){m.mood=50;m.loy=5;delete m.arwW}C.crew=[a,b,c];delete C.arwChamp;delete C.arwI;delete C.arwPD;C.day=200;
  const champ=TT.arwChamp()===a;
- const r1=TT.arwBout(.9);const holds=r1==='holds'&&a.mood===52&&b.mood===47&&c.mood===51&&a.arwW===1;
+ const r1=TT.arwBout(.9);const holds=r1==='holds'&&a.mood===52&&b.mood===47&&c.mood===51&&a.arwW===1;delete b.arwGrudge;
  const r2=TT.arwBout(.01);const upset=r2==='upset'&&C.arwChamp===c.id&&c.mood===53&&a.mood===51&&b.mood===48;
  const r3=TT.arwPilot(.9);const lost=r3==='lost'&&c.mood===55&&c.loy===6&&TT.arwPilot(.1)==='none';
  C.day=201;const r4=TT.arwPilot(.1);const won=r4==='won'&&c.mood===54&&a.mood===52;
@@ -4457,6 +4457,17 @@ try{const C=TT.CAR;const K=['day','crew','arwChamp','arwI','arwPD'];const sv={};
  for(const m of [a,b,c])m.mood=50;
  for(const k of K){if(sv[k]===undefined)delete C[k];else C[k]=sv[k]}
  console.log('arm wrestling',all,champ,r1,holds,r2,upset,r3,lost,r4,won)}catch(e){errors.push('arm wrestling: '+e.stack.split('\n').slice(0,4).join(' | '))}
+
+try{const C=TT.CAR;const K=['day','crew','cr','arwChamp','arwI','arwPD'];const sv={};for(const k of K)sv[k]=C[k];
+ const a=TT.genMerc(),b=TT.genMerc(),c=TT.genMerc(),d=TT.genMerc();a.trait='tough';a.quirk='cook';b.trait='cheap';b.quirk='hothead';c.trait='cheap';c.quirk='joker';d.trait='cheap';d.quirk='gambler';
+ for(const m of [a,b,c,d]){m.mood=50;delete m.arwW;delete m.arwGrudge}C.crew=[a,b,c,d];C.arwChamp=a.id;C.arwI=0;C.cr=10;
+ const r1=TT.arwBout(.9);const g1=r1==='holds'&&b.arwGrudge===true&&C.cr===12&&d.mood===52;
+ C.arwI=1;const r2=TT.arwBout(.01);const rev=r2==='revenge'&&!b.arwGrudge&&C.arwChamp===b.id&&b.mood===47+3&&d.mood===51;
+ const r3=TT.arwBout(.9);const ok3=r3==='holds'||r3==='upset';
+ const all=g1&&rev&&ok3;
+ for(const m of [a,b,c,d]){m.mood=50;delete m.arwGrudge}
+ for(const k of K){if(sv[k]===undefined)delete C[k];else C[k]=sv[k]}
+ console.log('wrestling grudges',all,r1,g1,r2,rev,r3)}catch(e){errors.push('wrestling grudges: '+e.stack.split('\n').slice(0,4).join(' | '))}
 
 runRaf(3000,33);log('wind hud',TT.G.wHud,TT.G.wHudErr||'');log('temp hud',TT.G.tHud,TT.G.tHudErr||'');
 log('radio/toast sample:',(els.radio.children.map(c=>c.innerHTML).join(' ')||'').replace(/<[^>]*>/g,' ').replace(/\s+/g,' ').slice(0,300));leak('radio',els.radio.children.map(c=>c.innerHTML).join(' '));leak('toasts',els.toasts.children.map(c=>c.innerHTML+c.textContent).join(' '));leak('prompt',els.prompt.innerHTML);
