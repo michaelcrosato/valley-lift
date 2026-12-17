@@ -6413,5 +6413,10 @@ export const L={
   "hiv.honey":"Honey's in. Slow and quiet does it. They don't mind me.",
   "hiv.jars":P("One jar of honey","{count} jars of honey"),
   "hiv.caught":"The bees swarmed, and I talked them into a crate. We've got two hives now.",
-  "pilot.hiv_swarm":"The bees swarmed and took off over the ridge. The honey stores went with them."
+  "pilot.hiv_swarm":"The bees swarmed and took off over the ridge. The honey stores went with them.",
+  "kte.title":"A steady wind today. Good kite weather.",
+  "kte.gusty":"The wind is wild today. Kites might not come back.",
+  "kte.go":"Fly kites",
+  "kte.win":"Highest kite in the valley! I could see it from the far side of the ridge.",
+  "kte.tree":"There goes my kite. Straight into the tallest pine. Of course."
 };
