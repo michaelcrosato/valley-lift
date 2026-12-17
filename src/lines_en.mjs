@@ -6201,5 +6201,7 @@ export const L={
   "tln.vol":"Volunteers only",
   "tln.all":"Everyone does an act",
   "pilot.tln_none":"Talent night is off. Nobody would get up on the crate.",
-  "crew.tln_win":"Thank you, thank you. I'll be here all week. Mostly because the rotor's in pieces."
+  "crew.tln_win":"Thank you, thank you. I'll be here all week. Mostly because the rotor's in pieces.",
+  "crew.tln_heckle":"Get off the crate, {name}! My grandmother juggles better, and she's been dead ten years.",
+  "crew.tln_champ":"Three crowns. Somebody find me a cape and a bigger crate."
 };

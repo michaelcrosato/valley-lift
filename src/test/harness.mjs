@@ -3942,6 +3942,12 @@ try{const C=TT.CAR;const sv={crew:C.crew,day:C.day,tlnDay:C.tlnDay};const mk=(q)
  C.day=6321;for(const m of C.crew)m.mood=50;const r2=TT.tlnNight('all',.99);const all=r2.acts===4&&r2.win===j.id&&a.mood===48&&b.mood===51;
  Object.assign(C,sv);if(sv.tlnDay===undefined)delete C.tlnDay;console.log('talent night',quiet&&v&&soon&&all,quiet,v,soon,all,a.mood)}catch(e){errors.push('talent night: '+e.stack.split('\n').slice(0,4).join(' | '))}
 
+try{const C=TT.CAR;const sv={crew:C.crew,day:C.day,tlnDay:C.tlnDay};const mk=(q)=>{const m=TT.genMerc();m.quirk=q;m.trait='cheap';m.mood=50;m.loy=50;m.st='ok';delete m.tlnWins;return m};
+ const j=mk('joker'),r=mk('romantic'),h=mk('hothead');C.crew=[j,r,h];delete C.tlnDay;C.day=6400;const r1=TT.tlnNight('vol',.1);const heck=r1.win===j.id&&r1.heckled===r.id&&r.mood===48&&h.mood===51;
+ const v=mk('veteran');C.crew=[j,r,h,v];for(const m of C.crew)m.mood=50;C.day=6421;const r2=TT.tlnNight('vol',.1);const hushed=r2.heckled===null&&r.mood===51;
+ C.day=6442;const r3=TT.tlnNight('vol',.1);const champ=r3.champ===true&&j.tlnWins===3&&j.loy===51;
+ Object.assign(C,sv);if(sv.tlnDay===undefined)delete C.tlnDay;console.log('talent hecklers',heck&&hushed&&champ,heck,hushed,champ)}catch(e){errors.push('talent hecklers: '+e.stack.split('\n').slice(0,4).join(' | '))}
+
 runRaf(3000,33);log('wind hud',TT.G.wHud,TT.G.wHudErr||'');log('temp hud',TT.G.tHud,TT.G.tHudErr||'');
 log('radio/toast sample:',(els.radio.children.map(c=>c.innerHTML).join(' ')||'').replace(/<[^>]*>/g,' ').replace(/\s+/g,' ').slice(0,300));leak('radio',els.radio.children.map(c=>c.innerHTML).join(' '));leak('toasts',els.toasts.children.map(c=>c.innerHTML+c.textContent).join(' '));leak('prompt',els.prompt.innerHTML);
 const miss=win.__vlMissing?[...win.__vlMissing]:[];
