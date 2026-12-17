@@ -30,3 +30,10 @@ function picPrints(){const W=picWant();if(!W.length)return'none';const cost=PIC_
   for(const m of W){m.mood=clamp((m.mood||0)+3,0,100);m.loy=clamp((m.loy||0)+1,0,100)}radio('m:'+mercName(W[0]),'crew.pic_print',{});saveCareer&&saveCareer();return''}
 {const ph=picHTML;picHTML=function(){const h=ph(),W=picWant();if(!W.length)return h;
   return h+'<div class="stat">'+B(th('pic.print',{count:W.length,cost:nf(PIC_PRINT*W.length)+' '+t('ui.cr')}),()=>{const e=picPrints();if(e)toast(t('pic.err_'+(e==='cash'?'cash':'none')),'bad');renderUI()},{k:'picp'})+'</div>'}}
+// not on the wall yet: a newcomer who has been aboard three weeks and still isn't in any photo feels it. The next photo makes up for it
+const PIC_NEW=20;
+function picDaily(){if(!CAR||!picPhotos().length)return 0;let n=0;
+  for(const m of picLive()){if(m.picFirst===undefined)m.picFirst=CAR.day;if(m.picLeft||CAR.day-m.picFirst<PIC_NEW)continue;if(picPhotos().some(p=>p.ids.includes(m.id)))continue;
+    m.picLeft=true;m.mood=clamp((m.mood||0)-1,0,100);if(!n)radio('m:'+mercName(m),'crew.pic_left',{});n++}return n}
+{const ur=updRout;updRout=function(dt){ur(dt);if(!CAR||state!=='play')return;if(CAR.picD===CAR.day)return;if(CAR.picD!==undefined)picDaily();CAR.picD=CAR.day}}
+{const pt0=picTake;picTake=function(){const L=picLive().filter(m=>m.picLeft);const r=pt0();if(!r)for(const m of L){m.mood=clamp((m.mood||0)+2,0,100);delete m.picLeft}return r}}
