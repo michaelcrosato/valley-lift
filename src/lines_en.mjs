@@ -6262,5 +6262,8 @@ export const L={
   "ini.err_cash":"Not enough credits for a proper dinner.",
   "crew.ini_dinner":"A whole dinner, just for turning up? I think I'm going to like it here.",
   "crew.ini_dunk":"Very funny. Very wet. Fine, I'm one of you now. Somebody pass me a towel.",
-  "crew.ini_ignored":"Been here a week and nobody's said so much as hello. Good to know where I stand."
+  "crew.ini_ignored":"Been here a week and nobody's said so much as hello. Good to know where I stand.",
+  "ini.buddy":"Pair with {name}",
+  "crew.ini_buddy":"Stick with me for a week, {name}. I'll show you which stairs creak and which cook to avoid.",
+  "crew.ini_dunk_hot":"Who pushed me? WHO? Nobody sleeps until somebody owns up."
 };
