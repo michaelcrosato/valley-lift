@@ -6431,5 +6431,7 @@ export const L={
   "qzn.teams":"Team one: {a}. Team two: {b}.",
   "qzn.go":"Run the quiz",
   "pilot.qzn_tie":"A dead heat. Both teams claim the tiebreaker was rigged. Everyone had a great time.",
-  "qzn.won":"Ha! Told you the capital of the Salt Flats was a trick question!"
+  "qzn.won":"Ha! Told you the capital of the Salt Flats was a trick question!",
+  "qzn.caught":"What, this? It's a laundry list. That happens to include every answer. Fine.",
+  "qzn.streak":"Two in a row! Somebody start engraving our names on the trophy."
 };

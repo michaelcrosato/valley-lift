@@ -4314,15 +4314,26 @@ try{const C=TT.CAR;const K=['day','cr','crew','wnd','kteLast','kteBest','kteTree
 
 try{const C=TT.CAR;const K=['day','crew','qznLast','qznLastRes','libN'];const sv={};for(const k of K)sv[k]=C[k];
  const M=[0,1,2,3].map(()=>TT.genMerc());const[a,b,c,d]=M;for(const m of M){m.trait='tough';m.quirk='cook';m.mood=50;delete m.qznWins}
- a.trait='sharp';b.quirk='veteran';d.quirk='hothead';C.libN=0;C.crew=M;delete C.qznLast;C.day=10;
+ a.trait='sharp';b.quirk='veteran';d.quirk='hothead';C.libN=0;C.crew=M;delete C.qznLast;delete C.qznLastRes;C.day=10;
  const T=TT.qznTeams();const split=T[0].length===2&&T[1].length===2&&T[0].includes(a)&&T[1].includes(b);const h=TT.qznHTML().length>0;
- const r1=TT.qznGo(0,0);const aw=r1==='A'&&a.mood===52&&T[0].every(m=>m.mood===52)&&d.mood===(T[1].includes(d)?49:52);
- const gap=!TT.qznReady()&&TT.qznGo(0,0)==='none';
- C.day=22;const r2=TT.qznGo(0,1);const tie=r2==='tie'&&a.mood===53;
- C.day=34;const r3=TT.qznGo(0,5);const bw=r3==='B'&&b.qznWins===1;
+ const r1=TT.qznGo(0,0,.9);const aw=r1==='A'&&a.mood===52&&T[0].every(m=>m.mood===52)&&d.mood===(T[1].includes(d)?49:52);
+ const gap=!TT.qznReady()&&TT.qznGo(0,0,.9)==='none';
+ C.day=22;const r2=TT.qznGo(0,1,.9);const tie=r2==='tie'&&a.mood===53;
+ C.day=34;const r3=TT.qznGo(0,5,.9);const bw=r3==='B'&&b.qznWins===1;
  const all=split&&h&&aw&&gap&&tie&&bw;
  for(const k of K){if(sv[k]===undefined)delete C[k];else C[k]=sv[k]}
  console.log('quiz night',all,split,r1,aw,gap,r2,tie,r3,bw)}catch(e){errors.push('quiz night: '+e.stack.split('\n').slice(0,4).join(' | '))}
+
+try{const C=TT.CAR;const K=['day','crew','qznLast','qznLastRes','qznCheat','qznStreak','libN'];const sv={};for(const k of K)sv[k]=C[k];
+ const M=[0,1,2,3].map(()=>TT.genMerc());const[a,b,c,d]=M;for(const m of M){m.trait='tough';m.quirk='cook';m.mood=50;delete m.qznWins}
+ a.trait='sharp';b.quirk='veteran';C.libN=0;C.crew=M;delete C.qznLast;delete C.qznLastRes;C.day=10;
+ const T=TT.qznTeams();T[0][1].quirk='gambler';const g=T[0][1];
+ const r1=TT.qznGo(0,0,.1);const cheat=r1==='cheat'&&a.mood===50&&g.mood===49&&T[1].every(m=>m.mood===52&&m.qznWins===1)&&(a.qznWins||0)===0;
+ g.quirk='cook';C.day=22;TT.qznGo(0,5,.9);C.day=34;const bm=b.mood;const r3=TT.qznGo(0,5,.9);const streak=r3==='B'&&b.mood===bm+3&&C.qznStreak===3;
+ C.day=46;TT.qznGo(0,0,.9);const reset=C.qznStreak===1;
+ const all=cheat&&streak&&reset;
+ for(const k of K){if(sv[k]===undefined)delete C[k];else C[k]=sv[k]}
+ console.log('quiz cheats',all,r1,cheat,r3,streak,reset)}catch(e){errors.push('quiz cheats: '+e.stack.split('\n').slice(0,4).join(' | '))}
 
 runRaf(3000,33);log('wind hud',TT.G.wHud,TT.G.wHudErr||'');log('temp hud',TT.G.tHud,TT.G.tHudErr||'');
 log('radio/toast sample:',(els.radio.children.map(c=>c.innerHTML).join(' ')||'').replace(/<[^>]*>/g,' ').replace(/\s+/g,' ').slice(0,300));leak('radio',els.radio.children.map(c=>c.innerHTML).join(' '));leak('toasts',els.toasts.children.map(c=>c.innerHTML+c.textContent).join(' '));leak('prompt',els.prompt.innerHTML);
