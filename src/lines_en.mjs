@@ -6392,5 +6392,12 @@ export const L={
   "dnc.call":"Grab a partner! Two steps left, two steps right, and mind the tail rotor!",
   "dnc.wall":"{name} has nobody to dance with.",
   "dnc.with":"Dance with {name} yourself",
-  "dnc.pilot":"You actually dance? Who knew. Don't tell the others I let you lead."
+  "dnc.pilot":"You actually dance? Who knew. Don't tell the others I let you lead.",
+  "fgr.title":"Foraging:",
+  "fgr.out":"{name} is out in the woods with a basket.",
+  "fgr.send":"Send {name} foraging",
+  "fgr.berries":"Basket of berries! Stained fingers all round tonight.",
+  "fgr.feast":"Mushrooms, the good kind. I checked every gill. Pan's on.",
+  "fgr.sick":"Those mushrooms... I'm so sorry. Somebody fetch a bucket.",
+  "fgr.walk":"Found nothing worth carrying. Best walk I've had in weeks, though."
 };
