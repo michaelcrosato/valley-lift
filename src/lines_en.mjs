@@ -6224,5 +6224,22 @@ export const L={
   "pilot.gym_build":"Pull-up bar's up between the hangar posts. Mind your head on the way to the latrine.",
   "crew.gym_fit":"Ten pull-ups without a wobble. Somebody tell the village team they're in trouble.",
   "gym.cup":"Hold a pull-up contest",
-  "crew.gym_cup":"Twenty-two! Write it on the hangar wall, and spell my name right this time."
+  "crew.gym_cup":"Twenty-two! Write it on the hangar wall, and spell my name right this time.",
+  "wsh.title":"{name} would like {thing}.",
+  "wsh.yes":"Buy it ({cost})",
+  "wsh.no":"Not this time",
+  "wsh.err_cash":"Not enough credits for the market.",
+  "crew.wsh_ask":"If anyone's going to the market, could you get me {thing}? Only if it's no trouble.",
+  "crew.wsh_thanks":"You remembered. Thank you. Really.",
+  "wsh.item_cook":"a tin of smoked paprika",
+  "wsh.item_gambler":"a fresh deck of cards",
+  "wsh.item_romantic":"a bottle of good cologne",
+  "wsh.item_homesick":"a frame for an old photo",
+  "wsh.item_pious":"a new string of prayer beads",
+  "wsh.item_joker":"a rubber chicken",
+  "wsh.item_loner":"a pair of earplugs",
+  "wsh.item_storyteller":"a fat notebook",
+  "wsh.item_veteran":"proper boot polish",
+  "wsh.item_hothead":"a punching bag",
+  "wsh.item_any":"a bar of real chocolate"
 };
