@@ -6739,5 +6739,16 @@ export const L={
   "fak.rough":"Ow! Easy, {name}! I'm not a fence post!",
   "fak.have":P("The first-aid kit has {count} dressing left.","The first-aid kit has {count} dressings left."),
   "fak.trained":P("{count} crew member knows first aid.","{count} crew members know first aid."),
-  "fak.count":P("They have patched up a crewmate {count} time.","They have patched up crewmates {count} times.")
+  "fak.count":P("They have patched up a crewmate {count} time.","They have patched up crewmates {count} times."),
+  "ovn.title":"There's a good flat spot behind the hut for a clay oven.",
+  "ovn.build":"Build a bread oven",
+  "ovn.broke":"Not enough credits for that.",
+  "ovn.buy":"Buy a sack of flour",
+  "ovn.noflour":"No flour left. Somebody pick up a sack next time we're in town.",
+  "ovn.burnt":"I looked away for one minute. One minute! Who wants charcoal?",
+  "ovn.bread":"Fresh bread, still warm. Grab it before it's gone.",
+  "ovn.warm":"Bread's out, and the hut's finally warm. Close the door!",
+  "ovn.sold":"Baked too much again. Sold the spare loaves in town for {cr} credits.",
+  "ovn.have":P("The bread oven has flour for {count} more bake.","The bread oven has flour for {count} more bakes."),
+  "ovn.count":P("{count} good batch of bread so far.","{count} good batches of bread so far.")
 };
