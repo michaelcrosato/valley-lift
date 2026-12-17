@@ -6694,5 +6694,12 @@ export const L={
   "hmk.broke":"Not enough credits for a hammock.",
   "hmk.tipped":"Hey! I was in that! You did that on purpose.",
   "hmk.have":P("{count} hammock hangs between the trees for afternoon naps.","{count} hammocks hang between the trees for afternoon naps."),
-  "hmk.winter":P("{count} hammock is packed away until spring.","{count} hammocks are packed away until spring.")
+  "hmk.winter":P("{count} hammock is packed away until spring.","{count} hammocks are packed away until spring."),
+  "slw.title":"{name} has been walking in their sleep. A few good days in a row should settle it.",
+  "slw.bell":"Hang a bell on the bunkroom door",
+  "slw.bell_have":"A bell on the door wakes someone to walk them back to bed.",
+  "slw.broke":"Not enough credits for the bell.",
+  "slw.kitchen":"Why is there jam on my pillow? I don't remember a thing.",
+  "slw.outside":"I woke up by the fuel shed. In my socks. How did I get there?",
+  "slw.cured":"Slept right through the night. First time in weeks."
 };
