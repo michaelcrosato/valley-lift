@@ -6071,5 +6071,9 @@ export const L={
   "cl.soup":"Hot soup for the sick ({cost})",
   "cl.err_cash":"You can't afford the soup.",
   "cl.err_none":"Nobody needs soup right now.",
-  "cl.sick":P("{name}: {count} day left","{name}: {count} days left")
+  "cl.sick":P("{name}: {count} day left","{name}: {count} days left"),
+  "pilot.cl_apart":"Anyone sniffling sleeps in the hangar tonight. Take a blanket.",
+  "pilot.cl_together":"Everyone back in the bunks.",
+  "cl.apart":"Move the sick to the hangar",
+  "cl.together":"Bring the sick back to the bunks"
 };
