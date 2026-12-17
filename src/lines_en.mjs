@@ -6567,5 +6567,10 @@ export const L={
   "skt.thin":"Late winter: the ice on the pond is getting thin.",
   "skt.fall":"I meant to do that. It's a move. It's called sitting down.",
   "skt.rescue":"Got you, {name}! Grab my arm. Don't let go. You're out, you're out.",
-  "pilot.skt_through":"{name} went through the ice on the pond. They got themselves out, but they're shivering by the stove."
+  "pilot.skt_through":"{name} went through the ice on the pond. They got themselves out, but they're shivering by the stove.",
+  "rcb.prog":"The cook's recipe book: {n} of 6 dishes from home.",
+  "rcb.done":"The camp recipe book is full: six dishes from six homes.",
+  "rcb.sell":"Sell copies in town for 10 credits",
+  "rcb.dish":"That's exactly how my family made it. Exactly. I need a minute.",
+  "pilot.rcb_done":"{name} finished the camp recipe book. Six dishes from six homes, and every page has a gravy stain."
 };
