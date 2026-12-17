@@ -6149,5 +6149,11 @@ export const L={
   "gdn.spare":P("{count} spare crate","{count} spare crates"),
   "gdn.fence":"Fence the patch ({cost})",
   "crew.gdn_chase":"Goat in the greens! Not on my watch. Get out of here!",
-  "ops.gdn_goat":"A village goat got into the patch. It set the crop back a few days."
+  "ops.gdn_goat":"A village goat got into the patch. It set the crop back a few days.",
+  "ink.title":"Crew emblem",
+  "ink.get":"Ink the emblem on {name} ({cost})",
+  "ink.err_cash":"Not enough credits for the tattoo.",
+  "crew.ink_get":"Still stings. Worth it. Nobody's getting this off me now.",
+  "ink.count":P("{count} inked","{count} inked"),
+  "ops.ink_set":P("{count} of the crew wear the emblem now. They stand a little closer.","{count} of the crew wear the emblem now. They stand a little closer.")
 };
