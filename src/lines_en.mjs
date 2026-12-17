@@ -6271,5 +6271,7 @@ export const L={
   "bon.star":"All to {name} ({cost})",
   "bon.err_cash":"Not enough credits for the envelopes.",
   "pilot.bon_even":"Envelopes on every bunk. Same for everyone. Don't spend it all on the goat.",
-  "crew.bon_star":"For me? Well. I'll try to look humble about it. Tomorrow."
+  "crew.bon_star":"For me? Well. I'll try to look humble about it. Tomorrow.",
+  "pilot.bon_fair":"Three months of even envelopes. Word is going round that this outfit pays fair.",
+  "crew.bon_skip":"Month's long over and my envelope's still empty. Just saying."
 };
