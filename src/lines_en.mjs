@@ -6610,5 +6610,15 @@ export const L={
   "mdl.gone":"The last model has left camp.",
   "mdl.gift":"For me? I'll keep it by my bunk. Thank you.",
   "mdl.sold":"Sold. It was the right call. Mostly.",
-  "mdl.shelfn":P("{count} older model is on the shelf.","{count} older models are on the shelf.")
+  "mdl.shelfn":P("{count} older model is on the shelf.","{count} older models are on the shelf."),
+  "hen.title":"A few hens would mean fresh eggs at camp.",
+  "hen.buy":"Build a coop with three hens",
+  "hen.broke":"Not enough credits for the coop.",
+  "hen.empty":"The coop stands empty.",
+  "hen.sell":"Sell spare eggs in town",
+  "hen.fence":"Fence the coop",
+  "hen.breakfast":"Eggs for everyone this morning. Sit down, it's hot.",
+  "pilot.hen_fox":"A fox got into the coop last night. One hen is gone.",
+  "hen.have":P("The coop has {count} hen.","The coop has {count} hens."),
+  "hen.eggs":P("{count} egg in the basket.","{count} eggs in the basket.")
 };
