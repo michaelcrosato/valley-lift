@@ -6948,5 +6948,8 @@ export const L={
   "bsc.caught":"Found the crumbs. {name} has been eating the biscuits.",
   "bsc.blamed":"Everyone thinks I ate the biscuits. I didn't.",
   "bsc.have":P("{count} biscuit left in the tin.","{count} biscuits left in the tin."),
-  "bsc.thefts":P("Biscuit thieves caught: {count}.","Biscuit thieves caught: {count}.")
+  "bsc.thefts":P("Biscuit thieves caught: {count}.","Biscuit thieves caught: {count}."),
+  "rtn.stories":"I'm back! Sit down, all of you. You won't believe what happened on leave.",
+  "rtn.quiet":"Back from leave. Quiet welcome, but it's good to be home.",
+  "rtn.glad":P("Back from leave, and one friend was waiting for me.","Back from leave, and {count} friends were waiting for me.")
 };
