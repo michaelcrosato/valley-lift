@@ -7638,5 +7638,22 @@ export const L={
   "tbd.void":"The {fac} hold no towns any more. Your war bond is worth nothing.",
   "tbd.sale":"The {fac} are selling war bonds at {cr} cr each, paid back with {pct}% on top in {days} days. They hold {towns} towns now; if they lose some, they pay back only their share. Days left to buy: {left}.",
   "tbd.buy":"Buy a bond ({cr} cr)",
-  "tbd.held":"War bond with the {fac}: due in {days} days. Towns held: {towns}, against {was} when you bought it. It would pay {cr} cr today."
+  "tbd.held":"War bond with the {fac}: due in {days} days. Towns held: {towns}, against {was} when you bought it. It would pay {cr} cr today.",
+  "tgd.title":"Traders' guild",
+  "tgd.joined":"You've joined the traders' guild. Dues are {cr} cr a week.",
+  "tgd.lapsed":"You couldn't pay your guild dues, so the traders' guild struck you off.",
+  "tgd.expelled":"The traders' guild has thrown you out for selling guns and spirits after a warning.",
+  "tgd.left":"You've left the traders' guild.",
+  "tgd.rank_2":"The traders' guild has made you a journeyman. Better prices everywhere.",
+  "tgd.rank_3":"The traders' guild has made you a master trader. The best prices the guild can give.",
+  "tgd.fined":"A guild member reported you for selling guns or spirits. The guild fined you {cr} cr. Next time, you're out.",
+  "tgd.offer":"The traders' guild takes {cr} cr to join and {dues} cr a week in dues. Members get prices {pct}% better in every town, and more as they rise. The guild doesn't allow trade in guns or spirits.",
+  "tgd.join":"Join ({cr} cr)",
+  "tgd.rank":"Guild rank: {rank}. Prices are {pct}% better for you. Next dues of {cr} cr in {days} days.",
+  "tgd.r1":"member",
+  "tgd.r2":"journeyman",
+  "tgd.r3":"master",
+  "tgd.next":"Trade goods worth {cr} cr more to rise in the guild.",
+  "tgd.warned":"You've had a warning for selling guns or spirits.",
+  "tgd.leave":"Leave the guild"
 };
