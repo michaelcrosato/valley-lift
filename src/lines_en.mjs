@@ -6862,5 +6862,14 @@ export const L={
   "mkt.empty":"Went down to the market and had nothing to sell. Nice day out, though.",
   "mkt.sold":"Sold everything we had at the market. That's {cr} credits for the base.",
   "mkt.short":"Market was slow today. Only {cr} credits. Honest.",
-  "mkt.have":P("The market stall has run {count} week and earned {cr} credits.","The market stall has run {count} weeks and earned {cr} credits.")
+  "mkt.have":P("The market stall has run {count} week and earned {cr} credits.","The market stall has run {count} weeks and earned {cr} credits."),
+  "mnd.title":"Work clothes wear thin with every job. A mending basket would keep the crew patched up.",
+  "mnd.buy":"Buy a mending basket",
+  "mnd.broke":"Not enough credits for that.",
+  "mnd.more":"Buy more thread",
+  "mnd.out":"I'd patch everyone up, but we're out of thread.",
+  "mnd.done":P("Patched up one set of clothes today. Good as new, nearly.","Patched up {count} sets of clothes today. Good as new, nearly."),
+  "mnd.have":P("The mending basket has fixed {count} set of clothes.","The mending basket has fixed {count} sets of clothes."),
+  "mnd.thread":P("Thread left for {count} repair.","Thread left for {count} repairs."),
+  "mnd.rags":P("{count} crew member is in rags.","{count} crew members are in rags.")
 };
