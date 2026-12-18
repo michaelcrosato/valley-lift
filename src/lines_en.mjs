@@ -7700,5 +7700,11 @@ export const L={
   "tpn.pat":"Your statue stands in the square here, and traders give you a slightly better price.",
   "tpn.statue":"{place} has put up a statue of you in the square, paid for by the fund you kept filling.",
   "tpn.kept":"Your statue still stands in {place}. The new owners let it be.",
-  "tpn.torn":"The new owners of {place} pulled down your statue."
+  "tpn.torn":"The new owners of {place} pulled down your statue.",
+  "tur.title":"Mood in town",
+  "tur.uneasy":"People here are uneasy. Hard times are wearing on them. Food and meds sold here help calm things.",
+  "tur.angry":"People here are angry and close to rioting. Food and meds sold here help calm things.",
+  "tur.riot":"The town is rioting. Prices are up, and the owners are losing their grip. Sell at least {count} food or meds at once to end it.",
+  "tur.calm":"Your delivery ended the riot in {place}. The owners are grateful.",
+  "tur.riot_r":"Riots have broken out in {place}. Prices there are up, and the faction that holds it is losing its grip."
 };
