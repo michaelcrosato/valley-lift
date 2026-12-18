@@ -7325,5 +7325,10 @@ export const L={
   "brn.out":"I'm running on empty. Job after job after job. I can't remember the last time I sat down.",
   "brn.rest":"A whole day off in town. I slept, I ate, I looked at the river. I feel human again.",
   "brn.warn":P("{count} crewmate is worn thin from flying too many jobs.","{count} crewmates are worn thin from flying too many jobs."),
-  "brn.give":"Give {name} a day of rest"
+  "brn.give":"Give {name} a day of rest",
+  "sht.broke":"Not enough credits for a trade manual.",
+  "sht.expert":"{name} came to me with a question again. Happy to help. It's nice to be the one who knows.",
+  "sht.pester":"{name} wants my help again. I'm not the camp's only expert on everything, am I? Apparently I am.",
+  "sht.title":"Crew who do the same job swap tips once a week.",
+  "sht.buy":"Buy a {role} manual"
 };
