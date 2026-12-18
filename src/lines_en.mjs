@@ -7389,5 +7389,11 @@ export const L={
   "cbk.title":"Clients asking for crew by name:",
   "cbk.line":"{fac} wants {name}",
   "hist.cbk":"Was asked for by name by {fac}, and delivered",
-  "cbk.want":"The client asks for {name}. Send them for a sixth more pay."
+  "cbk.want":"The client asks for {name}. Send them for a sixth more pay.",
+  "hzp.grumble":"Danger work for the usual wage again. Wonderful.",
+  "hzp.broke":"No cash for hazard pay on that job. The team went out on the usual wage.",
+  "hzp.on":"Hazard pay is on: risky ground jobs cost a tenth of the reward, and the team tries harder.",
+  "hzp.off":"Hazard pay is off: the greedy grumble when sent on risky ground jobs.",
+  "hzp.start":"Pay hazard money",
+  "hzp.stop":"Stop hazard pay"
 };
