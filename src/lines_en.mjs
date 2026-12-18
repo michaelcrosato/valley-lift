@@ -7039,5 +7039,9 @@ export const L={
   "scl.done":"The crew turned out the bunkhouse today for the spring clear-out.",
   "scl.hoard":"Somebody wouldn't let us throw out a single thing. That broken lamp has been in the corner for three years.",
   "scl.photo":"Look what turned up behind the bunks. That's the whole crew from my first year here. Half of them I haven't thought about in ages.",
-  "scl.soon":P("The crew will turn out the bunkhouse for the spring clear-out in {count} day.","The crew will turn out the bunkhouse for the spring clear-out in {count} days.")
+  "scl.soon":P("The crew will turn out the bunkhouse for the spring clear-out in {count} day.","The crew will turn out the bunkhouse for the spring clear-out in {count} days."),
+  "brw.buy":"Fit a row of lockers",
+  "brw.broke":"Not enough credits for that.",
+  "brw.row":"Who took my boots? They're back under my bunk covered in mud. Ask next time!",
+  "brw.title":P("Someone's things have been borrowed without asking {count} time.","Someone's things have been borrowed without asking {count} times.")
 };
