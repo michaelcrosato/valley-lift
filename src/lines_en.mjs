@@ -7555,5 +7555,10 @@ export const L={
   "tmk.buy":"Buy a sheet ({cr})",
   "tmk.sub":"Send one each morning ({cr})",
   "tmk.unsub":"Stop the morning sheet",
-  "tmk.lapsed":"We couldn't pay for this morning's price sheet, so the clerk stopped sending them."
+  "tmk.lapsed":"We couldn't pay for this morning's price sheet, so the clerk stopped sending them.",
+  "trf.made":"We told {to} about you. They will be glad to see you.",
+  "trf.used":"{from} spoke well of you, and they were right. A little extra for your trouble.",
+  "trf.title":"Word of mouth",
+  "trf.line":"{from} put your name forward to {to}: your next job for them pays {pct}% more. Days left: {days}.",
+  "trf.run":"Jobs in a row for {fac}: {n} of {need}"
 };
