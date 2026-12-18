@@ -7337,5 +7337,11 @@ export const L={
   "pgp.thanks":"Paid the same as the rest now? Thank you. It was never really about the money. Mostly.",
   "pgp.warn":P("{count} crewmate feels underpaid next to others of the same rank.","{count} crewmates feel underpaid next to others of the same rank."),
   "pgp.match":"Raise {name}'s wage to {wage}",
-  "hist.pgp_match":"Had their wage raised to match the crew"
+  "hist.pgp_match":"Had their wage raised to match the crew",
+  "xtr.start":"I'll teach {name} the {role} trade. Evenings, two weeks.",
+  "xtr.done":"I can cover as {role} now. Thanks to {name}.",
+  "xtr.now":"Cross-training: {name} learning {role}, {n} of {of} days",
+  "xtr.title":"Cross-train:",
+  "xtr.go":"{name} learns {role} from {tname}",
+  "hist.xtr":"Trained as backup {role}"
 };
