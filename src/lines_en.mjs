@@ -6871,5 +6871,13 @@ export const L={
   "mnd.done":P("Patched up one set of clothes today. Good as new, nearly.","Patched up {count} sets of clothes today. Good as new, nearly."),
   "mnd.have":P("The mending basket has fixed {count} set of clothes.","The mending basket has fixed {count} sets of clothes."),
   "mnd.thread":P("Thread left for {count} repair.","Thread left for {count} repairs."),
-  "mnd.rags":P("{count} crew member is in rags.","{count} crew members are in rags.")
+  "mnd.rags":P("{count} crew member is in rags.","{count} crew members are in rags."),
+  "bik.title":"The valley road into town is lovely on two wheels. A bicycle would get the crew out now and then.",
+  "bik.buy":"Buy a bicycle",
+  "bik.broke":"Not enough credits for that.",
+  "bik.fix":"Patch the tyre",
+  "bik.flat":"The bicycle has a flat tyre.",
+  "bik.crash":"Took the hill too fast and came off the bike. I'll live. The bike needs work.",
+  "bik.puncture":"Rode into town and back. Got a flat on the last stretch, though.",
+  "bik.have":P("The bicycle has made {count} trip to town.","The bicycle has made {count} trips to town.")
 };
