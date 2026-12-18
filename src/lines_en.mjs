@@ -7251,5 +7251,10 @@ export const L={
   "clt.mess":"A tidy crewmate is sharing a room with a messy one, and it's wearing thin.",
   "clt.buy":"Buy storage chests for the rooms",
   "msp.low":P("{count} crewmate is so low it's rubbing off on the people around them.","{count} crewmates are so low it's rubbing off on the people around them."),
-  "msp.high":P("{count} crewmate is in such good spirits it's catching.","{count} crewmates are in such good spirits it's catching.")
+  "msp.high":P("{count} crewmate is in such good spirits it's catching.","{count} crewmates are in such good spirits it's catching."),
+  "rmt.broke":"Not enough credits to wire money home.",
+  "rmt.thanks":"Money's on its way home. That's a weight off. Thank you.",
+  "rmt.send":"Wire money home for {name}",
+  "rmt.wait":P("{count} homesick crewmate could send money home this week.","{count} homesick crewmates could send money home this week."),
+  "hist.rmt_sent":"Sent money home through the ops radio"
 };
