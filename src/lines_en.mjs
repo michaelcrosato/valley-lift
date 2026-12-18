@@ -7358,5 +7358,18 @@ export const L={
   "nrv.talk":"Had a long talk with {name} about {job} work. It helped, I think.",
   "nrv.line":"{name} is shaken by {job} jobs",
   "nrv.btn":"Ask a veteran to talk",
-  "hist.nrv_over":"Got over a bad scare on {job} jobs"
+  "hist.nrv_over":"Got over a bad scare on {job} jobs",
+  "ctr.ask":"My term's up. I'll sign again for {cr} a day.",
+  "ctr.ask_low":"My term's up. {cr} a day, or I'm done here.",
+  "ctr.walk":"Nobody answered me about my contract. I'm leaving.",
+  "ctr.stay":"Nobody answered me, so I'll stay on the old pay. Noted.",
+  "ctr.signed":"Signed for another term. Thanks.",
+  "ctr.released":"No hard feelings. Good luck out there.",
+  "ctr.line":"{name}'s term is up: asks {cr} a day (now {old})",
+  "ctr.sign":"Sign",
+  "ctr.release":"Release",
+  "hist.ctr_renew":"Signed on for another term",
+  "hist.ctr_sign":"Signed a new term at {cr} a day",
+  "hist.ctr_walk":"Walked out when the contract went unanswered",
+  "hist.ctr_released":"Released at the end of a term"
 };
