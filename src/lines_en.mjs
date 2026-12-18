@@ -6989,5 +6989,12 @@ export const L={
   "bko.today":"The season bake-off is today. It needs two loads of flour.",
   "hist.bakeoff":"Won the season bake-off",
   "bko.soon":P("The season bake-off is in {count} day. It needs two loads of flour.","The season bake-off is in {count} days. It needs two loads of flour."),
-  "bko.held":P("The crew have held {count} bake-off.","The crew have held {count} bake-offs.")
+  "bko.held":P("The crew have held {count} bake-off.","The crew have held {count} bake-offs."),
+  "sit.now_friends":"At the weekly dinner, friends sit together.",
+  "sit.now_mix":"At the weekly dinner, you mix up the seating so people who don't get on sit side by side.",
+  "sit.set_friends":"Seat friends together",
+  "sit.set_mix":"Mix up the seating",
+  "sit.row":"I'm not sitting next to that one again. Put me at the other end of the table.",
+  "sit.thaw":"Turns out we've got more in common than I thought. Good dinner.",
+  "sit.held":P("{count} dinner so far.","{count} dinners so far.")
 };
