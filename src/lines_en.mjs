@@ -7267,5 +7267,9 @@ export const L={
   "lsf.cold":"Nobody's owned up, and my things are still gone. I'll just keep my locker shut from now on.",
   "lsf.open":"{a} has had things go missing and is blaming {b}.",
   "lsf.look":"Look into it",
-  "hist.lsf_blamed":"Blamed by {name} for something they never took"
+  "hist.lsf_blamed":"Blamed by {name} for something they never took",
+  "kwd.thanks.0":"{name} told me I flew well today. I needed to hear that.",
+  "kwd.thanks.1":"{name} said they'd want me on any crew. Funny how much that helps.",
+  "kwd.thanks.2":"{name} sat with me a while and said some nice things. I feel a bit more like myself.",
+  "kwd.n":P("{count} kind word has passed between the crew.","{count} kind words have passed between the crew.")
 };
