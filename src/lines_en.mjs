@@ -7298,5 +7298,12 @@ export const L={
   "dbt.side.4.1":"Back corners",
   "dbt.q.5":"Supper debate: is a hot dog a sandwich?",
   "dbt.side.5.0":"Back yes",
-  "dbt.side.5.1":"Back no"
+  "dbt.side.5.1":"Back no",
+  "pem.broke":"Not enough credits to have the poems bound.",
+  "pem.mock":"{name} found my notebook and read my poem out in a silly voice. I'm never writing anything down again.",
+  "pem.touched":"{name} wrote a poem about me. About me! I've read it four times now.",
+  "pem.book":"My poems, in a real book with a cover. I don't know what to say.",
+  "pem.ready":P("{name} has written {count} poem. That's enough for a little book.","{name} has written {count} poems. That's enough for a little book."),
+  "pem.bind":"Have the poems bound",
+  "hist.pem_book":"Had a book of poems bound"
 };
