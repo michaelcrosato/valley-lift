@@ -7068,5 +7068,10 @@ export const L={
   "bpl.broke":"Not enough credits for that.",
   "bpl.dead":"Came back and my plant's just a brown stick. Nobody thought to water it, then.",
   "bpl.thanks":"My plant's still green. {name} kept it watered the whole time I was gone. That means a lot.",
-  "bpl.have":P("{count} bunk has a living plant by it.","{count} bunks have a living plant by them.")
+  "bpl.have":P("{count} bunk has a living plant by it.","{count} bunks have a living plant by them."),
+  "owl.title":"The early risers and the night owls share one bunkroom and keep waking each other up.",
+  "owl.buy":"Put up a partition",
+  "owl.broke":"Not enough credits for that.",
+  "owl.split":"A partition splits the bunkroom, so the early risers and the night owls sleep in peace.",
+  "owl.moan":"Some of us have to be up at five. Could the card players keep it down after midnight?"
 };
