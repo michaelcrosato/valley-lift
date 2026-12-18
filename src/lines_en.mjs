@@ -7158,5 +7158,9 @@ export const L={
   "cph.hit":"{name}'s favourite saying has caught on around the base.",
   "cph.drop":"Ask the crew to drop the saying",
   "hist.cph_hit":"Coined a saying the whole crew picked up",
-  "cph.top":P("{name}'s catchphrase: {count} crewmate saying it","{name}'s catchphrase: {count} crewmates saying it")
+  "cph.top":P("{name}'s catchphrase: {count} crewmate saying it","{name}'s catchphrase: {count} crewmates saying it"),
+  "mug.broke":"Not enough credits for a box of mugs.",
+  "mug.smash":"My mug's in pieces on the floor. Thanks a lot, {name}.",
+  "mug.buy":"Buy a box of tin mugs",
+  "mug.need":P("{count} crewmate has no mug and keeps borrowing one","{count} crewmates have no mug and keep borrowing one")
 };
