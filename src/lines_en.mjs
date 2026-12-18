@@ -6996,5 +6996,10 @@ export const L={
   "sit.set_mix":"Mix up the seating",
   "sit.row":"I'm not sitting next to that one again. Put me at the other end of the table.",
   "sit.thaw":"Turns out we've got more in common than I thought. Good dinner.",
-  "sit.held":P("{count} dinner so far.","{count} dinners so far.")
+  "sit.held":P("{count} dinner so far.","{count} dinners so far."),
+  "hwt.buy":"Fit a bigger hot water tank",
+  "hwt.broke":"Not enough credits for that.",
+  "hwt.cold":"Cold shower again this morning. Whoever is first in there, leave some hot water for the rest of us.",
+  "hwt.hog":"Somebody stood under the hot water for half an hour and the rest of us froze. You know who you are.",
+  "hwt.title":P("{count} of the crew got a cold shower this morning, because the hot water ran out.","{count} of the crew got a cold shower this morning, because the hot water ran out.")
 };
