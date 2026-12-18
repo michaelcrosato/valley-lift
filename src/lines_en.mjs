@@ -7043,5 +7043,18 @@ export const L={
   "brw.buy":"Fit a row of lockers",
   "brw.broke":"Not enough credits for that.",
   "brw.row":"Who took my boots? They're back under my bunk covered in mud. Ask next time!",
-  "brw.title":P("Someone's things have been borrowed without asking {count} time.","Someone's things have been borrowed without asking {count} times.")
+  "brw.title":P("Someone's things have been borrowed without asking {count} time.","Someone's things have been borrowed without asking {count} times."),
+  "tun.now_folk":"The hangar radio is on the folk station.",
+  "tun.now_jazz":"The hangar radio is on the jazz station.",
+  "tun.now_rock":"The hangar radio is on the rock station.",
+  "tun.now_dance":"The hangar radio is on the dance station.",
+  "tun.now_turn":"The hangar radio changes station every day.",
+  "tun.now_off":"The hangar radio is switched off.",
+  "tun.set_folk":"Folk",
+  "tun.set_jazz":"Jazz",
+  "tun.set_rock":"Rock",
+  "tun.set_dance":"Dance",
+  "tun.set_turn":"Take turns",
+  "tun.set_off":"Switch it off",
+  "tun.fans":P("{count} of the crew like what's playing.","{count} of the crew like what's playing.")
 };
