@@ -7822,5 +7822,14 @@ export const L={
   "tqm.line":"Factions that are winning have more of some things than they need. The ones who like you will sell a lot of it cheap, delivered to your base stores.",
   "tqm.wait":"The {fac} quartermaster has nothing more to sell you for {days} days.",
   "tqm.buy_btn":"Buy {n} {good} from {fac} ({cr} cr)",
-  "tqm.buy":"{fac} sent {n} {good} from their surplus to our stores."
+  "tqm.buy":"{fac} sent {n} {good} from their surplus to our stores.",
+  "tdn.title":"Give to the town",
+  "tdn.line":"Times are hard here. Anything useful you can spare from your hold helps the town recover, and people remember who helped.",
+  "tdn.total":"Goods you have given here so far are worth {cr} cr.",
+  "tdn.wait":"You helped here recently. You can give again in {days} days.",
+  "tdn.none":"Nothing in your hold is something this town can use.",
+  "tdn.give":"Give {n} {good}",
+  "tdn.friend_line":"This town counts you as a friend, so its market gives you a better price.",
+  "tdn.gave":"Handed out {n} {good} in {place}. People came out to thank us.",
+  "tdn.friend":"{place} counts us as friends now. Its market will treat us well."
 };
