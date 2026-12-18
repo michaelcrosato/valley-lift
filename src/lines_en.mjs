@@ -7500,5 +7500,15 @@ export const L={
   "tpl.line":"{fac} owes {cr} for {job}. Written off in {days} days.",
   "tpl.chase":"Chase it",
   "tpl.chase_wait":"Asked recently",
-  "tpl.forgive":"Let it go"
+  "tpl.forgive":"Let it go",
+  "tfa.gain":"{fac} won't forget this. Call on us when you need something.",
+  "tfa.used_cash":"{fac} sent an advance over. Consider us square on that one.",
+  "tfa.used_goods":"{fac} had a crate of parts and medicine dropped at your base.",
+  "tfa.used_word":"{fac} put in a good word for you around the valley.",
+  "tfa.faded":"It has been a long time. {fac} no longer feels it owes us that favour.",
+  "tfa.title":"Favours owed to you",
+  "tfa.line":"Favours owed by {fac}: {n}",
+  "tfa.cash":"Cash advance",
+  "tfa.goods":"Parts and medicine",
+  "tfa.word":"A good word"
 };
