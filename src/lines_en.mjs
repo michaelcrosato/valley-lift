@@ -7141,5 +7141,7 @@ export const L={
   "pvp.ban":"Post a house rule against it",
   "pvp.worst":P("The crew's biggest gripe is {habit}, which bothers {count} crewmate.","The crew's biggest gripe is {habit}, which bothers {count} crewmates."),
   "spk.new":"Seems the crew want me doing the talking for them. I'll try not to let them down.",
-  "spk.is":"The crew's spokesperson: {name}"
+  "spk.is":"The crew's spokesperson: {name}",
+  "awd.night":"The crew held their year-end awards in the mess last night. {name} took home Grumbler of the Year, to loud cheers.",
+  "hist.awd_mates":"Won Best Mates at the crew's year-end awards"
 };
