@@ -7143,5 +7143,10 @@ export const L={
   "spk.new":"Seems the crew want me doing the talking for them. I'll try not to let them down.",
   "spk.is":"The crew's spokesperson: {name}",
   "awd.night":"The crew held their year-end awards in the mess last night. {name} took home Grumbler of the Year, to loud cheers.",
-  "hist.awd_mates":"Won Best Mates at the crew's year-end awards"
+  "hist.awd_mates":"Won Best Mates at the crew's year-end awards",
+  "sns.broke":"Not enough credits for a lockbox.",
+  "sns.caught":"Somebody's been in my snack stash. I saw you, {name}. Those were mine.",
+  "sns.buy":"Buy a tin lockbox for the snacks",
+  "sns.locked":"The snacks are under lock and key.",
+  "sns.count":P("Snack stashes: {count} treat hidden in lockers","Snack stashes: {count} treats hidden in lockers")
 };
