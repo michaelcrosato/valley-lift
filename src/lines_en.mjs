@@ -7208,5 +7208,14 @@ export const L={
   "bnk.n":P("Crew sharing rooms: {count} pair","Crew sharing rooms: {count} pairs"),
   "bnk.friends":"Put friends in together",
   "bnk.shuffle":"Shuffle the rooms",
-  "bnk.wait":P("Rooms can be changed again in {count} day.","Rooms can be changed again in {count} days.")
+  "bnk.wait":P("Rooms can be changed again in {count} day.","Rooms can be changed again in {count} days."),
+  "kty.broke":"Not enough credits to top up the kitty.",
+  "kty.top":"Top up the crew kitty",
+  "kty.jar":P("Crew kitty: {count} of {goal} toward something for the mess.","Crew kitty: {count} of {goal} toward something for the mess."),
+  "kty.n":P("Bought together so far: {count}","Bought together so far: {count}"),
+  "kty.buy.0":"The kitty is full, and the crew have bought a dartboard for the mess.",
+  "kty.buy.1":"The kitty is full, and the crew have bought an old record player for the mess.",
+  "kty.buy.2":"The kitty is full, and the crew have bought a proper coffee pot for the mess.",
+  "kty.buy.3":"The kitty is full, and the crew have bought a long table so everyone can eat together.",
+  "kty.buy.4":"The kitty is full, and the crew have strung up a hammock behind the hangar."
 };
