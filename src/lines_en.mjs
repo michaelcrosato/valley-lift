@@ -7100,5 +7100,7 @@ export const L={
   "jbd.on":"Each crewmate's jobs this week are chalked on the hangar wall.",
   "jbd.chalk":"Chalk up a weekly tally",
   "jbd.wipe":"Rub out the tally",
-  "jbd.win":P("Top of the wall this week with {count} job. Somebody buy me a drink.","Top of the wall this week with {count} jobs. Somebody buy me a drink.")
+  "jbd.win":P("Top of the wall this week with {count} job. Somebody buy me a drink.","Top of the wall this week with {count} jobs. Somebody buy me a drink."),
+  "cnf.leak":"I told {name} something in private, and now the whole bunkroom knows. Never again.",
+  "hist.cnf_leak":"A private worry got passed around the bunkroom"
 };
