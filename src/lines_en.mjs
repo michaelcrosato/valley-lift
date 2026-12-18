@@ -7375,5 +7375,10 @@ export const L={
   "knk.up":"I'm getting the hang of {job} work.",
   "knk.title":"Knacks:",
   "knk.line":"{name}, {job} {n}/3",
-  "hist.knk":"Reached knack {n} for {job} jobs"
+  "hist.knk":"Reached knack {n} for {job} jobs",
+  "tdm.click":"{name} and I work well together now. We barely need to talk out there.",
+  "tdm.pair":"{a} and {b}",
+  "tdm.good":"Work well together:",
+  "tdm.bad":"Clash on jobs:",
+  "hist.tdm":"Learned to work well with {name}"
 };
