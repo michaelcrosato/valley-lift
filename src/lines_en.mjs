@@ -7123,5 +7123,9 @@ export const L={
   "glw.cheer":"Somebody looked like they needed a laugh. Happy to oblige.",
   "glw.teach":"Spent the afternoon showing the new blood a few tricks. They've got the knack.",
   "glw.thanks":"We took a quiet minute before supper to be glad we're all still here.",
-  "glw.tea":"Tea's on me today. Don't get used to it."
+  "glw.tea":"Tea's on me today. Don't get used to it.",
+  "fan.win":"Did you hear that? {town} won! Best day of the week.",
+  "fan.champ":"{town} have won the valley league this season. Their fans in the crew won't stop singing.",
+  "fan.table":"Valley league:",
+  "fan.row":P("{town} {count} point","{town} {count} points")
 };
