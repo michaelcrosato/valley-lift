@@ -7102,5 +7102,8 @@ export const L={
   "jbd.wipe":"Rub out the tally",
   "jbd.win":P("Top of the wall this week with {count} job. Somebody buy me a drink.","Top of the wall this week with {count} jobs. Somebody buy me a drink."),
   "cnf.leak":"I told {name} something in private, and now the whole bunkroom knows. Never again.",
-  "hist.cnf_leak":"A private worry got passed around the bunkroom"
+  "hist.cnf_leak":"A private worry got passed around the bunkroom",
+  "clq.out":"Those three eat together, fly together, laugh at their own jokes. The rest of us might as well be furniture.",
+  "clq.mix":"Mix up the work pairs",
+  "clq.seen":P("A tight group of {count} has formed in the crew.","A tight group of {count} has formed in the crew.")
 };
