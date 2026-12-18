@@ -7112,5 +7112,10 @@ export const L={
   "mrl.finished":"The mess hall mural is finished, all twelve panels.",
   "mrl.done":"Last panel's on. Come and look at the whole wall. We did that.",
   "hist.mrl_done":"Helped paint the mess hall mural",
-  "mrl.prog":P("Mess hall mural: {count} panel of 12 painted","Mess hall mural: {count} panels of 12 painted")
+  "mrl.prog":P("Mess hall mural: {count} panel of 12 painted","Mess hall mural: {count} panels of 12 painted"),
+  "brk.smash":"Yeah, I kicked the toolbox across the hangar. Leave me alone for a bit.",
+  "brk.mean":"That prank wasn't funny, I know. I wasn't trying to be funny.",
+  "brk.hide":"I'm taking the day in my bunk with the curtain shut. Don't knock.",
+  "brk.sulk":"I'm not talking today. Nothing personal.",
+  "hist.brk":"Had a very rough day at the base"
 };
