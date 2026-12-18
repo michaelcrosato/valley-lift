@@ -7305,5 +7305,12 @@ export const L={
   "pem.book":"My poems, in a real book with a cover. I don't know what to say.",
   "pem.ready":P("{name} has written {count} poem. That's enough for a little book.","{name} has written {count} poems. That's enough for a little book."),
   "pem.bind":"Have the poems bound",
-  "hist.pem_book":"Had a book of poems bound"
+  "hist.pem_book":"Had a book of poems bound",
+  "crl.full":"You can only have two camp rules at once. Take one down first.",
+  "crl.title":"Camp rules (up to two):",
+  "crl.quiet":"Quiet after dark",
+  "crl.share":"Share all food",
+  "crl.nobets":"No betting games",
+  "crl.boots":"Boots off indoors",
+  "crl.music":"Music on Fridays"
 };
