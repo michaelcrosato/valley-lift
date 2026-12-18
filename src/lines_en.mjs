@@ -7802,5 +7802,13 @@ export const L={
   "tmd.done":"Your haul made it a good market day for the town.",
   "tmd.tomorrow":"Market day here is tomorrow.",
   "tmd.next":"The next market day here is in {days} days.",
-  "tmd.haul":"A big haul at the {place} market. The town had a good day of it."
+  "tmd.haul":"A big haul at the {place} market. The town had a good day of it.",
+  "twb.title":"War bonds",
+  "twb.line":"Factions that are losing ground sell bonds for {cr} cr to fund the fight. After {days} days they pay back a fifth more, but only in full if they still hold all their towns.",
+  "twb.row":"{fac} bond: due in {days} days, worth {cr} cr as things stand",
+  "twb.buy_btn":"Buy a {fac} war bond ({cr} cr)",
+  "twb.buy":"Bought a {fac} war bond for {cr} cr. They won't forget it.",
+  "twb.paid":"{fac} has paid back its war bond in full: {cr} cr.",
+  "twb.part":"{fac} lost ground and could only pay back {cr} cr of its war bond.",
+  "twb.lost":"{fac} has nothing left to pay its war bond with. The money is gone."
 };
