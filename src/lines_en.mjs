@@ -7600,5 +7600,13 @@ export const L={
   "tem.here":"This town is under that embargo. Prices are up by a third, and a sale here may be seen.",
   "tem.pledged":"You promised the {fac} to honour it.",
   "tem.pledged_sold":"You promised the {fac} to honour it, but you have sold in their enemy's towns since.",
-  "tem.pledge":"Promise to honour it"
+  "tem.pledge":"Promise to honour it",
+  "tcv.title":"Caravans",
+  "tcv.sent":"A mule caravan is on the road to {place} with {count} units of {good} from your hold.",
+  "tcv.lost":"Bandits robbed your caravan on the road to {place}. The {count} units of {good} are gone.",
+  "tcv.sold":"Your caravan reached {place} and sold {count} units of {good}. {cr} cr is on its way to you.",
+  "tcv.road":"Caravan to {place} with {count} units of {good}. Days to go: {days}.",
+  "tcv.offer":"Send {count} units of {good} overland to {place}, the best buyer. It should fetch about {cr} cr after the drovers' cut, in {days} days.",
+  "tcv.send":"Send ({cr} cr)",
+  "tcv.guard":"Send with guards ({cr} cr)"
 };
