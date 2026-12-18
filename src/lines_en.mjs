@@ -7419,5 +7419,10 @@ export const L={
   "tpb.want_in":"the client asked for {name}",
   "tpb.want_out":"the client asked for {name}, who isn't picked",
   "tpb.hzp_on":"hazard pay is on",
-  "tpb.hzp_off":"risky job, no hazard pay"
+  "tpb.hzp_off":"risky job, no hazard pay",
+  "tkw.fixed":"New field gear is in. That cost {cr}.",
+  "tkw.worn":"The ground teams' gear is getting worn. It will start costing us on jobs.",
+  "tkw.line":"Field gear wear: {n}%",
+  "tkw.fix":"Replace worn gear ({cr})",
+  "tpb.worn":"field gear is worn ({n}%)"
 };
