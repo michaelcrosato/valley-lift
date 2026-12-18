@@ -6928,5 +6928,16 @@ export const L={
   "lsn.noteacher":"Nobody on the crew wants to teach right now.",
   "hist.lsn_learned":"Learned to speak a crewmate's language",
   "lsn.have":P("The blackboard has seen {count} lesson.","The blackboard has seen {count} lessons."),
-  "lsn.spoken":P("{count} crew member has learned a new language.","{count} crew members have learned a new language.")
+  "lsn.spoken":P("{count} crew member has learned a new language.","{count} crew members have learned a new language."),
+  "dtr.title":"Stand the crew down for a day out:",
+  "dtr.broke":"Not enough credits for that.",
+  "dtr.go_lake":"Day at the lake",
+  "dtr.go_hills":"Walk in the hills",
+  "dtr.go_springs":"Soak at the hot springs",
+  "dtr.go_fair":"Go to the town fair",
+  "dtr.wait":P("The crew had a day out recently. Another one in {count} day.","The crew had a day out recently. Another one in {count} days."),
+  "dtr.went_lake":P("{count} crew member spent the day at the lake.","{count} crew members spent the day at the lake."),
+  "dtr.went_hills":P("{count} crew member walked the hills all day.","{count} crew members walked the hills all day."),
+  "dtr.went_springs":P("{count} crew member soaked at the hot springs.","{count} crew members soaked at the hot springs."),
+  "dtr.went_fair":P("{count} crew member spent the day at the town fair.","{count} crew members spent the day at the town fair.")
 };
