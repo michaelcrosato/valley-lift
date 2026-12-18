@@ -7384,5 +7384,10 @@ export const L={
   "tld.proven":"Three jobs led, three come home with the pay. People listen to me out there now.",
   "tld.hint":"The first crewmate you pick leads a ground team. Steadiest choice right now: {name}.",
   "tld.proven_list":"Proven leaders:",
-  "hist.tld_proven":"Became a proven team leader"
+  "hist.tld_proven":"Became a proven team leader",
+  "cbk.sent":"{fac} asked for me by name. I won't let them down.",
+  "cbk.title":"Clients asking for crew by name:",
+  "cbk.line":"{fac} wants {name}",
+  "hist.cbk":"Was asked for by name by {fac}, and delivered",
+  "cbk.want":"The client asks for {name}. Send them for a sixth more pay."
 };
