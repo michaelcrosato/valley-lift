@@ -7838,5 +7838,13 @@ export const L={
   "trv.snub":"People here feel passed over, so the market charges you a little more. Sell more here and it will pass.",
   "trv.fair":"You trade fairly with both towns, so the market here gives you a slightly better price.",
   "trv.none":"Sell a fair amount here and in the neighbouring town in the same week, and both will give you a better price.",
-  "trv.snub_radio":"People in {place} say we only care about {other}. Their market will charge us more until we trade there again."
+  "trv.snub_radio":"People in {place} say we only care about {other}. Their market will charge us more until we trade there again.",
+  "tsb.title":"Family back home",
+  "tsb.line":"Some of the crew still have a brother or sister in the town they come from. When the family is short of something, word reaches the base.",
+  "tsb.quiet":"{name}: {sib}, in {place}, is doing fine.",
+  "tsb.need":"{name}: {sib}, in {place}, needs {n} {good}. {days} days left.",
+  "tsb.give":"Hand the goods to {sib}",
+  "tsb.ask":"Word for {name} from {sib} in {place}: the family is short of {good} and needs {n}. Can we get it there in {days} days?",
+  "tsb.done":"{name} thanks us for the goods we took to {sib} in {place}.",
+  "tsb.miss":"We never made it to {sib} with the goods. {name} is hurt that we didn't try."
 };
