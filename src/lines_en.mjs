@@ -7771,5 +7771,14 @@ export const L={
   "tbx.short":"You only have {have} in the hold.",
   "tbx.full":"Your hold has no room for the swap.",
   "tbx.go":"Make the swap",
-  "tbx.done":"Swapped {n} {want} for {m} {give} in {place}."
+  "tbx.done":"Swapped {n} {want} for {m} {give} in {place}.",
+  "tkd.title":"Wages in kind",
+  "tkd.line":"If there isn't enough cash on payday, the crew can take goods from the base stores instead. They value them a little below list price, and nobody enjoys it, but it beats going unpaid.",
+  "tkd.on":"The crew will take goods when cash runs short.",
+  "tkd.off":"The crew are paid in cash only.",
+  "tkd.worth":"Goods in the stores they'd accept: worth {cr} cr to them.",
+  "tkd.count":"Paid in goods {n} times so far.",
+  "tkd.start":"Allow wages in goods",
+  "tkd.stop":"Cash wages only",
+  "tkd.paid":"Short of cash, so the crew took {goods} from the stores instead, worth {cr} cr to them."
 };
