@@ -7853,5 +7853,14 @@ export const L={
   "tsy.busy":"Learning how {fac} people talk from {teacher}. {days} days to go.",
   "tsy.teach":"{teacher} teaches {fac} talk",
   "tsy.start":"{teacher} is teaching {name} how {fac} people talk.",
-  "tsy.learnt":"{name} can now talk with {fac} people at the market."
+  "tsy.learnt":"{name} can now talk with {fac} people at the market.",
+  "tsl.title":"The slate",
+  "tsl.line":"The trader knows you here and will let you take goods now and pay later. Settle within ten days of first using the slate, or the town will think less of you.",
+  "tsl.owe":"On the slate: {cr} cr. Due in {days} days.",
+  "tsl.owe_late":"On the slate: {cr} cr. It is overdue, and the trader won't give you more until it is paid.",
+  "tsl.pay":"Settle the slate ({cr} cr)",
+  "tsl.limit":"Slate limit here: {cr} cr. Room left: {left} cr.",
+  "tsl.take":"Take {n} {good} on the slate ({cr} cr)",
+  "tsl.paid":"Slate settled in {place}. The trader is glad to see us.",
+  "tsl.late":"We never settled our slate of {cr} cr in {place}. Word has got around, and the trader there won't open one for us again for a month."
 };
