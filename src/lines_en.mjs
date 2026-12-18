@@ -6890,5 +6890,12 @@ export const L={
   "pty.sold":"Sold one of my pots in town for {cr} credits.",
   "pty.have":P("The wheel has turned out {count} pot.","The wheel has turned out {count} pots."),
   "pty.mugs":P("{count} crew member drinks from a handmade mug.","{count} crew members drink from handmade mugs."),
-  "pty.clay":P("Clay left for {count} pot.","Clay left for {count} pots.")
+  "pty.clay":P("Clay left for {count} pot.","Clay left for {count} pots."),
+  "pkl.title":"Spare vegetables could be put up in jars for the winter, if the base had jars and a shelf.",
+  "pkl.buy":"Buy jars and a pickle shelf",
+  "pkl.broke":"Not enough credits for that.",
+  "pkl.spoil":"That batch of pickles went cloudy. Had to throw it out.",
+  "pkl.jarred":P("Put up one jar of pickles for the winter.","Put up {count} jars of pickles for the winter."),
+  "pkl.have":P("{count} jar of pickles on the shelf.","{count} jars of pickles on the shelf."),
+  "pkl.ate":P("The crew have opened {count} jar so far.","The crew have opened {count} jars so far.")
 };
