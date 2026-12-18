@@ -7560,5 +7560,14 @@ export const L={
   "trf.used":"{from} spoke well of you, and they were right. A little extra for your trouble.",
   "trf.title":"Word of mouth",
   "trf.line":"{from} put your name forward to {to}: your next job for them pays {pct}% more. Days left: {days}.",
-  "trf.run":"Jobs in a row for {fac}: {n} of {need}"
+  "trf.run":"Jobs in a row for {fac}: {n} of {need}",
+  "tex.offer":"We'd like you to work for us and only us for a while. There's {cr} in it up front.",
+  "tex.signed":"Glad to have you. Stay away from our enemies and we'll look after you.",
+  "tex.broken":"You flew for {foe}. Our arrangement is over.",
+  "tex.ended":"Our arrangement has run its course. Thank you for keeping your word.",
+  "tex.title":"Exclusive deal",
+  "tex.line_offer":"{fac} offers {cr} now and {pct}% extra on their flown jobs for {days} days, if you fly nothing for: {foes}.",
+  "tex.line_on":"Working only with {fac}: {pct}% extra on their jobs. Days left: {days}. Fly nothing for: {foes}.",
+  "tex.accept":"Sign",
+  "tex.decline":"Turn it down"
 };
