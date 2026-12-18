@@ -7906,5 +7906,17 @@ export const L={
   "tjn.sent":"{name} is off to train {fac} troops for {days} days.",
   "tjn.back":"{name} is back from training {fac} troops, with {cr} cr in pay and a few new ideas.",
   "tjn.unpaid":"{name} is back from training troops, sent home without pay or thanks.",
-  "hist.tjn":"Trained another faction's troops"
+  "hist.tjn":"Trained another faction's troops",
+  "tfl.title":"Farmland",
+  "tfl.line":"You can buy a field outside this town and let local tenants work it. They send what it grows to your base store as food: nothing in winter, the most at the autumn harvest. The work helps the town prosper. If the faction holding the town turns against you, the tenants hold back the food, and a faction that comes to hate you will take the field. {n} fields at most.",
+  "tfl.buy":"Buy a field here ({cr} cr)",
+  "tfl.sell":"Sell the field ({cr} cr)",
+  "tfl.have":"You own a field here. It has sent {n} food to the base so far.",
+  "tfl.fallow":"The field was burned in the fighting and will lie fallow for {days} more days.",
+  "tfl.idle":"The tenants are holding back the food while {fac} is unfriendly to you.",
+  "tfl.need_max":"You already own {n} fields, which is as many as you can keep.",
+  "tfl.need_rep":"{fac} won't let you buy land here while it's unfriendly to you.",
+  "tfl.bought":"The deed to a field outside {place} is ours. The tenants will send food to the base.",
+  "tfl.seized":"{fac} has taken our field outside {place}.",
+  "tfl.burned":"Fighting near {place} burned our field there. Nothing will grow on it for a few days."
 };
