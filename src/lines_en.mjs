@@ -6796,5 +6796,14 @@ export const L={
   "cmo.won":"{name} is crew member of the season. The name goes up on the plaque.",
   "cmo.legend":"{name} has won the plaque three times. The name gets painted on for good.",
   "cmo.sulk":"Second place. Again. Whatever.",
-  "cmo.last":P("{name} is on the plaque as crew member of the season ({count} win).","{name} is on the plaque as crew member of the season ({count} wins).")
+  "cmo.last":P("{name} is on the plaque as crew member of the season ({count} win).","{name} is on the plaque as crew member of the season ({count} wins)."),
+  "ppg.title":"There's room in the hangar for a table tennis table.",
+  "ppg.buy":"Buy a table tennis table",
+  "ppg.broke":"Not enough credits for that.",
+  "ppg.more":"Buy three more balls",
+  "ppg.top":"{name} is top of the table tennis ladder.",
+  "ppg.temper":"That net's too high. And the light's in my eyes. Rematch.",
+  "ppg.champ":"{name} just took the top spot on the table tennis ladder.",
+  "ppg.lost":"Last table tennis ball just went under the fuel truck. Somebody buy more.",
+  "ppg.have":P("{count} ball left.","{count} balls left.")
 };
