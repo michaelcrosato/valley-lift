@@ -7546,5 +7546,14 @@ export const L={
   "tps.now":"Crew share of ground job pay: {pct}%.",
   "tps.pick":"{pct}%",
   "tps.up":"From now on the teams keep {pct}% of what their jobs pay. That went down well.",
-  "tps.down":"The crew share is cut to {pct}%. Nobody says much, but everyone heard."
+  "tps.down":"The crew share is cut to {pct}%. Nobody says much, but everyone heard.",
+  "tmk.title":"Price sheet",
+  "tmk.none":"No sheet yet. A clerk will wire one over for a fee.",
+  "tmk.today":"Prices as of this morning.",
+  "tmk.old":"Prices from a sheet that is {days} days old. They may have moved.",
+  "tmk.row":"{good}: cheapest at {cheap} ({buy}), best paid at {best} ({sell})",
+  "tmk.buy":"Buy a sheet ({cr})",
+  "tmk.sub":"Send one each morning ({cr})",
+  "tmk.unsub":"Stop the morning sheet",
+  "tmk.lapsed":"We couldn't pay for this morning's price sheet, so the clerk stopped sending them."
 };
