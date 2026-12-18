@@ -6812,5 +6812,16 @@ export const L={
   "cmp.ready":"The compost heap has made a fresh barrow of compost for the garden.",
   "cmp.flies":"The compost heap is drawing every fly in the valley straight to my kitchen window.",
   "cmp.used":"A barrow of compost went into the new vegetable patch. It should come up early.",
-  "cmp.have":P("The compost heap has {count} barrow of compost ready.","The compost heap has {count} barrows of compost ready.")
+  "cmp.have":P("The compost heap has {count} barrow of compost ready.","The compost heap has {count} barrows of compost ready."),
+  "vnd.title":"A garage in town is selling off an old snack machine.",
+  "vnd.buy":"Buy the snack machine",
+  "vnd.broke":"Not enough credits for that.",
+  "vnd.stock":"Buy a box of ten snacks",
+  "vnd.fix":"Pay to fix the snack machine",
+  "vnd.isjam":"The snack machine is jammed.",
+  "vnd.kick":"Machine ate my coin. One good kick and it coughed up two bars. Fair trade.",
+  "vnd.jammed":"The snack machine has jammed, and nobody here can kick hard enough to shift it.",
+  "vnd.empty":"The snack machine is empty. Someone took the last chocolate bar and left the raisins.",
+  "vnd.have":P("The snack machine holds {count} snack.","The snack machine holds {count} snacks."),
+  "vnd.sold":P("{count} snack sold so far.","{count} snacks sold so far.")
 };
