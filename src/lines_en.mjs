@@ -7756,5 +7756,12 @@ export const L={
   "tad.buy":"Put up notices for {cr} cr",
   "tad.up":"Your notices are up. {fac} will favour you for another {days} days.",
   "tad.post":"Your notices are up in {place}. Expect more work from {fac}.",
-  "tlc.here":"Known for its {good}: it's cheaper here, and towns far from anyone who makes it pay a little extra."
+  "tlc.here":"Known for its {good}: it's cheaper here, and towns far from anyone who makes it pay a little extra.",
+  "thp.title":"Harrow & Penn",
+  "thp.line":"Harrow & Penn, a rival trading house, work these markets too. Each day they buy one good where it's cheapest and sell it where it pays best.",
+  "thp.sold":"Harrow & Penn came through and sold {good} here, so it pays less for now.",
+  "thp.bought":"Harrow & Penn came through and bought up {good} here, so it costs more for now.",
+  "thp.pay":"Pay them to keep out: {cr} cr for {days} days",
+  "thp.away":"Harrow & Penn are keeping out of this town for another {days} days.",
+  "thp.paid":"Harrow & Penn took your money and will leave {place} alone for a while."
 };
