@@ -7320,5 +7320,10 @@ export const L={
   "mro.named":"Morale officer? Me? All right. Nobody's moping on my watch.",
   "mro.now":"Morale officer: {name}.",
   "mro.none":"The camp has no morale officer.",
-  "mro.pick":"Make {name} morale officer"
+  "mro.pick":"Make {name} morale officer",
+  "brn.broke":"Not enough credits for a day of rest in town.",
+  "brn.out":"I'm running on empty. Job after job after job. I can't remember the last time I sat down.",
+  "brn.rest":"A whole day off in town. I slept, I ate, I looked at the river. I feel human again.",
+  "brn.warn":P("{count} crewmate is worn thin from flying too many jobs.","{count} crewmates are worn thin from flying too many jobs."),
+  "brn.give":"Give {name} a day of rest"
 };
