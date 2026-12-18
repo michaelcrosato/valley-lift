@@ -7623,5 +7623,12 @@ export const L={
   "twh.close":"Give up this warehouse",
   "twh.offer":"A warehouse here costs {cr} cr a day and holds {cap} units of goods.",
   "twh.rent":"Rent a warehouse",
-  "twh.away":"Warehouse at {place}: {count} units stored."
+  "twh.away":"Warehouse at {place}: {count} units stored.",
+  "tcf.title":"Medicine",
+  "tcf.found":"The chemist tested your medicine and found {count} fake units. They've been thrown out.",
+  "tcf.clean":"The chemist tested your medicine. All of it is real.",
+  "tcf.caught":"Word from {place}: {count} units of the medicine you sold there were fake. The town is angry.",
+  "tcf.warn":"This is a poor town. Some of the medicine for sale here may be fake.",
+  "tcf.offer":"A chemist here will test the {count} units of medicine in your hold for {cr} cr and throw out any fakes.",
+  "tcf.test":"Have it tested"
 };
