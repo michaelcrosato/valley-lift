@@ -6963,5 +6963,15 @@ export const L={
   "cpn.table":"The common room has a long table.",
   "cpn.cozy":"The common room feels like home.",
   "cpn.chairs":P("{count} handmade chair.","{count} handmade chairs."),
-  "cpn.shelves":P("{count} shelf.","{count} shelves.")
+  "cpn.shelves":P("{count} shelf.","{count} shelves."),
+  "ttg.title":"With dice and a rulebook, the crew could play a story game around the table once a week.",
+  "ttg.buy":"Buy dice and a rulebook",
+  "ttg.broke":"Not enough credits for that.",
+  "ttg.stormed":"That roll was rigged. I'm done for tonight.",
+  "ttg.finale":"The campaign is over! What an ending. I'll start writing the next one tomorrow.",
+  "ttg.gm":"Game master: {name}.",
+  "ttg.nogm":"Nobody on the crew wants to run the game right now.",
+  "hist.ttg_campaign":"Played a tabletop campaign through to the end",
+  "ttg.prog":P("{count} session into the current campaign.","{count} sessions into the current campaign."),
+  "ttg.done":P("Campaigns finished: {count}.","Campaigns finished: {count}.")
 };
