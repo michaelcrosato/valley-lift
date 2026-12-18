@@ -7079,5 +7079,9 @@ export const L={
   "vol.refuse":"Work all day for nothing? Not me. I'll mind the base.",
   "vol.back":"Back from helping the aid workers. Sore backs all round, but it felt good to fix something for once.",
   "vol.wait":P("The crew can volunteer again in {count} day.","The crew can volunteer again in {count} days."),
-  "vol.done":P("They have volunteered {count} time so far.","They have volunteered {count} times so far.")
+  "vol.done":P("They have volunteered {count} time so far.","They have volunteered {count} times so far."),
+  "iou.cover":"Cover the loan",
+  "iou.broke":"Not enough credits to cover that loan.",
+  "iou.stiffed":"Ten days on and not a credit back. That's the last time I lend to anyone in this crew.",
+  "iou.owes":P("{name} owes {lender} a loan, due in {count} day","{name} owes {lender} a loan, due in {count} days")
 };
