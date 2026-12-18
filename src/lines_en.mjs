@@ -7244,5 +7244,7 @@ export const L={
   "rbo.cook":"{name} made supper last night without being asked. I taught them well.",
   "rbo.storyteller":"{name} told a story by the stove tonight, and had the whole mess listening.",
   "rbo.pious":"{name} sat with me at prayers this morning. They've been doing that a while now.",
-  "rbo.n":P("Habits that rubbed off between close friends: {count}","Habits that rubbed off between close friends: {count}")
+  "rbo.n":P("Habits that rubbed off between close friends: {count}","Habits that rubbed off between close friends: {count}"),
+  "gon.letter":"Got a letter from {name} today. Sounds like they're doing all right.",
+  "gon.n":P("Former crew still writing to old friends: {count}","Former crew still writing to old friends: {count}")
 };
