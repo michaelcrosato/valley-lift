@@ -7510,5 +7510,22 @@ export const L={
   "tfa.line":"Favours owed by {fac}: {n}",
   "tfa.cash":"Cash advance",
   "tfa.goods":"Parts and medicine",
-  "tfa.word":"A good word"
+  "tfa.word":"A good word",
+  "tfr.ask_lend":"{fac} is short of hands. Could you spare one of yours for two days?",
+  "tfr.ask_goods":"{fac} needs spare parts. Could you send two crates from your stores?",
+  "tfr.ask_cash":"{fac} asks for a contribution of {cr} toward their funds.",
+  "tfr.thanks":"{fac} thanks you. They owe you one now.",
+  "tfr.refused":"{fac} heard your answer. They won't forget it.",
+  "tfr.lapsed":"{fac} waited three days for an answer and stopped asking.",
+  "tfr.back":"Back from the job with {fac}. Learned a few things over there.",
+  "tfr.title":"Requests from factions",
+  "tfr.away":"{name} is helping {fac}.",
+  "tfr.line_lend":"{fac} asks to borrow a crewmate for two days. Answer within {days} days.",
+  "tfr.line_goods":"{fac} asks for two crates of parts. Answer within {days} days.",
+  "tfr.line_cash":"{fac} asks for {cr}. Answer within {days} days.",
+  "tfr.send":"Send {name}",
+  "tfr.none":"Nobody free",
+  "tfr.yes":"Agree",
+  "tfr.no":"Say no",
+  "hist.tfr_lent":"Spent two days helping {fac}"
 };
