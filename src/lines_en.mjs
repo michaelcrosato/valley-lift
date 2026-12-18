@@ -7790,5 +7790,10 @@ export const L={
   "tpw.clear":"Drop this town's watches",
   "tpw.hit_sell":"Word from {place}: {good} now sells for {cr} cr, the price you were waiting for.",
   "tpw.hit_buy":"Word from {place}: {good} is down to {cr} cr, the price you were waiting for.",
-  "tpw.lapsed":"The price watch on {good} in {place} has lapsed."
+  "tpw.lapsed":"The price watch on {good} in {place} has lapsed.",
+  "tht.title":"Hometowns",
+  "tht.line":"Land in a crewmate's hometown and they get an afternoon with their people. Towns also trade a little more kindly with the outfit that employs their own.",
+  "tht.row":"{name}: from {place}",
+  "tht.visit":"{name} spent the afternoon with family in {place} and came back smiling.",
+  "tht.fallen":"{place} has fallen to {fac}. {name} grew up there and is taking it hard."
 };
