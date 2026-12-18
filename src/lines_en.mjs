@@ -6912,5 +6912,11 @@ export const L={
   "hrb.buy":"Plant an herb bed",
   "hrb.broke":"Not enough credits for that.",
   "hrb.have":P("{count} bundle of herbs drying in the kitchen.","{count} bundles of herbs drying in the kitchen."),
-  "hrb.used":P("Herbs used: {count} time.","Herbs used: {count} times.")
+  "hrb.used":P("Herbs used: {count} time.","Herbs used: {count} times."),
+  "gsw.title":"Someone suggested drawing names from a hat each winter and swapping presents.",
+  "gsw.buy":"Start a midwinter gift swap",
+  "gsw.broke":"Not enough credits for that.",
+  "gsw.held":"Midwinter gift swap done. Everyone got something they liked.",
+  "gsw.cheap":"Gift swap was nice. Mine looked like it came from the bottom of a drawer, though.",
+  "gsw.have":P("The crew have held {count} midwinter gift swap.","The crew have held {count} midwinter gift swaps.")
 };
