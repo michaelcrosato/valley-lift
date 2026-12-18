@@ -7763,5 +7763,13 @@ export const L={
   "thp.bought":"Harrow & Penn came through and bought up {good} here, so it costs more for now.",
   "thp.pay":"Pay them to keep out: {cr} cr for {days} days",
   "thp.away":"Harrow & Penn are keeping out of this town for another {days} days.",
-  "thp.paid":"Harrow & Penn took your money and will leave {place} alone for a while."
+  "thp.paid":"Harrow & Penn took your money and will leave {place} alone for a while.",
+  "tbx.title":"Barter",
+  "tbx.line":"Times are hard here and coin is scarce. The market will swap its own goods for what it needs, at a better rate than cash.",
+  "tbx.wait":"The market has no more to swap for now. Come back in {days} days.",
+  "tbx.offer":"They want {n} {want} and will give {m} {give} for it.",
+  "tbx.short":"You only have {have} in the hold.",
+  "tbx.full":"Your hold has no room for the swap.",
+  "tbx.go":"Make the swap",
+  "tbx.done":"Swapped {n} {want} for {m} {give} in {place}."
 };
