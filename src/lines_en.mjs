@@ -7249,5 +7249,7 @@ export const L={
   "gon.n":P("Former crew still writing to old friends: {count}","Former crew still writing to old friends: {count}"),
   "clt.broke":"Not enough credits for storage chests.",
   "clt.mess":"A tidy crewmate is sharing a room with a messy one, and it's wearing thin.",
-  "clt.buy":"Buy storage chests for the rooms"
+  "clt.buy":"Buy storage chests for the rooms",
+  "msp.low":P("{count} crewmate is so low it's rubbing off on the people around them.","{count} crewmates are so low it's rubbing off on the people around them."),
+  "msp.high":P("{count} crewmate is in such good spirits it's catching.","{count} crewmates are in such good spirits it's catching.")
 };
