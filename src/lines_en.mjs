@@ -7862,5 +7862,10 @@ export const L={
   "tsl.limit":"Slate limit here: {cr} cr. Room left: {left} cr.",
   "tsl.take":"Take {n} {good} on the slate ({cr} cr)",
   "tsl.paid":"Slate settled in {place}. The trader is glad to see us.",
-  "tsl.late":"We never settled our slate of {cr} cr in {place}. Word has got around, and the trader there won't open one for us again for a month."
+  "tsl.late":"We never settled our slate of {cr} cr in {place}. Word has got around, and the trader there won't open one for us again for a month.",
+  "tlg.title":"Trade ledger",
+  "tlg.line":"Everything you bought and sold at the markets over the past {days} days.",
+  "tlg.row":"{good}: bought {bn} for {bc} cr, sold {sn} for {sc} cr. Made {net} cr.",
+  "tlg.total":"Made from trade in all: {net} cr.",
+  "tlg.best":"Best sale: {n} {good} in {place} for {cr} cr."
 };
