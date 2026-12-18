@@ -7630,5 +7630,13 @@ export const L={
   "tcf.caught":"Word from {place}: {count} units of the medicine you sold there were fake. The town is angry.",
   "tcf.warn":"This is a poor town. Some of the medicine for sale here may be fake.",
   "tcf.offer":"A chemist here will test the {count} units of medicine in your hold for {cr} cr and throw out any fakes.",
-  "tcf.test":"Have it tested"
+  "tcf.test":"Have it tested",
+  "tbd.title":"War bonds",
+  "tbd.offer":"The {fac} are selling war bonds: {cr} cr now, paid back with {pct}% on top in {days} days, if the war goes their way.",
+  "tbd.paid":"The {fac} have paid your war bond in full: {cr} cr.",
+  "tbd.part":"The {fac} lost ground since you bought their war bond, so they paid only part of it: {cr} cr.",
+  "tbd.void":"The {fac} hold no towns any more. Your war bond is worth nothing.",
+  "tbd.sale":"The {fac} are selling war bonds at {cr} cr each, paid back with {pct}% on top in {days} days. They hold {towns} towns now; if they lose some, they pay back only their share. Days left to buy: {left}.",
+  "tbd.buy":"Buy a bond ({cr} cr)",
+  "tbd.held":"War bond with the {fac}: due in {days} days. Towns held: {towns}, against {was} when you bought it. It would pay {cr} cr today."
 };
