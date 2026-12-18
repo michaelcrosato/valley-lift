@@ -7755,5 +7755,6 @@ export const L={
   "tad.line":"Put up notices saying your outfit is for hire. For {days} days, {fac} will send more of their work your way and pay a little better. Their enemies will like you a little less.",
   "tad.buy":"Put up notices for {cr} cr",
   "tad.up":"Your notices are up. {fac} will favour you for another {days} days.",
-  "tad.post":"Your notices are up in {place}. Expect more work from {fac}."
+  "tad.post":"Your notices are up in {place}. Expect more work from {fac}.",
+  "tlc.here":"Known for its {good}: it's cheaper here, and towns far from anyone who makes it pay a little extra."
 };
