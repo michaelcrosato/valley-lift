@@ -7271,5 +7271,13 @@ export const L={
   "kwd.thanks.0":"{name} told me I flew well today. I needed to hear that.",
   "kwd.thanks.1":"{name} said they'd want me on any crew. Funny how much that helps.",
   "kwd.thanks.2":"{name} sat with me a while and said some nice things. I feel a bit more like myself.",
-  "kwd.n":P("{count} kind word has passed between the crew.","{count} kind words have passed between the crew.")
+  "kwd.n":P("{count} kind word has passed between the crew.","{count} kind words have passed between the crew."),
+  "rdl.broke":"Not enough credits for a riddle book.",
+  "rdl.none":"Nobody got it! The answer was a shadow. Same time next week.",
+  "rdl.got":"A shadow! It was a shadow! I got it first, everyone heard.",
+  "rdl.champ":"That's three riddles cracked. I'm the riddle champion of this camp now.",
+  "rdl.top":P("Riddle champion so far: {name}, with {count} win.","Riddle champion so far: {name}, with {count} wins."),
+  "rdl.need":"Nobody on the crew tells riddles at supper.",
+  "rdl.buy":"Buy a riddle book",
+  "hist.rdl_champ":"Became the camp's riddle champion"
 };
