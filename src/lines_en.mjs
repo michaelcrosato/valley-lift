@@ -6907,5 +6907,10 @@ export const L={
   "trt.next":"Next on the tea rota: {name}.",
   "trt.have":P("The crew have shared {count} round of tea.","The crew have shared {count} rounds of tea."),
   "trt.tin":P("Tea left for {count} round.","Tea left for {count} rounds."),
-  "trt.skips":P("Turns skipped: {count}.","Turns skipped: {count}.")
+  "trt.skips":P("Turns skipped: {count}.","Turns skipped: {count}."),
+  "hrb.title":"A bed of healing herbs by the kitchen door would help with colds and cuts.",
+  "hrb.buy":"Plant an herb bed",
+  "hrb.broke":"Not enough credits for that.",
+  "hrb.have":P("{count} bundle of herbs drying in the kitchen.","{count} bundles of herbs drying in the kitchen."),
+  "hrb.used":P("Herbs used: {count} time.","Herbs used: {count} times.")
 };
