@@ -7011,5 +7011,14 @@ export const L={
   "sdo.year":"The starter is a year old today and still going. Best bread in the valley, and I kept it alive.",
   "hist.sdo_died":"Let the crew's sourdough starter die",
   "hist.sdo_year":"Kept the crew's sourdough starter alive for a whole year",
-  "sdo.have":P("The sourdough starter is {count} day old. {name} keeps it fed.","The sourdough starter is {count} days old. {name} keeps it fed.")
+  "sdo.have":P("The sourdough starter is {count} day old. {name} keeps it fed.","The sourdough starter is {count} days old. {name} keeps it fed."),
+  "acr.title":"The common room chairs are hard and wobbly. One good armchair would be fought over, but someone would enjoy it.",
+  "acr.buy":"Buy a good armchair",
+  "acr.broke":"Not enough credits for that.",
+  "acr.rota_off":"Whoever gets there first keeps it.",
+  "acr.rota_on":"There's a rota for it.",
+  "acr.set":"Set a rota",
+  "acr.free":"Drop the rota",
+  "acr.hog":"Three nights in a row in the good chair. Some of us would like to sit down too.",
+  "acr.who":P("{name} has had the good armchair for {count} evening.","{name} has had the good armchair for {count} evenings running.")
 };
