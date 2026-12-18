@@ -7343,5 +7343,14 @@ export const L={
   "xtr.now":"Cross-training: {name} learning {role}, {n} of {of} days",
   "xtr.title":"Cross-train:",
   "xtr.go":"{name} learns {role} from {tname}",
-  "hist.xtr":"Trained as backup {role}"
+  "hist.xtr":"Trained as backup {role}",
+  "vch.offer":"I know someone good: {name}. They're on the hiring list at half the fee, and I'll answer for them.",
+  "vch.hired":"Glad you took {name} on. I won't let you down.",
+  "vch.gone":"Never mind about {name}, then.",
+  "vch.proud":"{name} is doing well out there. Told you.",
+  "vch.let":"You let {name} go. I vouched for them.",
+  "vch.open":"{name} vouches for {rec} ({n} days left to hire)",
+  "vch.line":"{name} answers for {rec}",
+  "hist.vch_known":"Came recommended by {name}",
+  "hist.vch_let":"Saw {name}, a recruit they vouched for, let go"
 };
