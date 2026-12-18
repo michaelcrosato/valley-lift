@@ -7692,5 +7692,13 @@ export const L={
   "tdr.over":"Rain at last around {place}. The drought is over.",
   "tdr.away":"Drought around {place}: {count} towns short of water, {days} days until the rains are due.",
   "tdr.here":"This town is dry too. Sell {parts} more parts and {fuel} more fuel here to sink a deeper well.",
-  "tdr.done":"The deeper well here is pumping, so prices are back to normal."
+  "tdr.done":"The deeper well here is pumping, so prices are back to normal.",
+  "tpn.title":"Town fund",
+  "tpn.give":"Give {cr} cr to the fund",
+  "tpn.line":"You've given {cr} cr to the {place} fund. Another gift now would lift the town's prosperity by {count}.",
+  "tpn.full":"You've given {cr} cr to the {place} fund. The town has all it can use this month, so another gift now won't lift its prosperity.",
+  "tpn.pat":"Your statue stands in the square here, and traders give you a slightly better price.",
+  "tpn.statue":"{place} has put up a statue of you in the square, paid for by the fund you kept filling.",
+  "tpn.kept":"Your statue still stands in {place}. The new owners let it be.",
+  "tpn.torn":"The new owners of {place} pulled down your statue."
 };
