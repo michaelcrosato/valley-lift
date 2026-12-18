@@ -7256,5 +7256,10 @@ export const L={
   "rmt.thanks":"Money's on its way home. That's a weight off. Thank you.",
   "rmt.send":"Wire money home for {name}",
   "rmt.wait":P("{count} homesick crewmate could send money home this week.","{count} homesick crewmates could send money home this week."),
-  "hist.rmt_sent":"Sent money home through the ops radio"
+  "hist.rmt_sent":"Sent money home through the ops radio",
+  "ijk.new.0":"{name} said one word and I lost it. Don't ask. You had to be there.",
+  "ijk.new.1":"Me and {name} have a thing now. If either of us says \"the goat\", we're gone.",
+  "ijk.new.2":"{name} keeps doing the voice. I can't keep a straight face on the radio any more.",
+  "ijk.n":P("{count} inside joke is going round the crew.","{count} inside jokes are going round the crew."),
+  "hist.ijk":"Shares an inside joke with {name}"
 };
