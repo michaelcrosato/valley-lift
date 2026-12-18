@@ -7713,5 +7713,9 @@ export const L={
   "tfw.sign":"Sign for {cr} cr",
   "tfw.on":"{count} units of {good} from {place}, due in {days} days.",
   "tfw.full":"Your contract with {place} came good: {count} units of {good} are in your base stores.",
-  "tfw.half":"Trouble in {place} cut your contract short: only {count} units of {good} reached your base stores."
+  "tfw.half":"Trouble in {place} cut your contract short: only {count} units of {good} reached your base stores.",
+  "tcn.title":"Your hoards",
+  "tcn.word":"Traders across the valley say {good} is getting scarce. They know who's holding it.",
+  "tcn.line":"You hold {count} {good}. That's enough to push its price up {pct}% across the valley.",
+  "tcn.need":"You hold {count} {good}, pushing its price up {pct}% across the valley. The Relief think less of you each day you sit on it."
 };
