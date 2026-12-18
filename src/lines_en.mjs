@@ -7817,5 +7817,10 @@ export const L={
   "tcg.now":"If you went down now, they'd pay {cr} cr.",
   "tcg.buy_btn":"Cover up to {cap} cr ({cr} cr)",
   "tcg.buy":"Cargo covered up to {cr} cr for the next {days} days.",
-  "tcg.paid":"The cargo underwriter paid {cr} cr for the goods we lost."
+  "tcg.paid":"The cargo underwriter paid {cr} cr for the goods we lost.",
+  "tqm.title":"Army surplus",
+  "tqm.line":"Factions that are winning have more of some things than they need. The ones who like you will sell a lot of it cheap, delivered to your base stores.",
+  "tqm.wait":"The {fac} quartermaster has nothing more to sell you for {days} days.",
+  "tqm.buy_btn":"Buy {n} {good} from {fac} ({cr} cr)",
+  "tqm.buy":"{fac} sent {n} {good} from their surplus to our stores."
 };
