@@ -7127,5 +7127,9 @@ export const L={
   "fan.win":"Did you hear that? {town} won! Best day of the week.",
   "fan.champ":"{town} have won the valley league this season. Their fans in the crew won't stop singing.",
   "fan.table":"Valley league:",
-  "fan.row":P("{town} {count} point","{town} {count} points")
+  "fan.row":P("{town} {count} point","{town} {count} points"),
+  "owd.ache":"Cold gets into the old wounds. I'll be stiff as a board till spring.",
+  "owd.buy":"Buy hot water bottles",
+  "owd.broke":"Not enough credits for hot water bottles.",
+  "owd.count":P("{count} crewmate carries old wounds that ache in winter.","{count} crewmates carry old wounds that ache in winter.")
 };
