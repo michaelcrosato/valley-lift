@@ -7035,5 +7035,9 @@ export const L={
   "slp.out":"The sun lamp's bulb has gone.",
   "slp.fix":"Fit a new bulb",
   "slp.dead":"The sun lamp just went pop. Could we get a new bulb before the rest of the winter?",
-  "slp.have":P("The sun lamp has {count} sitting left on this bulb.","The sun lamp has {count} sittings left on this bulb.")
+  "slp.have":P("The sun lamp has {count} sitting left on this bulb.","The sun lamp has {count} sittings left on this bulb."),
+  "scl.done":"The crew turned out the bunkhouse today for the spring clear-out.",
+  "scl.hoard":"Somebody wouldn't let us throw out a single thing. That broken lamp has been in the corner for three years.",
+  "scl.photo":"Look what turned up behind the bunks. That's the whole crew from my first year here. Half of them I haven't thought about in ages.",
+  "scl.soon":P("The crew will turn out the bunkhouse for the spring clear-out in {count} day.","The crew will turn out the bunkhouse for the spring clear-out in {count} days.")
 };
