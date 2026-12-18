@@ -7795,5 +7795,12 @@ export const L={
   "tht.line":"Land in a crewmate's hometown and they get an afternoon with their people. Towns also trade a little more kindly with the outfit that employs their own.",
   "tht.row":"{name}: from {place}",
   "tht.visit":"{name} spent the afternoon with family in {place} and came back smiling.",
-  "tht.fallen":"{place} has fallen to {fac}. {name} grew up there and is taking it hard."
+  "tht.fallen":"{place} has fallen to {fac}. {name} grew up there and is taking it hard.",
+  "tmd.title":"Market day",
+  "tmd.today":"It's market day here. The stalls are full and the traders are in a good mood.",
+  "tmd.haul_line":"Sell {n} crates here today and the whole town feels it.",
+  "tmd.done":"Your haul made it a good market day for the town.",
+  "tmd.tomorrow":"Market day here is tomorrow.",
+  "tmd.next":"The next market day here is in {days} days.",
+  "tmd.haul":"A big haul at the {place} market. The town had a good day of it."
 };
