@@ -7679,5 +7679,11 @@ export const L={
   "tds.b_hand":"Hand them back ({cr} cr)",
   "tds.b_no":"Send them away",
   "tds.watch":"{name} deserted the {fac}. They're still looking for them for another {days} days.",
-  "hist.tds_joined":"Joined after deserting the {fac}"
+  "hist.tds_joined":"Joined after deserting the {fac}",
+  "trc.title":"Rebuilding",
+  "trc.start":"{place} took a beating when it changed hands. They need timber and spare parts to rebuild, and they'll pay well for them.",
+  "trc.done":"{place} has what it needs to rebuild, thanks to you. The new owners and the builders won't forget it.",
+  "trc.slow":"{place} has patched itself up as best it could, without much help.",
+  "trc.here":"This town is rebuilding after the fighting. Still needed: {timber} timber and {parts} spare parts. Timber and parts sell high here. Days left: {days}.",
+  "trc.line":"{place} is rebuilding. Still needed: {timber} timber and {parts} spare parts. Days left: {days}."
 };
