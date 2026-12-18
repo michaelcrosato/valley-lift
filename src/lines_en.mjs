@@ -7162,5 +7162,11 @@ export const L={
   "mug.broke":"Not enough credits for a box of mugs.",
   "mug.smash":"My mug's in pieces on the floor. Thanks a lot, {name}.",
   "mug.buy":"Buy a box of tin mugs",
-  "mug.need":P("{count} crewmate has no mug and keeps borrowing one","{count} crewmates have no mug and keep borrowing one")
+  "mug.need":P("{count} crewmate has no mug and keeps borrowing one","{count} crewmates have no mug and keep borrowing one"),
+  "hus.keep":"Let them keep what they make",
+  "hus.cut":"Take a cut for the base",
+  "hus.ban":"Ban side hustles",
+  "hus.rule.keep":P("Side hustles: {count} crewmate runs one and keeps the takings","Side hustles: {count} crewmates run one and keep the takings"),
+  "hus.rule.cut":P("Side hustles: {count} crewmate runs one, and the base takes a cut","Side hustles: {count} crewmates run one, and the base takes a cut"),
+  "hus.rule.ban":P("Side hustles are banned, and {count} crewmate resents it","Side hustles are banned, and {count} crewmates resent it")
 };
