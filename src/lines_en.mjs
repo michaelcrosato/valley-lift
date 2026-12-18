@@ -7246,5 +7246,8 @@ export const L={
   "rbo.pious":"{name} sat with me at prayers this morning. They've been doing that a while now.",
   "rbo.n":P("Habits that rubbed off between close friends: {count}","Habits that rubbed off between close friends: {count}"),
   "gon.letter":"Got a letter from {name} today. Sounds like they're doing all right.",
-  "gon.n":P("Former crew still writing to old friends: {count}","Former crew still writing to old friends: {count}")
+  "gon.n":P("Former crew still writing to old friends: {count}","Former crew still writing to old friends: {count}"),
+  "clt.broke":"Not enough credits for storage chests.",
+  "clt.mess":"A tidy crewmate is sharing a room with a messy one, and it's wearing thin.",
+  "clt.buy":"Buy storage chests for the rooms"
 };
