@@ -7732,5 +7732,18 @@ export const L={
   "txc.no":"Say no",
   "txc.on":"{name} has {count} crates of {good} in your hold, {days} days left to sell them.",
   "txc.done":"{name} sold their crates and is pleased with the money.",
-  "txc.late":"{name} took back {count} unsold crates and isn't happy about it."
+  "txc.late":"{name} took back {count} unsold crates and isn't happy about it.",
+  "tgl.title":"{place} at a glance",
+  "tgl.pros":"Prosperity: {n} out of 100.",
+  "tgl.famine":"Famine: food is scarce and dear.",
+  "tgl.drought":"Drought: food and fuel cost more until a deeper well is dug.",
+  "tgl.rebuild":"Rebuilding: timber and parts are wanted.",
+  "tgl.uneasy":"People are uneasy.",
+  "tgl.angry":"People are angry and close to rioting.",
+  "tgl.riot":"Rioting: every price is up.",
+  "tgl.embargo":"Under embargo by {fac}: prices are up, and selling here may be noticed.",
+  "tgl.fakes":"Poor town: meds bought here may be fake.",
+  "tgl.statue":"Your statue stands here: better prices for you.",
+  "tgl.store":"You rent a warehouse here.",
+  "tgl.hate":"People remember your crackdown: worse prices for you."
 };
