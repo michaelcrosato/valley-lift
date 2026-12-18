@@ -7395,5 +7395,9 @@ export const L={
   "hzp.on":"Hazard pay is on: risky ground jobs cost a tenth of the reward, and the team tries harder.",
   "hzp.off":"Hazard pay is off: the greedy grumble when sent on risky ground jobs.",
   "hzp.start":"Pay hazard money",
-  "hzp.stop":"Stop hazard pay"
+  "hzp.stop":"Stop hazard pay",
+  "tws.mile":"That's {n} ground jobs in a row without a miss. People are talking about this outfit.",
+  "tws.end":"The run's over at {n} wins. Shake it off.",
+  "tws.line":"Ground jobs won in a row: {n} (next win pays {pct}% more; best run {best})",
+  "hist.tws":"Was part of a run of {n} ground jobs won in a row"
 };
