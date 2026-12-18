@@ -7154,5 +7154,9 @@ export const L={
   "drx.allow":"Allow dares again",
   "drx.banned":"Dares are banned in the barracks.",
   "drx.count":P("Barracks dares: {count} pulled off so far","Barracks dares: {count} pulled off so far"),
-  "hist.drx_win":"Pulled off a daft dare"
+  "hist.drx_win":"Pulled off a daft dare",
+  "cph.hit":"{name}'s favourite saying has caught on around the base.",
+  "cph.drop":"Ask the crew to drop the saying",
+  "hist.cph_hit":"Coined a saying the whole crew picked up",
+  "cph.top":P("{name}'s catchphrase: {count} crewmate saying it","{name}'s catchphrase: {count} crewmates saying it")
 };
