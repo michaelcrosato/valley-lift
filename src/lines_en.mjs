@@ -7179,5 +7179,8 @@ export const L={
   "fth.run.lucky":P("Jobs done in a row: {count}. The crew think you're lucky.","Jobs done in a row: {count}. The crew think you're lucky."),
   "stm.broke":"Not enough credits for storm lanterns.",
   "stm.buy":"Hang storm lanterns in the barracks",
-  "stm.count":P("Storm nights sat out in the barracks: {count}","Storm nights sat out in the barracks: {count}")
+  "stm.count":P("Storm nights sat out in the barracks: {count}","Storm nights sat out in the barracks: {count}"),
+  "rst.broke":"Not enough credits for a training run.",
+  "rst.run":"Take them on a training run",
+  "rst.n":P("{count} crewmate hasn't flown a job in nine days and is getting restless","{count} crewmates haven't flown a job in nine days and are getting restless")
 };
