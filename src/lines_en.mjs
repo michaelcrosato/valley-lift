@@ -7745,5 +7745,10 @@ export const L={
   "tgl.fakes":"Poor town: meds bought here may be fake.",
   "tgl.statue":"Your statue stands here: better prices for you.",
   "tgl.store":"You rent a warehouse here.",
-  "tgl.hate":"People remember your crackdown: worse prices for you."
+  "tgl.hate":"People remember your crackdown: worse prices for you.",
+  "ttf.title":"Tariff",
+  "ttf.rate":"{fac} take {pct}% of what you make selling here.",
+  "ttf.free":"{fac} like you enough to let you sell here without a tariff.",
+  "ttf.lic":"Your {fac} trade licence means no tariff here for another {days} days.",
+  "ttf.buy":"Buy a trade licence: {cr} cr for {days} days"
 };
