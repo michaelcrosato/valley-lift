@@ -7062,5 +7062,11 @@ export const L={
   "cfv.tier_bored":"It isn't enough, and the crew are going stir-crazy indoors.",
   "cfv.bored":"If I have to stare at these four walls for one more evening I'll start talking to the stove. Can we get something to do in here?",
   "cfv.busy":"Winter used to drag. Now there's always a game on or something to make. I could get used to this.",
-  "cfv.count":P("The base has {count} thing to do indoors.","The base has {count} things to do indoors.")
+  "cfv.count":P("The base has {count} thing to do indoors.","The base has {count} things to do indoors."),
+  "bpl.title":"The bunkhouse could do with a bit of green. The market sells trays of pot plants.",
+  "bpl.buy":"Buy pot plants for the bunks",
+  "bpl.broke":"Not enough credits for that.",
+  "bpl.dead":"Came back and my plant's just a brown stick. Nobody thought to water it, then.",
+  "bpl.thanks":"My plant's still green. {name} kept it watered the whole time I was gone. That means a lot.",
+  "bpl.have":P("{count} bunk has a living plant by it.","{count} bunks have a living plant by them.")
 };
