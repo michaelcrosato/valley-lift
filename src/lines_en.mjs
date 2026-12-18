@@ -7487,5 +7487,7 @@ export const L={
   "rnr.snub":"I asked for a break and heard nothing. Fine.",
   "hist.rnr":"Took two days off and came back rested",
   "tll.learned":"That went badly, but we talked it through. We'll know better next time on a job like this ({job}).",
-  "tpb.tll":"Lessons from earlier failures: {n}"
+  "tpb.tll":"Lessons from earlier failures: {n}",
+  "tpb.tfv_like":"{name} enjoys this kind of work",
+  "tpb.tfv_hate":"{name} would rather not do this kind of work"
 };
