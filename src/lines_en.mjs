@@ -7588,5 +7588,17 @@ export const L={
   "tfm.over":"The famine at {place} ran its course. Many people left, and the town is much poorer for it.",
   "tfm.here":"Famine here. Food brought in: {got} of {count} crates. Days left before it breaks the town: {days}.",
   "tfm.away":"Famine at {place}. Food brought in: {got} of {count} crates. Days left: {days}.",
-  "tfm.thx":"People here remember the food you brought in during the famine. Better prices for {days} more days."
+  "tfm.thx":"People here remember the food you brought in during the famine. Better prices for {days} more days.",
+  "tem.title":"Embargo",
+  "tem.start":"The {fac} have declared an embargo on every town held by the {foe}. Anyone seen trading there will answer for it.",
+  "tem.thanks":"The {fac} thank you for standing with them on the embargo.",
+  "tem.seen":"The {fac} saw you selling at {place}, in spite of their embargo. They won't forget it.",
+  "tem.broke":"The {fac} saw you selling at {place}, after you promised to honour their embargo. They feel betrayed.",
+  "tem.kept":"The {fac} have lifted their embargo on the {foe}. You kept your word, and they owe you a favour.",
+  "tem.end":"The {fac} have lifted their embargo on the {foe}.",
+  "tem.line":"The {fac} have an embargo on towns held by the {foe}. Days left: {days}.",
+  "tem.here":"This town is under that embargo. Prices are up by a third, and a sale here may be seen.",
+  "tem.pledged":"You promised the {fac} to honour it.",
+  "tem.pledged_sold":"You promised the {fac} to honour it, but you have sold in their enemy's towns since.",
+  "tem.pledge":"Promise to honour it"
 };
