@@ -7352,5 +7352,11 @@ export const L={
   "vch.open":"{name} vouches for {rec} ({n} days left to hire)",
   "vch.line":"{name} answers for {rec}",
   "hist.vch_known":"Came recommended by {name}",
-  "hist.vch_let":"Saw {name}, a recruit they vouched for, let go"
+  "hist.vch_let":"Saw {name}, a recruit they vouched for, let go",
+  "nrv.start":"That job shook me. I'm not ready for another {job} run.",
+  "nrv.over":"Another {job} run went fine. I think I've got my nerve back.",
+  "nrv.talk":"Had a long talk with {name} about {job} work. It helped, I think.",
+  "nrv.line":"{name} is shaken by {job} jobs",
+  "nrv.btn":"Ask a veteran to talk",
+  "hist.nrv_over":"Got over a bad scare on {job} jobs"
 };
