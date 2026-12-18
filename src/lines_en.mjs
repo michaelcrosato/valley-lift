@@ -6973,5 +6973,13 @@ export const L={
   "ttg.nogm":"Nobody on the crew wants to run the game right now.",
   "hist.ttg_campaign":"Played a tabletop campaign through to the end",
   "ttg.prog":P("{count} session into the current campaign.","{count} sessions into the current campaign."),
-  "ttg.done":P("Campaigns finished: {count}.","Campaigns finished: {count}.")
+  "ttg.done":P("Campaigns finished: {count}.","Campaigns finished: {count}."),
+  "thm.title":"The crew are arguing about the bunkhouse stove.",
+  "thm.now_warm":"It's kept warm, which burns an extra log a day.",
+  "thm.now_mild":"It's kept middling.",
+  "thm.now_cool":"It's kept cool to save wood.",
+  "thm.set_warm":"Keep it warm",
+  "thm.set_mild":"Keep it middling",
+  "thm.set_cool":"Keep it cool",
+  "thm.nowood":"We said we'd keep the stove warm, but there's no wood for it. It's freezing in here."
 };
