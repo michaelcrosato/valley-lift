@@ -7073,5 +7073,11 @@ export const L={
   "owl.buy":"Put up a partition",
   "owl.broke":"Not enough credits for that.",
   "owl.split":"A partition splits the bunkroom, so the early risers and the night owls sleep in peace.",
-  "owl.moan":"Some of us have to be up at five. Could the card players keep it down after midnight?"
+  "owl.moan":"Some of us have to be up at five. Could the card players keep it down after midnight?",
+  "vol.title":"{fac} could use extra hands in the valley this week.",
+  "vol.go":"Send the off-duty crew to help",
+  "vol.refuse":"Work all day for nothing? Not me. I'll mind the base.",
+  "vol.back":"Back from helping the aid workers. Sore backs all round, but it felt good to fix something for once.",
+  "vol.wait":P("The crew can volunteer again in {count} day.","The crew can volunteer again in {count} days."),
+  "vol.done":P("They have volunteered {count} time so far.","They have volunteered {count} times so far.")
 };
