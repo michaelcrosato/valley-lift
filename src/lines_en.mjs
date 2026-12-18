@@ -7885,5 +7885,15 @@ export const L={
   "tpd.pay":"Pay for the pardon ({cr} cr)",
   "tpd.offer":"Word from {fac}: they are willing to forget what we did, for {cr} cr. The offer stands for {days} days.",
   "tpd.done":"{fac} has taken our money. They still don't trust us, but they no longer want us dead.",
-  "tpd.lapsed":"The pardon {fac} offered has lapsed."
+  "tpd.lapsed":"The pardon {fac} offered has lapsed.",
+  "tfz.title":"Freedom of the town",
+  "tfz.line":"A town doing well (prosperity {pros} or more), whose owners like you ({rep} or more) and whose traders count you a regular, can give you the freedom of the town. Its market then gives you a better price, and your crew are welcomed whenever you land.",
+  "tfz.have":"Your outfit's name is on the market hall wall. You have the freedom of this town.",
+  "tfz.need_pros":"The town isn't doing well enough to think about honours right now.",
+  "tfz.need_rep":"The faction that holds this town doesn't like you enough yet.",
+  "tfz.need_tier":"The traders here don't know you well enough yet. Keep trading here.",
+  "tfz.buy":"Accept the freedom of the town ({cr} cr)",
+  "tfz.given":"{place} has given us the freedom of the town. Our name is on the market hall wall.",
+  "tfz.lost":"{place} has new owners, and they have painted over our name.",
+  "tfz.welcome":"{place} turned out to welcome the crew. Everyone's in good spirits."
 };
