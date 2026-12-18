@@ -7399,5 +7399,13 @@ export const L={
   "tws.mile":"That's {n} ground jobs in a row without a miss. People are talking about this outfit.",
   "tws.end":"The run's over at {n} wins. Shake it off.",
   "tws.line":"Ground jobs won in a row: {n} (next win pays {pct}% more; best run {best})",
-  "hist.tws":"Was part of a run of {n} ground jobs won in a row"
+  "hist.tws":"Was part of a run of {n} ground jobs won in a row",
+  "tci.trouble":"{job} is going badly. Pull us out, or do we push on?",
+  "tci.chance":"There's more money on {job} if we push. Your call.",
+  "tci.home":"We're out and on our way home. The client paid {cr} for what we managed.",
+  "tci.ask_trouble":"The team on {job} is in trouble and asks what to do.",
+  "tci.ask_chance":"The team on {job} sees a chance at more pay.",
+  "tci.pull":"Bring them home",
+  "tci.stick":"Stick to the job",
+  "tci.push":"Push on"
 };
