@@ -7222,5 +7222,9 @@ export const L={
   "dbf.sore":"The crew are still sore about the job that went wrong.",
   "dbf.hold":"Call a debrief in the morning",
   "dbf.set":"A debrief is set for the morning.",
-  "dbf.n":P("Debriefs held after a bad job: {count}","Debriefs held after a bad job: {count}")
+  "dbf.n":P("Debriefs held after a bad job: {count}","Debriefs held after a bad job: {count}"),
+  "jtr.broke":"Not enough credits for fuel for a practice flight.",
+  "jtr.done":"First job done! I was shaking the whole way out, but we did it.",
+  "jtr.fly":"Take them up for a practice flight",
+  "jtr.wait":P("{name} hasn't flown a job yet and is getting nervous.","{count} new hires haven't flown a job yet and are getting nervous, {name} most of all.")
 };
