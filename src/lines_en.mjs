@@ -7105,5 +7105,12 @@ export const L={
   "hist.cnf_leak":"A private worry got passed around the bunkroom",
   "clq.out":"Those three eat together, fly together, laugh at their own jokes. The rest of us might as well be furniture.",
   "clq.mix":"Mix up the work pairs",
-  "clq.seen":P("A tight group of {count} has formed in the crew.","A tight group of {count} has formed in the crew.")
+  "clq.seen":P("A tight group of {count} has formed in the crew.","A tight group of {count} has formed in the crew."),
+  "mrl.pitch":"The long wall in the mess is bare plaster. With some paint, the crew could cover it.",
+  "mrl.buy":"Buy paint for a mural",
+  "mrl.broke":"Not enough credits for paint.",
+  "mrl.finished":"The mess hall mural is finished, all twelve panels.",
+  "mrl.done":"Last panel's on. Come and look at the whole wall. We did that.",
+  "hist.mrl_done":"Helped paint the mess hall mural",
+  "mrl.prog":P("Mess hall mural: {count} panel of 12 painted","Mess hall mural: {count} panels of 12 painted")
 };
