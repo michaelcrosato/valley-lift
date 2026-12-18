@@ -7197,5 +7197,9 @@ export const L={
   "lvp.n":P("Promotions celebrated in the mess: {count}","Promotions celebrated in the mess: {count}"),
   "bsv.broke":"Not enough credits for a get-well basket.",
   "bsv.send":"Send a get-well basket",
-  "bsv.low":"{name} is laid up and could do with cheering up."
+  "bsv.low":"{name} is laid up and could do with cheering up.",
+  "hmd.broke":"Not enough credits for new kit.",
+  "hmd.give":"Here, {name}, this old jacket has seen me through some bad weather. Look after it.",
+  "hmd.buy":"Buy new kit for {name}",
+  "hmd.n":P("Old kit handed down: {count}","Old kit handed down: {count}")
 };
