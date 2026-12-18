@@ -7665,5 +7665,19 @@ export const L={
   "tos.w_jail":"they jailed a friend of theirs without a trial.",
   "tos.w_pay":"they cheated them out of a season's pay.",
   "tos.w_land":"they took the land their people farmed.",
-  "tos.talk":"Talk it through"
+  "tos.talk":"Talk it through",
+  "tds.title":"Deserters",
+  "tds.offer":"{name}, a deserter from the {fac}, has turned up at the base asking for help.",
+  "tds.hired":"I won't forget this. The {fac} aren't who I signed up for.",
+  "tds.out":"You flew {name} out of the valley, away from the {fac}. They paid you {cr} cr, all they had.",
+  "tds.out_seen":"You flew {name} out of the valley for {cr} cr, but the {fac} saw it, and they aren't pleased.",
+  "tds.hand":"You handed {name} back to the {fac} for {cr} cr. They're grateful. Your crew is quiet tonight.",
+  "tds.found":"The {fac} know that {name}, who deserted them, flies with you now. They won't let it go.",
+  "tds.card":"{name}, {role}, deserted the {fac}. No hiring fee, and a wage of {cr} cr. While they fly with you, the {fac} may find out. Days to decide: {days}.",
+  "tds.b_hire":"Take them on",
+  "tds.b_out":"Fly them out ({cr} cr)",
+  "tds.b_hand":"Hand them back ({cr} cr)",
+  "tds.b_no":"Send them away",
+  "tds.watch":"{name} deserted the {fac}. They're still looking for them for another {days} days.",
+  "hist.tds_joined":"Joined after deserting the {fac}"
 };
