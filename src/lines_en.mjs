@@ -6786,5 +6786,15 @@ export const L={
   "mov.night_romance":P("Film night: a love story for {count} viewer. Somebody sniffled.","Film night: a love story for {count} viewers. Somebody sniffled."),
   "mov.night_war":P("Film night: a war film for {count} viewer. Loud and long.","Film night: a war film for {count} viewers. Loud and long."),
   "mov.night_western":P("Film night: a western for {count} viewer. Even the quiet ones came.","Film night: a western for {count} viewers. Even the quiet ones came."),
-  "mov.night_horror":P("Film night: a horror film for {count} viewer. Nobody slept well.","Film night: a horror film for {count} viewers. Nobody slept well.")
+  "mov.night_horror":P("Film night: a horror film for {count} viewer. Nobody slept well.","Film night: a horror film for {count} viewers. Nobody slept well."),
+  "hist.crew_season":"Named crew member of the season",
+  "cmo.title":"There's a bare spot on the hangar wall that would suit a plaque.",
+  "cmo.buy":"Hang a crew of the season plaque",
+  "cmo.broke":"Not enough credits for that.",
+  "cmo.empty":"The crew of the season plaque is still blank.",
+  "cmo.nobody":"Nobody did enough work this season to earn the plaque.",
+  "cmo.won":"{name} is crew member of the season. The name goes up on the plaque.",
+  "cmo.legend":"{name} has won the plaque three times. The name gets painted on for good.",
+  "cmo.sulk":"Second place. Again. Whatever.",
+  "cmo.last":P("{name} is on the plaque as crew member of the season ({count} win).","{name} is on the plaque as crew member of the season ({count} wins).")
 };
