@@ -7685,5 +7685,12 @@ export const L={
   "trc.done":"{place} has what it needs to rebuild, thanks to you. The new owners and the builders won't forget it.",
   "trc.slow":"{place} has patched itself up as best it could, without much help.",
   "trc.here":"This town is rebuilding after the fighting. Still needed: {timber} timber and {parts} spare parts. Timber and parts sell high here. Days left: {days}.",
-  "trc.line":"{place} is rebuilding. Still needed: {timber} timber and {parts} spare parts. Days left: {days}."
+  "trc.line":"{place} is rebuilding. Still needed: {timber} timber and {parts} spare parts. Days left: {days}.",
+  "tdr.title":"Drought",
+  "tdr.start":"No rain around {place} for weeks. Wells are running low in {count} towns, and food and fuel prices are climbing.",
+  "tdr.well":"The new well at {place} is pumping. People there will remember who brought the parts and fuel.",
+  "tdr.over":"Rain at last around {place}. The drought is over.",
+  "tdr.away":"Drought around {place}: {count} towns short of water, {days} days until the rains are due.",
+  "tdr.here":"This town is dry too. Sell {parts} more parts and {fuel} more fuel here to sink a deeper well.",
+  "tdr.done":"The deeper well here is pumping, so prices are back to normal."
 };
