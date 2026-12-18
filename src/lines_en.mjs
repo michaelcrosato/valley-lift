@@ -7717,5 +7717,12 @@ export const L={
   "tcn.title":"Your hoards",
   "tcn.word":"Traders across the valley say {good} is getting scarce. They know who's holding it.",
   "tcn.line":"You hold {count} {good}. That's enough to push its price up {pct}% across the valley.",
-  "tcn.need":"You hold {count} {good}, pushing its price up {pct}% across the valley. The Relief think less of you each day you sit on it."
+  "tcn.need":"You hold {count} {good}, pushing its price up {pct}% across the valley. The Relief think less of you each day you sit on it.",
+  "tcd.title":"Crackdown",
+  "tcd.ask":"{faction} want the riot in {place} put down by force and will pay {cr} cr. Their request is on the factions page.",
+  "tcd.line":"{faction} will pay {cr} cr if your crew puts down the riot in {place} by force. They'll remember it, but the Relief will hear of it, the town will be left poorer, some of your crew won't like it, and traders there will charge you more for a month.",
+  "tcd.do":"Put it down",
+  "tcd.no":"Turn it down",
+  "tcd.done":"Your crew broke up the riot in {place}. It's quiet now, but people there won't forget who did it.",
+  "tcd.hate":"People here remember the crackdown. Traders will charge you more for another {days} days."
 };
