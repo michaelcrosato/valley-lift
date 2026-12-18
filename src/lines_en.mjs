@@ -7020,5 +7020,13 @@ export const L={
   "acr.set":"Set a rota",
   "acr.free":"Drop the rota",
   "acr.hog":"Three nights in a row in the good chair. Some of us would like to sit down too.",
-  "acr.who":P("{name} has had the good armchair for {count} evening.","{name} has had the good armchair for {count} evenings running.")
+  "acr.who":P("{name} has had the good armchair for {count} evening.","{name} has had the good armchair for {count} evenings running."),
+  "srl.title":"The town station runs a weekly radio drama. A wireless set in the common room would let the crew follow it.",
+  "srl.buy":"Buy a wireless set",
+  "srl.broke":"Not enough credits for that.",
+  "srl.cliff":"They can't end it there! A whole week to find out what happens. I won't sleep.",
+  "srl.finale":"That was the last episode. I didn't see that ending coming. Same time next week for the new one?",
+  "hist.srl_finale":"Heard the finale of the crew's radio serial",
+  "srl.have":P("The crew have heard {count} episode of this series of the radio serial.","The crew have heard {count} episodes of this series of the radio serial."),
+  "srl.series":P("{count} series finished.","{count} series finished.")
 };
