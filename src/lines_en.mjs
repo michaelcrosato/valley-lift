@@ -6758,5 +6758,13 @@ export const L={
   "wdp.cold":"Woodpile's empty and the hut's freezing. Everyone's sleeping in their jackets.",
   "wdp.slip":"Axe glanced off a knot. I'm fine. Mostly. Somebody find a bandage.",
   "wdp.empty":"The stove is cold.",
-  "wdp.have":P("The woodpile holds {count} log.","The woodpile holds {count} logs.")
+  "wdp.have":P("The woodpile holds {count} log.","The woodpile holds {count} logs."),
+  "lnd.title":"Everyone's washing their socks in the sink. A proper washing line would help.",
+  "lnd.buy":"String up a washing line",
+  "lnd.broke":"Not enough credits for that.",
+  "lnd.pink":"Why are all my shirts pink? {name}, I know this was you.",
+  "lnd.smell":"The hut smells like a wet dog wearing old boots. Laundry. Today. Please.",
+  "lnd.rain":"Rain came in sideways and soaked the whole line. Washing waits for tomorrow.",
+  "lnd.have":P("The washing line went up for the last wash {count} day ago.","The washing line went up for the last wash {count} days ago."),
+  "lnd.overdue":P("Nobody has done laundry in {count} day, and the hut knows it.","Nobody has done laundry in {count} days, and the hut knows it.")
 };
