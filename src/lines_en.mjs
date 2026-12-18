@@ -6939,5 +6939,14 @@ export const L={
   "dtr.went_lake":P("{count} crew member spent the day at the lake.","{count} crew members spent the day at the lake."),
   "dtr.went_hills":P("{count} crew member walked the hills all day.","{count} crew members walked the hills all day."),
   "dtr.went_springs":P("{count} crew member soaked at the hot springs.","{count} crew members soaked at the hot springs."),
-  "dtr.went_fair":P("{count} crew member spent the day at the town fair.","{count} crew members spent the day at the town fair.")
+  "dtr.went_fair":P("{count} crew member spent the day at the town fair.","{count} crew members spent the day at the town fair."),
+  "bsc.title":"Tea is better with a biscuit. A tin in the kitchen would go down well.",
+  "bsc.buy":"Buy a biscuit tin",
+  "bsc.broke":"Not enough credits for that.",
+  "bsc.fill":"Fill the biscuit tin",
+  "bsc.empty":"The biscuit tin is empty again.",
+  "bsc.caught":"Found the crumbs. {name} has been eating the biscuits.",
+  "bsc.blamed":"Everyone thinks I ate the biscuits. I didn't.",
+  "bsc.have":P("{count} biscuit left in the tin.","{count} biscuits left in the tin."),
+  "bsc.thefts":P("Biscuit thieves caught: {count}.","Biscuit thieves caught: {count}.")
 };
