@@ -6831,5 +6831,13 @@ export const L={
   "prc.quarrel":"{name} had one drink too many and said it to my face. Fine. We're done.",
   "prc.have":P("The porch shelf holds {count} bottle.","The porch shelf holds {count} bottles."),
   "prc.round":P("{count} crew member sat out on the porch for a round.","{count} crew members sat out on the porch for a round."),
-  "prc.tales":P("{count} crew member sat out on the porch, and the stories ran late.","{count} crew members sat out on the porch, and the stories ran late.")
+  "prc.tales":P("{count} crew member sat out on the porch, and the stories ran late.","{count} crew members sat out on the porch, and the stories ran late."),
+  "icm.title":"A hand-cranked ice cream churn would make the hot months easier to bear.",
+  "icm.buy":"Buy an ice cream churn",
+  "icm.broke":"Not enough credits for that.",
+  "icm.summer":"The ice cream churn comes out every few days while summer lasts.",
+  "icm.wait":"The ice cream churn is in the cupboard until summer.",
+  "icm.batch":"My arm's about to fall off, but there's ice cream. Bring a bowl.",
+  "icm.cook":"The cook put something extra in this batch and won't say what. Nobody's complaining.",
+  "icm.count":P("{count} batch made so far.","{count} batches made so far.")
 };
