@@ -7380,5 +7380,9 @@ export const L={
   "tdm.pair":"{a} and {b}",
   "tdm.good":"Work well together:",
   "tdm.bad":"Clash on jobs:",
-  "hist.tdm":"Learned to work well with {name}"
+  "hist.tdm":"Learned to work well with {name}",
+  "tld.proven":"Three jobs led, three come home with the pay. People listen to me out there now.",
+  "tld.hint":"The first crewmate you pick leads a ground team. Steadiest choice right now: {name}.",
+  "tld.proven_list":"Proven leaders:",
+  "hist.tld_proven":"Became a proven team leader"
 };
