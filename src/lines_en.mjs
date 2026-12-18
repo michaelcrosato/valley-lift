@@ -7083,5 +7083,10 @@ export const L={
   "iou.cover":"Cover the loan",
   "iou.broke":"Not enough credits to cover that loan.",
   "iou.stiffed":"Ten days on and not a credit back. That's the last time I lend to anyone in this crew.",
-  "iou.owes":P("{name} owes {lender} a loan, due in {count} day","{name} owes {lender} a loan, due in {count} days")
+  "iou.owes":P("{name} owes {lender} a loan, due in {count} day","{name} owes {lender} a loan, due in {count} days"),
+  "gsp.off":"Talk travels fast in the bunkroom. No rule against gossip is posted.",
+  "gsp.on":"A note on the board says: no talking about crewmates behind their backs.",
+  "gsp.post":"Post a no-gossip rule",
+  "gsp.lift":"Take the rule down",
+  "gsp.caught":"I heard what {name} has been saying about me. Say it to my face next time."
 };
