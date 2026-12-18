@@ -7186,5 +7186,10 @@ export const L={
   "rod.broke":"Not enough credits for fishing rods.",
   "rod.buy":"Buy a few fishing rods",
   "rod.pitch":"A few fishing rods would give the crew a reason to wander down to the river on a quiet day.",
-  "rod.count":P("Fishing trips: {count} catch brought home so far","Fishing trips: {count} catches brought home so far")
+  "rod.count":P("Fishing trips: {count} catch brought home so far","Fishing trips: {count} catches brought home so far"),
+  "svn.broke":"Not enough credits for a display shelf.",
+  "svn.buy":"Put up a display shelf",
+  "svn.shelf":P("The souvenir shelf in the mess has {count} keepsake on it now, and the crew stopped to admire it.","The souvenir shelf in the mess has {count} keepsakes on it now, and the crew stopped to admire it."),
+  "svn.shelf.n":P("Souvenir shelf: {count} keepsake from past jobs","Souvenir shelf: {count} keepsakes from past jobs"),
+  "svn.pile":P("Souvenirs: {count} keepsake piled under the bunks","Souvenirs: {count} keepsakes piled under the bunks")
 };
