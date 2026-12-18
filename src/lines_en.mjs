@@ -6846,5 +6846,14 @@ export const L={
   "knt.gift":"{name} knitted me a scarf. It's lumpy at one end and I love it.",
   "knt.self":"Everyone else has a scarf now, so this one's mine.",
   "knt.have":P("The knitting basket has {count} ball of wool.","The knitting basket has {count} balls of wool."),
-  "knt.worn":P("{count} crew member has a hand-knitted scarf.","{count} crew members have hand-knitted scarves.")
+  "knt.worn":P("{count} crew member has a hand-knitted scarf.","{count} crew members have hand-knitted scarves."),
+  "mse.buy":"Buy a mousetrap",
+  "mse.broke":"Not enough credits for that.",
+  "mse.none":"No mice in the stores right now.",
+  "mse.arrive":"Droppings behind the flour sacks. Mice have moved in for the winter.",
+  "mse.flour":"Mice got into the flour again. That's a bake gone.",
+  "mse.clear":"The last mouse is gone. The stores are safe again.",
+  "mse.gone":"The mice have headed back outside for the spring.",
+  "mse.have":P("{count} mouse is living in the stores.","{count} mice are living in the stores."),
+  "mse.traps":P("{count} mousetrap is set.","{count} mousetraps are set.")
 };
