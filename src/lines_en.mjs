@@ -7527,5 +7527,12 @@ export const L={
   "tfr.none":"Nobody free",
   "tfr.yes":"Agree",
   "tfr.no":"Say no",
-  "hist.tfr_lent":"Spent two days helping {fac}"
+  "hist.tfr_lent":"Spent two days helping {fac}",
+  "tdo.title":"Delivery orders",
+  "tdo.offer":"{place} wants {count} units of {good} within {days} days. Bonus on top of the price: {cr}.",
+  "tdo.mine":"{place}: {got} of {count} units of {good} delivered. Days left: {days}.",
+  "tdo.take":"Take the order",
+  "tdo.took":"Order taken: {count} units of {good} for {place}. Sell them there to fill it.",
+  "tdo.done":"{place} has everything it ordered. Bonus paid: {cr}.",
+  "tdo.late":"The order for {place} ran out of time. They will look elsewhere next time."
 };
