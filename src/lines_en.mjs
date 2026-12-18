@@ -7182,5 +7182,9 @@ export const L={
   "stm.count":P("Storm nights sat out in the barracks: {count}","Storm nights sat out in the barracks: {count}"),
   "rst.broke":"Not enough credits for a training run.",
   "rst.run":"Take them on a training run",
-  "rst.n":P("{count} crewmate hasn't flown a job in nine days and is getting restless","{count} crewmates haven't flown a job in nine days and are getting restless")
+  "rst.n":P("{count} crewmate hasn't flown a job in nine days and is getting restless","{count} crewmates haven't flown a job in nine days and are getting restless"),
+  "rod.broke":"Not enough credits for fishing rods.",
+  "rod.buy":"Buy a few fishing rods",
+  "rod.pitch":"A few fishing rods would give the crew a reason to wander down to the river on a quiet day.",
+  "rod.count":P("Fishing trips: {count} catch brought home so far","Fishing trips: {count} catches brought home so far")
 };
