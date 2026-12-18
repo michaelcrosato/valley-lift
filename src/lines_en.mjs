@@ -7217,5 +7217,10 @@ export const L={
   "kty.buy.1":"The kitty is full, and the crew have bought an old record player for the mess.",
   "kty.buy.2":"The kitty is full, and the crew have bought a proper coffee pot for the mess.",
   "kty.buy.3":"The kitty is full, and the crew have bought a long table so everyone can eat together.",
-  "kty.buy.4":"The kitty is full, and the crew have strung up a hammock behind the hangar."
+  "kty.buy.4":"The kitty is full, and the crew have strung up a hammock behind the hangar.",
+  "dbf.blame":"That job went wrong because of {name}, and everyone knows it.",
+  "dbf.sore":"The crew are still sore about the job that went wrong.",
+  "dbf.hold":"Call a debrief in the morning",
+  "dbf.set":"A debrief is set for the morning.",
+  "dbf.n":P("Debriefs held after a bad job: {count}","Debriefs held after a bad job: {count}")
 };
