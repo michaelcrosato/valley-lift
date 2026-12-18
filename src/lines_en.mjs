@@ -7168,5 +7168,9 @@ export const L={
   "hus.ban":"Ban side hustles",
   "hus.rule.keep":P("Side hustles: {count} crewmate runs one and keeps the takings","Side hustles: {count} crewmates run one and keep the takings"),
   "hus.rule.cut":P("Side hustles: {count} crewmate runs one, and the base takes a cut","Side hustles: {count} crewmates run one, and the base takes a cut"),
-  "hus.rule.ban":P("Side hustles are banned, and {count} crewmate resents it","Side hustles are banned, and {count} crewmates resent it")
+  "hus.rule.ban":P("Side hustles are banned, and {count} crewmate resents it","Side hustles are banned, and {count} crewmates resent it"),
+  "pkg.broke":"Not enough credits for a parcel.",
+  "pkg.none":"Another post run and nothing from home. A month now. Have they forgotten me?",
+  "pkg.send":"Send a parcel of valley treats",
+  "pkg.wait":P("{name} is homesick and last had a parcel {count} day ago","{name} is homesick and last had a parcel {count} days ago")
 };
