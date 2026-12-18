@@ -7093,5 +7093,7 @@ export const L={
   "tyb.buy":"Hang a thank-you board",
   "tyb.broke":"Not enough credits for a cork board.",
   "tyb.forgot":"Everyone else has a note on that board. Nobody's pinned a thing for me in a month.",
-  "tyb.count":P("Thank-you board: {count} note pinned so far","Thank-you board: {count} notes pinned so far")
+  "tyb.count":P("Thank-you board: {count} note pinned so far","Thank-you board: {count} notes pinned so far"),
+  "apo.yes":"{name} came and said sorry, properly. Fine. Let's start over.",
+  "apo.no":"I tried to make it right with {name}. Got the door shut in my face."
 };
