@@ -7878,5 +7878,12 @@ export const L={
   "tcs.bought":"We paid the release fee. {name} stays with us.",
   "tcs.gone":"{name} has gone to serve with {fac} for {days} days.",
   "tcs.back":"{name} is back from serving. Tired, but they learned a lot out there.",
-  "hist.tcs":"Was called up and served with a faction's forces"
+  "hist.tcs":"Was called up and served with a faction's forces",
+  "tpd.title":"Pardons",
+  "tpd.line":"A faction that hates you will sometimes let bygones be bygones, for a price. Its enemies won't like seeing you buy your way back in.",
+  "tpd.row":"{fac} will drop its grudge for {cr} cr. The offer stands for {days} more days.",
+  "tpd.pay":"Pay for the pardon ({cr} cr)",
+  "tpd.offer":"Word from {fac}: they are willing to forget what we did, for {cr} cr. The offer stands for {days} days.",
+  "tpd.done":"{fac} has taken our money. They still don't trust us, but they no longer want us dead.",
+  "tpd.lapsed":"The pardon {fac} offered has lapsed."
 };
