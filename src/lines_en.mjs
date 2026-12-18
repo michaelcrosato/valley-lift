@@ -7810,5 +7810,12 @@ export const L={
   "twb.buy":"Bought a {fac} war bond for {cr} cr. They won't forget it.",
   "twb.paid":"{fac} has paid back its war bond in full: {cr} cr.",
   "twb.part":"{fac} lost ground and could only pay back {cr} cr of its war bond.",
-  "twb.lost":"{fac} has nothing left to pay its war bond with. The money is gone."
+  "twb.lost":"{fac} has nothing left to pay its war bond with. The money is gone.",
+  "tcg.title":"Cargo cover",
+  "tcg.line":"An underwriter will cover what's in your hold for {days} days. Go down with goods aboard and they pay seven tenths of what the legal goods were worth, up to your limit. Arms and spirits are never covered.",
+  "tcg.on":"Your cargo is covered up to {cr} cr for {days} more days.",
+  "tcg.now":"If you went down now, they'd pay {cr} cr.",
+  "tcg.buy_btn":"Cover up to {cap} cr ({cr} cr)",
+  "tcg.buy":"Cargo covered up to {cr} cr for the next {days} days.",
+  "tcg.paid":"The cargo underwriter paid {cr} cr for the goods we lost."
 };
