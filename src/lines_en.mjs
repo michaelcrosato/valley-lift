@@ -6897,5 +6897,15 @@ export const L={
   "pkl.spoil":"That batch of pickles went cloudy. Had to throw it out.",
   "pkl.jarred":P("Put up one jar of pickles for the winter.","Put up {count} jars of pickles for the winter."),
   "pkl.have":P("{count} jar of pickles on the shelf.","{count} jars of pickles on the shelf."),
-  "pkl.ate":P("The crew have opened {count} jar so far.","The crew have opened {count} jars so far.")
+  "pkl.ate":P("The crew have opened {count} jar so far.","The crew have opened {count} jars so far."),
+  "trt.title":"Nobody agrees on whose turn it is to make the tea. A tea tin and a rota on the wall would settle it.",
+  "trt.buy":"Buy a tea tin and pin up a rota",
+  "trt.broke":"Not enough credits for that.",
+  "trt.more":"Buy more tea",
+  "trt.out":"My turn on the tea rota, and the tin is empty.",
+  "trt.skip":"Didn't get round to the tea this morning. Someone else can do it.",
+  "trt.next":"Next on the tea rota: {name}.",
+  "trt.have":P("The crew have shared {count} round of tea.","The crew have shared {count} rounds of tea."),
+  "trt.tin":P("Tea left for {count} round.","Tea left for {count} rounds."),
+  "trt.skips":P("Turns skipped: {count}.","Turns skipped: {count}.")
 };
