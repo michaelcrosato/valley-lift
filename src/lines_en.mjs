@@ -7001,5 +7001,15 @@ export const L={
   "hwt.broke":"Not enough credits for that.",
   "hwt.cold":"Cold shower again this morning. Whoever is first in there, leave some hot water for the rest of us.",
   "hwt.hog":"Somebody stood under the hot water for half an hour and the rest of us froze. You know who you are.",
-  "hwt.title":P("{count} of the crew got a cold shower this morning, because the hot water ran out.","{count} of the crew got a cold shower this morning, because the hot water ran out.")
+  "hwt.title":P("{count} of the crew got a cold shower this morning, because the hot water ran out.","{count} of the crew got a cold shower this morning, because the hot water ran out."),
+  "sdo.title":"A baker in town gives away jars of sourdough starter. Someone would have to feed it every day.",
+  "sdo.again":"The last starter died. A baker in town has another jar if the crew want to try again.",
+  "sdo.buy":"Bring back a jar of starter",
+  "sdo.broke":"Not enough credits for that.",
+  "sdo.hungry":"Nobody fed it today.",
+  "sdo.died":"I forgot to feed the starter and now it's just a jar of grey paste. I'm sorry, everyone.",
+  "sdo.year":"The starter is a year old today and still going. Best bread in the valley, and I kept it alive.",
+  "hist.sdo_died":"Let the crew's sourdough starter die",
+  "hist.sdo_year":"Kept the crew's sourdough starter alive for a whole year",
+  "sdo.have":P("The sourdough starter is {count} day old. {name} keeps it fed.","The sourdough starter is {count} days old. {name} keeps it fed.")
 };
