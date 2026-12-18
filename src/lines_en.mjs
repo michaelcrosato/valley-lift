@@ -6981,5 +6981,8 @@ export const L={
   "thm.set_warm":"Keep it warm",
   "thm.set_mild":"Keep it middling",
   "thm.set_cool":"Keep it cool",
-  "thm.nowood":"We said we'd keep the stove warm, but there's no wood for it. It's freezing in here."
+  "thm.nowood":"We said we'd keep the stove warm, but there's no wood for it. It's freezing in here.",
+  "cfd.helped":"Talked it all through with {name} last night. I feel a lot lighter.",
+  "cfd.talked":"Had a long talk with {name}. It helped a bit.",
+  "cfd.argued":"Tried to talk to {name} about how I'm doing. It turned into a row."
 };
