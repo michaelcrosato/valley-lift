@@ -6823,5 +6823,13 @@ export const L={
   "vnd.jammed":"The snack machine has jammed, and nobody here can kick hard enough to shift it.",
   "vnd.empty":"The snack machine is empty. Someone took the last chocolate bar and left the raisins.",
   "vnd.have":P("The snack machine holds {count} snack.","The snack machine holds {count} snacks."),
-  "vnd.sold":P("{count} snack sold so far.","{count} snacks sold so far.")
+  "vnd.sold":P("{count} snack sold so far.","{count} snacks sold so far."),
+  "prc.title":"The back porch catches the evening light. It just needs a shelf and something to pour.",
+  "prc.buy":"Put up a porch shelf",
+  "prc.broke":"Not enough credits for that.",
+  "prc.stock":"Buy four bottles in town",
+  "prc.quarrel":"{name} had one drink too many and said it to my face. Fine. We're done.",
+  "prc.have":P("The porch shelf holds {count} bottle.","The porch shelf holds {count} bottles."),
+  "prc.round":P("{count} crew member sat out on the porch for a round.","{count} crew members sat out on the porch for a round."),
+  "prc.tales":P("{count} crew member sat out on the porch, and the stories ran late.","{count} crew members sat out on the porch, and the stories ran late.")
 };
