@@ -7204,5 +7204,9 @@ export const L={
   "hmd.n":P("Old kit handed down: {count}","Old kit handed down: {count}"),
   "adm.yes":"So it was you leaving those notes, {name}? Good. I was hoping it was.",
   "adm.now":"Someone keeps leaving unsigned notes for {name}.",
-  "adm.n":P("Secret admirers who owned up and were welcomed: {count}","Secret admirers who owned up and were welcomed: {count}")
+  "adm.n":P("Secret admirers who owned up and were welcomed: {count}","Secret admirers who owned up and were welcomed: {count}"),
+  "bnk.n":P("Crew sharing rooms: {count} pair","Crew sharing rooms: {count} pairs"),
+  "bnk.friends":"Put friends in together",
+  "bnk.shuffle":"Shuffle the rooms",
+  "bnk.wait":P("Rooms can be changed again in {count} day.","Rooms can be changed again in {count} days.")
 };
