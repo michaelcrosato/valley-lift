@@ -7333,5 +7333,9 @@ export const L={
   "sht.buy":"Buy a {role} manual",
   "ggp.bond":"{name} is half my age and twice as fast. I'll keep an eye on that one. Someone has to.",
   "ggp.mix":"Old hands over 45: {old}. Young hires under 29: {young}.",
-  "hist.ggp_bond":"Formed a bond across the years with {name}"
+  "hist.ggp_bond":"Formed a bond across the years with {name}",
+  "pgp.thanks":"Paid the same as the rest now? Thank you. It was never really about the money. Mostly.",
+  "pgp.warn":P("{count} crewmate feels underpaid next to others of the same rank.","{count} crewmates feel underpaid next to others of the same rank."),
+  "pgp.match":"Raise {name}'s wage to {wage}",
+  "hist.pgp_match":"Had their wage raised to match the crew"
 };
