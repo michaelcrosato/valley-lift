@@ -6918,5 +6918,15 @@ export const L={
   "gsw.broke":"Not enough credits for that.",
   "gsw.held":"Midwinter gift swap done. Everyone got something they liked.",
   "gsw.cheap":"Gift swap was nice. Mine looked like it came from the bottom of a drawer, though.",
-  "gsw.have":P("The crew have held {count} midwinter gift swap.","The crew have held {count} midwinter gift swaps.")
+  "gsw.have":P("The crew have held {count} midwinter gift swap.","The crew have held {count} midwinter gift swaps."),
+  "lsn.title":"The crew grew up speaking different languages. With a blackboard, they could teach each other.",
+  "lsn.buy":"Put up a blackboard for lessons",
+  "lsn.broke":"Not enough credits for that.",
+  "lsn.quit":"I can't get my tongue round these words. I'm done for today.",
+  "lsn.spoke":"Had a whole conversation with {name} in their language today. Slowly, but we did it.",
+  "lsn.teacher":"Teaching now: {name}.",
+  "lsn.noteacher":"Nobody on the crew wants to teach right now.",
+  "hist.lsn_learned":"Learned to speak a crewmate's language",
+  "lsn.have":P("The blackboard has seen {count} lesson.","The blackboard has seen {count} lessons."),
+  "lsn.spoken":P("{count} crew member has learned a new language.","{count} crew members have learned a new language.")
 };
