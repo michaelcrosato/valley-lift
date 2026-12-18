@@ -7434,5 +7434,13 @@ export const L={
   "tsc.r_usual":"Scouts are back from the {fac} job, {job}. Nothing out of the ordinary.",
   "tsc.r_alert":"Scouts are back from the {fac} job, {job}. The camp is on alert, so plan for a fight.",
   "tpb.tsc_quiet":"Scouts found quiet ground",
-  "tpb.tsc_alert":"Scouts found the camp on alert"
+  "tpb.tsc_alert":"Scouts found the camp on alert",
+  "tsp.title":"Spoils from ground jobs",
+  "tsp.line":"The team from {job} brought back spoils worth {cr}: {names}.",
+  "tsp.bank":"Bank it ({cr})",
+  "tsp.share":"Split it ({cr} to us)",
+  "tsp.keep":"Let them keep it",
+  "tsp.found":"We're back from {job} with spoils worth {cr}. Your call what happens to them.",
+  "tsp.gone":"Nobody decided on the spoils from {job}, so the team divided them up.",
+  "hist.tsp_kept":"Was allowed to keep the spoils from {job}"
 };
