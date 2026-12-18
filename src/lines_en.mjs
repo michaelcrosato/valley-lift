@@ -7407,5 +7407,17 @@ export const L={
   "tci.ask_chance":"The team on {job} sees a chance at more pay.",
   "tci.pull":"Bring them home",
   "tci.stick":"Stick to the job",
-  "tci.push":"Push on"
+  "tci.push":"Push on",
+  "tpb.lead":"{name} leads",
+  "tpb.lead_good":"{name} leads well",
+  "tpb.lead_bad":"{name} is a poor leader for this",
+  "tpb.shaken":"{name} is shaken by this kind of job",
+  "tpb.knack":"{name} has a knack for it ({n}/3)",
+  "tpb.backup":"{name} is a backup gun",
+  "tpb.pair":"{a} and {b} work well together",
+  "tpb.clash":"{a} and {b} clash",
+  "tpb.want_in":"the client asked for {name}",
+  "tpb.want_out":"the client asked for {name}, who isn't picked",
+  "tpb.hzp_on":"hazard pay is on",
+  "tpb.hzp_off":"risky job, no hazard pay"
 };
