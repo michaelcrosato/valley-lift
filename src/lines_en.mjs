@@ -7172,5 +7172,9 @@ export const L={
   "pkg.broke":"Not enough credits for a parcel.",
   "pkg.none":"Another post run and nothing from home. A month now. Have they forgotten me?",
   "pkg.send":"Send a parcel of valley treats",
-  "pkg.wait":P("{name} is homesick and last had a parcel {count} day ago","{name} is homesick and last had a parcel {count} days ago")
+  "pkg.wait":P("{name} is homesick and last had a parcel {count} day ago","{name} is homesick and last had a parcel {count} days ago"),
+  "fth.lucky":P("{count} job in a row without a slip. The crew are starting to say you're lucky.","{count} jobs in a row without a slip. The crew are starting to say you're lucky."),
+  "fth.broken":P("The run of {count} good job is over, and the crew are rattled.","The run of {count} good jobs is over, and the crew are rattled."),
+  "fth.run":P("Jobs done in a row: {count}","Jobs done in a row: {count}"),
+  "fth.run.lucky":P("Jobs done in a row: {count}. The crew think you're lucky.","Jobs done in a row: {count}. The crew think you're lucky.")
 };
