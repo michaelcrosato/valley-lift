@@ -7424,5 +7424,15 @@ export const L={
   "tkw.worn":"The ground teams' gear is getting worn. It will start costing us on jobs.",
   "tkw.line":"Field gear wear: {n}%",
   "tkw.fix":"Replace worn gear ({cr})",
-  "tpb.worn":"field gear is worn ({n}%)"
+  "tpb.worn":"field gear is worn ({n}%)",
+  "tsc.btn":"Scout ahead ({cr})",
+  "tsc.note":"Nobody has looked at this ground yet.",
+  "tsc.quiet":"Scouted: the ground looks quiet.",
+  "tsc.usual":"Scouted: expect the usual trouble.",
+  "tsc.alert":"Scouted: the camp is on alert. The team will prepare for it.",
+  "tsc.r_quiet":"Scouts are back from the {fac} job, {job}. The ground looks quiet.",
+  "tsc.r_usual":"Scouts are back from the {fac} job, {job}. Nothing out of the ordinary.",
+  "tsc.r_alert":"Scouts are back from the {fac} job, {job}. The camp is on alert, so plan for a fight.",
+  "tpb.tsc_quiet":"Scouts found quiet ground",
+  "tpb.tsc_alert":"Scouts found the camp on alert"
 };
