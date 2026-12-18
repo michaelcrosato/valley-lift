@@ -7706,5 +7706,12 @@ export const L={
   "tur.angry":"People here are angry and close to rioting. Food and meds sold here help calm things.",
   "tur.riot":"The town is rioting. Prices are up, and the owners are losing their grip. Sell at least {count} food or meds at once to end it.",
   "tur.calm":"Your delivery ended the riot in {place}. The owners are grateful.",
-  "tur.riot_r":"Riots have broken out in {place}. Prices there are up, and the faction that holds it is losing its grip."
+  "tur.riot_r":"Riots have broken out in {place}. Prices there are up, and the faction that holds it is losing its grip.",
+  "tfw.title":"Harvest contracts",
+  "tfw.offer":"A supplier in {place} is offering next week's {good} ({count} units) at a discount, paid up front. It's on the market page.",
+  "tfw.line":"{place} offers {count} units of {good} for {cr} cr, paid now. The goods arrive in your base stores in {days} days. If the town changes hands, or famine or drought hits it first, only half will come.",
+  "tfw.sign":"Sign for {cr} cr",
+  "tfw.on":"{count} units of {good} from {place}, due in {days} days.",
+  "tfw.full":"Your contract with {place} came good: {count} units of {good} are in your base stores.",
+  "tfw.half":"Trouble in {place} cut your contract short: only {count} units of {good} reached your base stores."
 };
