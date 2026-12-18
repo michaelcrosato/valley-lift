@@ -7569,5 +7569,10 @@ export const L={
   "tex.line_offer":"{fac} offers {cr} now and {pct}% extra on their flown jobs for {days} days, if you fly nothing for: {foes}.",
   "tex.line_on":"Working only with {fac}: {pct}% extra on their jobs. Days left: {days}. Fly nothing for: {foes}.",
   "tex.accept":"Sign",
-  "tex.decline":"Turn it down"
+  "tex.decline":"Turn it down",
+  "tpr.thrive":"{place} is doing well. Shops are full and prices are up.",
+  "tpr.slump":"{place} is struggling. Food and medicine fetch a good price there now.",
+  "tpr.here_hi":"{place} is thriving (prosperity {n}). Everything costs and pays a little more.",
+  "tpr.here_mid":"{place} is getting by (prosperity {n}).",
+  "tpr.here_lo":"{place} is struggling (prosperity {n}). Food and medicine sell well; little else does."
 };
