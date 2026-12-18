@@ -7476,5 +7476,14 @@ export const L={
   "tsq.w8":"Harrier",
   "tsq.w9":"Willow",
   "mark.tov":"Your team",
-  "tov.thanks":"Good to hear rotors overhead. That changed things down here."
+  "tov.thanks":"Good to hear rotors overhead. That changed things down here.",
+  "rnr.title":"Time off:",
+  "rnr.away":"{name} is away for a couple of days.",
+  "rnr.give":"Give {name} two days off ({cr})",
+  "rnr.grant":"{name} asked for a break: grant it ({cr})",
+  "rnr.off":"Two days off? I won't argue. See you soon.",
+  "rnr.back":"I'm back, and I feel like a person again.",
+  "rnr.ask":"Could I have a couple of days away from the base? It's been a long month.",
+  "rnr.snub":"I asked for a break and heard nothing. Fine.",
+  "hist.rnr":"Took two days off and came back rested"
 };
