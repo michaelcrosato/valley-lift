@@ -7056,5 +7056,11 @@ export const L={
   "tun.set_dance":"Dance",
   "tun.set_turn":"Take turns",
   "tun.set_off":"Switch it off",
-  "tun.fans":P("{count} of the crew like what's playing.","{count} of the crew like what's playing.")
+  "tun.fans":P("{count} of the crew like what's playing.","{count} of the crew like what's playing."),
+  "cfv.tier_busy":"There's plenty to keep everyone busy through the winter.",
+  "cfv.tier_fine":"It's enough to get by, but more would help the long evenings.",
+  "cfv.tier_bored":"It isn't enough, and the crew are going stir-crazy indoors.",
+  "cfv.bored":"If I have to stare at these four walls for one more evening I'll start talking to the stove. Can we get something to do in here?",
+  "cfv.busy":"Winter used to drag. Now there's always a game on or something to make. I could get used to this.",
+  "cfv.count":P("The base has {count} thing to do indoors.","The base has {count} things to do indoors.")
 };
