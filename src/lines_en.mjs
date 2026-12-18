@@ -7312,5 +7312,9 @@ export const L={
   "crl.share":"Share all food",
   "crl.nobets":"No betting games",
   "crl.boots":"Boots off indoors",
-  "crl.music":"Music on Fridays"
+  "crl.music":"Music on Fridays",
+  "frv.start":"Right, {name}. From today we count jobs. Most jobs each week wins. Loser makes the tea.",
+  "frv.won":"That's the rivalry done, and I came out on top. Good effort, {name}. Your turn to make the tea.",
+  "frv.score":"Rivalry: {a} has won {wa} weeks and {b} has won {wb}.",
+  "hist.frv_won":"Won a month-long rivalry with {name}"
 };
