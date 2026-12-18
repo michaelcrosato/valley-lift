@@ -6855,5 +6855,12 @@ export const L={
   "mse.clear":"The last mouse is gone. The stores are safe again.",
   "mse.gone":"The mice have headed back outside for the spring.",
   "mse.have":P("{count} mouse is living in the stores.","{count} mice are living in the stores."),
-  "mse.traps":P("{count} mousetrap is set.","{count} mousetraps are set.")
+  "mse.traps":P("{count} mousetrap is set.","{count} mousetraps are set."),
+  "mkt.title":"The town holds a market once a week, and stalls are cheap to rent.",
+  "mkt.buy":"Rent a market stall",
+  "mkt.broke":"Not enough credits for that.",
+  "mkt.empty":"Went down to the market and had nothing to sell. Nice day out, though.",
+  "mkt.sold":"Sold everything we had at the market. That's {cr} credits for the base.",
+  "mkt.short":"Market was slow today. Only {cr} credits. Honest.",
+  "mkt.have":P("The market stall has run {count} week and earned {cr} credits.","The market stall has run {count} weeks and earned {cr} credits.")
 };
