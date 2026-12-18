@@ -7176,5 +7176,8 @@ export const L={
   "fth.lucky":P("{count} job in a row without a slip. The crew are starting to say you're lucky.","{count} jobs in a row without a slip. The crew are starting to say you're lucky."),
   "fth.broken":P("The run of {count} good job is over, and the crew are rattled.","The run of {count} good jobs is over, and the crew are rattled."),
   "fth.run":P("Jobs done in a row: {count}","Jobs done in a row: {count}"),
-  "fth.run.lucky":P("Jobs done in a row: {count}. The crew think you're lucky.","Jobs done in a row: {count}. The crew think you're lucky.")
+  "fth.run.lucky":P("Jobs done in a row: {count}. The crew think you're lucky.","Jobs done in a row: {count}. The crew think you're lucky."),
+  "stm.broke":"Not enough credits for storm lanterns.",
+  "stm.buy":"Hang storm lanterns in the barracks",
+  "stm.count":P("Storm nights sat out in the barracks: {count}","Storm nights sat out in the barracks: {count}")
 };
