@@ -7330,5 +7330,8 @@ export const L={
   "sht.expert":"{name} came to me with a question again. Happy to help. It's nice to be the one who knows.",
   "sht.pester":"{name} wants my help again. I'm not the camp's only expert on everything, am I? Apparently I am.",
   "sht.title":"Crew who do the same job swap tips once a week.",
-  "sht.buy":"Buy a {role} manual"
+  "sht.buy":"Buy a {role} manual",
+  "ggp.bond":"{name} is half my age and twice as fast. I'll keep an eye on that one. Someone has to.",
+  "ggp.mix":"Old hands over 45: {old}. Young hires under 29: {young}.",
+  "hist.ggp_bond":"Formed a bond across the years with {name}"
 };
