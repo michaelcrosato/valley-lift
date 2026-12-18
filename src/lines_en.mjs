@@ -6879,5 +6879,16 @@ export const L={
   "bik.flat":"The bicycle has a flat tyre.",
   "bik.crash":"Took the hill too fast and came off the bike. I'll live. The bike needs work.",
   "bik.puncture":"Rode into town and back. Got a flat on the last stretch, though.",
-  "bik.have":P("The bicycle has made {count} trip to town.","The bicycle has made {count} trips to town.")
+  "bik.have":P("The bicycle has made {count} trip to town.","The bicycle has made {count} trips to town."),
+  "pty.title":"A pottery wheel and a small kiln would give someone with steady hands something to make.",
+  "pty.buy":"Buy a pottery wheel and kiln",
+  "pty.broke":"Not enough credits for that.",
+  "pty.more":"Buy more clay",
+  "pty.noclay":"Sat down at the wheel and there's no clay left.",
+  "pty.crack":"Cracked in the kiln. Back to the wheel.",
+  "pty.gift":"Made a mug in the kiln and gave it to {name}.",
+  "pty.sold":"Sold one of my pots in town for {cr} credits.",
+  "pty.have":P("The wheel has turned out {count} pot.","The wheel has turned out {count} pots."),
+  "pty.mugs":P("{count} crew member drinks from a handmade mug.","{count} crew members drink from handmade mugs."),
+  "pty.clay":P("Clay left for {count} pot.","Clay left for {count} pots.")
 };
