@@ -7117,5 +7117,11 @@ export const L={
   "brk.mean":"That prank wasn't funny, I know. I wasn't trying to be funny.",
   "brk.hide":"I'm taking the day in my bunk with the curtain shut. Don't knock.",
   "brk.sulk":"I'm not talking today. Nothing personal.",
-  "hist.brk":"Had a very rough day at the base"
+  "hist.brk":"Had a very rough day at the base",
+  "glw.feast":"I felt like cooking properly tonight. There's enough for seconds, so get in here.",
+  "glw.story":"Pull up a crate, everyone. I've got one you haven't heard.",
+  "glw.cheer":"Somebody looked like they needed a laugh. Happy to oblige.",
+  "glw.teach":"Spent the afternoon showing the new blood a few tricks. They've got the knack.",
+  "glw.thanks":"We took a quiet minute before supper to be glad we're all still here.",
+  "glw.tea":"Tea's on me today. Don't get used to it."
 };
