@@ -7088,5 +7088,10 @@ export const L={
   "gsp.on":"A note on the board says: no talking about crewmates behind their backs.",
   "gsp.post":"Post a no-gossip rule",
   "gsp.lift":"Take the rule down",
-  "gsp.caught":"I heard what {name} has been saying about me. Say it to my face next time."
+  "gsp.caught":"I heard what {name} has been saying about me. Say it to my face next time.",
+  "tyb.pitch":"A cork board in the mess would give the crew somewhere to pin thank-you notes for each other.",
+  "tyb.buy":"Hang a thank-you board",
+  "tyb.broke":"Not enough credits for a cork board.",
+  "tyb.forgot":"Everyone else has a note on that board. Nobody's pinned a thing for me in a month.",
+  "tyb.count":P("Thank-you board: {count} note pinned so far","Thank-you board: {count} notes pinned so far")
 };
