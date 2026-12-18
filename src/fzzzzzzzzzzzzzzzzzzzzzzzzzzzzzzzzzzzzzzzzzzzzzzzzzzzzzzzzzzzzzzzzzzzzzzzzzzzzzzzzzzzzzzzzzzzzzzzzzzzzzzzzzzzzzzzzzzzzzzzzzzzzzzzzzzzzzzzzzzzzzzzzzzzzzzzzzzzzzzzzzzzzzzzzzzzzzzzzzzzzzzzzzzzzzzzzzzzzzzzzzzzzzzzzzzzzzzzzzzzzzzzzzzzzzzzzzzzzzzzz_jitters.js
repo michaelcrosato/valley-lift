@@ -6,7 +6,7 @@ function jtrNew(){return jtrLive().filter(m=>!m.jtrOK)}
 function jtrPractice(){if(!CAR)return false;const m=jtrNew().filter(x=>!(x.jobs>0)).sort((a,b)=>(a.mood||0)-(b.mood||0))[0];if(!m)return false;if(!canPay(1)){toast(t('jtr.broke'),'bad');return false}CAR.cr-=1;jtrUp(m,2);return m}
 function jtrDay(){if(!CAR)return'none';if(!CAR.jtrOn){jtrInit();return'none'}if((CAR.day||0)%2!==0)return'none';const L=jtrLive();const res=[];
   for(const m of jtrNew()){
-    if((m.jobs||0)>0){m.jtrOK=true;jtrUp(m,3);for(const o of L)if(o!==m&&(o.rel[m.id]||0)>=20)jtrUp(o,1);(m.hist=m.hist||[]).push('jtr_first');radio('m:'+mercName(m),'jtr.done',{});res.push({m,kind:'done'});continue}
+    if((m.jobs||0)>0){m.jtrOK=true;jtrUp(m,3);for(const o of L)if(o!==m&&(o.rel[m.id]||0)>=20)jtrUp(o,1);(m.hist=m.hist||[]).push({d:CAR.day||0,k:'hist.jtr_first'});radio('m:'+mercName(m),'jtr.done',{});res.push({m,kind:'done'});continue}
     if(m.quirk==='hothead'||m.quirk==='gambler'){res.push({m,kind:'eager'});continue}
     const vet=L.find(o=>o!==m&&o.quirk==='veteran'&&(o.rel[m.id]||0)>=0);
     if(vet){m.rel[vet.id]=clamp((m.rel[vet.id]||0)+1,-100,100);res.push({m,kind:'calmed',vet})}else{jtrUp(m,-1);res.push({m,kind:'nervous'})}}

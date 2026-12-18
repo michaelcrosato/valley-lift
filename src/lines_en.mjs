@@ -7231,5 +7231,18 @@ export const L={
   "pep.talk":"Have a word with them",
   "pep.done":"You've already had a word with someone today.",
   "pep.ok":"{name} looks a little brighter after your chat.",
-  "pep.nag":"{name} snaps that you said all this yesterday."
+  "pep.nag":"{name} snaps that you said all this yesterday.",
+  "hist.hmd_got":"Was handed {name}'s old kit",
+  "hist.adm_match":"Owned up to leaving notes for {name}, and it was mutual",
+  "hist.jtr_first":"Flew a first job with the outfit",
+  "hist.pep_loyal":"Feels the boss has their back",
+  "hist.rbo_joker":"Picked up {name}'s sense of humour",
+  "hist.rbo_cook":"Picked up {name}'s love of cooking for everyone",
+  "hist.rbo_storyteller":"Picked up {name}'s knack for telling stories",
+  "hist.rbo_pious":"Picked up {name}'s quiet faith",
+  "rbo.joker":"Ha! {name} has started telling my jokes now, and getting the timing right.",
+  "rbo.cook":"{name} made supper last night without being asked. I taught them well.",
+  "rbo.storyteller":"{name} told a story by the stove tonight, and had the whole mess listening.",
+  "rbo.pious":"{name} sat with me at prayers this morning. They've been doing that a while now.",
+  "rbo.n":P("Habits that rubbed off between close friends: {count}","Habits that rubbed off between close friends: {count}")
 };

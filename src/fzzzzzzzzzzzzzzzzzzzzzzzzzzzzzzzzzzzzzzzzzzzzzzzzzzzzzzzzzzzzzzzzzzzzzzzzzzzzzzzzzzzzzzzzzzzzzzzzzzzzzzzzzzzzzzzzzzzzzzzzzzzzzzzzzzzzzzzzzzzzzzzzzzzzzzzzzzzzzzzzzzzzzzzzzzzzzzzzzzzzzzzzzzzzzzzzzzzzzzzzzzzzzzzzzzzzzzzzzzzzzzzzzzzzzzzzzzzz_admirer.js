@@ -9,7 +9,7 @@ function admDay(rolls){if(!CAR)return'none';if((CAR.day||0)%3!==2)return'none';l
     admUp(to,1);m.admC=(m.admC||0)+1;const r={m,to,teased:null,end:null};
     const jk=L.find(o=>o!==m&&o!==to&&o.quirk==='joker');if(jk&&to.quirk!=='joker'&&R()<.3){admUp(to,-1);r.teased=jk}
     if(m.admC>=3){m.admDone=true;
-      if((to.rel[m.id]||0)>=20){admUp(m,3);admUp(to,3);admRel(m,to,5);admRel(to,m,5);(m.hist=m.hist||[]).push('adm_match');CAR.admM=(CAR.admM||0)+1;radio('m:'+mercName(to),'adm.yes',{name:mercName(m)});r.end='match'}
+      if((to.rel[m.id]||0)>=20){admUp(m,3);admUp(to,3);admRel(m,to,5);admRel(to,m,5);(m.hist=m.hist||[]).push({d:CAR.day||0,k:'hist.adm_match',v:{name:mercName(to)}});CAR.admM=(CAR.admM||0)+1;radio('m:'+mercName(to),'adm.yes',{name:mercName(m)});r.end='match'}
       else{admUp(m,-2);admRel(to,m,1);r.end='kind'}}
     res.push(r)}
   return res}
