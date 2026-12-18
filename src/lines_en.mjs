@@ -6984,5 +6984,10 @@ export const L={
   "thm.nowood":"We said we'd keep the stove warm, but there's no wood for it. It's freezing in here.",
   "cfd.helped":"Talked it all through with {name} last night. I feel a lot lighter.",
   "cfd.talked":"Had a long talk with {name}. It helped a bit.",
-  "cfd.argued":"Tried to talk to {name} about how I'm doing. It turned into a row."
+  "cfd.argued":"Tried to talk to {name} about how I'm doing. It turned into a row.",
+  "bko.won":"I won the bake-off! I'm not saying it was close.",
+  "bko.today":"The season bake-off is today. It needs two loads of flour.",
+  "hist.bakeoff":"Won the season bake-off",
+  "bko.soon":P("The season bake-off is in {count} day. It needs two loads of flour.","The season bake-off is in {count} days. It needs two loads of flour."),
+  "bko.held":P("The crew have held {count} bake-off.","The crew have held {count} bake-offs.")
 };
