@@ -7724,5 +7724,13 @@ export const L={
   "tcd.do":"Put it down",
   "tcd.no":"Turn it down",
   "tcd.done":"Your crew broke up the riot in {place}. It's quiet now, but people there won't forget who did it.",
-  "tcd.hate":"People here remember the crackdown. Traders will charge you more for another {days} days."
+  "tcd.hate":"People here remember the crackdown. Traders will charge you more for another {days} days.",
+  "txc.title":"Side trade",
+  "txc.ask":"{name} wants to bring {count} crates of {good} along to sell on the side. It's on the crew page.",
+  "txc.line":"{name} asks to carry {count} crates of their own {good} in your hold and will pay {cr} cr freight now. When you sell {good}, their share of the money goes to them.",
+  "txc.yes":"Make room",
+  "txc.no":"Say no",
+  "txc.on":"{name} has {count} crates of {good} in your hold, {days} days left to sell them.",
+  "txc.done":"{name} sold their crates and is pleased with the money.",
+  "txc.late":"{name} took back {count} unsold crates and isn't happy about it."
 };
