@@ -7895,5 +7895,16 @@ export const L={
   "tfz.buy":"Accept the freedom of the town ({cr} cr)",
   "tfz.given":"{place} has given us the freedom of the town. Our name is on the market hall wall.",
   "tfz.lost":"{place} has new owners, and they have painted over our name.",
-  "tfz.welcome":"{place} turned out to welcome the crew. Everyone's in good spirits."
+  "tfz.welcome":"{place} turned out to welcome the crew. Everyone's in good spirits.",
+  "tjn.title":"Instructors",
+  "tjn.line":"Factions that trust you sometimes ask to borrow a crewmate of level {lvl} or more to train their people for {days} days. They pay when your crewmate comes back, grow a little stronger for it and think better of you, while their enemies think a little worse of you. If the faction turns against you in the meantime, your crewmate comes home unpaid.",
+  "tjn.row":"{fac} would like an instructor. The request stands for {days} more days.",
+  "tjn.send":"Send {name} ({cr} cr on return)",
+  "tjn.no":"Turn it down",
+  "tjn.away":"{name} is training {fac} troops, back in {days} days.",
+  "tjn.ask":"{fac} asks whether one of our experienced crew could train their people for {days} days. They'll pay for the time.",
+  "tjn.sent":"{name} is off to train {fac} troops for {days} days.",
+  "tjn.back":"{name} is back from training {fac} troops, with {cr} cr in pay and a few new ideas.",
+  "tjn.unpaid":"{name} is back from training troops, sent home without pay or thanks.",
+  "hist.tjn":"Trained another faction's troops"
 };
