@@ -7574,5 +7574,12 @@ export const L={
   "tpr.slump":"{place} is struggling. Food and medicine fetch a good price there now.",
   "tpr.here_hi":"{place} is thriving (prosperity {n}). Everything costs and pays a little more.",
   "tpr.here_mid":"{place} is getting by (prosperity {n}).",
-  "tpr.here_lo":"{place} is struggling (prosperity {n}). Food and medicine sell well; little else does."
+  "tpr.here_lo":"{place} is struggling (prosperity {n}). Food and medicine sell well; little else does.",
+  "tsk.here":"Your stake in {place}: {cr}, worth {worth} today, paying about {day} a day.",
+  "tsk.buy":"Invest {cr}",
+  "tsk.sell":"Sell for {cr}",
+  "tsk.list":"Stakes elsewhere:",
+  "tsk.item":"{place} ({worth})",
+  "tsk.kept":"{place} has new owners, but they left your stake alone.",
+  "tsk.seized":"The new owners of {place} seized what outsiders held there, our stake included."
 };
