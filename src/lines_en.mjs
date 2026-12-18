@@ -7846,5 +7846,12 @@ export const L={
   "tsb.give":"Hand the goods to {sib}",
   "tsb.ask":"Word for {name} from {sib} in {place}: the family is short of {good} and needs {n}. Can we get it there in {days} days?",
   "tsb.done":"{name} thanks us for the goods we took to {sib} in {place}.",
-  "tsb.miss":"We never made it to {sib} with the goods. {name} is hurt that we didn't try."
+  "tsb.miss":"We never made it to {sib} with the goods. {name} is hurt that we didn't try.",
+  "tsy.title":"Ways of talking",
+  "tsy.line":"Each faction's people talk their own way. In a town held by a faction someone on the crew can talk with, they do the haggling and you get a slightly better price.",
+  "tsy.knows":"{name} can talk with: {facs}.",
+  "tsy.busy":"Learning how {fac} people talk from {teacher}. {days} days to go.",
+  "tsy.teach":"{teacher} teaches {fac} talk",
+  "tsy.start":"{teacher} is teaching {name} how {fac} people talk.",
+  "tsy.learnt":"{name} can now talk with {fac} people at the market."
 };
