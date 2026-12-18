@@ -7028,5 +7028,12 @@ export const L={
   "srl.finale":"That was the last episode. I didn't see that ending coming. Same time next week for the new one?",
   "hist.srl_finale":"Heard the finale of the crew's radio serial",
   "srl.have":P("The crew have heard {count} episode of this series of the radio serial.","The crew have heard {count} episodes of this series of the radio serial."),
-  "srl.series":P("{count} series finished.","{count} series finished.")
+  "srl.series":P("{count} series finished.","{count} series finished."),
+  "slp.title":"The short dark days are getting to some of the crew. A sun lamp in the common room would help.",
+  "slp.buy":"Buy a sun lamp",
+  "slp.broke":"Not enough credits for that.",
+  "slp.out":"The sun lamp's bulb has gone.",
+  "slp.fix":"Fit a new bulb",
+  "slp.dead":"The sun lamp just went pop. Could we get a new bulb before the rest of the winter?",
+  "slp.have":P("The sun lamp has {count} sitting left on this bulb.","The sun lamp has {count} sittings left on this bulb.")
 };
