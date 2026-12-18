@@ -28,7 +28,7 @@ function pseudo(s){if(typeof s!=='string')return s;const parts=s.split(/(\{[^}]*
 const tagsOf=s=>(String(s).match(/\{[^}]*\}/g)||[]).sort().join('|');
 function okTr(tr,src){if(tr==null||tr==='')return false;if(typeof src==='object'){if(typeof tr!=='object'||!tr.other)return false;return Object.values(tr).every(v=>typeof v==='string'&&v&&tagsOf(v)===tagsOf(src.other))}
   return typeof tr==='string'&&tagsOf(tr)===tagsOf(src)}
-function rawLine(id){const src=GL.lines[id];if(src===undefined){try{(self.__vlMissing||(self.__vlMissing=new Set)).add(id)}catch(e){}return id}let s=src;if(TRX&&TRX.lines&&okTr(TRX.lines[id],src))s=TRX.lines[id];
+function rawLine(id){const src=GL.lines[id];if(src===undefined){try{(self.__vlMissing||(self.__vlMissing=new Set)).add(id);if(id==null)(self.__vlMissStack=self.__vlMissStack||[]).push(new Error().stack.split("\n").slice(1,6).join(" < "))}catch(e){}return id}let s=src;if(TRX&&TRX.lines&&okTr(TRX.lines[id],src))s=TRX.lines[id];
   if(PSEUDO.includes(LANG)){if(typeof s==='object'){const o={};for(const k in s)o[k]=pseudo(s[k]);return o}return pseudo(s)}return s}
 // proper nouns: a translation may give its own spelling
 function tn(n){if(TRX&&TRX.names&&typeof TRX.names[n]==='string'&&TRX.names[n])return TRX.names[n];return PSEUDO.includes(LANG)?pseudo(n):n}

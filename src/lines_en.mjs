@@ -7226,5 +7226,10 @@ export const L={
   "jtr.broke":"Not enough credits for fuel for a practice flight.",
   "jtr.done":"First job done! I was shaking the whole way out, but we did it.",
   "jtr.fly":"Take them up for a practice flight",
-  "jtr.wait":P("{name} hasn't flown a job yet and is getting nervous.","{count} new hires haven't flown a job yet and are getting nervous, {name} most of all.")
+  "jtr.wait":P("{name} hasn't flown a job yet and is getting nervous.","{count} new hires haven't flown a job yet and are getting nervous, {name} most of all."),
+  "pep.low":"{name} is in the lowest spirits on the crew.",
+  "pep.talk":"Have a word with them",
+  "pep.done":"You've already had a word with someone today.",
+  "pep.ok":"{name} looks a little brighter after your chat.",
+  "pep.nag":"{name} snaps that you said all this yesterday."
 };
