@@ -7655,5 +7655,15 @@ export const L={
   "tgd.r3":"master",
   "tgd.next":"Trade goods worth {cr} cr more to rise in the guild.",
   "tgd.warned":"You've had a warning for selling guns or spirits.",
-  "tgd.leave":"Leave the guild"
+  "tgd.leave":"Leave the guild",
+  "tos.title":"Old scores",
+  "tos.sour":"Flying for the {fac}. I'll do the job, but I don't have to like it.",
+  "tos.glad":"Heard the {fac} lost a town. Best news I've had in years.",
+  "tos.free":"I've carried this thing with the {fac} long enough. I'm putting it down.",
+  "tos.line":"{name} has a score to settle with the {fac}: {why}",
+  "tos.w_burn":"they burned the village where they grew up.",
+  "tos.w_jail":"they jailed a friend of theirs without a trial.",
+  "tos.w_pay":"they cheated them out of a season's pay.",
+  "tos.w_land":"they took the land their people farmed.",
+  "tos.talk":"Talk it through"
 };
