@@ -7489,5 +7489,16 @@ export const L={
   "tll.learned":"That went badly, but we talked it through. We'll know better next time on a job like this ({job}).",
   "tpb.tll":"Lessons from earlier failures: {n}",
   "tpb.tfv_like":"{name} enjoys this kind of work",
-  "tpb.tfv_hate":"{name} would rather not do this kind of work"
+  "tpb.tfv_hate":"{name} would rather not do this kind of work",
+  "tpl.held":"{fac} held back {cr} of the fee until their books clear.",
+  "tpl.paid":"{fac} settled the {cr} they owed us.",
+  "tpl.chased":"We leaned on {fac} and they paid the {cr}. They did not enjoy it.",
+  "tpl.refused":"{fac} says the money is not there yet. Try again in a few days.",
+  "tpl.forgiven":"We told {fac} to keep what they owe. They will remember it.",
+  "tpl.lost":"{fac} never paid the {cr}. That debt is gone.",
+  "tpl.title":"Owed to us: {cr}",
+  "tpl.line":"{fac} owes {cr} for {job}. Written off in {days} days.",
+  "tpl.chase":"Chase it",
+  "tpl.chase_wait":"Asked recently",
+  "tpl.forgive":"Let it go"
 };
