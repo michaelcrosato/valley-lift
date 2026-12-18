@@ -7371,5 +7371,9 @@ export const L={
   "hist.ctr_renew":"Signed on for another term",
   "hist.ctr_sign":"Signed a new term at {cr} a day",
   "hist.ctr_walk":"Walked out when the contract went unanswered",
-  "hist.ctr_released":"Released at the end of a term"
+  "hist.ctr_released":"Released at the end of a term",
+  "knk.up":"I'm getting the hang of {job} work.",
+  "knk.title":"Knacks:",
+  "knk.line":"{name}, {job} {n}/3",
+  "hist.knk":"Reached knack {n} for {job} jobs"
 };
