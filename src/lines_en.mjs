@@ -7534,5 +7534,13 @@ export const L={
   "tdo.take":"Take the order",
   "tdo.took":"Order taken: {count} units of {good} for {place}. Sell them there to fill it.",
   "tdo.done":"{place} has everything it ordered. Bonus paid: {cr}.",
-  "tdo.late":"The order for {place} ran out of time. They will look elsewhere next time."
+  "tdo.late":"The order for {place} ran out of time. They will look elsewhere next time.",
+  "tmr.t0":"a stranger",
+  "tmr.t1":"a known face",
+  "tmr.t2":"a regular",
+  "tmr.t3":"a valued partner",
+  "tmr.up":"The traders at {place} now treat you as {tier}. Prices there are a little kinder.",
+  "tmr.down":"It has been a while. The traders at {place} are starting to forget you.",
+  "tmr.here":"At {place} you are {tier}. Price edge: {pct}%.",
+  "tmr.next":"Trade {cr} more here to move up."
 };
