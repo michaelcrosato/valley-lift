@@ -7139,5 +7139,7 @@ export const L={
   "pvp.rule":"House rule posted in the bunkroom: no {habit}.",
   "pvp.lift":"Take the rule down",
   "pvp.ban":"Post a house rule against it",
-  "pvp.worst":P("The crew's biggest gripe is {habit}, which bothers {count} crewmate.","The crew's biggest gripe is {habit}, which bothers {count} crewmates.")
+  "pvp.worst":P("The crew's biggest gripe is {habit}, which bothers {count} crewmate.","The crew's biggest gripe is {habit}, which bothers {count} crewmates."),
+  "spk.new":"Seems the crew want me doing the talking for them. I'll try not to let them down.",
+  "spk.is":"The crew's spokesperson: {name}"
 };
