@@ -7608,5 +7608,20 @@ export const L={
   "tcv.road":"Caravan to {place} with {count} units of {good}. Days to go: {days}.",
   "tcv.offer":"Send {count} units of {good} overland to {place}, the best buyer. It should fetch about {cr} cr after the drovers' cut, in {days} days.",
   "tcv.send":"Send ({cr} cr)",
-  "tcv.guard":"Send with guards ({cr} cr)"
+  "tcv.guard":"Send with guards ({cr} cr)",
+  "twh.title":"Warehouses",
+  "twh.rented":"You've rented a warehouse at {place}.",
+  "twh.closed":"Your empty warehouse at {place} has gone back to the landlord, since the rent wasn't paid.",
+  "twh.distrain":"You couldn't pay the rent on your warehouse at {place}, so the landlord took a unit of {good} instead.",
+  "twh.spared":"{place} has changed hands, but your warehouse there was left alone.",
+  "twh.seized":"{place} has changed hands, and the new masters seized everything in your warehouse there.",
+  "twh.here":"Your warehouse here holds {count} of {cap} units. Rent is {cr} cr a day.",
+  "twh.hold":"In your hold: {good}, {count} units.",
+  "twh.put":"Store it here",
+  "twh.stored":"Stored here: {good}, {count} units.",
+  "twh.take":"Load it",
+  "twh.close":"Give up this warehouse",
+  "twh.offer":"A warehouse here costs {cr} cr a day and holds {cap} units of goods.",
+  "twh.rent":"Rent a warehouse",
+  "twh.away":"Warehouse at {place}: {count} units stored."
 };
