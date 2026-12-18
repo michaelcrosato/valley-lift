@@ -7442,5 +7442,11 @@ export const L={
   "tsp.keep":"Let them keep it",
   "tsp.found":"We're back from {job} with spoils worth {cr}. Your call what happens to them.",
   "tsp.gone":"Nobody decided on the spoils from {job}, so the team divided them up.",
-  "hist.tsp_kept":"Was allowed to keep the spoils from {job}"
+  "hist.tsp_kept":"Was allowed to keep the spoils from {job}",
+  "tnt.on":"The team goes out after dark.",
+  "tnt.off":"The team goes out by day.",
+  "tnt.start":"Go after dark",
+  "tnt.stop":"Go by day",
+  "tpb.tnt_good":"Darkness helps this kind of work",
+  "tpb.tnt_bad":"Darkness makes this kind of work harder"
 };
