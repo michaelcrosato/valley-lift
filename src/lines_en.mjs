@@ -6805,5 +6805,12 @@ export const L={
   "ppg.temper":"That net's too high. And the light's in my eyes. Rematch.",
   "ppg.champ":"{name} just took the top spot on the table tennis ladder.",
   "ppg.lost":"Last table tennis ball just went under the fuel truck. Somebody buy more.",
-  "ppg.have":P("{count} ball left.","{count} balls left.")
+  "ppg.have":P("{count} ball left.","{count} balls left."),
+  "cmp.title":"Kitchen scraps go straight in the bin. A compost heap would feed the garden instead.",
+  "cmp.buy":"Build a compost heap",
+  "cmp.broke":"Not enough credits for that.",
+  "cmp.ready":"The compost heap has made a fresh barrow of compost for the garden.",
+  "cmp.flies":"The compost heap is drawing every fly in the valley straight to my kitchen window.",
+  "cmp.used":"A barrow of compost went into the new vegetable patch. It should come up early.",
+  "cmp.have":P("The compost heap has {count} barrow of compost ready.","The compost heap has {count} barrows of compost ready.")
 };
