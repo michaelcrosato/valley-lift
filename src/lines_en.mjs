@@ -7448,5 +7448,14 @@ export const L={
   "tnt.start":"Go after dark",
   "tnt.stop":"Go by day",
   "tpb.tnt_good":"Darkness helps this kind of work",
-  "tpb.tnt_bad":"Darkness makes this kind of work harder"
+  "tpb.tnt_bad":"Darkness makes this kind of work harder",
+  "tsg.lost":"The team made it out, but {name} got separated and is still out there. They're marked on the map.",
+  "tsg.thanks":"I didn't think anyone would come. Thank you.",
+  "tsg.walked":"{name} walked back in on their own, worn out and not happy about it.",
+  "tsg.title":"Left behind:",
+  "tsg.line":"{name}, waiting for a pickup",
+  "mark.tsg":"Left behind",
+  "act.tsg_board":"Bring {name} home",
+  "hist.tsg_picked":"Was left behind on a ground job, and the pilot came for them",
+  "hist.tsg_walked":"Was left behind on a ground job and walked home alone"
 };
