@@ -7194,5 +7194,8 @@ export const L={
   "svn.pile":P("Souvenirs: {count} keepsake piled under the bunks","Souvenirs: {count} keepsakes piled under the bunks"),
   "grd.n":P("{count} crewmate is still holding a grudge, though time softens most of them.","{count} crewmates are still holding a grudge, though time softens most of them."),
   "grd.hot":P("{count} of them is a hothead who never forgets.","{count} of them are hotheads who never forget."),
-  "lvp.n":P("Promotions celebrated in the mess: {count}","Promotions celebrated in the mess: {count}")
+  "lvp.n":P("Promotions celebrated in the mess: {count}","Promotions celebrated in the mess: {count}"),
+  "bsv.broke":"Not enough credits for a get-well basket.",
+  "bsv.send":"Send a get-well basket",
+  "bsv.low":"{name} is laid up and could do with cheering up."
 };
