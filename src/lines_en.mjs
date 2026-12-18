@@ -7542,5 +7542,9 @@ export const L={
   "tmr.up":"The traders at {place} now treat you as {tier}. Prices there are a little kinder.",
   "tmr.down":"It has been a while. The traders at {place} are starting to forget you.",
   "tmr.here":"At {place} you are {tier}. Price edge: {pct}%.",
-  "tmr.next":"Trade {cr} more here to move up."
+  "tmr.next":"Trade {cr} more here to move up.",
+  "tps.now":"Crew share of ground job pay: {pct}%.",
+  "tps.pick":"{pct}%",
+  "tps.up":"From now on the teams keep {pct}% of what their jobs pay. That went down well.",
+  "tps.down":"The crew share is cut to {pct}%. Nobody says much, but everyone heard."
 };
