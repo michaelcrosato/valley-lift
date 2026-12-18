@@ -6839,5 +6839,12 @@ export const L={
   "icm.wait":"The ice cream churn is in the cupboard until summer.",
   "icm.batch":"My arm's about to fall off, but there's ice cream. Bring a bowl.",
   "icm.cook":"The cook put something extra in this batch and won't say what. Nobody's complaining.",
-  "icm.count":P("{count} batch made so far.","{count} batches made so far.")
+  "icm.count":P("{count} batch made so far.","{count} batches made so far."),
+  "knt.title":"Somebody here could knit scarves for the cold months, given some wool.",
+  "knt.buy":"Buy three balls of wool",
+  "knt.broke":"Not enough credits for that.",
+  "knt.gift":"{name} knitted me a scarf. It's lumpy at one end and I love it.",
+  "knt.self":"Everyone else has a scarf now, so this one's mine.",
+  "knt.have":P("The knitting basket has {count} ball of wool.","The knitting basket has {count} balls of wool."),
+  "knt.worn":P("{count} crew member has a hand-knitted scarf.","{count} crew members have hand-knitted scarves.")
 };
