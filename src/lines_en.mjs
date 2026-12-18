@@ -7261,5 +7261,11 @@ export const L={
   "ijk.new.1":"Me and {name} have a thing now. If either of us says \"the goat\", we're gone.",
   "ijk.new.2":"{name} keeps doing the voice. I can't keep a straight face on the radio any more.",
   "ijk.n":P("{count} inside joke is going round the crew.","{count} inside jokes are going round the crew."),
-  "hist.ijk":"Shares an inside joke with {name}"
+  "hist.ijk":"Shares an inside joke with {name}",
+  "lsf.gone":"Somebody's been through my bunk and my things are gone. I'd bet {name} knows something about it.",
+  "lsf.found":"Sorted out the business in the bunkhouse. {b} had {a}'s things, and they've been handed back.",
+  "lsf.cold":"Nobody's owned up, and my things are still gone. I'll just keep my locker shut from now on.",
+  "lsf.open":"{a} has had things go missing and is blaming {b}.",
+  "lsf.look":"Look into it",
+  "hist.lsf_blamed":"Blamed by {name} for something they never took"
 };
