@@ -7095,5 +7095,10 @@ export const L={
   "tyb.forgot":"Everyone else has a note on that board. Nobody's pinned a thing for me in a month.",
   "tyb.count":P("Thank-you board: {count} note pinned so far","Thank-you board: {count} notes pinned so far"),
   "apo.yes":"{name} came and said sorry, properly. Fine. Let's start over.",
-  "apo.no":"I tried to make it right with {name}. Got the door shut in my face."
+  "apo.no":"I tried to make it right with {name}. Got the door shut in my face.",
+  "jbd.off":"The hangar wall is bare. You could chalk up each week's job counts.",
+  "jbd.on":"Each crewmate's jobs this week are chalked on the hangar wall.",
+  "jbd.chalk":"Chalk up a weekly tally",
+  "jbd.wipe":"Rub out the tally",
+  "jbd.win":P("Top of the wall this week with {count} job. Somebody buy me a drink.","Top of the wall this week with {count} jobs. Somebody buy me a drink.")
 };
