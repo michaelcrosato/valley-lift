@@ -6951,5 +6951,17 @@ export const L={
   "bsc.thefts":P("Biscuit thieves caught: {count}.","Biscuit thieves caught: {count}."),
   "rtn.stories":"I'm back! Sit down, all of you. You won't believe what happened on leave.",
   "rtn.quiet":"Back from leave. Quiet welcome, but it's good to be home.",
-  "rtn.glad":P("Back from leave, and one friend was waiting for me.","Back from leave, and {count} friends were waiting for me.")
+  "rtn.glad":P("Back from leave, and one friend was waiting for me.","Back from leave, and {count} friends were waiting for me."),
+  "cpn.title":"The common room is all crates and boxes. With a carpenter's bench, the crew could make proper furniture from the woodpile.",
+  "cpn.buy":"Set up a carpenter's bench",
+  "cpn.broke":"Not enough credits for that.",
+  "cpn.nowood":"Wanted to make something at the bench, but the woodpile is too low.",
+  "cpn.spoil":"Split the wood the wrong way. That's three logs for the stove instead.",
+  "cpn.made_chair":"Made a new chair for the common room. Sturdy, too.",
+  "cpn.made_table":"The long table is finished. Everyone can eat together now.",
+  "cpn.made_shelf":"Put up a new shelf in the common room.",
+  "cpn.table":"The common room has a long table.",
+  "cpn.cozy":"The common room feels like home.",
+  "cpn.chairs":P("{count} handmade chair.","{count} handmade chairs."),
+  "cpn.shelves":P("{count} shelf.","{count} shelves.")
 };
