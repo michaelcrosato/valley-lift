@@ -7474,5 +7474,7 @@ export const L={
   "tsq.w6":"Juniper",
   "tsq.w7":"Basalt",
   "tsq.w8":"Harrier",
-  "tsq.w9":"Willow"
+  "tsq.w9":"Willow",
+  "mark.tov":"Your team",
+  "tov.thanks":"Good to hear rotors overhead. That changed things down here."
 };
