@@ -7131,5 +7131,13 @@ export const L={
   "owd.ache":"Cold gets into the old wounds. I'll be stiff as a board till spring.",
   "owd.buy":"Buy hot water bottles",
   "owd.broke":"Not enough credits for hot water bottles.",
-  "owd.count":P("{count} crewmate carries old wounds that ache in winter.","{count} crewmates carry old wounds that ache in winter.")
+  "owd.count":P("{count} crewmate carries old wounds that ache in winter.","{count} crewmates carry old wounds that ache in winter."),
+  "pvp.h.whistle":"whistling",
+  "pvp.h.hum":"humming",
+  "pvp.h.knuckle":"knuckle-cracking",
+  "pvp.h.chew":"loud chewing",
+  "pvp.rule":"House rule posted in the bunkroom: no {habit}.",
+  "pvp.lift":"Take the rule down",
+  "pvp.ban":"Post a house rule against it",
+  "pvp.worst":P("The crew's biggest gripe is {habit}, which bothers {count} crewmate.","The crew's biggest gripe is {habit}, which bothers {count} crewmates.")
 };
