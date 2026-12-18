@@ -7780,5 +7780,15 @@ export const L={
   "tkd.count":"Paid in goods {n} times so far.",
   "tkd.start":"Allow wages in goods",
   "tkd.stop":"Cash wages only",
-  "tkd.paid":"Short of cash, so the crew took {goods} from the stores instead, worth {cr} cr to them."
+  "tkd.paid":"Short of cash, so the crew took {goods} from the stores instead, worth {cr} cr to them.",
+  "tpw.title":"Price watches",
+  "tpw.line":"Ask this market to send word when a price moves your way. You can keep {max} watches at once, and each lapses after {days} days.",
+  "tpw.row_sell":"Selling {good} in {place} at {cr} cr or more",
+  "tpw.row_buy":"Buying {good} in {place} at {cr} cr or less",
+  "tpw.add_sell":"Tell me when {good} sells for {cr} cr",
+  "tpw.add_buy":"Tell me when {good} costs {cr} cr",
+  "tpw.clear":"Drop this town's watches",
+  "tpw.hit_sell":"Word from {place}: {good} now sells for {cr} cr, the price you were waiting for.",
+  "tpw.hit_buy":"Word from {place}: {good} is down to {cr} cr, the price you were waiting for.",
+  "tpw.lapsed":"The price watch on {good} in {place} has lapsed."
 };
