@@ -7867,5 +7867,16 @@ export const L={
   "tlg.line":"Everything you bought and sold at the markets over the past {days} days.",
   "tlg.row":"{good}: bought {bn} for {bc} cr, sold {sn} for {sc} cr. Made {net} cr.",
   "tlg.total":"Made from trade in all: {net} cr.",
-  "tlg.best":"Best sale: {n} {good} in {place} for {cr} cr."
+  "tlg.best":"Best sale: {n} {good} in {place} for {cr} cr.",
+  "tcs.title":"Call-ups",
+  "tcs.line":"A faction that is losing its war calls up people from the towns it holds, and some of your crew come from those towns. Pay to release them, or let them serve for a while.",
+  "tcs.row":"{name} has been called up by {fac}. {days} days until they must report.",
+  "tcs.serving":"{name} is serving with a faction's forces. Back in {days} days.",
+  "tcs.buy":"Pay the release fee ({cr} cr)",
+  "tcs.let":"Let them serve",
+  "tcs.notice":"A call-up notice for {name}: {fac} wants everyone from {place} to report within {days} days.",
+  "tcs.bought":"We paid the release fee. {name} stays with us.",
+  "tcs.gone":"{name} has gone to serve with {fac} for {days} days.",
+  "tcs.back":"{name} is back from serving. Tired, but they learned a lot out there.",
+  "hist.tcs":"Was called up and served with a faction's forces"
 };
