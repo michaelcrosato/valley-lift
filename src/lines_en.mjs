@@ -7457,5 +7457,22 @@ export const L={
   "mark.tsg":"Left behind",
   "act.tsg_board":"Bring {name} home",
   "hist.tsg_picked":"Was left behind on a ground job, and the pilot came for them",
-  "hist.tsg_walked":"Was left behind on a ground job and walked home alone"
+  "hist.tsg_walked":"Was left behind on a ground job and walked home alone",
+  "tsq.name":"{w} Section",
+  "tsq.title":"Sections:",
+  "tsq.line":"{name} ({names}), {n} jobs together",
+  "tsq.formed":"Three jobs together now. The others have started calling us {name}.",
+  "tsq.gone":"{name} is no more. It won't be the same without all of them.",
+  "tpb.tsq":"{name} is going out together",
+  "hist.tsq":"Became one of {name}",
+  "tsq.w0":"Granite",
+  "tsq.w1":"Kestrel",
+  "tsq.w2":"Lantern",
+  "tsq.w3":"Ember",
+  "tsq.w4":"Thistle",
+  "tsq.w5":"Copper",
+  "tsq.w6":"Juniper",
+  "tsq.w7":"Basalt",
+  "tsq.w8":"Harrier",
+  "tsq.w9":"Willow"
 };
