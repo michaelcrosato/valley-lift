@@ -7201,5 +7201,8 @@ export const L={
   "hmd.broke":"Not enough credits for new kit.",
   "hmd.give":"Here, {name}, this old jacket has seen me through some bad weather. Look after it.",
   "hmd.buy":"Buy new kit for {name}",
-  "hmd.n":P("Old kit handed down: {count}","Old kit handed down: {count}")
+  "hmd.n":P("Old kit handed down: {count}","Old kit handed down: {count}"),
+  "adm.yes":"So it was you leaving those notes, {name}? Good. I was hoping it was.",
+  "adm.now":"Someone keeps leaving unsigned notes for {name}.",
+  "adm.n":P("Secret admirers who owned up and were welcomed: {count}","Secret admirers who owned up and were welcomed: {count}")
 };
