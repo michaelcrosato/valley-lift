@@ -7148,5 +7148,11 @@ export const L={
   "sns.caught":"Somebody's been in my snack stash. I saw you, {name}. Those were mine.",
   "sns.buy":"Buy a tin lockbox for the snacks",
   "sns.locked":"The snacks are under lock and key.",
-  "sns.count":P("Snack stashes: {count} treat hidden in lockers","Snack stashes: {count} treats hidden in lockers")
+  "sns.count":P("Snack stashes: {count} treat hidden in lockers","Snack stashes: {count} treats hidden in lockers"),
+  "drx.fail":"That dare was a terrible idea, {name}. Never again.",
+  "drx.ban":"Ban dares in the barracks",
+  "drx.allow":"Allow dares again",
+  "drx.banned":"Dares are banned in the barracks.",
+  "drx.count":P("Barracks dares: {count} pulled off so far","Barracks dares: {count} pulled off so far"),
+  "hist.drx_win":"Pulled off a daft dare"
 };
