@@ -7831,5 +7831,12 @@ export const L={
   "tdn.give":"Give {n} {good}",
   "tdn.friend_line":"This town counts you as a friend, so its market gives you a better price.",
   "tdn.gave":"Handed out {n} {good} in {place}. People came out to thank us.",
-  "tdn.friend":"{place} counts us as friends now. Its market will treat us well."
+  "tdn.friend":"{place} counts us as friends now. Its market will treat us well.",
+  "trv.title":"The neighbours",
+  "trv.line":"This town keeps an eye on {other}, the nearest town to it, and notices where you do your trade.",
+  "trv.week":"Sold here this past week: {here} cr. Sold in {other}: {there} cr.",
+  "trv.snub":"People here feel passed over, so the market charges you a little more. Sell more here and it will pass.",
+  "trv.fair":"You trade fairly with both towns, so the market here gives you a slightly better price.",
+  "trv.none":"Sell a fair amount here and in the neighbouring town in the same week, and both will give you a better price.",
+  "trv.snub_radio":"People in {place} say we only care about {other}. Their market will charge us more until we trade there again."
 };
