@@ -7191,5 +7191,7 @@ export const L={
   "svn.buy":"Put up a display shelf",
   "svn.shelf":P("The souvenir shelf in the mess has {count} keepsake on it now, and the crew stopped to admire it.","The souvenir shelf in the mess has {count} keepsakes on it now, and the crew stopped to admire it."),
   "svn.shelf.n":P("Souvenir shelf: {count} keepsake from past jobs","Souvenir shelf: {count} keepsakes from past jobs"),
-  "svn.pile":P("Souvenirs: {count} keepsake piled under the bunks","Souvenirs: {count} keepsakes piled under the bunks")
+  "svn.pile":P("Souvenirs: {count} keepsake piled under the bunks","Souvenirs: {count} keepsakes piled under the bunks"),
+  "grd.n":P("{count} crewmate is still holding a grudge, though time softens most of them.","{count} crewmates are still holding a grudge, though time softens most of them."),
+  "grd.hot":P("{count} of them is a hothead who never forgets.","{count} of them are hotheads who never forget.")
 };
