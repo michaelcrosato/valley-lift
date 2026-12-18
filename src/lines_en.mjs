@@ -7581,5 +7581,12 @@ export const L={
   "tsk.list":"Stakes elsewhere:",
   "tsk.item":"{place} ({worth})",
   "tsk.kept":"{place} has new owners, but they left your stake alone.",
-  "tsk.seized":"The new owners of {place} seized what outsiders held there, our stake included."
+  "tsk.seized":"The new owners of {place} seized what outsiders held there, our stake included.",
+  "tfm.title":"Famine",
+  "tfm.start":"The harvest failed at {place}. Food is short there and prices are up by half. The town needs {count} crates of food.",
+  "tfm.done":"The famine at {place} is broken, thanks to the food you brought in. The town won't forget it.",
+  "tfm.over":"The famine at {place} ran its course. Many people left, and the town is much poorer for it.",
+  "tfm.here":"Famine here. Food brought in: {got} of {count} crates. Days left before it breaks the town: {days}.",
+  "tfm.away":"Famine at {place}. Food brought in: {got} of {count} crates. Days left: {days}.",
+  "tfm.thx":"People here remember the food you brought in during the famine. Better prices for {days} more days."
 };
