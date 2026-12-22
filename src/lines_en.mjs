@@ -7918,5 +7918,20 @@ export const L={
   "tfl.need_rep":"{fac} won't let you buy land here while it's unfriendly to you.",
   "tfl.bought":"The deed to a field outside {place} is ours. The tenants will send food to the base.",
   "tfl.seized":"{fac} has taken our field outside {place}.",
-  "tfl.burned":"Fighting near {place} burned our field there. Nothing will grow on it for a few days."
+  "tfl.burned":"Fighting near {place} burned our field there. Nothing will grow on it for a few days.",
+  "tsj.title":"Sponsored students",
+  "tsj.line":"In a town that's doing well enough, you can pay for a promising local to train for {days} days. When they finish, they can join your crew with no hiring fee, or stay and work for their town, which helps it prosper and pleases whoever holds it. {n} students at a time.",
+  "tsj.sponsor":"Sponsor a student here ({cr} cr)",
+  "tsj.need_pros":"Nobody here can be spared for training while the town is struggling.",
+  "tsj.need_max":"You're already sponsoring {n} students.",
+  "tsj.need_have":"You're already sponsoring a student here.",
+  "tsj.row":"Training as {role} in {place}: {days} days to go.",
+  "tsj.grad_row":"Finished training as {role} in {place}. If you don't decide within {days} days, they'll stay home.",
+  "tsj.hire":"Bring them into the crew",
+  "tsj.serve":"Let them work for {place}",
+  "tsj.start":"We're paying for a student in {place} to train as {role}.",
+  "tsj.grad":"Our student in {place} has finished training as {role} and is waiting to hear from us.",
+  "tsj.joined":"{name} has joined us, trained as {role} on our money.",
+  "tsj.served":"Our student is staying to work in {place}. The town is better for it.",
+  "hist.tsj":"Trained on the outfit's money before joining"
 };
