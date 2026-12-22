@@ -7933,5 +7933,17 @@ export const L={
   "tsj.grad":"Our student in {place} has finished training as {role} and is waiting to hear from us.",
   "tsj.joined":"{name} has joined us, trained as {role} on our money.",
   "tsj.served":"Our student is staying to work in {place}. The town is better for it.",
-  "hist.tsj":"Trained on the outfit's money before joining"
+  "hist.tsj":"Trained on the outfit's money before joining",
+  "tsn.title":"Sponsor",
+  "tsn.line":"A trading house can sponsor the outfit for {days} days: its colours on your helicopter and money every day. Towns held by the house's faction trade more kindly with you, and towns held by that faction's enemies less kindly. Fall out with the faction and the house drops you. Ending the deal yourself costs {n} days' money.",
+  "tsn.row":"The {house} trading house, close to {fac}, offers {cr} cr a day. The offer stands for {days} more days.",
+  "tsn.accept":"Take the sponsorship",
+  "tsn.decline":"Turn it down",
+  "tsn.active":"Flying the colours of the {house} trading house, close to {fac}: {cr} cr a day, {days} days left, {paid} cr paid so far.",
+  "tsn.quit_b":"End the deal ({cr} cr)",
+  "tsn.offer":"The {house} trading house, close to {fac}, wants its colours on our helicopter: {cr} cr a day for {days} days.",
+  "tsn.signed":"We're flying the colours of the {house} trading house now.",
+  "tsn.quit":"We've paid our way out of the deal with the {house} trading house.",
+  "tsn.dropped":"The {house} trading house has dropped us. We're on bad terms with {fac}.",
+  "tsn.done":"Our sponsorship with the {house} trading house has run its course."
 };
